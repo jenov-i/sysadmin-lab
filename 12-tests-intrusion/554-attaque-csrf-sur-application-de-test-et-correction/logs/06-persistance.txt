@@ -1,0 +1,29 @@
+# Transcript — VM srv-csrf
+
+$ bash /root/projet/scripts/11-persistance.sh
+[2026-11-23 07:50:28 · 0.3s · code 0]
+=== Après redémarrage ===
+démarrage : 2026-11-23 07:50:15   ·   maintenant : 2026-11-23T07:50:28+01:00
+
+  banque    enabled / active
+  attaquant enabled / active
+
+  écoute 0.0.0.0:8080
+  écoute 0.0.0.0:8081
+
+--- soldes conservés dans /var/lib/banque/etat.json ---
+  alice      480.00 €
+  bob        270.00 €
+  mallory    500.00 €
+  sessions enregistrées : 10
+
+--- la même attaque, après redémarrage ---
+  réponse : 403
+  page    : 403 — origine refusée
+
+--- journal du service banque ---
+  Started banque.service - Banque du Labo — application de test (exercice CSRF).
+  écoute sur 0.0.0.0:8080 (version corrigée)
+  127.0.0.1 POST /connexion 303 session ouverte pour alice
+  127.0.0.1 POST /virement 403 origine refusée : http://127.0.0.1:8081 ≠ http://127.0.0.1:8080
+

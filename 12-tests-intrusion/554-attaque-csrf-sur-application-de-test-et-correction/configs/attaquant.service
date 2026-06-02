@@ -1,0 +1,13 @@
+[Unit]
+Description=Page de l'attaquant — site statique du laboratoire
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m http.server 8081 --bind 0.0.0.0 --directory /srv/attaquant
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

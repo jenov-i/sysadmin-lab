@@ -1,0 +1,44 @@
+# Transcript — VM srv-csrf
+
+$ bash /root/projet/scripts/02-deployer-vulnerable.sh
+[2026-11-23 07:48:38 · 1.9s · code 0]
+=== Déploiement ===
+● banque.service - Banque du Labo — application de test (exercice CSRF)
+     Active: active (running) since Mon 2026-11-23 07:48:39 WAT; 1s ago
+● attaquant.service - Page de l'attaquant — site statique du laboratoire
+     Active: active (running) since Mon 2026-11-23 07:48:39 WAT; 1s ago
+
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=1233,fd=3))
+LISTEN 0      5            0.0.0.0:8081      0.0.0.0:*    users:(("python3",pid=1235,fd=3))
+
+=== État de départ des comptes ===
+  alice     1000.00 €
+  bob        250.00 €
+  mallory      0.00 €
+  virements enregistrés : 0
+
+=== Pages servies ===
+-- / sans session --
+code 303 → http://127.0.0.1:8080/connexion
+-- /connexion --
+<h1>Connexion</h1>
+name="motdepasse"
+name="utilisateur"
+-- page de l'attaquant --
+code 200 · 1906 octets
+action="http://127.0.0.1:8080/virement"
+name="montant" value="500.00"
+name="vers" value="mallory"
+
+=== Connexion d'alice, comme le ferait un navigateur ===
+connexion : code 303 → http://127.0.0.1:8080/compte
+-- cookie reçu --
+  sid=ANyOwCAN… (hôte 127.0.0.1, httponly=oui, SameSite=absent)
+-- page du compte --
+  Compte de alice
+  class="solde">1000.00 €
+
+-- virement légitime de 10 € vers bob (formulaire normal) --
+code 303 → http://127.0.0.1:8080/compte
+  soldes : alice 990.00 €, bob 260.00 €, mallory 0.00 €
+
