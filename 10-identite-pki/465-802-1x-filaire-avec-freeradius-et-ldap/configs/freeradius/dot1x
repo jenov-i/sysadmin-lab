@@ -1,0 +1,32 @@
+# Serveur virtuel extérieur : reçoit EAP de hostapd et ouvre le port
+# une fois l'authentification acceptée.
+server dot1x {
+    listen {
+        type = auth
+        ipaddr = 127.0.0.1
+        port = 1812
+    }
+
+    authorize {
+        preprocess
+        eap
+    }
+
+    authenticate {
+        eap
+    }
+
+    post-auth {
+        # FreeRADIUS ne pose Post-Auth-Type que pour Challenge et Reject.
+        # La présence des clés MS-MPPE distingue l'Access-Accept final
+        # des Access-Challenge intermédiaires et des rejets.
+        if (&reply:MS-MPPE-Recv-Key) {
+            ouvrir
+        }
+        Post-Auth-Type REJECT {
+            update reply {
+                Reply-Message := "authentification refusee"
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/01b-nom-hote.sh
+[2026-11-24 18:01:17 · 0.3s · code 0]
+=== Avant ===
+debian
+  2:127.0.1.1	debian
+
+=== Correction ===
+
+=== Après ===
+srv-dot1x
+srv-dot1x.lab.local
+  2:127.0.1.1	srv-dot1x.lab.local srv-dot1x
+

@@ -1,0 +1,24 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/08-refus.sh
+[2026-11-27 17:32:18 · 16.6s · code 0]
+=== 1. Mauvais mot de passe (identité alice) ===
+  veth-c: CTRL-EVENT-EAP-FAILURE EAP authentication failed
+  attendu : EAP-FAILURE
+  port : fermé
+
+=== 2. Compte absent de l'annuaire (identité mallory) ===
+  veth-c: CTRL-EVENT-EAP-FAILURE EAP authentication failed
+  attendu : EAP-FAILURE
+  port : fermé
+
+=== Ping depuis le client, après les deux refus ===
+  2 packets transmitted, 0 received, 100% packet loss, time 1029ms
+  
+
+=== Dernières réponses de FreeRADIUS ===
+  Fri Nov 27 17:32:23 2026 : Auth: (9)   Login incorrect (ldap: Bind credentials incorrect
+  Fri Nov 27 17:32:23 2026 : Auth: (9) Login incorrect (eap: Failed continuing EAP TTLS (2
+  Fri Nov 27 17:32:29 2026 : Auth: (14)   Login incorrect (No Auth-Type found: rejecting t
+  Fri Nov 27 17:32:29 2026 : Auth: (14) Login incorrect (eap: Failed continuing EAP TTLS (
+

@@ -1,0 +1,26 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/03-annuaire-ldap.sh
+[2026-11-24 18:01:55 · 0.4s · code 0]
+=== Base de l'annuaire ===
+  dn: dc=lab,dc=local
+
+=== Création de ou=people et du compte alice ===
+  adding new entry "ou=people,dc=lab,dc=local"
+  
+  adding new entry "uid=alice,ou=people,dc=lab,dc=local"
+  
+  mot de passe d'alice défini
+
+=== Le compte tel que le voit l'annuaire ===
+  uid: alice
+  cn: Alice Martin
+  uidNumber: 10001
+
+=== Bind avec le mot de passe d'alice ===
+  dn:uid=alice,ou=people,dc=lab,dc=local
+
+=== Bind avec un mauvais mot de passe ===
+  ldap_bind: Invalid credentials (49)
+  refusé, comme prévu
+

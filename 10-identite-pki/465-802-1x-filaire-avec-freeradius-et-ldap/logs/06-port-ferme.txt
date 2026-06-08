@@ -1,0 +1,34 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/06-port-ferme.sh
+[2026-11-26 19:41:37 · 3.3s · code 0]
+=== Client : adresse et état du lien ===
+  veth-c@if14      UP             10.10.0.2/24 fe80::50ed:c0ff:fe03:f578/64 
+
+=== Ping vers le réseau protégé (10.10.0.1) ===
+  --- 10.10.0.1 ping statistics ---
+  2 packets transmitted, 0 received, 100% packet loss, time 1027ms
+  
+
+=== HTTP vers le serveur protégé ===
+  curl: (7) Failed to connect to 10.10.0.1 port 8080 after 27 ms: Could not connect to server
+
+=== Ensemble nftables des ports autorisés ===
+  table bridge filtre {
+  	set autorises {
+  		type ether_addr
+  	}
+  }
+
+=== La règle qui ferme le port ===
+  		type filter hook forward priority 0; policy accept;
+  		iifname "veth-p" ether type != 0x888e ether saddr != @autorises drop
+
+=== Authentificateur et supplicant ===
+  hostapd        : active
+  wpa_supplicant : arrêté
+
+=== Le RADIUS écoute ===
+  UDP 127.0.0.1:18120
+  UDP 127.0.0.1:1812
+

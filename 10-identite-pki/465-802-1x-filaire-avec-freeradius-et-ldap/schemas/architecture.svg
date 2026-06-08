@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#33415c"/>
+    </marker>
+    <marker id="fleche-verte" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#1b7f4b"/>
+    </marker>
+    <marker id="fleche-rouge" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#f7f8fa"/>
+  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1b2a41">802.1X filaire : un port fermé par défaut</text>
+  <text x="40" y="74" font-size="15" fill="#5c677d">EAP-TTLS jusqu'à FreeRADIUS, mot de passe vérifié dans LDAP, puis la MAC entre dans le jeu nftables.</text>
+
+  <!-- Client -->
+  <rect x="40" y="120" width="240" height="270" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="60" y="150" font-size="16" font-weight="bold" fill="#1b2a41">Poste client</text>
+  <text x="60" y="172" font-size="13" fill="#5c677d">netns « client »</text>
+  <rect x="60" y="190" width="200" height="72" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="76" y="215" font-size="14" font-weight="bold" fill="#1b2a41">wpa_supplicant</text>
+  <text x="76" y="235" font-size="12" fill="#33415c">EAP-TTLS · PAP</text>
+  <text x="76" y="251" font-size="12" fill="#33415c">identité alice</text>
+  <text x="60" y="288" font-size="13" fill="#33415c">veth-c 10.10.0.2/24</text>
+  <text x="60" y="310" font-size="12" fill="#5c677d">aucune route hors du pont</text>
+  <rect x="60" y="334" width="200" height="28" rx="14" fill="#fde8e8" stroke="#e3b4b4"/>
+  <text x="76" y="353" font-size="12" fill="#a4161a">avant auth : tout est coupé</text>
+
+  <!-- Commutateur simulé -->
+  <rect x="330" y="110" width="350" height="330" rx="10" fill="#ffffff" stroke="#8fa3c4" stroke-dasharray="6 4"/>
+  <text x="348" y="138" font-size="16" font-weight="bold" fill="#1b2a41">Commutateur simulé — pont br0</text>
+  <text x="348" y="158" font-size="12" fill="#5c677d">le « port » est la paire veth-p / veth-c</text>
+
+  <rect x="350" y="175" width="310" height="82" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="366" y="199" font-size="14" font-weight="bold" fill="#1b2a41">hostapd — relais EAP</text>
+  <text x="366" y="219" font-size="12" fill="#33415c">driver=wired, eap_server=0</text>
+  <text x="366" y="237" font-size="12" fill="#33415c">RADIUS 127.0.0.1:1812</text>
+
+  <rect x="350" y="275" width="310" height="88" rx="8" fill="#fff7e6" stroke="#e0c48a"/>
+  <text x="366" y="299" font-size="14" font-weight="bold" fill="#1b2a41">filtre nftables (pont)</text>
+  <text x="366" y="319" font-size="12" fill="#33415c">EAPOL 0x888e : toujours admis</text>
+  <text x="366" y="337" font-size="12" fill="#33415c">autre trame d'une MAC absente</text>
+  <text x="366" y="355" font-size="12" fill="#a4161a">du jeu « autorises » → drop</text>
+
+  <rect x="350" y="380" width="180" height="36" rx="8" fill="#e8f4ec" stroke="#9fc9b0"/>
+  <text x="364" y="403" font-size="12" fill="#1b7f4b">jeu autorises : 0 entrée</text>
+
+  <!-- Réseau protégé -->
+  <rect x="800" y="190" width="200" height="160" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="818" y="220" font-size="16" font-weight="bold" fill="#1b2a41">Réseau protégé</text>
+  <text x="818" y="242" font-size="13" fill="#5c677d">netns « lan »</text>
+  <text x="818" y="270" font-size="13" fill="#33415c">veth-s 10.10.0.1/24</text>
+  <text x="818" y="294" font-size="13" fill="#33415c">HTTP :8080</text>
+  <text x="818" y="322" font-size="12" fill="#5c677d">joignable seulement après</text>
+  <text x="818" y="338" font-size="12" fill="#5c677d">authentification</text>
+
+  <!-- FreeRADIUS / LDAP -->
+  <rect x="350" y="500" width="270" height="85" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="368" y="527" font-size="15" font-weight="bold" fill="#1b2a41">FreeRADIUS 3.2</text>
+  <text x="368" y="547" font-size="12" fill="#33415c">site dot1x · TTLS/PAP</text>
+  <text x="368" y="565" font-size="12" fill="#33415c">inner-dot1x · module ldap</text>
+
+  <rect x="700" y="500" width="200" height="85" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="718" y="527" font-size="15" font-weight="bold" fill="#1b2a41">OpenLDAP</text>
+  <text x="718" y="547" font-size="12" fill="#33415c">dc=lab,dc=local</text>
+  <text x="718" y="565" font-size="12" fill="#33415c">uid=alice,ou=people</text>
+
+  <rect x="930" y="500" width="230" height="85" rx="10" fill="#fde8e8" stroke="#e3b4b4"/>
+  <text x="948" y="527" font-size="14" font-weight="bold" fill="#a4161a">Access-Reject</text>
+  <text x="948" y="547" font-size="12" fill="#a4161a">aucun exécutable n'est lancé</text>
+  <text x="948" y="565" font-size="12" fill="#a4161a">le port reste fermé</text>
+
+  <!-- Flèches -->
+  <line x1="280" y1="200" x2="346" y2="200" stroke="#33415c" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="286" y="190" font-size="12" fill="#33415c">EAPOL</text>
+
+  <line x1="560" y1="440" x2="560" y2="496" stroke="#33415c" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="570" y="472" font-size="12" fill="#33415c">Access-Request</text>
+
+  <line x1="620" y1="542" x2="696" y2="542" stroke="#33415c" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="628" y="532" font-size="12" fill="#33415c">bind LDAP</text>
+
+  <line x1="380" y1="500" x2="380" y2="420" stroke="#1b7f4b" stroke-width="2.5" marker-end="url(#fleche-verte)"/>
+  <text x="392" y="466" font-size="12" fill="#1b7f4b">Access-Accept → exec nft</text>
+
+  <line x1="680" y1="300" x2="796" y2="300" stroke="#1b7f4b" stroke-width="2.5" marker-end="url(#fleche-verte)"/>
+  <text x="690" y="284" font-size="12" fill="#1b7f4b">trames admises</text>
+
+  <text x="40" y="612" font-size="12" fill="#5c677d">Le refus RADIUS ne déclenche aucun exécutable : le port reste fermé, même si les EAPOL continuent de circuler.</text>
+</svg>

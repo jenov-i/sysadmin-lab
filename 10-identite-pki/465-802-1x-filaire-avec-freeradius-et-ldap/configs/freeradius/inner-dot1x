@@ -1,0 +1,34 @@
+# Serveur virtuel intérieur : l'identité et le mot de passe arrivent dans
+# le tunnel TTLS et sont vérifiés par un bind LDAP.
+server inner-dot1x {
+    listen {
+        type = auth
+        ipaddr = 127.0.0.1
+        port = 18120
+    }
+
+    authorize {
+        filter_username
+        ldap
+        if ((ok || updated) && User-Password) {
+            update control {
+                Auth-Type := LDAP
+            }
+        }
+    }
+
+    authenticate {
+        Auth-Type PAP {
+            pap
+        }
+        Auth-Type CHAP {
+            chap
+        }
+        Auth-Type MS-CHAP {
+            mschap
+        }
+        Auth-Type LDAP {
+            ldap
+        }
+    }
+}

@@ -1,0 +1,32 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/07-authentifier.sh
+[2026-11-27 17:32:10 · 7.4s · code 0]
+=== Lancement du supplicant (identité alice) ===
+
+=== Échange EAP (extrait du journal du supplicant) ===
+  veth-c: CTRL-EVENT-EAP-STARTED EAP authentication started
+  veth-c: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+
+=== Ce que hostapd a vu ===
+  br0: STA 02:5b:1c:d4:31:da RADIUS: starting accounting session AE7E35B413ABB3CE
+  br0: STA 02:5b:1c:d4:31:da IEEE 802.1X: authenticated - EAP type: 21 (TTLS)
+
+=== Ce que FreeRADIUS a répondu ===
+  Fri Nov 27 17:29:13 2026 : Auth: (4) Login OK: [alice] (from client localhost port 0 cli
+  Fri Nov 27 17:32:14 2026 : Auth: (4)   Login OK: [alice] (from client localhost port 0 v
+  Fri Nov 27 17:32:14 2026 : Auth: (4) Login OK: [alice] (from client localhost port 0 cli
+
+=== Port de la MAC 02:5b:1c:d4:31:da ===
+  autorisé (présent dans l'ensemble nftables)
+  2026-11-27T17:32:14+01:00  02:5b:1c:d4:31:da
+
+=== Ping vers le réseau protégé ===
+  --- 10.10.0.1 ping statistics ---
+  3 packets transmitted, 3 received, 0% packet loss, time 2056ms
+  rtt min/avg/max/mdev = 0.050/0.082/0.108/0.024 ms
+
+=== HTTP vers le serveur protégé ===
+reseau protege du lab 802.1X
+  HTTP 200
+
