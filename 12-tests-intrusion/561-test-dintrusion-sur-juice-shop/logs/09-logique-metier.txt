@@ -1,0 +1,38 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/09-logique-metier.sh
+[2026-11-30 08:57:24 · 0.9s · code 0]
+=== 20 tentatives de connexion échouées ===
+       20 401
+  durée totale : 1 s
+  limitation : aucune (ni 429, ni verrouillage)
+
+=== Connexion valide juste après ===
+  HTTP 200
+  compte toujours actif : oui
+
+=== Quantité négative dans le panier ===
+  POST /api/BasketItems · quantité -5 : HTTP 200
+  article enregistré : produit 1 × -5
+  panier 8 : Apple Juice (1000ml) × -5 — prix 1.99 €
+  Le total du panier devient négatif : avoir artificiel à la commande.
+
+$ bash /root/projet/scripts/09-logique-metier.sh
+[2026-11-30 09:05:46 · 1.0s · code 0]
+compte de test : HTTP 201
+
+=== 20 tentatives de connexion échouées ===
+       20 401
+  durée totale : 1 s
+  limitation : aucune (ni 429, ni verrouillage)
+
+=== Connexion valide juste après ===
+  HTTP 200
+  compte toujours actif : oui
+
+=== Quantité négative dans le panier ===
+  POST /api/BasketItems · quantité -5 : HTTP 200
+  article enregistré : produit 1 × -5
+  panier 14 : Apple Juice (1000ml) × -5 — prix 1.99 €
+  Le total du panier devient négatif : avoir artificiel à la commande.
+

@@ -1,0 +1,15 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/01b-nom-hote.sh
+[2026-11-30 08:38:34 · 0.2s · code 0]
+=== Avant ===
+debian
+  2:127.0.1.1	debian
+
+=== Correction ===
+
+=== Après ===
+srv-juice
+srv-juice.lab.local
+  2:127.0.1.1	srv-juice.lab.local srv-juice
+

@@ -1,0 +1,19 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/02-installer-docker.sh
+[2026-11-30 08:38:41 · 113.6s · code 0]
+=== Mise à jour des index ===
+  index à jour
+
+=== Installation ===
+  paquets installés (détail : /tmp/apt-audit.log)
+
+=== Versions ===
+  docker   26.1.5+dfsg1
+  jq       jq-1.7
+  nmap     7.95
+
+=== Service Docker ===
+  docker : enabled / active
+  stockage : overlay2 · Debian GNU/Linux 13 (trixie) · 2 CPU
+

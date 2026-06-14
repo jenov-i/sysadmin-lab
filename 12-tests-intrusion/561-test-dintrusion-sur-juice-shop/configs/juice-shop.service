@@ -1,0 +1,15 @@
+[Unit]
+Description=Juice Shop — cible d'audit isolee
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+TimeoutStartSec=0
+Restart=always
+RestartSec=3
+ExecStartPre=-/usr/bin/docker rm -f juice
+ExecStart=/usr/bin/docker run --rm --name juice -p 3000:3000 bkimminich/juice-shop:latest
+ExecStop=/usr/bin/docker stop juice
+
+[Install]
+WantedBy=multi-user.target

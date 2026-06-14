@@ -1,0 +1,72 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/04-reconnaissance.sh
+[2026-11-30 08:44:30 · 17.7s · code 0]
+=== Empreinte du service ===
+  PORT     STATE SERVICE VERSION
+  3000/tcp open  ppp?
+  1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+  SF-Port3000-TCP:V=7.95%I=2%D=11/30%Time=6B0D2969%P=x86_64-pc-linux-gnu%r(G
+  SF:etRequest,28BB,"HTTP/1\.1\x20200\x20OK\r\nAccess-Control-Allow-Origin:\
+  SF:x20\*\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-Options:\x20SAME
+  SF:ORIGIN\r\nPermissions-Policy:\x20payment=\(self\)\r\nX-Recruiting:\x20/
+  SF:#/jobs\r\nAccept-Ranges:\x20bytes\r\nCache-Control:\x20public,\x20max-a
+  SF:ge=0\r\nLast-Modified:\x20Sat,\x2028\x20Nov\x202026\x2022:27:08\x20GMT\
+  SF:r\nETag:\x20W/\"2700-1a22444f260\"\r\nContent-Type:\x20text/html;\x20ch
+  SF:arset=UTF-8\r\nContent-Length:\x209984\r\nVary:\x20Accept-Encoding\r\nD
+  SF:ate:\x20Mon,\x2030\x20Nov\x202026\x2007:44:41\x20GMT\r\nConnection:\x20
+  SF:close\r\n\r\n<!--\n\x20\x20~\x20Copyright\x20\(c\)\x202014-2026\x20Bjoe
+  SF:rn\x20Kimminich\x20&\x20the\x20OWASP\x20Juice\x20Shop\x20contributors\.
+  SF:\n\x20\x20~\x20SPDX-License-Identifier:\x20MIT\n\x20\x20-->\n\n<!doctyp
+  SF:e\x20html>\n<html\x20lang=\"en\"\x20data-beasties-container>\n<head>\n\
+  SF:x20\x20<meta\x20charset=\"utf-8\">\n\x20\x20<title>OWASP\x20Juice\x20Sh
+  SF:op</title>\n\x20\x20<meta\x20name=\"description\"\x20content=\"Probably
+  SF:\x20the\x20most\x20modern\x20and\x20sophisticated\x20insecure\x20web\x2
+  SF:0application\">\n\x20\x20<meta\x20name=\"viewport\"\x20content=\"width=
+  SF:device-width,\x20initial-scale=1\">\n\x20\x20<link\x20rel=\"preconnect\
+  SF:"\x20href=")%r(Help,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnectio
+  SF:n:\x20close\r\n\r\n")%r(NCP,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nC
+  SF:onnection:\x20close\r\n\r\n")%r(SSLSessionReq,2F,"HTTP/1\.1\x20400\x20B
+  SF:ad\x20Request\r\nConnection:\x20close\r\n\r\n")%r(TLSSessionReq,2F,"HTT
+  SF:P/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n");
+  
+  Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+  Nmap done: 1 IP address (1 host up) scanned in 11.38 seconds
+
+=== En-têtes de la page d’accueil ===
+  HTTP/1.1 200 OK
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: payment=(self)
+  X-Recruiting: /#/jobs
+  Accept-Ranges: bytes
+  Cache-Control: public, max-age=0
+
+=== En-têtes de sécurité ===
+  content-security-policy      absent
+  strict-transport-security    absent
+  x-content-type-options       présent
+  x-frame-options              présent
+  referrer-policy              absent
+
+=== robots.txt ===
+  User-agent: *
+  Disallow: /ftp
+=== Répertoire /ftp/ ===
+  href="."
+  href="quarantine"
+  href="acquisitions.md"
+  href="announcement_encrypted.md"
+  href="coupons_2013.md.bak"
+  href="eastere.gg"
+  href="encrypt.pyc"
+  href="incident-support.kdbx"
+  href="legal.md"
+  href="package-lock.json.bak"
+  href="package.json.bak"
+  href="suspicious_errors.yml"
+
+=== Version applicative annoncée ===
+  {"version":"20.5.0"}  HTTP 200
+

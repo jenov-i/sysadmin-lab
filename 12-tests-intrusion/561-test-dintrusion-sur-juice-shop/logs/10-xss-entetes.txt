@@ -1,0 +1,40 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/10-xss-entetes.sh
+[2026-11-30 08:57:35 · 6.1s · code 0]
+=== En-têtes de sécurité ===
+  content-security-policy      absent
+  strict-transport-security    absent
+  referrer-policy              absent
+  permissions-policy           présent
+
+=== Versions divulguées ===
+  endpoint applicatif : {"version":"20.5.0"}
+  page d’erreur       : 
+
+=== Preuve d’exécution du XSS ===
+  session chromedriver : ce36132e3d3ae07e82b8bdb21fd47ae0
+  charge utile : <iframe src="javascript:parent.document.title=…">
+  titre du document après chargement : XSS-PROUVE
+  → le script injecté s’est exécuté dans le navigateur
+  iframes injectées dans le DOM : 1
+
+$ bash /root/projet/scripts/10-xss-entetes.sh
+[2026-11-30 08:58:10 · 6.7s · code 0]
+=== En-têtes de sécurité ===
+  content-security-policy      absent
+  strict-transport-security    absent
+  referrer-policy              absent
+  permissions-policy           présent
+
+=== Versions divulguées ===
+  endpoint applicatif : {"version":"20.5.0"}
+  page d’erreur       : OWASP Juice Shop (Express ^4.22.1)
+
+=== Preuve d’exécution du XSS ===
+  session chromedriver : 1fc504f8e9139a06751d946b625cbb1f
+  charge utile : <iframe src="javascript:parent.document.title=…">
+  titre du document après chargement : XSS-PROUVE
+  → le script injecté s’est exécuté dans le navigateur
+  iframes injectées dans le DOM : 1
+

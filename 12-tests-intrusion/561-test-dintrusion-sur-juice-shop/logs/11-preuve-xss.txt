@@ -1,0 +1,21 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/11-preuve-xss-navigateur.sh /root/xss-juice.png
+[2026-11-30 08:59:15 · 7.9s · code 0]
+capture : /root/xss-juice.png (54733 octets)
+
+$ bash /root/projet/scripts/11-preuve-xss-navigateur.sh /root/xss-juice.png
+[2026-11-30 09:11:09 · 7.7s · code 0]
+titre après chargement : OWASP Juice Shop
+capture : /root/xss-juice.png (60026 octets)
+
+$ bash /root/projet/scripts/11-preuve-xss-navigateur.sh /root/xss-juice.png
+[2026-11-30 09:11:29 · 7.8s · code 0]
+titre après chargement : OWASP Juice Shop
+capture : /root/xss-juice.png (60798 octets)
+
+$ bash /root/projet/scripts/11-preuve-xss-navigateur.sh /root/xss-juice.png
+[2026-11-30 09:11:45 · 7.4s · code 0]
+titre après chargement : XSS-PROUVE
+capture : /root/xss-juice.png (54733 octets)
+
