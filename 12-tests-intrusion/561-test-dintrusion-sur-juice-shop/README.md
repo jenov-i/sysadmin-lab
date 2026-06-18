@@ -54,8 +54,10 @@ locale. QEMU ne sert qu’à installer la VM et à permettre un contrôle depuis
 l’hôte, via les redirections `2300` (SSH) et `3000` (HTTP). Il n’y a ni proxy,
 ni WAF, ni séparation réseau supplémentaire.
 
-Le conteneur est lancé par une unité systemd qui le redémarre automatiquement :
-la cible revient après un redémarrage de la VM, sans intervention manuelle.
+Le conteneur est lancé par une unité systemd `enabled` avec
+`Restart=always` : le service est prévu pour revenir au démarrage de la VM.
+Ce redémarrage complet n’a pas été rejoué dans cet audit ; seul l’état
+`enabled / active` est constaté dans les journaux.
 
 ## Étapes clés
 
