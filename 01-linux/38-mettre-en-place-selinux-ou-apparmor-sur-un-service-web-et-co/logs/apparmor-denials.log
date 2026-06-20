@@ -1,0 +1,2 @@
+[  734.616177] audit: type=1400 audit(1796059682.346:108): apparmor="DENIED" operation="open" class="file" profile="nginx" name="/etc/nginx/nginx.conf" pid=2081 comm="nginx" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  953.684477] audit: type=1400 audit(1796059901.434:110): apparmor="DENIED" operation="capable" class="cap" profile="nginx" pid=2341 comm="nginx" capability=1  capname="dac_override"

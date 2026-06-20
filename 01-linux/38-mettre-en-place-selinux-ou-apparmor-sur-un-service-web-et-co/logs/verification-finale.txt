@@ -1,0 +1,18 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+apparmor module is loaded.
+106 profiles are loaded.
+7 profiles are in enforce mode.
+   /usr/bin/man
+   lsb_release
+   man_filter
+   man_groff
+   nginx
+   nvidia_modprobe
+   nvidia_modprobe//kmod
+23 profiles are in complain mode.
+   Xorg
+
+active
+HTTP 200
+
+nginx version: nginx/1.26.3
