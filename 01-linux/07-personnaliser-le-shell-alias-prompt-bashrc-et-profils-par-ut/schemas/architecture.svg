@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size: 26px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 14px; fill: #4a5568; }
+      .box { fill: #ffffff; stroke: #4a5568; stroke-width: 2; }
+      .file { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .user { fill: #f0fff4; stroke: #276749; stroke-width: 2; }
+      .l { font-size: 16px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12.5px; fill: #2d3748; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text class="t" x="40" y="52">Personnalisation du shell — ordre de chargement</text>
+  <text class="s" x="40" y="78">srv-38 · Debian 13.2 · Bash · profil système puis profil utilisateur</text>
+
+  <rect class="file" x="40" y="120" width="290" height="90" rx="8"/>
+  <text class="l" x="60" y="152">/etc/profile</text>
+  <text class="m" x="60" y="180">variables globales</text>
+
+  <rect class="file" x="400" y="120" width="290" height="90" rx="8"/>
+  <text class="l" x="420" y="152">/etc/bash.bashrc</text>
+  <text class="m" x="420" y="180">aliases système</text>
+
+  <rect class="user" x="760" y="120" width="300" height="90" rx="8"/>
+  <text class="l" x="780" y="152">~/.bash_profile</text>
+  <text class="m" x="780" y="180">charge .bashrc · PATH</text>
+
+  <rect class="user" x="400" y="280" width="290" height="110" rx="8"/>
+  <text class="l" x="420" y="312">~/.bashrc</text>
+  <text class="m" x="420" y="340">PS1 coloré</text>
+  <text class="m" x="420" y="362">alias ls/ll/la/update</text>
+
+  <rect class="box" x="40" y="280" width="290" height="110" rx="8"/>
+  <text class="l" x="60" y="312">Shell interactif</text>
+  <text class="m" x="60" y="340">sysadmin@srv-38:~$</text>
+  <text class="m" x="60" y="362">prompt coloré actif</text>
+
+  <path d="M 330 165 L 392 165" stroke="#4a5568" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M 690 165 L 752 165" stroke="#4a5568" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M 910 210 L 910 250 L 545 250 L 545 272" stroke="#4a5568" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M 400 335 L 338 335" stroke="#4a5568" stroke-width="2" marker-end="url(#a)" fill="none"/>
+
+  <text class="s" x="40" y="470">Le profil utilisateur prime sur le profil système ; ~/.bashrc porte le prompt et les aliases.</text>
+  <text class="s" x="40" y="500">Compte : sysadmin (uid 1000), shell /bin/bash.</text>
+</svg>
