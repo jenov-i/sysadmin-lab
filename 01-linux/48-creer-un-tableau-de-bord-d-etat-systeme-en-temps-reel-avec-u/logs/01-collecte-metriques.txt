@@ -1,0 +1,47 @@
+=== Execution sur srv-38 — 2026-12-01 00:02:49 ===
+
+--- Metriques JSON ---
+{
+  "host": "srv-38",
+  "time": "2026-12-01 00:02:49",
+  "uptime": "0j 0h 4m",
+  "cores": 2,
+  "load": {"1m": 0.07, "5m": 0.02, "15m": 0.00},
+  "memory": {"total_mo": 1973, "used_mo": 226, "pct": 11},
+  "disk": {"total_g": 5, "used_g": 1, "pct": 33}
+}
+
+--- Fragment HTML ---
+<div class="card">
+  <h2>srv-38</h2>
+  <p class="muted">Mis à jour : 2026-12-01 00:02:49 · Uptime : 0j 0h 4m · 2 vCPU</p>
+</div>
+
+<div class="card">
+  <h3>Charge CPU</h3>
+  <p><strong>0.07</strong> (1 min) · 0.02 (5 min) · 0.00 (15 min)</p>
+</div>
+
+<div class="card">
+  <h3>Mémoire</h3>
+  <p>225 Mo / 1973 Mo — <strong>11%</strong></p>
+  <div class="bar"><span style="width:11%;background:#38a169"></span></div>
+</div>
+
+<div class="card">
+  <h3>Disque racine</h3>
+  <p>1 Go / 5 Go — <strong>33%</strong></p>
+  <div class="bar"><span style="width:33%;background:#38a169"></span></div>
+</div>
+
+<div class="card">
+  <h3>Top processus (CPU)</h3>
+  <table>
+    <tr><th>CPU %</th><th>MEM %</th><th>Processus</th></tr>
+    <tr><td>33.3</td><td>0.1</td><td>bash</td></tr>
+    <tr><td>5.8</td><td>0.5</td><td>sshd-session</td></tr>
+    <tr><td>0.5</td><td>0.9</td><td>python3</td></tr>
+    <tr><td>0.3</td><td>0.7</td><td>systemd</td></tr>
+    <tr><td>0.1</td><td>0.6</td><td>systemd</td></tr>
+  </table>
+</div>
