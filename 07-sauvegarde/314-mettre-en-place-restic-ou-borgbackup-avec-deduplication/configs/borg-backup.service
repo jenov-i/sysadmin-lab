@@ -1,0 +1,27 @@
+[Unit]
+Description=Sauvegarde Borg chiffrée et dédupliquée
+Documentation=file:///usr/local/bin/borg-backup.sh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=BORG_CACHE_DIR=/var/cache/borg/cache
+Environment=BORG_CONFIG_DIR=/var/cache/borg/config
+ExecStartPre=/bin/mkdir -p /var/cache/borg/cache /var/cache/borg/config
+ExecStart=/usr/local/bin/borg-backup.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+# Sécurité : le service n'a besoin que de lire les données et d'écrire le
+# dépôt distant (via SSH). Aucune capacité spéciale.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/root /etc/borg /var/cache/borg
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size: 26px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 14px; fill: #4a5568; }
+      .client { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .server { fill: #f0fff4; stroke: #276749; stroke-width: 2; }
+      .repo { fill: #fffaf0; stroke: #b7791f; stroke-width: 2; }
+      .l { font-size: 16px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12.5px; fill: #2d3748; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="640" fill="#ffffff"/>
+  <text class="t" x="40" y="52">Sauvegarde centralisée Borg — déduplication et chiffrement</text>
+  <text class="s" x="40" y="78">VMware Workstation · vmnet8 192.168.99.0/24 · Ubuntu 22.04.5 LTS · Borg 1.2.0</text>
+
+  <!-- Clients -->
+  <rect class="client" x="40" y="130" width="330" height="130" rx="10"/>
+  <text class="l" x="62" y="164">lab-linux-02 — client</text>
+  <text class="m" x="62" y="192">192.168.99.12</text>
+  <text class="m" x="62" y="214">/etc · /srv/data</text>
+  <text class="m" x="62" y="236">timer systemd 02:30</text>
+
+  <rect class="client" x="40" y="300" width="330" height="130" rx="10"/>
+  <text class="l" x="62" y="334">lab-linux-03 — client</text>
+  <text class="m" x="62" y="362">192.168.99.13</text>
+  <text class="m" x="62" y="384">/etc · /srv/data</text>
+  <text class="m" x="62" y="406">timer systemd 02:30</text>
+
+  <!-- Server -->
+  <rect class="server" x="620" y="185" width="330" height="200" rx="10"/>
+  <text class="l" x="642" y="220">lab-linux-01 — serveur</text>
+  <text class="m" x="642" y="248">192.168.99.11</text>
+  <text class="m" x="642" y="270">utilisateur borg</text>
+  <text class="m" x="642" y="292">/srv/backup</text>
+  <text class="m" x="642" y="314">sshd + borg serve</text>
+  <text class="m" x="642" y="336">cles restreintes (restrict)</text>
+
+  <!-- Repos -->
+  <rect class="repo" x="990" y="185" width="220" height="80" rx="10"/>
+  <text class="l" x="1010" y="216">lab-linux-02.borg</text>
+  <text class="m" x="1010" y="240">repokey-blake2</text>
+
+  <rect class="repo" x="990" y="285" width="220" height="80" rx="10"/>
+  <text class="l" x="1010" y="316">lab-linux-03.borg</text>
+  <text class="m" x="1010" y="340">repokey-blake2</text>
+
+  <!-- arrows -->
+  <path d="M 370 195 C 470 195 500 235 612 245" stroke="#2b6cb0" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M 370 365 C 470 365 500 335 612 325" stroke="#2b6cb0" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M 950 225 L 982 225" stroke="#4a5568" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M 950 325 L 982 325" stroke="#4a5568" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <text class="s" x="380" y="440">SSH (cle dediee, commande forcee « borg serve »)</text>
+  <text class="s" x="40" y="520">Chaque client pousse ses archives vers son depot dedie ; le depot est chiffre (cle stockee dans le depot + phrase secrete locale).</text>
+  <text class="s" x="40" y="548">Retention : 7 quotidiennes, 4 hebdomadaires, 6 mensuelles. Restauration testee par diff et empreintes SHA-256.</text>
+  <text class="s" x="40" y="588">Resultat mesure : 97,76 Mo d'archives logiques pour 12,54 Mo stockes sur lab-linux-02 (≈ 87 % de gain).</text>
+</svg>

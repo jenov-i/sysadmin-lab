@@ -1,0 +1,6 @@
+command="borg serve --restrict-to-path /srv/backup",restrict ssh-ed25519 <cle-masquee> borg-client-lab-linux-02
+command="borg serve --restrict-to-path /srv/backup",restrict ssh-ed25519 <cle-masquee> borg-client-lab-linux-03
+=== Test d'une commande arbitraire via la cle borg (doit etre refusee) ===
+    upgrade             upgrade repository format
+    with-lock           run user command with lock held
+    import-tar          Create a backup archive from a tarball

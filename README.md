@@ -7,6 +7,7 @@ Projets d'administration systèmes, réseaux et cybersécurité réalisés en la
 <!-- PROJETS:START -->
 | Projet | Catégorie | Date |
 |---|---|---|
+| [Mettre en place Restic ou BorgBackup avec déduplication et chiffrement](07-sauvegarde/314-mettre-en-place-restic-ou-borgbackup-avec-deduplication) | Sauvegarde & plan de reprise | 2026-12-01 |
 | [Créer un tableau de bord d'état système en temps réel avec un script et un serveur web léger](01-linux/48-creer-un-tableau-de-bord-d-etat-systeme-en-temps-reel-avec-u) | Linux | 2026-12-01 |
 | [Personnaliser le shell : alias, prompt, .bashrc et profils par utilisateur](01-linux/07-personnaliser-le-shell-alias-prompt-bashrc-et-profils-par-ut) | Linux | 2026-12-01 |
 | [Réaliser un test d’intrusion complet sur une application volontairement vulnérable (Juice Shop)](12-tests-intrusion/561-test-dintrusion-sur-juice-shop) | 12-tests-intrusion | 2026-11-30 |
