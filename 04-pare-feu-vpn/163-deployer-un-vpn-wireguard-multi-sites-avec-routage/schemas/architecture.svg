@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size: 26px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 14px; fill: #4a5568; }
+      .site { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .hub { fill: #f0fff4; stroke: #276749; stroke-width: 2.5; }
+      .l { font-size: 16px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12.5px; fill: #2d3748; }
+      .wn { font-family: DejaVu Sans Mono, monospace; font-size: 13px; font-weight: 700; fill: #276749; }
+    </style>
+  </defs>
+  <rect width="1240" height="760" fill="#ffffff"/>
+  <text class="t" x="40" y="52">VPN WireGuard multi-sites — maillage et routage</text>
+  <text class="s" x="40" y="78">VMware Workstation · transport 192.168.99.0/24 · tunnel 10.10.0.0/24 (UDP 51820) · Ubuntu 22.04.5</text>
+
+  <!-- Hub -->
+  <rect class="hub" x="470" y="290" width="300" height="150" rx="14"/>
+  <text class="l" x="492" y="324">Tunnel WireGuard</text>
+  <text class="wn" x="492" y="352">10.10.0.0/24</text>
+  <text class="m" x="492" y="378">UDP 51820 · clés ed25519</text>
+  <text class="m" x="492" y="400">PersistentKeepalive 25 s</text>
+  <text class="m" x="492" y="422">AllowedIPs = /32 + LAN du site</text>
+
+  <!-- Site A -->
+  <rect class="site" x="40" y="120" width="300" height="130" rx="10"/>
+  <text class="l" x="62" y="154">Site A — lab-linux-01</text>
+  <text class="m" x="62" y="182">wg0 10.10.0.1 · 192.168.99.11</text>
+  <text class="m" x="62" y="204">LAN 10.10.1.0/24</text>
+  <text class="m" x="62" y="226">hôte 10.10.1.10 (netns)</text>
+
+  <!-- Site B -->
+  <rect class="site" x="900" y="120" width="300" height="130" rx="10"/>
+  <text class="l" x="922" y="154">Site B — lab-linux-02</text>
+  <text class="m" x="922" y="182">wg0 10.10.0.2 · 192.168.99.12</text>
+  <text class="m" x="922" y="204">LAN 10.10.2.0/24</text>
+  <text class="m" x="922" y="226">hôte 10.10.2.10 (netns)</text>
+
+  <!-- Site C -->
+  <rect class="site" x="40" y="540" width="300" height="130" rx="10"/>
+  <text class="l" x="62" y="574">Site C — lab-linux-03</text>
+  <text class="m" x="62" y="602">wg0 10.10.0.3 · 192.168.99.13</text>
+  <text class="m" x="62" y="624">LAN 10.10.3.0/24</text>
+  <text class="m" x="62" y="646">hôte 10.10.3.10 (netns)</text>
+
+  <!-- Site D -->
+  <rect class="site" x="900" y="540" width="300" height="130" rx="10"/>
+  <text class="l" x="922" y="574">Site D — lab-linux-04</text>
+  <text class="m" x="922" y="602">wg0 10.10.0.4 · 192.168.99.14</text>
+  <text class="m" x="922" y="624">LAN 10.10.4.0/24</text>
+  <text class="m" x="922" y="646">hôte 10.10.4.10 (netns)</text>
+
+  <!-- Lines site <-> hub -->
+  <path d="M 340 185 C 400 185 430 260 470 300" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+  <path d="M 900 185 C 840 185 810 260 770 300" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+  <path d="M 340 605 C 400 605 430 470 470 420" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+  <path d="M 900 605 C 840 605 810 470 770 420" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+
+  <text class="s" x="470" y="500">Chaque VM route entre son LAN (veth + netns) et le tunnel ; Docker impose FORWARD DROP,</text>
+  <text class="s" x="470" y="522">des règles iptables explicites autorisent veth-site ↔ wg0.</text>
+  <text class="s" x="40" y="720">Preuve : depuis l'hôte 10.10.1.10, ping de 10.10.2.10/.3.10/.4.10 et HTTP sur le port 8080 de chaque site.</text>
+</svg>

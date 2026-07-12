@@ -1,0 +1,27 @@
+[Interface]
+Address = 10.10.0.3/24
+ListenPort = 51820
+PrivateKey = <CLE_PRIVEE_DU_NOEUD>
+PostUp = /usr/local/sbin/site-lan-up.sh 10.10.3.1 10.10.3.10
+PostDown = /usr/bin/ip netns del hote 2>/dev/null || true
+
+# lab-linux-01 — site 10.10.1.0/24
+[Peer]
+PublicKey = gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=
+Endpoint = 192.168.99.11:51820
+AllowedIPs = 10.10.0.1/32, 10.10.1.0/24
+PersistentKeepalive = 25
+
+# lab-linux-02 — site 10.10.2.0/24
+[Peer]
+PublicKey = Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=
+Endpoint = 192.168.99.12:51820
+AllowedIPs = 10.10.0.2/32, 10.10.2.0/24
+PersistentKeepalive = 25
+
+# lab-linux-04 — site 10.10.4.0/24
+[Peer]
+PublicKey = OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=
+Endpoint = 192.168.99.14:51820
+AllowedIPs = 10.10.0.4/32, 10.10.4.0/24
+PersistentKeepalive = 25
