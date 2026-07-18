@@ -1,0 +1,57 @@
+### Rôles et versions
+--- lab-linux-01 (192.168.99.11) : repartiteur-1 ---
+  lab-linux-01
+  Ubuntu 22.04.5 LTS
+  HAProxy version 2.4.30-0ubuntu0.22.04.4 2026/11/04 - https://haproxy.org/
+  Keepalived v2.2.4 (08/21,2021)
+--- lab-linux-02 (192.168.99.12) : repartiteur-2 ---
+  lab-linux-02
+  Ubuntu 22.04.5 LTS
+  HAProxy version 2.4.30-0ubuntu0.22.04.4 2026/11/04 - https://haproxy.org/
+  Keepalived v2.2.4 (08/21,2021)
+--- lab-linux-03 (192.168.99.13) : web-01 ---
+  lab-linux-03
+  Ubuntu 22.04.5 LTS
+  nginx version: nginx/1.18.0 (Ubuntu)
+--- lab-linux-04 (192.168.99.14) : web-02 ---
+  lab-linux-04
+  Ubuntu 22.04.5 LTS
+  nginx version: nginx/1.18.0 (Ubuntu)
+
+### Services actifs sur le nœud MASTER (lab-linux-01)
+  enabled
+  enabled
+  active
+  active
+  ---ECOUTE---
+  LISTEN 0      2048                                       0.0.0.0:8088      0.0.0.0:*    users:(("haproxy",pid=33235,fd=6))                                                   
+  LISTEN 0      2048                                     127.0.0.1:8404      0.0.0.0:*    users:(("haproxy",pid=33235,fd=7))                                                   
+  ---VIP---
+  ens33            UP             192.168.99.11/24 192.168.99.100/24 fe80::20c:29ff:fe61:fb1e/64 
+
+### Services actifs sur le nœud BACKUP (lab-linux-02)
+  enabled
+  enabled
+  active
+  active
+  ---ECOUTE---
+  LISTEN 0      2048         0.0.0.0:8088      0.0.0.0:*    users:(("haproxy",pid=7233,fd=6))                                                                                                                                  
+  LISTEN 0      2048       127.0.0.1:8404      0.0.0.0:*    users:(("haproxy",pid=7233,fd=7))                                                                                                                                  
+  ---VIP---
+  ens33            UP             192.168.99.12/24 fe80::20c:29ff:fe98:d900/64 
+
+### Serveurs web
+  .13  enabled
+  .13  active
+  .13  health: OK web-01
+  .14  enabled
+  .14  active
+  .14  health: OK web-02
+
+### Répartition observée via la VIP (six requêtes)
+  HTTP 200  x-serveur: web-01
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
+  HTTP 200  x-serveur: web-02

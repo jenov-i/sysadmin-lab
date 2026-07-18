@@ -1,0 +1,36 @@
+### État initial : deux serveurs web vus UP par HAProxy
+  # pxname,svname,status
+  cluster_http,FRONTEND,OPEN
+  serveurs_web,web-01,UP
+  serveurs_web,web-02,UP
+
+### Arrêt du serveur web web-01 (lab-linux-03) : 2026-12-01T19:31:20+01:00
+  inactive
+
+### Statistiques HAProxy après la panne (sonde /health)
+  # pxname,svname,status
+  cluster_http,FRONTEND,OPEN
+  serveurs_web,web-01,DOWN
+  serveurs_web,web-02,UP
+
+### Répartition des requêtes : tout doit aller sur web-02
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-02
+
+### Redémarrage de web-01 : 2026-12-01T19:31:29+01:00
+
+### Retour à deux serveurs (sonde remontée)
+  # pxname,svname,status
+  cluster_http,FRONTEND,OPEN
+  serveurs_web,web-01,UP
+  serveurs_web,web-02,UP
+
+### Répartition rétablie
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
