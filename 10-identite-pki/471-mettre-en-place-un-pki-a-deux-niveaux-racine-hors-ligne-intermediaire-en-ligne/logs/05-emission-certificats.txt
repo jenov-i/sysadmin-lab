@@ -1,0 +1,53 @@
+== Certificat serveur web.lab.local ==
+Using configuration from /etc/pki/intermediate/openssl.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+countryName           :PRINTABLE:'FR'
+organizationName      :ASN.1 12:'Lab Jenovi'
+commonName            :ASN.1 12:'web.lab.local'
+Certificate is to be certified until Mar  5 18:54:00 2029 GMT (825 days)
+
+Write out database with 1 new entries
+Data Base Updated
+
+== Certificat client jenovi ==
+Using configuration from /etc/pki/intermediate/openssl.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+countryName           :PRINTABLE:'FR'
+organizationName      :ASN.1 12:'Lab Jenovi'
+commonName            :ASN.1 12:'jenovi'
+emailAddress          :IA5STRING:'jenovi@lab.local'
+Certificate is to be certified until Mar  5 18:54:00 2029 GMT (825 days)
+
+Write out database with 1 new entries
+Data Base Updated
+
+== Chaîne serveur (certificat + intermédiaire) ==
+== Liste de révocation ==
+Using configuration from /etc/pki/intermediate/openssl.cnf
+
+== Vérifications ==
+/etc/pki/intermediate/certs/web.lab.local.crt: OK
+/etc/pki/intermediate/certs/jenovi.crt: OK
+--- web.lab.local ---
+subject=C = FR, O = Lab Jenovi, CN = web.lab.local
+issuer=C = FR, O = Lab Jenovi, CN = Lab Issuing CA
+notBefore=Dec  1 18:54:00 2026 GMT
+notAfter=Mar  5 18:54:00 2029 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+--- jenovi ---
+subject=C = FR, O = Lab Jenovi, CN = jenovi, emailAddress = jenovi@lab.local
+issuer=C = FR, O = Lab Jenovi, CN = Lab Issuing CA
+notBefore=Dec  1 18:54:00 2026 GMT
+notAfter=Mar  5 18:54:00 2029 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+
+Fichiers à déployer vers lab-linux-03 (nginx) et lab-linux-04 (client) :
+  /etc/pki/intermediate/certs/web.lab.local.crt  /etc/pki/intermediate/emis/web.lab.local.key  /etc/pki/intermediate/emis/chain.pem
+  /etc/pki/intermediate/certs/jenovi.crt         /etc/pki/intermediate/emis/jenovi.key
+  /etc/pki/intermediate/certs/root.crt           /etc/pki/intermediate/emis/intermediate.crl.pem

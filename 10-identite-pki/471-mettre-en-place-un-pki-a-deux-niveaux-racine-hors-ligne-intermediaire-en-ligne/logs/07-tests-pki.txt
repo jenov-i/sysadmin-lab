@@ -1,0 +1,20 @@
+== 1. Chaîne de certification ==
+/tmp/pki-client/client.crt: OK
+subject=C = FR, O = Lab Jenovi, CN = jenovi, emailAddress = jenovi@lab.local
+issuer=C = FR, O = Lab Jenovi, CN = Lab Issuing CA
+notBefore=Dec  1 18:54:00 2026 GMT
+notAfter=Mar  5 18:54:00 2029 GMT
+
+== 2. HTTPS avec la racine de confiance ==
+HTTP 200 (attendu 200)
+
+== 3. HTTPS sans la racine de confiance ==
+Refus attendu : how to fix it, please visit the web page mentioned above.
+
+== 4. mTLS avec le certificat client ==
+Acces mTLS accorde
+client=emailAddress=jenovi@lab.local,CN=jenovi,O=Lab Jenovi,C=FR
+verification=SUCCESS
+
+== 5. mTLS sans certificat client ==
+HTTP 403 (attendu 403)

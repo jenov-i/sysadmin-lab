@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1240" height="780" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .box { fill:#f8f9fa; stroke:#495057; stroke-width:2; rx:6; ry:6; }
+    .root { fill:#e7f5ff; stroke:#0d6efd; stroke-width:3; }
+    .int { fill:#f0fff4; stroke:#198754; stroke-width:2; }
+    .server { fill:#fff3cd; stroke:#ffc107; stroke-width:2; }
+    .client { fill:#e7e7e7; stroke:#6c757d; stroke-width:2; }
+    .ca-icon { fill:#6c757d; }
+    .leaf { fill:#ffffff; }
+    .text { font-family:Arial, sans-serif; font-size:14px; fill:#212529; }
+    .label { font-family:Arial, sans-serif; font-size:12px; fill:#495057; }
+    .arrow { fill:none; stroke:#495057; stroke-width:2; marker-end:url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#495057"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1240" height="780" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="620" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#212529" font-weight="bold">PKI à deux niveaux — Architecture</text>
+
+  <!-- Root CA (hors ligne) -->
+  <g id="root-ca">
+    <rect x="50" y="70" width="200" height="100" class="root"/>
+    <circle cx="150" cy="100" r="20" class="ca-icon"/>
+    <text x="150" y="118" text-anchor="middle" class="text" font-weight="bold">Root CA</text>
+    <text x="150" y="145" text-anchor="middle" class="label">RSA 4096<br/>10 ans (hors ligne)</text>
+    <text x="150" y="160" text-anchor="middle" class="label">Lab Root CA</text>
+  </g>
+
+  <!-- Intermediate CA -->
+  <g id="inter-ca">
+    <rect x="50" y="240" width="200" height="100" class="int"/>
+    <circle cx="150" cy="270" r="20" class="ca-icon"/>
+    <text x="150" y="288" text-anchor="middle" class="text" font-weight="bold">Lab Issuing CA</text>
+    <text x="150" y="315" text-anchor="middle" class="label">RSA 4096<br/>5 ans</text>
+    <text x="150" y="330" text-anchor="middle" class="label">signe les certifs finaux</text>
+  </g>
+
+  <!-- Server -->
+  <g id="web-server">
+    <rect x="50" y="410" width="200" height="100" class="server"/>
+    <circle cx="150" cy="440" r="20" class="ca-icon"/>
+    <text x="150" y="458" text-anchor="middle" class="text" font-weight="bold">web.lab.local</text>
+    <text x="150" y="485" text-anchor="middle" class="label">Nginx 8443/8081</text>
+    <text x="150" y="500" text-anchor="middle" class="label">cert serveur + cert client</text>
+  </g>
+
+  <!-- Client -->
+  <g id="client">
+    <rect x="50" y="580" width="200" height="80" class="client"/>
+    <circle cx="150" cy="610" r="20" class="ca-icon"/>
+    <text x="150" y="628" text-anchor="middle" class="text" font-weight="bold">jenovi</text>
+    <text x="150" y="655" text-anchor="middle" class="label">cert client + key</text>
+  </g>
+
+  <!-- CRL Distribution Point -->
+  <g id="crl">
+    <rect x="350" y="240" width="160" height="60" class="server"/>
+    <text x="430" y="265" text-anchor="middle" class="text" font-weight="bold">CRL</text>
+    <text x="430" y="280" text-anchor="middle" class="label">intermmediate.crl.pem</text>
+  </g>
+
+  <!-- Arrows -->
+  <path d="M150 170 L150 190" stroke="#495057" stroke-width="2" fill="none"/>
+  <path d="M170 190 L250 190" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M150 340 L150 360" stroke="#495057" stroke-width="2" fill="none"/>
+  <path d="M170 360 L250 360" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M250 270 L350 270" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M370 270 L370 360" stroke="#495057" stroke-width="2" fill="none"/>
+  <path d="M370 360 L410 360" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M250 440 L350 440" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M370 440 L370 520" stroke="#495057" stroke-width="2" fill="none"/>
+  <path d="M370 520 L410 520" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M150 490 L150 510" stroke="#495057" stroke-width="2" fill="none"/>
+  <path d="M170 510 L250 510" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Labels for arrows -->
+  <text x="100" y="180" class="label">signe</text>
+  <text x="220" y="280" class="label">signe</text>
+  <text x="300" y="280" class="label">CRL</text>
+  <text x="300" y="370" class="label">chaîne</text>
+  <text x="300" y="455" class="label">serveur HTTPS</text>
+  <text x="220" y="520" class="label">client mTLS</text>
+
+  <!-- Legend -->
+  <rect x="900" y="70" width="300" height="120" fill="#f8f9fa" stroke="#ced4da" stroke-width="1" rx="4"/>
+  <text x="1050" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#212529">Légende</text>
+
+  <g transform="translate(920, 115)">
+    <rect x="0" y="0" width="20" height="15" class="root"/>
+    <text x="30" y="11" class="label">Autorité racine (hors ligne)</text>
+  </g>
+  <g transform="translate(920, 135)">
+    <rect x="0" y="0" width="20" height="15" class="int"/>
+    <text x="30" y="11" class="label">Autorité intermédiaire</text>
+  </g>
+  <g transform="translate(920, 155)">
+    <rect x="0" y="0" width="20" height="15" class="server"/>
+    <text x="30" y="11" class="label">Service serveur (HTTPS)</text>
+  </g>
+  <g transform="translate(920, 175)">
+    <rect x="0" y="0" width="20" height="15" class="client"/>
+    <text x="30" y="11" class="label">Client (mTLS)</text>
+  </g>
+
+  <!-- Flow of trust -->
+  <text x="620" y="50" text-anchor="middle" class="label" font-style="italic">Flux de confiance: Root → Intermediate → Serveur → Client</text>
+</svg>

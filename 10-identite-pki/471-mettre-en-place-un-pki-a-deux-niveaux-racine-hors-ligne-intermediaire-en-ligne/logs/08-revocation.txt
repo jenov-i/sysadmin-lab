@@ -1,0 +1,18 @@
+== Révocation ==
+Using configuration from /etc/pki/intermediate/openssl.cnf
+Revoking Certificate 1001.
+Data Base Updated
+
+== Nouvelle liste de révocation ==
+Using configuration from /etc/pki/intermediate/openssl.cnf
+lastUpdate=Dec  1 18:58:16 2026 GMT
+nextUpdate=Dec 31 18:58:16 2026 GMT
+
+== Certificats révoqués ==
+Revoked Certificates:
+    Serial Number: 1001
+        Revocation Date: Dec  1 18:58:16 2026 GMT
+
+== Base de l'autorité ==
+  V		/C=FR/O=Lab Jenovi/CN=web.lab.local
+  R	261201185816Z	/C=FR/O=Lab Jenovi/CN=jenovi/emailAddress=jenovi@lab.local

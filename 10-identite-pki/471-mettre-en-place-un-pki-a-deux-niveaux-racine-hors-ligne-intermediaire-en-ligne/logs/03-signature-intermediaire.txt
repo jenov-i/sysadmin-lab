@@ -1,0 +1,18 @@
+== Signature du certificat intermédiaire (5 ans) ==
+Certificate request self-signature ok
+subject=C=FR, O=Lab Jenovi, CN=Lab Issuing CA
+
+== Vérification de la chaîne ==
+/tmp/opencode/pki-offline/root/intermediate.crt: OK
+
+== Contenu du certificat émis ==
+subject=C=FR, O=Lab Jenovi, CN=Lab Issuing CA
+issuer=C=FR, O=Lab Jenovi, CN=Lab Root CA
+notBefore=Dec  1 18:53:46 2026 GMT
+notAfter=Nov 30 18:53:46 2031 GMT
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:0
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+
+Certificat à rapporter sur la machine intermédiaire : /tmp/opencode/pki-offline/root/intermediate.crt

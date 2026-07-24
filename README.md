@@ -7,6 +7,7 @@ Projets d'administration systèmes, réseaux et cybersécurité réalisés en la
 <!-- PROJETS:START -->
 | Projet | Catégorie | Date |
 |---|---|---|
+| [Mettre en place un PKI à deux niveaux (racine hors ligne, intermédiaire en ligne)](10-identite-pki/471-mettre-en-place-un-pki-a-deux-niveaux-racine-hors-ligne-intermediaire-en-ligne) | Identité, annuaires & PKI | 2026-12-01 |
 | [Construire un cluster web haute disponibilité avec Keepalived et HAProxy](07-sauvegarde/338-cluster-web-haute-disponibilite-keepalived-haproxy) | Sauvegarde & plan de reprise | 2026-12-01 |
 | [Mettre en place Restic ou BorgBackup avec déduplication et chiffrement](07-sauvegarde/314-mettre-en-place-restic-ou-borgbackup-avec-deduplication) | Sauvegarde & plan de reprise | 2026-12-01 |
 | [Déployer un VPN WireGuard multi-sites avec routage](04-pare-feu-vpn/163-deployer-un-vpn-wireguard-multi-sites-avec-routage) | Pare-feu, VPN & sécurité périmétrique | 2026-12-01 |
