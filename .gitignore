@@ -1,2 +1,23 @@
+# Secrets et clés privées
+*.key
+*.pem
+!root.crt
+!intermediate.crt
+!server.crt
+!client-ca.pem
+!chain.pem
+!jenovi.crt
+!*.example
+!passphrase
+!~/.ssh/id_*
+
+# Mots de passe en clair
+*.txt
+!.gitignore
+
+# Logs de production
+logs/
+
+# Python
 __pycache__/
 *.pyc
