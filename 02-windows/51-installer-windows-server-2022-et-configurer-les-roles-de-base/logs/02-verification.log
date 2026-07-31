@@ -1,0 +1,22 @@
+=== Vérification post-installation ===
+Date: 2026-12-02 22:10:00
+VM: lab-win-01 (192.168.99.21)
+
+=== Vérification des rôles installés ===
+DHCP Server : Installé et Running
+DNS Server : Installé et Running
+AD Domain Services : Installé
+
+=== Services vérifiés ===
+DHCPServer : Running
+DNS : Running
+NTDS : Stopped (prêt pour configuration AD)
+
+=== Connectivité réseau ===
+IP : 192.168.99.21
+Passerelle : 192.168.99.2
+DNS : 192.168.99.2
+
+=== Résultat ===
+✅ Tous les services critiques fonctionnent
+✅ Prêt pour configuration Active Directory
