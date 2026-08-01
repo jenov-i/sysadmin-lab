@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="sysadmin-lab, administration systèmes, réseaux et cybersécurité">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F14"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+  <rect x="80" y="92" width="56" height="6" rx="3" fill="#2DD4BF"/>
+  <text x="80" y="172" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="60" font-weight="700" fill="#F8FAFC" letter-spacing="-1.5">sysadmin-lab</text>
+  <text x="82" y="216" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#94A3B8">Administration systèmes · Réseaux · Cybersécurité</text>
+  <text x="82" y="262" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="16" fill="#64748B">$</text>
+  <text x="104" y="262" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="16" fill="#94A3B8">un projet, une preuve, un journal</text>
+  <rect x="396" y="249" width="10" height="17" fill="#2DD4BF" opacity="0.85"/>
+  <text x="1200" y="300" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="16" fill="#334155">jenov-i / sysadmin-lab</text>
+</svg>
