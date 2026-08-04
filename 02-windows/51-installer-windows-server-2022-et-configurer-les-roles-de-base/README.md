@@ -13,7 +13,7 @@ lab-win-01 et lab-win-02.
 | Hyperviseur | VMware Workstation 17, réseau `vmnet8` 192.168.99.0/24 |
 | VM principale | `lab-win-01` (192.168.99.21) — Windows Server 2022 Standard |
 | VM secondaire | `lab-win-02` (192.168.99.22) — Windows 10 Pro |
-| Comptes | `jenos` (admin) / `client1` (admin) — mot de passe `Lab2026` |
+| Comptes | `jenos` (admin) / `client1` (admin) · mot de passe de lab, non publié |
 | Accès | WinRM/NTLM sur port 5985, RDP sur 3389 |
 
 ## Architecture
