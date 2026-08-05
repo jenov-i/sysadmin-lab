@@ -1,0 +1,15 @@
+==== génération PKI 2026-12-12T04:10:47+01:00 ====
+subject=C=FR, O=Lab Sysadmin, OU=Logs, CN=log.lab
+issuer=C=FR, O=Lab Sysadmin, OU=Logs, CN=Lab Logging CA
+notBefore=Dec 12 03:10:47 2026 GMT
+notAfter=Mar 16 03:10:47 2029 GMT
+X509v3 Subject Alternative Name: 
+    DNS:log.lab, DNS:lab-linux-02, IP Address:192.168.99.12
+client01.crt: OK
+client02.crt: OK
+client03.crt: OK
+server.crt: OK
+-rw-rw-r-- 1 jenos jenos 1265 12 déc.  04:10 ca.crt
+-rw-rw-r-- 1 jenos jenos 1302 12 déc.  04:10 client01.crt
+-rw-rw-r-- 1 jenos jenos 1302 12 déc.  04:10 client03.crt
+-rw-rw-r-- 1 jenos jenos 1334 12 déc.  04:10 server.crt

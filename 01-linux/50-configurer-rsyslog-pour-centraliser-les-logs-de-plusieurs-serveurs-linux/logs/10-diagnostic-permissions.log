@@ -1,0 +1,6 @@
+==== diagnostic 2026-12-12T04:14:23+01:00 ====
+---- 192.168.99.11 ----
+error adding our certificate. GnuTLS error -64, message: 'Error while reading file.', key: '/etc/rsyslog/tls/client.key', cert: '/etc/rsyslog/tls/client.crt' [v8.2112.0 try https://www.rsyslog.com/e/2078 ]
+error reading file - a common cause is that the file  does not exist [v8.2112.0 try https://www.rsyslog.com/e/2078 ]
+---- 192.168.99.12 ----
+error during config processing: omfile: creating parent directories for file  '/var/log/remote/lab-linux-03/2026-12-12.log' failed: Permission denied [v8.2112.0 try https://www.rsyslog.com/e/2207 ]

@@ -1,0 +1,33 @@
+==== lab-linux-02 (192.168.99.12) · 06-verifier-centralisation.sh · 2026-12-12 04:16:12 WAT · code 0 ====
+== fichiers reçus ==
+2026-12-12 04:15    15904 o  /var/log/remote/lab-linux-03/2026-12-12.log
+2026-12-12 04:15    28343 o  /var/log/remote/lab-linux-01/2026-12-12.log
+
+== lab-linux-01 ==
+Dec 12 04:15:35 lab-linux-01 systemd[1]: session-58.scope: Deactivated successfully.
+Dec 12 04:15:35 lab-linux-01 systemd-logind[1000]: Session 58 logged out. Waiting for processes to exit.
+Dec 12 04:15:35 lab-linux-01 systemd-logind[1000]: Removed session 58.
+Dec 12 04:15:50 lab-linux-01 sshd[130694]: Connection closed by 192.168.99.12 port 54622 [preauth]
+
+== lab-linux-03 ==
+Dec 12 03:15:37 lab-linux-03 sshd[30464]: pam_unix(sshd:session): session closed for user test
+Dec 12 03:15:37 lab-linux-03 systemd[1]: session-96.scope: Deactivated successfully.
+Dec 12 03:15:37 lab-linux-03 systemd-logind[867]: Session 96 logged out. Waiting for processes to exit.
+Dec 12 03:15:37 lab-linux-03 systemd-logind[867]: Removed session 96.
+
+== messages de test reçus ==
+-- lab-linux-01 --
+Dec 12 04:15:33 lab-linux-01 sysadmin-lab: test-01 centralisation TLS depuis lab-linux-01
+Dec 12 04:15:33 lab-linux-01 sshd: test-02 alerte authentification depuis lab-linux-01
+Dec 12 04:15:33 lab-linux-01 cron: test-03 tache planifiee depuis lab-linux-01
+-- lab-linux-03 --
+Dec 12 03:15:35 lab-linux-03 sysadmin-lab: test-01 centralisation TLS depuis lab-linux-03
+Dec 12 03:15:35 lab-linux-03 sshd: test-02 alerte authentification depuis lab-linux-03
+Dec 12 03:15:35 lab-linux-03 cron: test-03 tache planifiee depuis lab-linux-03
+
+== message UDP 514 ==
+Dec 12 04:15:37 lab-linux-03 déc. 12 03:15:37 lab-linux-03 udp-test: message UDP 514 depuis lab-linux-03
+
+== connexions établies vers 6514 ==
+ESTAB      0      0      192.168.99.12:6514  192.168.99.13:32932 users:(("rsyslogd",pid=78641,fd=17))         
+ESTAB      0      0      192.168.99.12:6514  192.168.99.11:34838 users:(("rsyslogd",pid=78641,fd=19))

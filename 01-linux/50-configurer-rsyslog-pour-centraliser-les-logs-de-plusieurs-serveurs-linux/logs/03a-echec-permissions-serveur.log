@@ -1,0 +1,100 @@
+==== lab-linux-02 (192.168.99.12) · 03-installer-serveur.sh · 2026-12-12 04:11:20 WAT · code 0 ====
+== Paquets ==
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 126828 files and directories currently installed.)
+Preparing to unpack .../rsyslog_8.2112.0-2ubuntu2.8_amd64.deb ...
+Unpacking rsyslog (8.2112.0-2ubuntu2.8) over (8.2112.0-2ubuntu2.7) ...
+Selecting previously unselected package rsyslog-gnutls.
+Preparing to unpack .../rsyslog-gnutls_8.2112.0-2ubuntu2.8_amd64.deb ...
+Unpacking rsyslog-gnutls (8.2112.0-2ubuntu2.8) ...
+Setting up rsyslog (8.2112.0-2ubuntu2.8) ...
+The user `syslog' is already a member of `adm'.
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+Setting up rsyslog-gnutls (8.2112.0-2ubuntu2.8) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Pending kernel upgrade!
+
+Running kernel version:
+  5.15.0-203-generic
+
+Diagnostics:
+  The currently running kernel version is not the expected kernel version 5.15.0-204-generic.
+
+Restarting the system to load the new kernel will not be handled automatically, so you should consider rebooting. [Return]
+
+Services to be restarted:
+ systemctl restart apache2.service
+ systemctl restart fwupd.service
+ systemctl restart haproxy.service
+ systemctl restart keepalived.service
+ systemctl restart nagios.service
+ systemctl restart ntopng.service
+ systemctl restart open-vm-tools.service
+ systemctl restart ovs-vswitchd.service
+ systemctl restart ovsdb-server.service
+ systemctl restart packagekit.service
+ systemctl restart redis-server.service
+ systemctl restart site-web.service
+ systemctl restart ssh.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart udisks2.service
+ systemctl restart upower.service
+ systemctl restart vgauth.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+ systemctl restart user@1000.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+== AppArmor : accès au matériel TLS ==
+1
+== Certificats ==
+== Configuration ==
+== Redémarrage ==
+active
+LISTEN 0      25           0.0.0.0:6514      0.0.0.0:*    users:(("rsyslogd",pid=77406,fd=7))                                                                                                                                      
+LISTEN 0      25              [::]:6514         [::]:*    users:(("rsyslogd",pid=77406,fd=8))                                                                                                                                      
+UNCONN 0      0            0.0.0.0:514        0.0.0.0:*    users:(("rsyslogd",pid=77406,fd=9))      
+UNCONN 0      0               [::]:514           [::]:*    users:(("rsyslogd",pid=77406,fd=10))     
+== Certificat présenté ==
+subject=C = FR, O = Lab Sysadmin, OU = Logs, CN = log.lab
+notBefore=Dec 12 03:10:47 2026 GMT
+notAfter=Mar 16 03:10:47 2029 GMT
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+rsyslogd: version 8.2112.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.

@@ -1,0 +1,18 @@
+==== test de la file d'attente 2026-12-12T04:17:30+01:00 ====
+== 1. arrêt de rsyslog sur le serveur ==
+inactive
+aucun écouteur 6514
+== 2. messages émis depuis lab-linux-01 pendant la panne ==
+  message 1 envoyé (code 0)
+  message 2 envoyé (code 0)
+  message 3 envoyé (code 0)
+== 3. état du client pendant la panne ==
+active
+aucune connexion vers 6514
+== 4. redémarrage du serveur ==
+active
+== 5. attente du rejeu (12 s) ==
+== 6. messages reçus après la reprise ==
+Dec 12 04:17:32 lab-linux-01 panne-test: message 1 emis pendant la panne
+Dec 12 04:17:32 lab-linux-01 panne-test: message 2 emis pendant la panne
+Dec 12 04:17:32 lab-linux-01 panne-test: message 3 emis pendant la panne

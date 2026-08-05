@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**26 projets publiés** dans **9 catégories**, du 2026-11-15 au 2026-12-02.
+**27 projets publiés** dans **9 catégories**, du 2026-11-15 au 2026-12-12.
 
 ## Comment c'est construit
 
@@ -30,7 +30,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 ## Projets
 
 <!-- PROJETS:START -->
-### Linux · 9
+### Linux · 10
 
 - [Installation de Debian 13 avec partitionnement LVM](01-linux/01-installation-de-debian-13-avec-partitionnement-lvm)
 - [Dépôt APT local avec apt-ftparchive et nginx](01-linux/02-depot-apt-local-avec-apt-ftparchive-et-nginx)
@@ -41,6 +41,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Personnaliser le shell : alias, prompt, .bashrc et profils par utilisateur](01-linux/07-personnaliser-le-shell-alias-prompt-bashrc-et-profils-par-ut)
 - [Mettre en place SELinux ou AppArmor sur un service web et corriger les refus](01-linux/38-mettre-en-place-selinux-ou-apparmor-sur-un-service-web-et-co)
 - [Créer un tableau de bord d'état système en temps réel avec un script et un serveur web léger](01-linux/48-creer-un-tableau-de-bord-d-etat-systeme-en-temps-reel-avec-u)
+- [Configurer rsyslog pour centraliser les logs de plusieurs serveurs Linux](01-linux/50-configurer-rsyslog-pour-centraliser-les-logs-de-plusieurs-serveurs-linux)
 
 ### Windows Server & Active Directory · 1
 

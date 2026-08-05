@@ -1,0 +1,6 @@
+==== lab-linux-01 (192.168.99.11) · 05-envoyer-messages.sh · 2026-12-12 04:15:35 WAT · code 0 ====
+envoi depuis lab-linux-01
+--- derniers messages locaux ---
+2026-12-12T04:15:33+0100 lab-linux-01 sysadmin-lab[130598]: test-01 centralisation TLS depuis lab-linux-01
+2026-12-12T04:15:33+0100 lab-linux-01 sshd[130599]: test-02 alerte authentification depuis lab-linux-01
+2026-12-12T04:15:33+0100 lab-linux-01 cron[130600]: test-03 tache planifiee depuis lab-linux-01

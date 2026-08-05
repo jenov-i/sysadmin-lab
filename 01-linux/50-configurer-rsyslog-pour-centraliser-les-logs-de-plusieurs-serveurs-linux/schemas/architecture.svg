@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="DejaVu Sans, Verdana, sans-serif">
+  <defs>
+    <marker id="fleche-bleue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="fleche-ambre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <marker id="fleche-grise" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f7f8fa"/>
+
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#0f172a">Centralisation des journaux avec rsyslog</text>
+  <text x="60" y="88" font-size="15" fill="#475569">Trois serveurs Ubuntu 22.04 · collecte chiffrée TLS 1.3 avec authentification mutuelle · un fichier par hôte et par jour</text>
+  <line x1="60" y1="106" x2="1140" y2="106" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Client 01 -->
+  <rect x="60" y="170" width="300" height="180" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="60" y="170" width="300" height="38" rx="10" fill="#e2e8f0"/>
+  <rect x="60" y="198" width="300" height="10" fill="#e2e8f0"/>
+  <text x="80" y="195" font-size="16" font-weight="700" fill="#0f172a">lab-linux-01</text>
+  <text x="80" y="232" font-size="13" fill="#334155">192.168.99.11 · Ubuntu 22.04</text>
+  <text x="80" y="256" font-size="13" fill="#334155">rsyslog client · CN client01.lab</text>
+  <text x="80" y="280" font-size="13" fill="#334155">file disque-assistée (fwdqueue)</text>
+  <text x="80" y="304" font-size="13" fill="#334155">/etc/rsyslog/tls/client.crt</text>
+  <text x="80" y="328" font-size="12" fill="#64748b">journaux locaux + applicatifs</text>
+
+  <!-- Client 03 -->
+  <rect x="840" y="170" width="300" height="180" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="840" y="170" width="300" height="38" rx="10" fill="#e2e8f0"/>
+  <rect x="840" y="198" width="300" height="10" fill="#e2e8f0"/>
+  <text x="860" y="195" font-size="16" font-weight="700" fill="#0f172a">lab-linux-03</text>
+  <text x="860" y="232" font-size="13" fill="#334155">192.168.99.13 · Ubuntu 22.04</text>
+  <text x="860" y="256" font-size="13" fill="#334155">rsyslog client · CN client03.lab</text>
+  <text x="860" y="280" font-size="13" fill="#334155">file disque-assistée (fwdqueue)</text>
+  <text x="860" y="304" font-size="13" fill="#334155">/etc/rsyslog/tls/client.crt</text>
+  <text x="860" y="328" font-size="12" fill="#64748b">journaux locaux + applicatifs</text>
+
+  <!-- Serveur -->
+  <rect x="440" y="140" width="320" height="280" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="440" y="140" width="320" height="40" rx="10" fill="#dbeafe"/>
+  <rect x="440" y="170" width="320" height="10" fill="#dbeafe"/>
+  <text x="460" y="166" font-size="16" font-weight="700" fill="#1e3a8a">lab-linux-02 · collecteur</text>
+
+  <text x="460" y="208" font-size="13" font-weight="700" fill="#1e40af">TLS 6514 · mTLS</text>
+  <text x="460" y="228" font-size="12" fill="#334155">imtcp · gnutls · AuthMode x509/name</text>
+  <text x="460" y="246" font-size="12" fill="#334155">PermittedPeer : client01.lab, client03.lab</text>
+
+  <line x1="460" y1="262" x2="740" y2="262" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="460" y="286" font-size="13" font-weight="700" fill="#92400e">UDP 514 · secours</text>
+  <text x="460" y="306" font-size="12" fill="#334155">imudp · équipements sans TLS</text>
+
+  <line x1="460" y1="322" x2="740" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="460" y="346" font-size="13" font-weight="700" fill="#0f172a">Template RemoteLogs</text>
+  <text x="460" y="366" font-size="12" fill="#334155">/var/log/remote/%HOSTNAME%/</text>
+  <text x="460" y="382" font-size="12" fill="#334155">%$YEAR%-%$MONTH%-%$DAY%.log</text>
+  <text x="460" y="404" font-size="12" fill="#64748b">0640 · rotation 30 jours · compression</text>
+
+  <!-- Stockage -->
+  <rect x="440" y="500" width="320" height="140" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="460" y="530" font-size="14" font-weight="700" fill="#166534">Journaux centralisés</text>
+  <text x="460" y="556" font-size="12" fill="#14532d" font-family="DejaVu Sans Mono, monospace">/var/log/remote/lab-linux-01/</text>
+  <text x="460" y="576" font-size="12" fill="#14532d" font-family="DejaVu Sans Mono, monospace">  2026-12-12.log</text>
+  <text x="460" y="600" font-size="12" fill="#14532d" font-family="DejaVu Sans Mono, monospace">/var/log/remote/lab-linux-03/</text>
+  <text x="460" y="620" font-size="12" fill="#14532d" font-family="DejaVu Sans Mono, monospace">  2026-12-12.log</text>
+
+  <!-- Flèche TLS client 01 -> serveur -->
+  <line x1="360" y1="238" x2="432" y2="238" stroke="#2563eb" stroke-width="2.5" marker-end="url(#fleche-bleue)"/>
+  <text x="368" y="226" font-size="11" font-weight="700" fill="#1d4ed8">TCP 6514</text>
+  <text x="368" y="258" font-size="11" fill="#1d4ed8">TLS 1.3</text>
+
+  <!-- Flèche TLS client 03 -> serveur -->
+  <line x1="840" y1="238" x2="768" y2="238" stroke="#2563eb" stroke-width="2.5" marker-end="url(#fleche-bleue)"/>
+  <text x="778" y="226" font-size="11" font-weight="700" fill="#1d4ed8">TCP 6514</text>
+  <text x="778" y="258" font-size="11" fill="#1d4ed8">TLS 1.3</text>
+
+  <!-- Flèche UDP depuis client 03 -->
+  <path d="M 900 350 C 900 430, 820 440, 770 380" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fleche-ambre)"/>
+  <text x="884" y="432" font-size="11" font-weight="700" fill="#b45309">UDP 514</text>
+  <text x="884" y="448" font-size="11" fill="#b45309">legacy</text>
+
+  <!-- Flèche serveur -> stockage -->
+  <line x1="600" y1="420" x2="600" y2="492" stroke="#475569" stroke-width="2" marker-end="url(#fleche-grise)"/>
+  <text x="614" y="462" font-size="11" fill="#475569">omfile · dynaFile</text>
+
+  <!-- Légende -->
+  <rect x="60" y="500" width="330" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80" y="528" font-size="13" font-weight="700" fill="#0f172a">Chaîne de confiance</text>
+  <text x="80" y="552" font-size="12" fill="#334155">CA « Lab Logging CA » (RSA 2048, 10 ans)</text>
+  <text x="80" y="572" font-size="12" fill="#334155">Serveur : CN log.lab + SAN IP/DNS</text>
+  <text x="80" y="592" font-size="12" fill="#334155">Clients : CN client01.lab / client03.lab</text>
+  <text x="80" y="616" font-size="12" fill="#64748b">Un client sans certificat est refusé</text>
+
+  <!-- Pied -->
+  <text x="60" y="710" font-size="12" fill="#64748b">Schéma : 01-linux/50-configurer-rsyslog-pour-centraliser-les-logs-de-plusieurs-serveurs-linux · 12 décembre 2026</text>
+</svg>

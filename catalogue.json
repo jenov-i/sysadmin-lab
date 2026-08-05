@@ -619,9 +619,10 @@
       "level": "Intermédiaire",
       "title": "Configurer rsyslog pour centraliser les logs de plusieurs serveurs Linux",
       "deliverable": "Serveur de logs et clients configurés",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "01-linux/50-configurer-rsyslog-pour-centraliser-les-logs-de-plusieurs-serveurs-linux",
+      "published_at": "2026-12-12",
+      "updated_at": "2026-12-12"
     },
     {
       "id": "02-51",

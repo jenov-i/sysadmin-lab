@@ -1,0 +1,19 @@
+==== lab-linux-02 (192.168.99.12) · 03-installer-serveur.sh · 2026-12-12 04:14:35 WAT · code 0 ====
+== Paquets ==
+== AppArmor : accès au matériel TLS ==
+1
+== Certificats ==
+== Configuration ==
+== Redémarrage ==
+active
+LISTEN 0      25           0.0.0.0:6514      0.0.0.0:*    users:(("rsyslogd",pid=78641,fd=7))                                                                                                                                      
+LISTEN 0      25              [::]:6514         [::]:*    users:(("rsyslogd",pid=78641,fd=8))                                                                                                                                      
+UNCONN 0      0            0.0.0.0:514        0.0.0.0:*    users:(("rsyslogd",pid=78641,fd=9))      
+UNCONN 0      0               [::]:514           [::]:*    users:(("rsyslogd",pid=78641,fd=10))     
+== Certificat présenté ==
+subject=C = FR, O = Lab Sysadmin, OU = Logs, CN = log.lab
+notBefore=Dec 12 03:10:47 2026 GMT
+notAfter=Mar 16 03:10:47 2029 GMT
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+rsyslogd: version 8.2112.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
