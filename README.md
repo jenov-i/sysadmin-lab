@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**27 projets publiés** dans **9 catégories**, du 2026-11-15 au 2026-12-12.
+**28 projets publiés** dans **10 catégories**, du 2026-11-15 au 2026-12-12.
 
 ## Comment c'est construit
 
@@ -54,6 +54,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 ### Pare-feu, VPN & sécurité périmétrique · 1
 
 - [Déployer un VPN WireGuard multi-sites avec routage](04-pare-feu-vpn/163-deployer-un-vpn-wireguard-multi-sites-avec-routage)
+
+### Supervision & journalisation · 1
+
+- [Mettre en place Prometheus et node_exporter sur plusieurs serveurs](05-supervision/215-mettre-en-place-prometheus-et-node-exporter-sur-plusieurs-serveurs)
 
 ### Sauvegarde & plan de reprise · 3
 

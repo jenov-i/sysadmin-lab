@@ -1,0 +1,16 @@
+# alertmanager.yml — routage des alertes vers le récepteur de test
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: 'webhook-lab'
+  group_by: ['alertname', 'instance']
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+
+receivers:
+  - name: 'webhook-lab'
+    webhook_configs:
+      - url: 'http://192.168.99.11:5001/alerts'
+        send_resolved: true

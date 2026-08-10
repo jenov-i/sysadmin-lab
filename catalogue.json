@@ -2601,9 +2601,10 @@
       "level": "Intermédiaire",
       "title": "Mettre en place Prometheus et node_exporter sur plusieurs serveurs",
       "deliverable": "Métriques collectées et règles d’alerte",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "05-supervision/215-mettre-en-place-prometheus-et-node-exporter-sur-plusieurs-serveurs",
+      "published_at": "2026-12-12",
+      "updated_at": "2026-12-12"
     },
     {
       "id": "05-216",

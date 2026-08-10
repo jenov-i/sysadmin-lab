@@ -1,0 +1,27 @@
+==== test d'alerte 2026-12-12T04:42:57+01:00 ====
+journal webhook vidé
+== 1. arrêt de node_exporter sur lab-linux-03 ==
+inactive
+== 2. attente de la détection et de la notification (55 s) ==
+== 3. état des cibles vu par Prometheus ==
+lab-linux-01 up=1
+lab-linux-02 up=1
+lab-linux-02 up=1
+lab-linux-03 up=0
+
+== 4. alertes actives ==
+InstanceDown  hôte=lab-linux-03  état=firing  depuis=2026-12-12T03:43:06.48466211Z
+
+== 5. alertes reçues par Alertmanager ==
+InstanceDown  hôte=lab-linux-03  statut=active  récepteur=webhook-lab
+
+== 6. notifications reçues par le webhook de lab-linux-01 ==
+  2026-12-12T04:43:46.539288+01:00 /alerts {"receiver": "webhook-lab", "status": "firing", "alertes": [{"name": "InstanceDown", "instance": "192.168.99.13:9100", "hostname": "lab-linux-03", "severity": "critical", "status": "firing", "summary": "Hôte lab-linux-03 injoignable"}]}
+
+== 7. remise en service de node_exporter ==
+active
+== 8. attente de la résolution (35 s) ==
+lab-linux-03 up=1
+
+== 9. dernière notification (résolution) ==
+  2026-12-12T04:44:16.537875+01:00 /alerts {"receiver": "webhook-lab", "status": "resolved", "alertes": [{"name": "InstanceDown", "instance": "192.168.99.13:9100", "hostname": "lab-linux-03", "severity": "critical", "status": "resolved", "summary": "Hôte lab-linux-03 injoignable"}]}
