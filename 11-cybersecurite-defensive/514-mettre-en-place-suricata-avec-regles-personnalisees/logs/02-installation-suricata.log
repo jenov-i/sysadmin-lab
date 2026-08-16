@@ -1,0 +1,34 @@
+==== lab-linux-02 (192.168.99.12) · 02-installer-suricata.sh · 2026-12-17 15:34:08 WAT · code 0 ====
+== Installation de Suricata ==
+
+== Version ==
+This is Suricata version 6.0.4 RELEASE
+
+== Fichiers installés ==
+jq 1.6-2.1ubuntu3.4
+suricata 1:6.0.4-3
+-rw-r--r-- 1 root root 72642 Dec 14  2021 /etc/suricata/suricata.yaml
+
+/etc/suricata/rules:
+total 124
+-rw-r--r-- 1 root root  1858 Nov 17  2021 app-layer-events.rules
+-rw-r--r-- 1 root root 20821 Nov 17  2021 decoder-events.rules
+-rw-r--r-- 1 root root   468 Nov 17  2021 dhcp-events.rules
+-rw-r--r-- 1 root root  1221 Nov 17  2021 dnp3-events.rules
+-rw-r--r-- 1 root root  1041 Nov 17  2021 dns-events.rules
+-rw-r--r-- 1 root root  4003 Nov 17  2021 files.rules
+-rw-r--r-- 1 root root  2128 Nov 17  2021 http2-events.rules
+-rw-r--r-- 1 root root 13390 Nov 17  2021 http-events.rules
+-rw-r--r-- 1 root root  2717 Nov 17  2021 ipsec-events.rules
+-rw-r--r-- 1 root root   585 Nov 17  2021 kerberos-events.rules
+-rw-r--r-- 1 root root  2078 Nov 17  2021 modbus-events.rules
+-rw-r--r-- 1 root root  1847 Nov 17  2021 mqtt-events.rules
+-rw-r--r-- 1 root root   558 Nov 17  2021 nfs-events.rules
+-rw-r--r-- 1 root root   558 Nov 17  2021 ntp-events.rules
+-rw-r--r-- 1 root root  1469 Nov 17  2021 smb-events.rules
+-rw-r--r-- 1 root root  5167 Nov 17  2021 smtp-events.rules
+-rw-r--r-- 1 root root 12992 Nov 17  2021 stream-events.rules
+-rw-r--r-- 1 root root  6861 Nov 17  2021 tls-events.rules
+
+== État du service avant configuration ==
+failed

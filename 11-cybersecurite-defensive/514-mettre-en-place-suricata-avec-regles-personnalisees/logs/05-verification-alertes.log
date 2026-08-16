@@ -1,0 +1,47 @@
+==== lab-linux-02 (192.168.99.12) · 05-verifier-alertes.sh · 2026-12-17 15:43:07 WAT · code 0 ====
+==== alertes Suricata 2026-12-17T15:43:06+01:00 ====
+service : active · This is Suricata version 6.0.4 RELEASE
+
+== alertes par règle (eve.json) ==
+        3 1000001	LAB Ping ICMP vers le serveur surveille
+        1 1000002	LAB Tentative de lecture /.env
+        1 1000003	LAB Scanner web Nikto detecte
+        1 1000004	LAB Tentatives SSH repetees depuis la meme source
+        1 1000005	LAB Acces au depot Git expose
+
+== détail de la dernière alerte de chaque règle ==
+  1000001 2026-12-17T15:42:38.085267+0100 192.168.99.11 → 192.168.99.12:0
+  1000002 2026-12-17T15:42:39.083771+0100 192.168.99.11 → 192.168.99.12:80
+  1000003 2026-12-17T15:42:39.538851+0100 192.168.99.11 → 192.168.99.12:80
+  1000004 2026-12-17T15:42:40.400987+0100 192.168.99.11 → 192.168.99.12:22
+  1000005 2026-12-17T15:42:39.952004+0100 192.168.99.11 → 192.168.99.12:80
+
+== types d'événements journalisés ==
+       82 dns
+       32 tls
+       19 http
+       19 fileinfo
+        9 ssh
+        7 alert
+        5 stats
+
+== statistiques du moteur (dernier relevé) ==
+{"capture":2195,"drops":0,"decoder":2264,"alerts":7}
+
+== fichiers produits ==
+  total 772K
+  drwxr-xr-x 2 root root 4.0K Dec 17 15:42 avant-test
+  -rw-r--r-- 1 root root  90K Dec 17 15:43 eve.json
+  -rw-r--r-- 1 root root 1.4K Dec 17 15:42 fast.log
+  -rw-r--r-- 1 root root 616K Dec 17 15:43 log.pcap.1797518546
+  -rw-r--r-- 1 root root  16K Dec 17 15:43 stats.log
+  -rw-r--r-- 1 root root  32K Dec 17 15:42 suricata.log
+
+== fast.log (toutes les alertes) ==
+12/17/2026-15:42:38.085267  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Prior
+12/17/2026-15:42:38.386053  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Prior
+12/17/2026-15:42:38.686634  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Prior
+12/17/2026-15:42:39.083771  [**] [1:1000002:1] LAB Tentative de lecture /.env [**] [Classification: Attempted Information Leak] [Priori
+12/17/2026-15:42:39.538851  [**] [1:1000003:1] LAB Scanner web Nikto detecte [**] [Classification: Attempted Information Leak] [Priorit
+12/17/2026-15:42:39.952004  [**] [1:1000005:1] LAB Acces au depot Git expose [**] [Classification: Attempted Information Leak] [Priorit
+12/17/2026-15:42:40.400987  [**] [1:1000004:1] LAB Tentatives SSH repetees depuis la meme source [**] [Classification: Attempted Admini
