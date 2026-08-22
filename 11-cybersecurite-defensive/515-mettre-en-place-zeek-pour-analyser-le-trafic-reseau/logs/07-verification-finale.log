@@ -1,0 +1,43 @@
+==== lab-linux-02 (192.168.99.12) · 07-verification-finale.sh · 2026-12-18 11:07:02 WAT · code 0 ====
+==== vérification finale Zeek 2026-12-18T11:07:01+01:00 ====
+hôte : lab-linux-02 · Ubuntu 22.04.5 LTS
+adresse : ens33 192.168.99.12/24
+
+== version et paquet ==
+/opt/zeek/bin/zeek version 9.0.2
+zeek 9.0.2-0
+source : deb https://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /
+
+== service et processus ==
+unité zeek.service : active / enabled
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     running   58401  18 Dec 11:06:37
+  58401       00:25 /opt/zeek/bin/zeek -i ens33 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zee
+
+== configuration active ==
+[zeek]
+type=standalone
+interface=ens33
+192.168.99.0/24	Lab VMware vmnet8
+
+# --- Labo 11-515 : chargement des détections maison ---
+@load lab-detection
+script de détection : 4 gestionnaires d'événements, 4 types de notice exportés
+
+== contrôle de syntaxe ==
+  OK : lab-detection.zeek
+  OK : local.zeek
+
+== notices et journaux ==
+notices LAB : 5 (sur 5 notices au total)
+      1 LAB::DNS_Exfiltration
+      1 LAB::Scan_Web_Nikto
+      2 LAB::Sensitive_Path
+      1 LAB::SSH_Burst
+journaux : 16 fichiers
+  12K    /opt/zeek/logs/current/conn.log
+  3.4K   /opt/zeek/logs/current/dns.log
+  3.2K   /opt/zeek/logs/current/http.log
+  1.7K   /opt/zeek/logs/current/notice.log
+  1.8K   /opt/zeek/logs/current/ssh.log
+dropped packets (stats.log) : 0

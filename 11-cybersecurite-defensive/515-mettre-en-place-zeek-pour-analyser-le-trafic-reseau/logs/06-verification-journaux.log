@@ -1,0 +1,57 @@
+==== lab-linux-02 (192.168.99.12) · 06-verifier-journaux.sh · 2026-12-18 11:07:01 WAT · code 0 ====
+==== vérification des journaux Zeek 2026-12-18T11:07:01+01:00 ====
+
+== notices (lab-detection.zeek) ==
+2026-12-18T11:06:48+0100	LAB::Sensitive_Path	LAB chemin sensible demande : /.env	/.env
+2026-12-18T11:06:49+0100	LAB::Scan_Web_Nikto	LAB scanner web Nikto depuis 192.168.99.11	Nikto/2.5.0
+2026-12-18T11:06:49+0100	LAB::Sensitive_Path	LAB chemin sensible demande : /.git/config	/.git/config
+2026-12-18T11:06:49+0100	LAB::DNS_Exfiltration	LAB requete DNS suspecte : exfil.lab.test	exfil.lab.test
+2026-12-18T11:06:50+0100	LAB::SSH_Burst	LAB rafale SSH : 5 connexions en 10 s depuis 192.168.99.11	-
+
+-- notices LAB par type --
+      1 LAB::DNS_Exfiltration
+      1 LAB::Scan_Web_Nikto
+      2 LAB::Sensitive_Path
+      1 LAB::SSH_Burst
+-- total LAB : 5 (hors notices système CaptureLoss) --
+
+== requêtes HTTP depuis 192.168.99.11 ==
+2026-12-18T11:06:42+0100	192.168.99.11	GET	192.168.99.12	/	curl/7.81.0
+2026-12-18T11:06:42+0100	192.168.99.11	GET	192.168.99.12	/index.html	curl/7.81.0
+2026-12-18T11:06:48+0100	192.168.99.11	GET	192.168.99.12	/.env	curl/7.81.0
+2026-12-18T11:06:49+0100	192.168.99.11	GET	192.168.99.12	/	Nikto/2.5.0
+2026-12-18T11:06:49+0100	192.168.99.11	GET	192.168.99.12	/.git/config	curl/7.81.0
+
+== requêtes DNS depuis 192.168.99.11 ==
+2026-12-18T11:06:42+0100	192.168.99.11	www.lab.test	A	-
+2026-12-18T11:06:49+0100	192.168.99.11	exfil.lab.test	A	-
+
+== sessions SSH vers 192.168.99.12:22 ==
+-- ssh.log (champs d'authentification) --
+      6 192.168.99.11	192.168.99.12	-	0
+-- conn.log (6 connexions attendues depuis .11) --
+      1 192.168.99.11	192.168.99.12	22	tcp	SH	ScADcF
+      5 192.168.99.11	192.168.99.12	22	tcp	SH	ScADFc
+
+== connexions de .11 vers .12 par port (conn.log) ==
+  port 22   6 connexion(s)
+  port 53   2 connexion(s)
+  port 80   5 connexion(s)
+
+== journaux produits ==
+  11K    /opt/zeek/logs/current/conn.log
+  3.4K   /opt/zeek/logs/current/dns.log
+  3.8K   /opt/zeek/logs/current/files.log
+  3.2K   /opt/zeek/logs/current/http.log
+  284    /opt/zeek/logs/current/known_services.log
+  36K    /opt/zeek/logs/current/loaded_scripts.log
+  1.7K   /opt/zeek/logs/current/notice.log
+  251    /opt/zeek/logs/current/packet_filter.log
+  674    /opt/zeek/logs/current/reporter.log
+  753    /opt/zeek/logs/current/software.log
+  1.6K   /opt/zeek/logs/current/ssh.log
+  2.1K   /opt/zeek/logs/current/ssl.log
+  712    /opt/zeek/logs/current/stats.log
+  20     /opt/zeek/logs/current/stderr.log
+  204    /opt/zeek/logs/current/stdout.log
+  7.2K   /opt/zeek/logs/current/weird.log

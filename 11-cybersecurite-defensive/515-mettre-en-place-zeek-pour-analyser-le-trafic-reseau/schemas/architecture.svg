@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" font-family="DejaVu Sans, Verdana, sans-serif">
+  <defs>
+    <marker id="fleche-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="880" fill="#0b1220"/>
+
+  <!-- En-tête -->
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#f1f5f9">Zeek 9.0.2 · capteur réseau et détections maison</text>
+  <text x="40" y="74" font-size="14" fill="#94a3b8">4 règles Zeek · 5 notices LAB sur trafic suspect · 0 sur trafic légitime · 0 paquet perdu</text>
+  <line x1="40" y1="92" x2="1150" y2="92" stroke="#1e293b"/>
+
+  <!-- Source -->
+  <rect x="40" y="112" width="300" height="350" rx="10" fill="#111c2e" stroke="#334155" stroke-width="1.5"/>
+  <path d="M50 112 H330 A10 10 0 0 1 340 122 V148 H40 V122 A10 10 0 0 1 50 112 Z" fill="#0f3a4a"/>
+  <text x="58" y="136" font-size="15" font-weight="700" fill="#e2e8f0">lab-linux-01 · source</text>
+  <text x="58" y="170" font-size="12" fill="#94a3b8">192.168.99.11 · Ubuntu 22.04.5</text>
+  <line x1="58" y1="182" x2="322" y2="182" stroke="#1e293b"/>
+
+  <text x="58" y="206" font-size="13" font-weight="700" fill="#34d399">Trafic légitime</text>
+  <text x="58" y="227" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">GET / · GET /index.html</text>
+  <text x="58" y="245" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">DNS www.lab.test</text>
+  <text x="58" y="267" font-size="11.5" fill="#34d399">→ 0 notice</text>
+
+  <text x="58" y="291" font-size="13" font-weight="700" fill="#fbbf24">Trafic suspect</text>
+  <text x="58" y="312" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">GET /.env</text>
+  <text x="58" y="330" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">User-Agent: Nikto/2.5.0</text>
+  <text x="58" y="348" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">GET /.git/config</text>
+  <text x="58" y="366" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">DNS exfil.lab.test</text>
+  <text x="58" y="384" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">6 SSH vers :22 en &lt; 10 s</text>
+  <text x="58" y="408" font-size="11.5" fill="#fbbf24">→ 5 notices LAB</text>
+  <text x="58" y="438" font-size="10.5" fill="#64748b">outils standards : curl · dig · ssh</text>
+
+  <!-- Flèche 1 -->
+  <line x1="344" y1="260" x2="414" y2="260" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#fleche-teal)"/>
+  <text x="379" y="242" font-size="10" font-weight="700" fill="#5eead4" text-anchor="middle">HTTP · DNS</text>
+  <text x="379" y="280" font-size="10" font-weight="700" fill="#5eead4" text-anchor="middle">SSH 22</text>
+
+  <!-- Capteur -->
+  <rect x="420" y="112" width="360" height="350" rx="10" fill="#111c2e" stroke="#2dd4bf" stroke-width="2"/>
+  <path d="M430 112 H770 A10 10 0 0 1 780 122 V148 H420 V122 A10 10 0 0 1 430 112 Z" fill="#0f3a4a"/>
+  <text x="438" y="136" font-size="15" font-weight="700" fill="#e2e8f0">lab-linux-02 · capteur</text>
+  <text x="438" y="170" font-size="12" fill="#94a3b8">192.168.99.12 · ens33 · Ubuntu 22.04.5</text>
+  <line x1="438" y1="182" x2="762" y2="182" stroke="#1e293b"/>
+
+  <text x="438" y="204" font-size="13" font-weight="700" fill="#5eead4" font-family="DejaVu Sans Mono, monospace">Zeek 9.0.2 · standalone (zeekctl)</text>
+  <text x="438" y="224" font-size="12" fill="#cbd5e1">dnsmasq :53 · Apache :80 · sshd :22</text>
+  <text x="438" y="242" font-size="11" fill="#64748b">Suricata 6.0.4 actif en parallèle (projet 11-514)</text>
+  <line x1="438" y1="256" x2="762" y2="256" stroke="#1e293b"/>
+
+  <text x="438" y="278" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">site/local.zeek → @load lab-detection</text>
+  <text x="438" y="298" font-size="12" fill="#94a3b8">lab-detection.zeek · 4 événements, 4 notices</text>
+  <text x="438" y="322" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_header     → Scan_Web_Nikto</text>
+  <text x="438" y="340" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_request    → Sensitive_Path</text>
+  <text x="438" y="358" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">dns_request     → DNS_Exfiltration</text>
+  <text x="438" y="376" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">new_connection  → SSH_Burst</text>
+  <text x="438" y="400" font-size="11" fill="#fbbf24">admin 192.168.99.1 exclu de SSH_Burst</text>
+  <text x="438" y="420" font-size="11" fill="#94a3b8">seuil : ≥ 5 connexions :22 / 10 s / source</text>
+  <text x="438" y="442" font-size="11" fill="#34d399">zeek -b : syntaxe OK · 0 paquet perdu</text>
+
+  <!-- Flèche 2 -->
+  <line x1="784" y1="260" x2="834" y2="260" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#fleche-teal)"/>
+  <text x="808" y="244" font-size="10" font-weight="700" fill="#5eead4" text-anchor="middle">écrit</text>
+
+  <!-- Journaux -->
+  <rect x="840" y="112" width="310" height="350" rx="10" fill="#111c2e" stroke="#334155" stroke-width="1.5"/>
+  <path d="M850 112 H1140 A10 10 0 0 1 1150 122 V148 H840 V122 A10 10 0 0 1 850 112 Z" fill="#0f3a4a"/>
+  <text x="858" y="136" font-size="15" font-weight="700" fill="#e2e8f0">Sorties · logs/current</text>
+  <text x="858" y="170" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#94a3b8">/opt/zeek/logs/current</text>
+  <line x1="858" y1="182" x2="1132" y2="182" stroke="#1e293b"/>
+
+  <text x="858" y="206" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">conn.log</text>
+  <text x="962" y="206" font-size="11.5" fill="#cbd5e1">connexions, états</text>
+  <text x="858" y="232" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">http.log</text>
+  <text x="962" y="232" font-size="11.5" fill="#cbd5e1">méthodes, URI, UA</text>
+  <text x="858" y="258" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">dns.log</text>
+  <text x="962" y="258" font-size="11.5" fill="#cbd5e1">requêtes DNS</text>
+  <text x="858" y="284" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">ssh.log</text>
+  <text x="962" y="284" font-size="11.5" fill="#cbd5e1">sessions SSH</text>
+  <text x="858" y="310" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">notice.log</text>
+  <text x="962" y="310" font-size="11.5" fill="#cbd5e1">5 notices LAB</text>
+  <text x="858" y="336" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">files · ssl</text>
+  <text x="962" y="336" font-size="11.5" fill="#cbd5e1">fichiers, TLS</text>
+  <text x="858" y="362" font-size="11.5" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#e2e8f0">stats.log</text>
+  <text x="962" y="362" font-size="11.5" fill="#cbd5e1">0 paquet perdu</text>
+
+  <line x1="858" y1="382" x2="1132" y2="382" stroke="#1e293b"/>
+  <text x="858" y="406" font-size="14" font-weight="700" fill="#5eead4">5 notices LAB</text>
+  <text x="858" y="428" font-size="12" fill="#34d399">0 notice sur trafic légitime</text>
+  <text x="858" y="448" font-size="12" fill="#34d399">0 paquet perdu (stats.log)</text>
+
+  <!-- Table des détections -->
+  <text x="40" y="497" font-size="17" font-weight="700" fill="#f1f5f9">Détections maison — campagne du 18/12/2026 (11:06:48 → 11:06:50)</text>
+  <rect x="40" y="512" width="1110" height="292" rx="10" fill="#111c2e" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="58" y="540" font-size="11.5" font-weight="700" fill="#94a3b8">SIGNAL</text>
+  <text x="245" y="540" font-size="11.5" font-weight="700" fill="#94a3b8">ÉVÉNEMENT ZEEK</text>
+  <text x="410" y="540" font-size="11.5" font-weight="700" fill="#94a3b8">CONDITION</text>
+  <text x="675" y="540" font-size="11.5" font-weight="700" fill="#94a3b8">NOTICE</text>
+  <text x="935" y="540" font-size="11.5" font-weight="700" fill="#94a3b8">RÉSULTAT</text>
+  <line x1="58" y1="554" x2="1132" y2="554" stroke="#334155"/>
+
+  <text x="58" y="582" font-size="12" fill="#34d399">Trafic légitime</text>
+  <text x="245" y="582" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_request</text>
+  <text x="410" y="582" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">GET /, /index.html, www.lab.test</text>
+  <text x="675" y="582" font-size="11.5" fill="#64748b">aucune</text>
+  <text x="935" y="582" font-size="12" font-weight="700" fill="#34d399">0 notice</text>
+
+  <text x="58" y="614" font-size="12" fill="#fbbf24">Lecture de secrets</text>
+  <text x="245" y="614" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_request</text>
+  <text x="410" y="614" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">URI /.env (Apache 404)</text>
+  <text x="675" y="614" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">LAB::Sensitive_Path</text>
+  <text x="935" y="614" font-size="12" font-weight="700" fill="#fbbf24">1 notice</text>
+
+  <text x="58" y="646" font-size="12" fill="#fbbf24">Scanner Nikto</text>
+  <text x="245" y="646" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_header</text>
+  <text x="410" y="646" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">USER-AGENT = Nikto/2.5.0</text>
+  <text x="675" y="646" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">LAB::Scan_Web_Nikto</text>
+  <text x="935" y="646" font-size="12" font-weight="700" fill="#fbbf24">1 notice</text>
+
+  <text x="58" y="678" font-size="12" fill="#fbbf24">Dépôt Git exposé</text>
+  <text x="245" y="678" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">http_request</text>
+  <text x="410" y="678" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">URI /.git/config (404)</text>
+  <text x="675" y="678" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">LAB::Sensitive_Path</text>
+  <text x="935" y="678" font-size="12" font-weight="700" fill="#fbbf24">1 notice</text>
+
+  <text x="58" y="710" font-size="12" fill="#fbbf24">DNS exfiltration</text>
+  <text x="245" y="710" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">dns_request</text>
+  <text x="410" y="710" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">query = exfil.lab.test</text>
+  <text x="675" y="710" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">LAB::DNS_Exfiltration</text>
+  <text x="935" y="710" font-size="12" font-weight="700" fill="#fbbf24">1 notice</text>
+
+  <text x="58" y="742" font-size="12" fill="#fbbf24">Rafale SSH</text>
+  <text x="245" y="742" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">new_connection</text>
+  <text x="410" y="742" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">≥ 5 connexions :22 / 10 s / src</text>
+  <text x="675" y="742" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#5eead4">LAB::SSH_Burst</text>
+  <text x="935" y="742" font-size="12" font-weight="700" fill="#fbbf24">1 notice</text>
+
+  <line x1="58" y1="760" x2="1132" y2="760" stroke="#1e293b"/>
+  <text x="58" y="784" font-size="12" font-weight="700" fill="#5eead4">Bilan : 5 notices LAB sur trafic suspect · 0 sur trafic légitime · 0 paquet perdu</text>
+
+  <text x="40" y="846" font-size="11.5" fill="#64748b">Projet 11-515 · 11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau · 18 décembre 2026</text>
+</svg>

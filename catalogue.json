@@ -6202,9 +6202,9 @@
       "level": "Intermédiaire",
       "title": "Mettre en place Zeek pour analyser le trafic réseau",
       "deliverable": "Journaux conn, dns, http exploités",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau",
+      "published_at": "2026-12-18"
     },
     {
       "id": "11-516",
