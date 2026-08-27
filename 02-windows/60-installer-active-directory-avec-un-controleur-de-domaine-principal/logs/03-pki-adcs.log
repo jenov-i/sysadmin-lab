@@ -1,0 +1,93 @@
+==== lab-win-01 (192.168.99.21) · 03-pki-adcs.ps1 · 2026-12-20T00:37:32+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Installation du rôle Adcs-Cert-Authority ==
+Adcs-Cert-Authority : Installed
+
+== 2. Autorité de certification racine d'entreprise ==
+  = service CertSvc deja present (Stopped)
+
+Name     Status StartType
+----     ------ ---------
+CertSvc Stopped  Disabled
+
+
+
+
+== 3. Certificat racine : magasin local, AD et export ==
+ERREUR: Le fichier de certificat est introuvable.
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 03-pki-adcs.ps1 · 2026-12-20T00:38:00+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Installation du rôle Adcs-Cert-Authority ==
+Adcs-Cert-Authority : Installed
+
+== 2. Autorité de certification racine d'entreprise ==
+  + CA 'Entreprise-Lab-Root-CA' installee (RSA 4096, SHA-256, 10 ans)
+
+Name     Status StartType
+----     ------ ---------
+CertSvc Running Automatic
+
+
+
+
+== 3. Certificat racine : magasin local, AD et export ==
+
+
+Subject    : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+Thumbprint : 171EB38F60F40F2369DEEA9B899F297ABEB86922
+NotAfter   : 20/12/2036 00:38:05
+
+
+
+
+Racine publiee dans AD : True
+Racine publiee dans AIA : True
+
+== 4. GPO d'auto-enrôlement des certificats ==
+  + GPO creee : GPO-PKI-AutoEnrollment
+  + GPO liee a DC=entreprise,DC=lab
+
+ValueName Value
+--------- -----
+Enabled       1
+AEPolicy      7
+
+
+
+
+== 5. Modèles de certificats auto-enrôlables ==
+  KerberosAuthentication (Authentification Kerberos) : AUTORITE NT\Utilisateurs authentifiés=GenericRead | ENTREPRISE\Admins du domaine=CreateChild, DeleteChild, Self, WriteProperty, DeleteTree, Delete, GenericRead, WriteDacl, WriteOwner | ENTREPRISE\Administrateurs de l'entreprise=CreateChild, DeleteChild, Self, WriteProperty, DeleteTree, Delete, GenericRead, WriteDacl, WriteOwner
+  ! modele Computer introuvable
+
+== 6. Application des stratégies et enrôlement du DC ==
+La mise à jour de la stratégie d'ordinateur s'est terminée sans erreur.
+
+
+
+
+CertUtil: -pulse La commande sÆest terminÚe correctement.
+
+
+
+Subject    : CN=lab-win-01.entreprise.lab
+Issuer     : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+NotAfter   : 20/12/2027 00:28:13
+Thumbprint : 70B96A96E5BA453E15FC40F3120FB63B6CD34AA2
+EKU        : Authentification du client, Authentification du serveur
+
+
+
+
+== 7. Contrôles LDAPS ==
+  port 636 (LDAPS) joignable : True
+
+Nom de lÆautoritÚ de certification: Entreprise-Lab-Root-CA
+Nom dÆautoritÚ de certification expurgÚ (nom DS): Entreprise-Lab-Root-CA
+Type dÆautoritÚ de certification: 0 -- AutoritÚ de certification racine dÆentreprise
+Nombre de certificats dÆautoritÚs de certification: 1
+nombre de certificats KRA: 0
+
+
+
+-- fin · code 0 --
+

@@ -1,0 +1,63 @@
+
+Outil de résultat du système d'exploitation Microsoft (R) Windows (R) v2.0
+c Microsoft Corporation. Tous droits réservés.
+
+Créé le ?20/?12/?2026 à 00:44:42
+
+
+
+Données RSOP pour  sur LAB-WIN-01 : mode journalisation
+--------------------------------------------------------
+
+Configuration du système d'exploitation : Contrôleur principal de domaine
+Version du système d'exploitation...... : 10.0.20348
+Nom du site............................ : Default-First-Site-Name
+Profil itinérant :             
+Profil local........................... : 
+Connexion via une liaison lente ? : Non
+
+
+Paramètre de l'ordinateur
+--------------------------
+    CN=LAB-WIN-01,OU=Domain Controllers,DC=entreprise,DC=lab
+    Heure de la dernière application de la stratégie de groupe : 20/12/2026 à 00:43:53
+    Stratégie de groupe appliquée depuis :      lab-win-01.entreprise.lab
+    Seuil de liaison lente dans la stratégie de groupe :   500 kbps
+    Nom du domaine......................... : ENTREPRISE
+    Type de domaine........................ : Windows 2008 ou supérieur
+
+    Objets Stratégie de groupe appliqués
+    -------------------------------------
+        GPO-Audit-Avance
+        Default Domain Controllers Policy
+        Default Domain Policy
+        GPO-PKI-AutoEnrollment
+        GPO-Audit-Avance
+        GPO-Durcissement-Windows
+
+    Les objets stratégie de groupe n'ont pas été appliqués
+    car ils ont été refusés
+    -----------------------------------------------------------------------------------
+        Stratégie de groupe locale
+          Filtrage :  Non appliqué (vide)
+
+    L'ordinateur fait partie des groupes de sécurité suivants
+    ---------------------------------------------------------
+        Administrateurs
+        Tout le monde
+        Utilisateurs
+        Accès compatible pré-Windows 2000
+        Accès DCOM service de certificats
+        Groupe d'accès d'autorisation Windows
+        RESEAU
+        Utilisateurs authentifiés
+        Cette organisation
+        LAB-WIN-01$
+        Contrôleurs de domaine
+        NT AUTHORITY\ENTERPRISE DOMAIN CONTROLLERS
+        Identité déclarée par une autorité d'authentification
+        Éditeurs de certificats
+        Groupe de réplication dont le mot de passe RODC est refusé
+        Niveau obligatoire système
+        
+

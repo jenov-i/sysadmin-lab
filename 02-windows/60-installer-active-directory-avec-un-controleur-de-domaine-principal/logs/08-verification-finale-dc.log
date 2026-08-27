@@ -1,0 +1,360 @@
+==== lab-win-01 (192.168.99.21) · 08-verification-finale-dc.ps1 · 2026-12-20T01:10:41+01:00 · compte ENTREPRISE\Administrateur ====
+===== VÉRIFICATION FINALE lab-win-01.entreprise.lab (2026-12-20 01:10:47) =====
+
+== 1. Forêt et domaine ==
+Forêt              : entreprise.lab (niveau Windows2016Forest, racine entreprise.lab)
+Domaine            : entreprise.lab / NetBIOS ENTREPRISE / niveau Windows2016Domain
+PDC Emulator       : lab-win-01.entreprise.lab
+DNS intégré        : zone entreprise.lab ; enregistrement SOA entreprise.lab
+Corbeille AD       : True
+           Contrôleur de domaine : \\lab-win-01.entreprise.lab
+      Adresse : \\192.168.99.21
+     GUID dom : 158e774d-034c-4178-a4aa-78f858a90fcd
+     Nom dom : entreprise.lab
+  Nom de la forêt : entreprise.lab
+
+
+== 2. Santé du contrôleur de domaine ==
+dcdiag /q : 40 ligne(s) (0 = aucun échec ; sinon événements historiques)
+           Erreurs ou avertissements détectés au cours des dernières 24 heures
+           après le partage de SYSVOL. Des problèmes liés à l'échec de la
+           réplication SYSVOL peuvent provoquer des problèmes de Stratégie de
+           groupe. 
+           ......................... Le test DFSREvent
+            de LAB-WIN-01 a échoué
+           Un événement d'erreur s'est produit. ID de l'événement : 0x00000423
+              Temps généré : 12/20/2026   00:30:27
+              Chaîne d'événement :
+              Le service DHCP n'a pas pu consulter un serveur d'annuaire pour l'autorisation.
+           Un événement d'erreur s'est produit. ID de l'événement : 0x00000416
+              Temps généré : 12/20/2026   00:30:27
+
+== 3. Inventaire des objets AD ==
+OU enfants directs de DC=entreprise,DC=lab : 2 (Domain Controllers + Entreprise ; 12 OU au total sous Entreprise)
+OU=Admins,OU=Informatique,OU=Entreprise,
+OU=Direction,OU=Entreprise,
+OU=Domain Controllers,
+OU=Entreprise,
+OU=Finance,OU=Entreprise,
+OU=Groupes,OU=Entreprise,
+OU=Informatique,OU=Entreprise,
+OU=Linux,OU=Postes,OU=Entreprise,
+OU=Postes,OU=Entreprise,
+OU=Serveurs,OU=Entreprise,
+OU=Services,OU=Informatique,OU=Entreprise,
+OU=Windows,OU=Postes,OU=Entreprise,
+-- Groupes de sécurité --
+  Accès compatible pré-Windows 2000 membres : LAB-WIN-01$, 
+  Accès DCOM service de certificats membres : 
+  Administrateurs    membres : Admins du domaine, Administrateurs de l'entreprise, jenos, Administrateur
+  Administrateurs clés membres : 
+  Administrateurs clés Enterprise membres : 
+  Administrateurs de l'entreprise membres : Administrateur
+  Administrateurs du schéma membres : Administrateur
+  Administrateurs Hyper-V membres : 
+  Admins du domaine  membres : alice.martin, Administrateur
+  Contrôleurs de domaine membres : 
+  Contrôleurs de domaine clonables membres : 
+  Contrôleurs de domaine d'entreprise en lecture seule membres : 
+  Contrôleurs de domaine en lecture seule membres : 
+  DnsAdmins          membres : 
+  DnsUpdateProxy     membres : 
+  Duplicateurs       membres : 
+  Éditeurs de certificats membres : LAB-WIN-01$
+  Générateurs d'approbations de forêt entrante membres : 
+  GG_ADMINS_IT       membres : alice.martin
+  GG_FINANCE         membres : bruno.kone
+  GG_LINUX_SSH       membres : chloe.diallo
+  GG_UTILISATEURS    membres : bruno.kone, chloe.diallo
+  Groupe d'accès d'autorisation Windows membres : 
+  Groupe de réplication dont le mot de passe RODC est autorisé membres : 
+  Groupe de réplication dont le mot de passe RODC est refusé membres : Contrôleurs de domaine en lecture seule, Propriétaires créateurs de la stratégie de groupe, Admins du domaine, Éditeurs de certificats, Administrateurs de l'entreprise, Administrateurs du schéma, Contrôleurs de domaine, krbtgt
+  IIS_IUSRS          membres : 
+  Invités            membres : Invités du domaine, Invité
+  Invités du domaine membres : 
+  Lecteurs des journaux d'événements membres : 
+  Opérateurs d'impression membres : 
+  Opérateurs d'assistance de contrôle d'accès membres : 
+  Opérateurs de chiffrement membres : 
+  Opérateurs de compte membres : 
+  Opérateurs de configuration réseau membres : 
+  Opérateurs de sauvegarde membres : 
+  Opérateurs de serveur membres : 
+  Ordinateurs du domaine membres : 
+  Propriétaires créateurs de la stratégie de groupe membres : Administrateur
+  Protected Users    membres : 
+  Serveurs Accès Distant RDS membres : 
+  Serveurs de licences des services Terminal Server membres : 
+  Serveurs Gestion RDS membres : 
+  Serveurs RAS et IAS membres : 
+  Serveurs RDS Endpoint membres : 
+  Storage Replica Administrators membres : 
+  Utilisateurs       membres : Utilisateurs du domaine, , , jenos
+  Utilisateurs de gestion à distance membres : 
+  Utilisateurs de l'Analyseur de performances membres : 
+  Utilisateurs du Bureau à distance membres : 
+  Utilisateurs du domaine membres : 
+  Utilisateurs du journal de performances membres : 
+  Utilisateurs du modèle COM distribué membres : 
+-- Comptes utilisateurs --
+  Administrateur   OU=CN=Users,DC=entreprise,DC=lab            groupes=Propriétaires créateurs de la stratégie de groupe,Admins du domaine,Administrateurs de l'entreprise,Administrateurs du schéma,Administrateurs
+  alice.martin     OU=OU=Admins,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab groupes=GG_ADMINS_IT,Admins du domaine
+  bruno.kone       OU=OU=Finance,OU=Entreprise,DC=entreprise,DC=lab groupes=GG_UTILISATEURS,GG_FINANCE
+  chloe.diallo     OU=OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab groupes=GG_UTILISATEURS,GG_LINUX_SSH
+  Invité           OU=CN=Users,DC=entreprise,DC=lab            groupes=Invités
+  jenos            OU=CN=Users,DC=entreprise,DC=lab            groupes=Utilisateurs,Administrateurs
+  krbtgt           OU=CN=Users,DC=entreprise,DC=lab            groupes=Groupe de réplication dont le mot de passe RODC est refusé
+  svc-sauvegarde   OU=OU=Services,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab groupes=
+-- Ordinateurs joints --
+  LAB-LINUX-01   OU=OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab OS=Ubuntu IP=192.168.99.11 cree=20/12/2026 01:05:52
+  LAB-LINUX-02   OU=OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab OS=Ubuntu IP=192.168.99.12 cree=20/12/2026 01:06:53
+  LAB-LINUX-03   OU=OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab OS=Ubuntu IP=192.168.99.13 cree=20/12/2026 01:04:08
+  LAB-LINUX-04   OU=OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab OS=Ubuntu IP=192.168.99.14 cree=20/12/2026 01:08:12
+  LAB-WIN-01     OU=OU=Domain Controllers,DC=entreprise,DC=lab OS=Windows Server 2022 Standard IP=192.168.99.21 cree=11/12/2026 11:42:08
+  LAB-WIN-02     OU=OU=Windows,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab OS=Windows 10 Professionnel IP=192.168.99.22 cree=20/12/2026 00:45:45
+-- PSO et politique de mots de passe --
+  PSO PSO-Admins : longueur 16, verrouillage 5 essais / 00:30:00, appliquée à GG_ADMINS_IT
+  Politique domaine : longueur 12, historique 10, verrouillage 5 essais / 00:15:00
+
+== 4. PKI (AD CS) ==
+
+Name     Status StartType
+----     ------ ---------
+CertSvc Running Automatic
+
+
+
+  CA : Entreprise-Lab-Root-CA
+-- Certificats ordinateur émis par Entreprise-Lab-Root-CA --
+
+
+Subject    : CN=lab-win-01.entreprise.lab
+Issuer     : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+NotBefore  : 20/12/2026 00:28:13
+NotAfter   : 20/12/2027 00:28:13
+Thumbprint : 70B96A96E5BA453E15FC40F3120FB63B6CD34AA2
+EKU        : Authentification du client, Authentification du serveur
+
+Subject    : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+Issuer     : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+NotBefore  : 20/12/2026 00:28:06
+NotAfter   : 20/12/2036 00:38:05
+Thumbprint : 171EB38F60F40F2369DEEA9B899F297ABEB86922
+EKU        : 
+
+
+
+
+-- Racine publiée dans le magasin Root --
+
+
+Subject    : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+Thumbprint : 171EB38F60F40F2369DEEA9B899F297ABEB86922
+NotAfter   : 20/12/2036 00:38:05
+
+Subject    : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+Thumbprint : 171EB38F60F40F2369DEEA9B899F297ABEB86922
+NotAfter   : 20/12/2036 00:38:05
+
+
+
+
+-- AutoEnroll (a05b8cc2...) accordé au groupe Ordinateurs du domaine sur le modèle Machine --
+  ACE : S-1-5-21-95183928-2891628920-929137176-515 (Allow ExtendedRight)
+-- Modèles publiés par la CA --
+DirectoryEmailReplication, DomainControllerAuthentication, KerberosAuthentication, EFSRecovery, EFS, DomainController, WebServer, Machine, User, SubCA, Administrator
+
+== 5. Stratégies de groupe ==
+
+DisplayName                       Id                                            GpoStatus Version ModificationTime   
+-----------                       --                                            --------- ------- ----------------   
+Default Domain Controllers Policy 6ac1786c-016f-11d2-945f-00c04fb984f9 AllSettingsEnabled 1.1     11/12/2026 11:41:18
+Default Domain Policy             31b2f340-016d-11d2-945f-00c04fb984f9 AllSettingsEnabled 3.3     20/12/2026 00:36:38
+GPO-Audit-Avance                  a133129c-73ce-4e05-afc3-793ab9f3bcc6 AllSettingsEnabled 7.7     20/12/2026 00:43:52
+GPO-Durcissement-Windows          13ec91f5-643c-4152-b4d1-d8b77fe03c46 AllSettingsEnabled 84.84   20/12/2026 00:43:52
+GPO-PKI-AutoEnrollment            87b77047-8617-485a-8f19-bc3910b6a6d5 AllSettingsEnabled 2.2     20/12/2026 00:38:10
+
+
+
+-- Liens (gpLink) --
+DC=entreprise,DC=lab :
+  GPO-Durcissement-Windows (ordre de liaison 0)
+  GPO-Audit-Avance (ordre de liaison 0)
+  GPO-PKI-AutoEnrollment (ordre de liaison 0)
+  Default Domain Policy (ordre de liaison 0)
+OU=Domain Controllers,DC=entreprise,DC=lab :
+  Default Domain Controllers Policy (ordre de liaison 0)
+  GPO-Audit-Avance (ordre de liaison 0)
+-- GPO-Audit-Avance : extension CSE et version --
+versionNumber AD   : 7
+gPCMachineExtensionNames : [{35378EAC-683F-11D2-A89A-00C04FBBCFA2}{D02B1F72-3407-48AE-BA88-E8213C6761F1}][{F3CCC681-B74C-4060-9F26-CD84525DCA2A}{0F3F3735-573D-9804-99E4-AB2A69BA5FD4}]
+audit.csv SYSVOL   : True (1546 octets, modifié 12/20/2026 00:43:52)
+-- audit.csv (extrait) --
+  Machine Name,Policy Target,Subcategory,Subcategory GUID,Inclusion Setting,Exclusion Setting,Setting Value
+  ,System,Logon,{0CCE9215-69AE-11D9-BED3-505054503030},Success and Failure,,3
+  ,System,Logoff,{0CCE9216-69AE-11D9-BED3-505054503030},Success,,1
+  ,System,Account Lockout,{0CCE9217-69AE-11D9-BED3-505054503030},Success and Failure,,3
+  ,System,Special Logon,{0CCE921B-69AE-11D9-BED3-505054503030},Success and Failure,,3
+-- audit.csv local appliqué --
+  Machine Name,Policy Target,Subcategory,Subcategory GUID,Inclusion Setting,Exclusion Setting,Setting Value
+  ,System,Logon,{0CCE9215-69AE-11D9-BED3-505054503030},Success and Failure,,3
+  ,System,Logoff,{0CCE9216-69AE-11D9-BED3-505054503030},Success,,1
+  ,System,Account Lockout,{0CCE9217-69AE-11D9-BED3-505054503030},Success and Failure,,3
+  ,System,Special Logon,{0CCE921B-69AE-11D9-BED3-505054503030},Success and Failure,,3
+
+== 6. Stratégie d'audit effective (auditpol) ==
+  LAB-WIN-01,Système,Extension système de sécurité,{0CCE9211-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Intégrité du système,{0CCE9212-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Modification de l'état de la sécurité,{0CCE9210-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Ouvrir la session,{0CCE9215-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Fermer la session,{0CCE9216-69AE-11D9-BED3-505054503030},Réussite,
+  LAB-WIN-01,Système,Verrouillage du compte,{0CCE9217-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Ouverture de session spéciale,{0CCE921B-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Création du processus,{0CCE922B-69AE-11D9-BED3-505054503030},Réussite,
+  LAB-WIN-01,Système,Modification de la stratégie d'audit,{0CCE922F-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Modification de la stratégie d'authentification,{0CCE9230-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Gestion des groupes de sécurité,{0CCE9237-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Gestion des comptes d'utilisateur,{0CCE9235-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Modification du service d'annuaire,{0CCE923C-69AE-11D9-BED3-505054503030},Réussite,
+  LAB-WIN-01,Système,Opérations de ticket du service Kerberos,{0CCE9240-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Service d'authentification Kerberos,{0CCE9242-69AE-11D9-BED3-505054503030},Succès et échec,
+  LAB-WIN-01,Système,Validation des informations d'identification,{0CCE923F-69AE-11D9-BED3-505054503030},Succès et échec,
+
+== 7. Paramètres de durcissement appliqués ==
+  Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging : EnableScriptBlockLogging=1
+  Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging : EnableModuleLogging=1
+  Software\Policies\Microsoft\Windows Defender : DisableAntiSpyware=0
+  Software\Policies\Microsoft\Windows Defender\Real-Time Protection : DisableRealtimeMonitoring=0, DisableBehaviorMonitoring=0, DisableScriptScanning=0
+  Software\Policies\Microsoft\Windows Defender\Signature Updates : ABSENT
+  Software\Policies\Microsoft\Windows Defender : PUAProtection=1
+  Software\Policies\Microsoft\WindowsFirewall\DomainProfile : EnableFirewall=1, DefaultInboundAction=1, DefaultOutboundAction=0
+  Software\Policies\Microsoft\WindowsFirewall\PrivateProfile : EnableFirewall=1, DefaultInboundAction=1, DefaultOutboundAction=0
+  Software\Policies\Microsoft\WindowsFirewall\PublicProfile : EnableFirewall=1, DefaultInboundAction=1, DefaultOutboundAction=0
+  Software\Microsoft\Windows\CurrentVersion\Policies\System : InactivityTimeoutSecs=900
+  Software\Policies\Microsoft\Windows NT\DNSClient : EnableMulticast=0
+  Software\Policies\Microsoft\Windows NT\Terminal Services : fDenyTSConnections=0, UserAuthentication=1
+  Software\Policies\Microsoft\Windows\CertificateServicesClient\AutoEnrollment : Enabled=1, AEPolicy=7
+
+== 8. RSoP : stratégies appliquées au contrôleur ==
+  Stratégie de groupe appliquée depuis :      lab-win-01.entreprise.lab
+  Objets Stratégie de groupe appliqués
+  GPO-Audit-Avance
+  Default Domain Controllers Policy
+  Default Domain Policy
+  GPO-PKI-AutoEnrollment
+  GPO-Audit-Avance
+  GPO-Durcissement-Windows
+
+== 9. Écouteurs réseau du DC ==
+
+LocalAddress  LocalPort Service
+------------  --------- -------
+::1                  53 dns    
+192.168.99.21        53 dns    
+127.0.0.1            53 dns    
+::                   88 lsass  
+::                  135 svchost
+0.0.0.0             135 svchost
+0.0.0.0             389 lsass  
+::                  389 lsass  
+::                  445 System 
+::                  464 lsass  
+0.0.0.0             636 lsass  
+::                  636 lsass  
+0.0.0.0            3268 lsass  
+::                 3268 lsass  
+0.0.0.0            3269 lsass  
+::                 3269 lsass  
+::                 3389 svchost
+0.0.0.0            3389 svchost
+::                 5985 System 
+
+
+
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction
+----    ------- -------------------- ---------------------
+Domain     True        NotConfigured         NotConfigured
+Private    True        NotConfigured         NotConfigured
+Public     True        NotConfigured         NotConfigured
+
+
+
+
+== 10. Preuves d'audit effectif dans le journal Security (60 dernières minutes) ==
+Événements Security depuis 00:10 : 3713
+  4624 : 859 événement(s)
+  4625 : 3 événement(s)
+  4634 : 802 événement(s)
+  4648 : 45 événement(s)
+  4672 : 762 événement(s)
+  4688 : 250 événement(s)
+  4720 : 4 événement(s)
+  4722 : 9 événement(s)
+  4728 : 6 événement(s)
+  4732 : 3 événement(s)
+  4768 : 122 événement(s)
+  4769 : 137 événement(s)
+  4771 : 5 événement(s)
+  4776 : 208 événement(s)
+-- Derniers 4768 (TGT Kerberos délivrés) --
+  01:08:18 compte=bruno.kone@ENTREPRISE.LAB IP=::ffff:192.168.99.14 résultat=0x0
+  01:08:17 compte=chloe.diallo@ENTREPRISE.LAB IP=::ffff:192.168.99.14 résultat=0x0
+  01:08:17 compte=chloe.diallo@ENTREPRISE.LAB IP=::ffff:192.168.99.14 résultat=0x0
+-- Derniers 4688 (créations de processus) --
+  01:10:48 processus=C:\Windows\System32\gpresult.exe créateur=Administrateur
+  01:10:48 processus=C:\Windows\System32\auditpol.exe créateur=Administrateur
+  01:10:47 processus=C:\Windows\System32\dcdiag.exe créateur=Administrateur
+-- Derniers 4624 (ouvertures de session) --
+  01:10:45 compte=Administrateur type=3 IP=-
+  01:10:45 compte=Administrateur type=3 IP=-
+  01:10:45 compte=Administrateur type=3 IP=-
+
+== 11. Zone DNS entreprise.lab ==
+
+HostName       IP           
+--------       --           
+@              192.168.99.21
+dc01           192.168.99.21
+DomainDnsZones 192.168.99.21
+ForestDnsZones 192.168.99.21
+lab-linux-01   192.168.99.11
+lab-linux-02   192.168.99.12
+lab-linux-03   192.168.99.13
+lab-linux-04   192.168.99.14
+lab-win-01     192.168.99.21
+lab-win-02     192.168.99.22
+
+
+
+
+HostName                                                 Cible                         
+--------                                                 -----                         
+_kerberos._tcp.Default-First-Site-Name._sites            lab-win-01.entreprise.lab.:88 
+_ldap._tcp.Default-First-Site-Name._sites                lab-win-01.entreprise.lab.:389
+_kerberos._tcp                                           lab-win-01.entreprise.lab.:88 
+_ldap._tcp                                               lab-win-01.entreprise.lab.:389
+_kerberos._udp                                           lab-win-01.entreprise.lab.:88 
+_ldap._tcp.Default-First-Site-Name._sites.DomainDnsZones lab-win-01.entreprise.lab.:389
+_ldap._tcp.DomainDnsZones                                lab-win-01.entreprise.lab.:389
+_ldap._tcp.Default-First-Site-Name._sites.ForestDnsZones lab-win-01.entreprise.lab.:389
+_ldap._tcp.ForestDnsZones                                lab-win-01.entreprise.lab.:389
+
+
+
+-- Zone inverse 99.168.192.in-addr.arpa --
+
+HostName Cible                       
+-------- -----                       
+11       lab-linux-01.entreprise.lab.
+12       lab-linux-02.entreprise.lab.
+13       lab-linux-03.entreprise.lab.
+14       lab-linux-04.entreprise.lab.
+21       dc01.entreprise.lab.        
+22       lab-win-02.entreprise.lab.  
+
+
+
+===== FIN VÉRIFICATION FINALE · 2026-12-20 01:11:04 =====
+-- fin · code 0 --
+

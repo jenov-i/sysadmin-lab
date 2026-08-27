@@ -1,0 +1,220 @@
+==== lab-linux-02 (192.168.99.12) · 07-joindre-linux.sh · 2026-12-20T01:06:06+01:00 · compte test (sudo) ====
+== 0. Contexte ==
+date          : 2026-12-20T01:06:06+01:00
+hôte          : lab-linux-02
+OS            : Ubuntu 22.04.5 LTS
+identité      : root
+
+== 1. Bascule du DNS client vers le contrôleur de domaine (192.168.99.21) ==
+-- avant --
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses: [192.168.99.12/24]
+      routes:
+        - to: default
+          via: 192.168.99.2
+      nameservers:
+        addresses: [192.168.99.2, 1.1.1.1]
+-- après --
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses: [192.168.99.12/24]
+      routes:
+        - to: default
+          via: 192.168.99.2
+      nameservers:
+        addresses: [192.168.99.21]
+        search: [entreprise.lab]
+-- resolved --
+Current DNS Server: 192.168.99.21
+       DNS Servers: 192.168.99.21
+        DNS Domain: entreprise.lab
+Current DNS Server: 192.168.99.21
+       DNS Servers: 192.168.99.21
+        DNS Domain: entreprise.lab
+-- résolution --
+192.168.99.21   lab-win-01.entreprise.lab
+lab-win-01.entreprise.lab: 192.168.99.21                    -- link: ens33
+
+-- Information acquired via protocol DNS in 5.7ms.
+_ldap._tcp.dc._msdcs.entreprise.lab IN SRV 0 100 389 lab-win-01.entreprise.lab -- link: ens33
+
+-- Information acquired via protocol DNS in 1.7ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+
+== 2. Installation des paquets d'intégration AD ==
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+paquets installés : adcli 0.9.1-1ubuntu2;krb5-user 1.19.2-2ubuntu0.12;libnss-sss 2.6.3-1ubuntu3.11;libpam-sss 2.6.3-1ubuntu3.11;realmd 0.17.0-1ubuntu2;sssd 2.6.3-1ubuntu3.11;
+
+== 3. Installation de la CA racine Entreprise-Lab-Root-CA ==
+1 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+subject=DC = lab, DC = entreprise, CN = Entreprise-Lab-Root-CA
+issuer=DC = lab, DC = entreprise, CN = Entreprise-Lab-Root-CA
+sha256 Fingerprint=AE:6A:5B:E9:A9:1D:CF:A9:1B:E7:1B:4D:6D:EB:76:70:72:8F:D6:7D:97:EB:EB:54:C2:3C:58:6E:5A:44:EC:69
+notBefore=Dec 19 23:28:06 2026 GMT
+notAfter=Dec 19 23:38:05 2036 GMT
+-- LDAPS 636 avec validation de la chaîne --
+subject=CN = lab-win-01.entreprise.lab
+issuer=DC = lab, DC = entreprise, CN = Entreprise-Lab-Root-CA
+    Verify return code: 0 (ok)
+
+== 4. Découverte du domaine ==
+entreprise.lab
+  type: kerberos
+  realm-name: ENTREPRISE.LAB
+  domain-name: entreprise.lab
+  configured: no
+  server-software: active-directory
+  client-software: sssd
+  required-package: sssd-tools
+  required-package: sssd
+  required-package: libnss-sss
+  required-package: libpam-sss
+  required-package: adcli
+  required-package: samba-common-bin
+
+== 5. Jonction au domaine ==
+ * Resolving: _ldap._tcp.entreprise.lab
+ * Performing LDAP DSE lookup on: 192.168.99.21
+ * Successfully discovered: entreprise.lab
+Password for Administrateur:  * Unconditionally checking packages
+ * Resolving required packages
+ * LANG=C /usr/sbin/adcli join --verbose --domain entreprise.lab --domain-realm ENTREPRISE.LAB --domain-controller 192.168.99.21 --computer-ou OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab --os-name Ubuntu --os-version 22.04 --login-type user --login-user Administrateur --stdin-password
+ * Using domain name: entreprise.lab
+ * Calculated computer account name from fqdn: LAB-LINUX-02
+ * Using domain realm: entreprise.lab
+ * Sending NetLogon ping to domain controller: 192.168.99.21
+ * Received NetLogon info from: lab-win-01.entreprise.lab
+ * Wrote out krb5.conf snippet to /var/cache/realmd/adcli-krb5-DZwdZK/krb5.d/adcli-krb5-conf-emFb6X
+ * Authenticated as user: Administrateur@ENTREPRISE.LAB
+ * Using GSS-SPNEGO for SASL bind
+ * Looked up short domain name: ENTREPRISE
+ * Looked up domain SID: S-1-5-21-95183928-2891628920-929137176
+ * Using fully qualified name: lab-linux-02
+ * Using domain name: entreprise.lab
+ * Using computer account name: LAB-LINUX-02
+ * Using domain realm: entreprise.lab
+ * Calculated computer account name from fqdn: LAB-LINUX-02
+ * Generated 120 character computer password
+ * Using keytab: FILE:/etc/krb5.keytab
+ * A computer account for LAB-LINUX-02$ does not exist
+ ! Couldn't find a computer container in the ou, creating computer account directly in: OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+ * Calculated computer account: CN=LAB-LINUX-02,OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+ * Encryption type [3] not permitted.
+ * Encryption type [1] not permitted.
+ * Created computer account: CN=LAB-LINUX-02,OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+ * Sending NetLogon ping to domain controller: 192.168.99.21
+ * Received NetLogon info from: lab-win-01.entreprise.lab
+ * Set computer password
+ * Retrieved kvno '2' for computer account in directory: CN=LAB-LINUX-02,OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+ * Checking RestrictedKrbHost/LAB-LINUX-02
+ *    Added RestrictedKrbHost/LAB-LINUX-02
+ * Checking host/LAB-LINUX-02
+ *    Added host/LAB-LINUX-02
+ * Discovered which keytab salt to use
+ * Added the entries to the keytab: LAB-LINUX-02$@ENTREPRISE.LAB: FILE:/etc/krb5.keytab
+ * Added the entries to the keytab: host/LAB-LINUX-02@ENTREPRISE.LAB: FILE:/etc/krb5.keytab
+ * Added the entries to the keytab: RestrictedKrbHost/LAB-LINUX-02@ENTREPRISE.LAB: FILE:/etc/krb5.keytab
+ ! Failed to update Kerberos configuration, not fatal, please check manually: Setting attribute standard::type not supported
+ * /usr/sbin/update-rc.d sssd enable
+ * /usr/sbin/service sssd restart
+ * Successfully enrolled machine in realm
+
+realm join : code 0
+-- realm list --
+entreprise.lab
+  type: kerberos
+  realm-name: ENTREPRISE.LAB
+  domain-name: entreprise.lab
+  configured: kerberos-member
+  server-software: active-directory
+  client-software: sssd
+  required-package: sssd-tools
+  required-package: sssd
+  required-package: libnss-sss
+  required-package: libpam-sss
+  required-package: adcli
+  required-package: samba-common-bin
+  login-formats: %U@entreprise.lab
+  login-policy: allow-realm-logins
+-- sssd --
+active
+Online status: Online
+
+Active servers:
+AD Global Catalog: not connected
+AD Domain Controller: lab-win-01.entreprise.lab
+
+Discovered AD Global Catalog servers:
+None so far.
+Discovered AD Domain Controller servers:
+- lab-win-01.entreprise.lab
+
+
+== 6. Restriction des ouvertures de session au groupe GG_LINUX_SSH ==
+-- politique dans realm list --
+  realm-name: ENTREPRISE.LAB
+  domain-name: entreprise.lab
+  configured: kerberos-member
+  login-formats: %U@entreprise.lab
+  login-policy: allow-permitted-logins
+-- sssd.conf (extraits) --
+domains = entreprise.lab
+krb5_realm = ENTREPRISE.LAB
+ad_domain = entreprise.lab
+use_fully_qualified_names = True
+ldap_id_mapping = True
+access_provider = simple
+simple_allow_groups = GG_LINUX_SSH@entreprise.lab
+-- identités AD résolues par SSSD --
+uid=1379401109(chloe.diallo@entreprise.lab) gid=1379400513(utilisateurs du domaine@entreprise.lab) groups=1379400513(utilisateurs du domaine@entreprise.lab),1379401107(gg_utilisateurs@entreprise.lab),1379401105(gg_linux_ssh@entreprise.lab)
+uid=1379401110(bruno.kone@entreprise.lab) gid=1379400513(utilisateurs du domaine@entreprise.lab) groups=1379400513(utilisateurs du domaine@entreprise.lab),1379401107(gg_utilisateurs@entreprise.lab),1379401106(gg_finance@entreprise.lab)
+uid=1379401108(alice.martin@entreprise.lab) gid=1379400513(utilisateurs du domaine@entreprise.lab) groups=1379400513(utilisateurs du domaine@entreprise.lab),1379400572(groupe de réplication dont le mot de passe rodc est refusé@entreprise.lab),1379401104(gg_admins_it@entreprise.lab),1379400512(admins du domaine@entreprise.lab)
+
+== 7. Authentification Kerberos du compte chloe.diallo ==
+Password for chloe.diallo@ENTREPRISE.LAB: 
+kinit : OK (ticket TGT obtenu)
+Ticket cache: FILE:/tmp/krb5cc_0
+Default principal: chloe.diallo@ENTREPRISE.LAB
+
+Valid starting       Expires              Service principal
+12/20/2026 01:06:57  12/20/2026 11:06:57  krbtgt/ENTREPRISE.LAB@ENTREPRISE.LAB
+	renew until 12/21/2026 01:06:57
+
+== 8. Keytab machine ==
+Keytab name: FILE:/etc/krb5.keytab
+KVNO Timestamp           Principal
+---- ------------------- ------------------------------------------------------
+   2 12/20/2026 01:06:53 LAB-LINUX-02$@ENTREPRISE.LAB (DEPRECATED:arcfour-hmac) 
+   2 12/20/2026 01:06:53 LAB-LINUX-02$@ENTREPRISE.LAB (aes128-cts-hmac-sha1-96) 
+   2 12/20/2026 01:06:53 LAB-LINUX-02$@ENTREPRISE.LAB (aes256-cts-hmac-sha1-96) 
+   2 12/20/2026 01:06:53 host/LAB-LINUX-02@ENTREPRISE.LAB (DEPRECATED:arcfour-hmac) 
+   2 12/20/2026 01:06:53 host/LAB-LINUX-02@ENTREPRISE.LAB (aes128-cts-hmac-sha1-96) 
+fin du script : 2026-12-20T01:06:57+01:00
+
+-- fin · code 0 --
+
+== 9. Tests SSH des comptes AD (depuis la machine hôte) ==
+- chloe.diallo@entreprise.lab : AUTORISÉ (conforme, attendu AUTORISÉ) -> chloe.diallo@entreprise.lab
+    chloe.diallo@entreprise.lab | lab-linux-02
+- bruno.kone@entreprise.lab : REFUSÉ (conforme, attendu REFUSÉ) -> AuthenticationException : Authentication failed: transport shut down or saw EOF
+    AuthenticationException : Authentication failed: transport shut down or saw EOF
+- compte local test@192.168.99.12 : SSH clé ed25519 toujours opérationnel
