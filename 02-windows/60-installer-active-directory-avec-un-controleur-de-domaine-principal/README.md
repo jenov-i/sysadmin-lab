@@ -154,7 +154,7 @@ n'autorisent les ouvertures de session du domaine qu'au groupe `GG_LINUX_SSH`.
 9. **Captures réelles** — consoles Windows capturées par VMware
    (`vmrun captureScreen`) avec le script
    [`scripts/09-captures-windows.py`](scripts/09-captures-windows.py) et
-   [`bin/vmshot.py`](../../bin/vmshot.py) pour les consoles Linux ; schéma
+   (outil local `bin/vmshot.py`, hors dépôt) pour les consoles Linux ; schéma
    d'architecture produit en SVG et rendu PNG 1200×940.
 
 ## Résultat prouvé
