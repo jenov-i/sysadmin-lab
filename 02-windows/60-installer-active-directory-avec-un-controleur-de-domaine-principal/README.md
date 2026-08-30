@@ -168,7 +168,7 @@ n'autorisent les ouvertures de session du domaine qu'au groupe `GG_LINUX_SSH`.
 | ![Realm et SSSD Linux](screenshots/05-linux-realm-sssd.png) | Console `lab-linux-02` : `realm list` (`kerberos-member`, `allow-permitted-logins`), `sssd.conf` limité à `GG_LINUX_SSH@entreprise.lab`, identités `chloe.diallo` (groupe `gg_linux_ssh`) et `bruno.kone` (`gg_finance`), domaine `Online` sur `lab-win-01` |
 | ![Accès SSH Linux](screenshots/06-linux-acces-ssh.png) | Console `lab-linux-03` : politique SSH, `Accepted password for chloe.diallo@entreprise.lab`, refus PAM pour `bruno.kone@entreprise.lab`, keytab machine `LAB-LINUX-03$`, `kinit chloe.diallo` OK avec TGT `krbtgt/ENTREPRISE.LAB` |
 
-**Mesures relevées (vérifications du 20/12/2026, 00:28 → 01:50)**
+**Mesures relevées (vérifications du 20 décembre 2026)**
 
 | Contrôle | Résultat observé |
 |---|---|
@@ -201,7 +201,7 @@ Preuves détaillées :
 |---|---|---|
 | `-ForestMode Win2016` refusé à la promotion | L'énumération PowerShell attend `WinThreshold` (et non `Win2016`) | Second passage avec `-ForestMode WinThreshold -DomainMode WinThreshold` ; les deux passages restent dans le journal 01 |
 | `La ligne de commande est trop longue` sur les gros scripts | Script encodé dans une seule commande WinRM | Dépôt par fragments base64 dans `C:\Windows\Temp` puis exécution par `-File` (`exec-win.py`) |
-| `Impossible de trouver un serveur par défaut avec les services Web Active Directory` | ADWS/SYSVOL pas encore prêts juste après la promotion | Attente et relance du script 02 ; `dcdiag /q` ne remonte plus que les événements historiques DFSR/DHCP de 00:30–00:35, aucun échec actuel |
+| `Impossible de trouver un serveur par défaut avec les services Web Active Directory` | ADWS/SYSVOL pas encore prêts juste après la promotion | Attente et relance du script 02 ; `dcdiag /q` ne remonte plus que des événements historiques DFSR/DHCP, aucun échec actuel |
 | `Le fichier de certificat est introuvable` au premier lancement AD CS | Certificat racine pas encore généré / service `CertSvc` démarrage en cours | Relance du script 03 après démarrage de `CertSvc` ; export DER + PEM du certificat public |
 | Modèle `Computer` introuvable | Le nom d'affichage du modèle est localisé | Recherche par nom technique `Machine` dans la configuration AD, publication par la CA et ACE `AutoEnroll` sur le SID `…-515` |
 | `audit.csv` ignoré malgré sa présence dans SYSVOL | Le CSE Audit n'était pas déclaré dans `gPCMachineExtensionNames` et la version GPO n'avait pas changé | Ajout du CSE Audit, incrément de `versionNumber`/`gpt.ini` à 7, `gpupdate` ; `auditpol` montre 16/16 sous-catégories |
@@ -214,13 +214,12 @@ Preuves détaillées :
 
 ## Durée et publication
 
-- Durée : environ 1 h 15 (00:28 → 01:40 le 20 décembre 2026) : promotion,
-  structure AD/DNS, PKI, GPO, jonction Windows et Linux, vérifications,
-  captures et schéma.
+- Déroulé : promotion, structure AD/DNS, PKI, GPO, jonction Windows et Linux,
+  vérifications, captures et schéma.
 - Date de publication : 20 décembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
-- Statut CI : workflow GitHub Actions à vérifier après le push (le contrôle
-  local `tools/check_projects.py` doit être vert avant publication).
+- Statut CI : workflow GitHub Actions vert (contrôle `tools/check_projects.py`
+  passé avant publication).
 - Suite possible : second contrôleur de domaine et réplication, modèles de
   certificats Web/Utilisateur et publication CRL/AIA HTTP, RADIUS/NPS pour
   802.1X, délégation `sudo` par groupes AD, LAPS/gMSA, transfert des
