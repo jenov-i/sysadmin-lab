@@ -1,0 +1,24 @@
+==== lab-linux-01 (192.168.99.11) · 05-verifier-site.sh · 2026-12-20 06:43:17 WAT · code 0 ====
+== Vérification VLSM — PAR (Siège Paris, lab-linux-01, 192.168.99.11) ==
+
+-- Chemins vers les sites distants (ip route get) --
+vers 10.120.8.0/22     via 192.168.99.12 dev ens33  (LYO) OK
+vers 10.120.12.0/23    via 192.168.99.13 dev ens33  (BOD) OK
+vers 10.120.14.0/23    via 192.168.99.14 dev ens33  (LIL) OK
+
+-- Pings croisés (source zone 10.120.0.1 / loopback 10.120.16.16) --
+Destination   Zones LAN  Loopback  Lien WAN (/30)   Bilan
+PAR (local)   6/6        1/1       —                OK
+LYO           5/5        1/1       PAR-LYO 1/1      OK
+BOD           4/4        1/1       PAR-BOD 1/1      OK
+LIL           4/4        1/1       PAR-LIL 1/1      OK
+TOTAL         19/19      4/4       3/3              OK
+Bilan : 26/26 pings réussis (100.0 %)
+
+-- Preuve brute : ping PAR → LYO 10.120.8.1 (Utilisateurs) depuis 10.120.0.1 --
+PING 10.120.8.1 (10.120.8.1) from 10.120.0.1 : 56(84) bytes of data.
+64 bytes from 10.120.8.1: icmp_seq=1 ttl=64 time=0.442 ms
+64 bytes from 10.120.8.1: icmp_seq=2 ttl=64 time=0.745 ms
+--- 10.120.8.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.442/0.593/0.745/0.151 ms

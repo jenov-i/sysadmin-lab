@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**31 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
+**32 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
 
 ## Comment c'est construit
 
@@ -48,9 +48,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
 - [Installer Active Directory avec un contrôleur de domaine principal](02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal)
 
-### Réseaux (LAN/WAN) · 1
+### Réseaux (LAN/WAN) · 2
 
 - [Configurer le routage statique entre trois routeurs](03-reseaux/03-configurer-le-routage-statique-entre-trois-routeurs)
+- [Concevoir un plan d’adressage IPv4 avec VLSM pour une entreprise de 4 sites](03-reseaux/101-concevoir-un-plan-dadressage-ipv4-avec-vlsm-pour-une-entrepr)
 
 ### Pare-feu, VPN & sécurité périmétrique · 1
 

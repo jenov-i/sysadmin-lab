@@ -1,0 +1,24 @@
+== 192.168.99.11 ==
+total 60
+-rw-rw-r-- 1 test test  3921 Dec 20 06:42 besoins-vlsm.json
+-rw-rw-r-- 1 test test 19495 Dec 20 06:42 plan-adressage.json
+-rwxrwxr-x 1 test test 36457 Dec 20 06:42 vlsm.py
+9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d  /tmp/vlsm/plan-adressage.json
+== 192.168.99.12 ==
+total 60
+-rw-rw-r-- 1 test test  3921 Dec 20 06:42 besoins-vlsm.json
+-rw-rw-r-- 1 test test 19495 Dec 20 06:42 plan-adressage.json
+-rwxrwxr-x 1 test test 36457 Dec 20 06:42 vlsm.py
+9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d  /tmp/vlsm/plan-adressage.json
+== 192.168.99.13 ==
+total 60
+-rw-rw-r-- 1 test test  3921 déc.  20 05:42 besoins-vlsm.json
+-rw-rw-r-- 1 test test 19495 déc.  20 05:42 plan-adressage.json
+-rwxrwxr-x 1 test test 36457 déc.  20 05:42 vlsm.py
+9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d  /tmp/vlsm/plan-adressage.json
+== 192.168.99.14 ==
+total 60
+-rw-rw-r-- 1 test test  3921 déc.  20 05:42 besoins-vlsm.json
+-rw-rw-r-- 1 test test 19495 déc.  20 05:42 plan-adressage.json
+-rwxrwxr-x 1 test test 36457 déc.  20 05:42 vlsm.py
+9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d  /tmp/vlsm/plan-adressage.json

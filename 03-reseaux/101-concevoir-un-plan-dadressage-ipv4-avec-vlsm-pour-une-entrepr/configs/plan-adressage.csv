@@ -1,0 +1,28 @@
+type,site,site_nom,zone,besoin_hotes,reseau,prefixe,masque,wildcard,adresse_reseau,premiere_utilisable,derniere_utilisable,diffusion,passerelle,capacite,marge,utilisation_pct,extremite_a,extremite_b,usage
+zone_lan,PAR,Siège Paris,Utilisateurs,900,10.120.0.0/22,22,255.255.252.0,0.0.3.255,10.120.0.0,10.120.0.1,10.120.3.254,10.120.3.255,10.120.0.1,1022,122,88.1,,,"Postes de travail, imprimantes et terminaux fixes"
+zone_lan,PAR,Siège Paris,Voix,280,10.120.4.0/23,23,255.255.254.0,0.0.1.255,10.120.4.0,10.120.4.1,10.120.5.254,10.120.5.255,10.120.4.1,510,230,54.9,,,Téléphonie IP sur VLAN voix dédié
+zone_lan,PAR,Siège Paris,Wi-Fi,200,10.120.6.0/24,24,255.255.255.0,0.0.0.255,10.120.6.0,10.120.6.1,10.120.6.254,10.120.6.255,10.120.6.1,254,54,78.7,,,Wi-Fi collaborateurs et visiteurs
+zone_lan,PAR,Siège Paris,Serveurs,120,10.120.7.0/25,25,255.255.255.128,0.0.0.127,10.120.7.0,10.120.7.1,10.120.7.126,10.120.7.127,10.120.7.1,126,6,95.2,,,Serveurs internes et équipements d’infrastructure
+zone_lan,PAR,Siège Paris,Administration,40,10.120.7.128/26,26,255.255.255.192,0.0.0.63,10.120.7.128,10.120.7.129,10.120.7.190,10.120.7.191,10.120.7.129,62,22,64.5,,,Postes d’administration et outillage réseau
+zone_lan,PAR,Siège Paris,DMZ,20,10.120.7.192/27,27,255.255.255.224,0.0.0.31,10.120.7.192,10.120.7.193,10.120.7.222,10.120.7.223,10.120.7.193,30,10,66.7,,,"Services exposés : reverse proxy, messagerie"
+zone_lan,LYO,Agence Lyon,Utilisateurs,400,10.120.8.0/23,23,255.255.254.0,0.0.1.255,10.120.8.0,10.120.8.1,10.120.9.254,10.120.9.255,10.120.8.1,510,110,78.4,,,Postes de travail et imprimantes
+zone_lan,LYO,Agence Lyon,Voix,120,10.120.10.0/25,25,255.255.255.128,0.0.0.127,10.120.10.0,10.120.10.1,10.120.10.126,10.120.10.127,10.120.10.1,126,6,95.2,,,Téléphonie IP
+zone_lan,LYO,Agence Lyon,Wi-Fi,100,10.120.10.128/25,25,255.255.255.128,0.0.0.127,10.120.10.128,10.120.10.129,10.120.10.254,10.120.10.255,10.120.10.129,126,26,79.4,,,Wi-Fi collaborateurs et visiteurs
+zone_lan,LYO,Agence Lyon,Serveurs locaux,50,10.120.11.0/26,26,255.255.255.192,0.0.0.63,10.120.11.0,10.120.11.1,10.120.11.62,10.120.11.63,10.120.11.1,62,12,80.6,,,Serveurs de fichiers et de sauvegarde locale
+zone_lan,LYO,Agence Lyon,Administration,20,10.120.11.64/27,27,255.255.255.224,0.0.0.31,10.120.11.64,10.120.11.65,10.120.11.94,10.120.11.95,10.120.11.65,30,10,66.7,,,Postes d’administration
+zone_lan,BOD,Agence Bordeaux,Utilisateurs,240,10.120.12.0/24,24,255.255.255.0,0.0.0.255,10.120.12.0,10.120.12.1,10.120.12.254,10.120.12.255,10.120.12.1,254,14,94.5,,,Postes de travail et imprimantes
+zone_lan,BOD,Agence Bordeaux,Voix,90,10.120.13.0/25,25,255.255.255.128,0.0.0.127,10.120.13.0,10.120.13.1,10.120.13.126,10.120.13.127,10.120.13.1,126,36,71.4,,,Téléphonie IP
+zone_lan,BOD,Agence Bordeaux,Wi-Fi,60,10.120.13.128/26,26,255.255.255.192,0.0.0.63,10.120.13.128,10.120.13.129,10.120.13.190,10.120.13.191,10.120.13.129,62,2,96.8,,,Wi-Fi collaborateurs et visiteurs
+zone_lan,BOD,Agence Bordeaux,Administration,12,10.120.13.192/28,28,255.255.255.240,0.0.0.15,10.120.13.192,10.120.13.193,10.120.13.206,10.120.13.207,10.120.13.193,14,2,85.7,,,Postes d’administration
+zone_lan,LIL,Agence Lille,Utilisateurs,110,10.120.14.0/25,25,255.255.255.128,0.0.0.127,10.120.14.0,10.120.14.1,10.120.14.126,10.120.14.127,10.120.14.1,126,16,87.3,,,Postes de travail et imprimantes
+zone_lan,LIL,Agence Lille,Voix,50,10.120.14.128/26,26,255.255.255.192,0.0.0.63,10.120.14.128,10.120.14.129,10.120.14.190,10.120.14.191,10.120.14.129,62,12,80.6,,,Téléphonie IP
+zone_lan,LIL,Agence Lille,Wi-Fi,40,10.120.14.192/26,26,255.255.255.192,0.0.0.63,10.120.14.192,10.120.14.193,10.120.14.254,10.120.14.255,10.120.14.193,62,22,64.5,,,Wi-Fi collaborateurs et visiteurs
+zone_lan,LIL,Agence Lille,Administration,10,10.120.15.0/28,28,255.255.255.240,0.0.0.15,10.120.15.0,10.120.15.1,10.120.15.14,10.120.15.15,10.120.15.1,14,4,71.4,,,Postes d’administration
+lien_wan,PAR-LYO,Siège Paris ↔ Agence Lyon,WAN,2,10.120.16.0/30,30,255.255.255.252,0.0.0.3,10.120.16.0,10.120.16.1,10.120.16.2,10.120.16.3,10.120.16.1,2,0,100.0,10.120.16.1,10.120.16.2,Lien principal siège ↔ Lyon
+lien_wan,PAR-BOD,Siège Paris ↔ Agence Bordeaux,WAN,2,10.120.16.4/30,30,255.255.255.252,0.0.0.3,10.120.16.4,10.120.16.5,10.120.16.6,10.120.16.7,10.120.16.5,2,0,100.0,10.120.16.5,10.120.16.6,Lien principal siège ↔ Bordeaux
+lien_wan,PAR-LIL,Siège Paris ↔ Agence Lille,WAN,2,10.120.16.8/30,30,255.255.255.252,0.0.0.3,10.120.16.8,10.120.16.9,10.120.16.10,10.120.16.11,10.120.16.9,2,0,100.0,10.120.16.9,10.120.16.10,Lien principal siège ↔ Lille
+lien_wan,LYO-BOD,Agence Lyon ↔ Agence Bordeaux,WAN,2,10.120.16.12/30,30,255.255.255.252,0.0.0.3,10.120.16.12,10.120.16.13,10.120.16.14,10.120.16.15,10.120.16.13,2,0,100.0,10.120.16.13,10.120.16.14,Lien de secours Lyon ↔ Bordeaux
+loopback,PAR,Siège Paris,Loopback,1,10.120.16.16/32,32,255.255.255.255,0.0.0.0,10.120.16.16,10.120.16.16,10.120.16.16,10.120.16.16,10.120.16.16,1,0,100.0,,,Adresse de boucle / Router-ID
+loopback,LYO,Agence Lyon,Loopback,1,10.120.16.17/32,32,255.255.255.255,0.0.0.0,10.120.16.17,10.120.16.17,10.120.16.17,10.120.16.17,10.120.16.17,1,0,100.0,,,Adresse de boucle / Router-ID
+loopback,BOD,Agence Bordeaux,Loopback,1,10.120.16.18/32,32,255.255.255.255,0.0.0.0,10.120.16.18,10.120.16.18,10.120.16.18,10.120.16.18,10.120.16.18,1,0,100.0,,,Adresse de boucle / Router-ID
+loopback,LIL,Agence Lille,Loopback,1,10.120.16.19/32,32,255.255.255.255,0.0.0.0,10.120.16.19,10.120.16.19,10.120.16.19,10.120.16.19,10.120.16.19,1,0,100.0,,,Adresse de boucle / Router-ID

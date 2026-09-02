@@ -1,0 +1,161 @@
+{
+  "entreprise": "Groupe Meridian",
+  "objet": "Plan d’adressage IPv4 VLSM pour une entreprise de 4 sites",
+  "espace": "10.120.0.0/16",
+  "reserve_transit": "10.120.16.0/24",
+  "sites": [
+    {
+      "code": "PAR",
+      "nom": "Siège Paris",
+      "vm": "lab-linux-01",
+      "ip_gestion": "192.168.99.11",
+      "zones": [
+        {
+          "zone": "Utilisateurs",
+          "besoin_hotes": 900,
+          "usage": "Postes de travail, imprimantes et terminaux fixes"
+        },
+        {
+          "zone": "Voix",
+          "besoin_hotes": 280,
+          "usage": "Téléphonie IP sur VLAN voix dédié"
+        },
+        {
+          "zone": "Wi-Fi",
+          "besoin_hotes": 200,
+          "usage": "Wi-Fi collaborateurs et visiteurs"
+        },
+        {
+          "zone": "Serveurs",
+          "besoin_hotes": 120,
+          "usage": "Serveurs internes et équipements d’infrastructure"
+        },
+        {
+          "zone": "Administration",
+          "besoin_hotes": 40,
+          "usage": "Postes d’administration et outillage réseau"
+        },
+        {
+          "zone": "DMZ",
+          "besoin_hotes": 20,
+          "usage": "Services exposés : reverse proxy, messagerie"
+        }
+      ]
+    },
+    {
+      "code": "LYO",
+      "nom": "Agence Lyon",
+      "vm": "lab-linux-02",
+      "ip_gestion": "192.168.99.12",
+      "zones": [
+        {
+          "zone": "Utilisateurs",
+          "besoin_hotes": 400,
+          "usage": "Postes de travail et imprimantes"
+        },
+        {
+          "zone": "Voix",
+          "besoin_hotes": 120,
+          "usage": "Téléphonie IP"
+        },
+        {
+          "zone": "Wi-Fi",
+          "besoin_hotes": 100,
+          "usage": "Wi-Fi collaborateurs et visiteurs"
+        },
+        {
+          "zone": "Serveurs locaux",
+          "besoin_hotes": 50,
+          "usage": "Serveurs de fichiers et de sauvegarde locale"
+        },
+        {
+          "zone": "Administration",
+          "besoin_hotes": 20,
+          "usage": "Postes d’administration"
+        }
+      ]
+    },
+    {
+      "code": "BOD",
+      "nom": "Agence Bordeaux",
+      "vm": "lab-linux-03",
+      "ip_gestion": "192.168.99.13",
+      "zones": [
+        {
+          "zone": "Utilisateurs",
+          "besoin_hotes": 240,
+          "usage": "Postes de travail et imprimantes"
+        },
+        {
+          "zone": "Voix",
+          "besoin_hotes": 90,
+          "usage": "Téléphonie IP"
+        },
+        {
+          "zone": "Wi-Fi",
+          "besoin_hotes": 60,
+          "usage": "Wi-Fi collaborateurs et visiteurs"
+        },
+        {
+          "zone": "Administration",
+          "besoin_hotes": 12,
+          "usage": "Postes d’administration"
+        }
+      ]
+    },
+    {
+      "code": "LIL",
+      "nom": "Agence Lille",
+      "vm": "lab-linux-04",
+      "ip_gestion": "192.168.99.14",
+      "zones": [
+        {
+          "zone": "Utilisateurs",
+          "besoin_hotes": 110,
+          "usage": "Postes de travail et imprimantes"
+        },
+        {
+          "zone": "Voix",
+          "besoin_hotes": 50,
+          "usage": "Téléphonie IP"
+        },
+        {
+          "zone": "Wi-Fi",
+          "besoin_hotes": 40,
+          "usage": "Wi-Fi collaborateurs et visiteurs"
+        },
+        {
+          "zone": "Administration",
+          "besoin_hotes": 10,
+          "usage": "Postes d’administration"
+        }
+      ]
+    }
+  ],
+  "liens_wan": [
+    {
+      "nom": "PAR-LYO",
+      "a": "PAR",
+      "b": "LYO",
+      "usage": "Lien principal siège ↔ Lyon"
+    },
+    {
+      "nom": "PAR-BOD",
+      "a": "PAR",
+      "b": "BOD",
+      "usage": "Lien principal siège ↔ Bordeaux"
+    },
+    {
+      "nom": "PAR-LIL",
+      "a": "PAR",
+      "b": "LIL",
+      "usage": "Lien principal siège ↔ Lille"
+    },
+    {
+      "nom": "LYO-BOD",
+      "a": "LYO",
+      "b": "BOD",
+      "usage": "Lien de secours Lyon ↔ Bordeaux"
+    }
+  ]
+}
