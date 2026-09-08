@@ -2434,9 +2434,9 @@
       "level": "Débutant",
       "title": "Installer Zabbix server et superviser un premier hôte Linux",
       "deliverable": "Hôte visible avec 5 métriques",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "05-supervision/201-installer-zabbix-server-et-superviser-un-premier-hote-linux",
+      "published_at": "2026-12-20"
     },
     {
       "id": "05-202",
