@@ -1,0 +1,27 @@
+Warning: Permanently added '[127.0.0.1]:2297' (ED25519) to the list of known hosts.
+== 2026-12-20T17:08:55+0100 — enregistrement de l'hôte Zabbix ==
+Version API : 7.0.22
+Connexion API : compte Admin (mot de passe local déjà initialisé)
+Groupe créé : Lab Linux (groupid=22)
+Modèle lié : Linux by Zabbix agent (templateid=10001)
+Hôte créé : hote-zabbix / hote-zabbix (Debian 13) (hostid=10680)
+Interface agent : 192.168.56.20:10050 (type 1, interface principale)
+Détail serveur : {"hostid": "10680", "host": "hote-zabbix", "name": "hote-zabbix (Debian 13)", "status": "0", "parentTemplates": [{"templateid": "10001", "name": "Linux by Zabbix agent"}], "groups": [{"groupid": "22", "name": "Lab Linux"}], "interfaces": [{"interfaceid": "31", "ip": "192.168.56.20", "port": "10050", "type": "1", "main": "1", "available": "0", "error": ""}], "tags": [{"tag": "role", "value": "linux-lab"}]}
+Statut hôte : surveillé (status=0)
+Attente des premières valeurs remontées par l'agent...
+  items actifs valorisés : 0 (sur 43)
+  items actifs valorisés : 2 (sur 43)
+  items actifs valorisés : 12 (sur 43)
+Premières métriques reçues :
+  agent.ping                                 = 1
+  agent.version                              = 7.0.22
+  kernel.maxfiles                            = 9223372036854775807
+  kernel.maxproc                             = 4194304
+  proc.num                                   = 116
+  proc.num[,,run]                            = 1
+  system.boottime                            = 1797782612 unixtime
+  system.cpu.load[all,avg15]                 = 0
+  system.cpu.load[all,avg1]                  = 0
+  system.cpu.load[all,avg5]                  = 0
+  system.cpu.num                             = 2
+  system.uptime                              = 335 uptime
