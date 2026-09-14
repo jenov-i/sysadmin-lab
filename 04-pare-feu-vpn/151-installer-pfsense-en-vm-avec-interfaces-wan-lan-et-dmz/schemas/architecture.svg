@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#ffffff"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="108" fill="#0f172a"/>
+  <rect x="0" y="0" width="8" height="108" fill="#dc2626"/>
+  <text x="60" y="50" font-size="29" font-weight="700" fill="#ffffff">Pare-feu pfSense CE 2.7.2 — VM tri-interface WAN · LAN · DMZ</text>
+  <text x="60" y="80" font-size="14.5" fill="#cbd5e1">QEMU/KVM · FreeBSD 14.0-CURRENT · 3 NICs virtio-net · maquette de base, pfctl et interface WebGUI</text>
+  <rect x="1272" y="34" width="108" height="36" rx="18" fill="#dc2626"/>
+  <text x="1326" y="57" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">04-151</text>
+
+  <!-- Poste hôte : redirections -->
+  <rect x="60" y="128" width="1320" height="86" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="84" y="153" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.6">POSTE HÔTE — QEMU/KVM ET REDIRECTIONS VERS LA LAN (10.10.0.1)</text>
+  <rect x="84" y="164" width="400" height="38" rx="9" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="100" y="188" font-size="11.8" font-weight="600" fill="#1e293b">WebGUI  https://127.0.0.1:8443 → 10.10.0.1:443</text>
+  <rect x="500" y="164" width="400" height="38" rx="9" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="516" y="188" font-size="11.8" font-weight="600" fill="#1e293b">SSH  127.0.0.1:2222 → 10.10.0.1:22  (OpenSSH 9.4)</text>
+  <rect x="916" y="164" width="440" height="38" rx="9" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="932" y="188" font-size="11.8" font-weight="600" fill="#1e293b">HTTP  127.0.0.1:8080 → 10.10.0.1:80  (redirigé HTTPS)</text>
+
+  <!-- Zone WAN -->
+  <rect x="60" y="292" width="280" height="238" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <path d="M74,292 H326 Q340,292 340,306 V340 H60 V306 Q60,292 74,292 Z" fill="#334155"/>
+  <text x="80" y="323" font-size="15.5" font-weight="700" fill="#ffffff">WAN · vtnet0</text>
+  <text x="80" y="364" font-size="12" font-weight="700" fill="#0f172a">NIC user QEMU — 10.0.2.0/24</text>
+  <text x="80" y="386" font-size="11.5" fill="#334155">Adresse DHCP : 10.0.2.15/24</text>
+  <text x="80" y="406" font-size="11.5" fill="#334155">Passerelle : 10.0.2.2 · DNS 10.0.2.3</text>
+  <text x="80" y="426" font-size="11.5" fill="#334155">MAC 52:54:00:15:10:01 · MTU 1500</text>
+  <text x="80" y="446" font-size="11.5" fill="#334155">Internet : ping 1.1.1.1 = 3/3 (0 %)</text>
+  <rect x="76" y="462" width="248" height="54" rx="9" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="88" y="482" font-size="11" font-weight="700" fill="#b91c1c">Règles WAN</text>
+  <text x="88" y="499" font-size="10.7" fill="#475569">Blocage RFC 1918 + bogons ; aucune règle pass entrante</text>
+
+  <line x1="340" y1="411" x2="396" y2="411" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="404,411 392,405 392,417" fill="#475569"/>
+  <text x="368" y="398" font-size="10.2" font-weight="600" fill="#475569" text-anchor="middle">10.0.2.15</text>
+
+  <!-- VM pfSense -->
+  <rect x="404" y="232" width="446" height="354" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M420,232 H834 Q850,232 850,248 V292 H404 V248 Q404,232 420,232 Z" fill="#0f172a"/>
+  <text x="424" y="263" font-size="17" font-weight="700" fill="#ffffff">pfSense CE 2.7.2 — VM QEMU/KVM</text>
+  <text x="424" y="282" font-size="11" fill="#cbd5e1">FreeBSD 14.0-CURRENT · 2 vCPU · 2 Gio · disque SATA/AHCI 20 Go</text>
+
+  <rect x="420" y="304" width="414" height="52" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="434" y="325" font-size="12" font-weight="700" fill="#0f172a">vtnet0 — WAN</text>
+  <text x="434" y="343" font-size="10.8" fill="#475569">10.0.2.15/24 (DHCP) · route par défaut → 10.0.2.2 · MAC …:01</text>
+
+  <rect x="420" y="364" width="414" height="52" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="434" y="385" font-size="12" font-weight="700" fill="#0f172a">vtnet1 — LAN</text>
+  <text x="434" y="403" font-size="10.8" fill="#475569">10.10.0.1/24 (statique) · anti-lockout 443/80/22 · allow LAN → any</text>
+
+  <rect x="420" y="424" width="414" height="52" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="434" y="445" font-size="12" font-weight="700" fill="#0f172a">vtnet2 — OPT1 / DMZ</text>
+  <text x="434" y="463" font-size="10.8" fill="#475569">10.20.0.1/24 (statique) · aucune règle pass : deny par défaut</text>
+
+  <rect x="420" y="488" width="414" height="82" rx="9" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="434" y="508" font-size="11.5" font-weight="700" fill="#9a3412">Moteur pfSense</text>
+  <text x="434" y="526" font-size="10.8" fill="#7c2d12">NAT sortant automatique sur vtnet0 → 10.0.2.15 : 10.10.0.0/24 et 10.20.0.0/24</text>
+  <text x="434" y="543" font-size="10.8" fill="#7c2d12">Filtrage pf actif : 100 règles chargées (built-in + utilisateur)</text>
+  <text x="434" y="560" font-size="10.8" fill="#7c2d12">WebGUI HTTPS nginx :443 · SSH sshd :22 · console VGA 720×400</text>
+
+  <!-- Flèches pfSense vers LAN et DMZ -->
+  <line x1="850" y1="318" x2="902" y2="318" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="910,318 898,312 898,324" fill="#0f766e"/>
+  <line x1="850" y1="490" x2="902" y2="490" stroke="#7c3aed" stroke-width="2.5"/>
+  <polygon points="910,490 898,484 898,496" fill="#7c3aed"/>
+
+  <!-- Zone LAN -->
+  <rect x="910" y="232" width="470" height="160" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <path d="M924,232 H1366 Q1380,232 1380,246 V278 H910 V246 Q910,232 924,232 Z" fill="#065f46"/>
+  <text x="930" y="261" font-size="15.5" font-weight="700" fill="#ffffff">LAN · vtnet1 — 10.10.0.0/24</text>
+  <text x="930" y="300" font-size="11.8" fill="#064e3b">pfSense 10.10.0.1/24 · MAC 52:54:00:15:10:02 · status active</text>
+  <text x="930" y="320" font-size="11.8" fill="#064e3b">Client QEMU 10.10.0.2 (session WebGUI admin@10.10.0.2)</text>
+  <text x="930" y="340" font-size="11.8" fill="#064e3b">Règles : anti-lockout 443/80/22 + « Default allow LAN to any » IPv4/IPv6</text>
+  <text x="930" y="360" font-size="11.8" fill="#064e3b">Redirections hôte : 8443→443 · 8080→80 · 2222→22</text>
+  <text x="930" y="380" font-size="11.8" fill="#064e3b">Accès administration : https://127.0.0.1:8443 (mot de passe admin durci)</text>
+
+  <!-- Zone DMZ -->
+  <rect x="910" y="408" width="470" height="156" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <path d="M924,408 H1366 Q1380,408 1380,422 V454 H910 V422 Q910,408 924,408 Z" fill="#5b21b6"/>
+  <text x="930" y="437" font-size="15.5" font-weight="700" fill="#ffffff">DMZ · vtnet2 — 10.20.0.0/24</text>
+  <text x="930" y="476" font-size="11.8" fill="#4c1d95">pfSense 10.20.0.1/24 · MAC 52:54:00:15:10:03 · status active</text>
+  <text x="930" y="496" font-size="11.8" fill="#4c1d95">Aucune règle pass : toute initiation depuis la DMZ est refusée</text>
+  <text x="930" y="516" font-size="11.8" fill="#4c1d95">NAT sortant automatique conservé pour la DMZ vers vtnet0</text>
+  <text x="930" y="536" font-size="11.8" fill="#4c1d95">Zone prête à recevoir un futur service publié par règle dédiée</text>
+  <text x="930" y="554" font-size="11.8" fill="#4c1d95">Preuve : onglet Firewall › Rules › DMZ sans règle active</text>
+
+  <!-- Preuves mesurées -->
+  <rect x="60" y="626" width="640" height="304" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="84" y="660" font-size="14.5" font-weight="700" fill="#0f172a">Vérifications mesurées sur la VM</text>
+  <rect x="84" y="674" width="592" height="1" fill="#e2e8f0"/>
+  <text x="84" y="700" font-size="11.6" fill="#334155"><tspan font-weight="700">ifconfig</tspan>  vtnet0 10.0.2.15/24 · vtnet1 10.10.0.1/24 · vtnet2 10.20.0.1/24 (active)</text>
+  <text x="84" y="725" font-size="11.6" fill="#334155"><tspan font-weight="700">netstat -rn</tspan>  default → 10.0.2.2 via vtnet0 (UGS) ; LAN et DMZ connectées</text>
+  <text x="84" y="750" font-size="11.6" fill="#334155"><tspan font-weight="700">pfctl -sr</tspan>  Default deny IPv4/IPv6 · WAN bloque privé/bogons · LAN allow</text>
+  <text x="84" y="775" font-size="11.6" fill="#334155"><tspan font-weight="700">pfctl -sn</tspan>  NAT auto vtnet0 : 10.10.0.0/24 et 10.20.0.0/24 → 10.0.2.15</text>
+  <text x="84" y="800" font-size="11.6" fill="#334155"><tspan font-weight="700">ping</tspan>  10.0.2.2 : 2/2 (0 %) · 1.1.1.1 : 3/3 (0 %, ~144 ms)</text>
+  <text x="84" y="825" font-size="11.6" fill="#334155"><tspan font-weight="700">WebGUI</tspan>  https://127.0.0.1:8443 → HTTP 200, titre « pfSense - Login »</text>
+  <text x="84" y="850" font-size="11.6" fill="#334155"><tspan font-weight="700">SSH</tspan>  127.0.0.1:2222 → SSH-2.0-OpenSSH_9.4, shell root vérifié</text>
+  <rect x="84" y="872" width="592" height="40" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="96" y="897" font-size="10.8" fill="#475569">Secrets hors dépôt (fichier 0600) — aucun mot de passe, certificat ni clé publié</text>
+
+  <!-- Chaîne de mise en place -->
+  <rect x="724" y="626" width="656" height="304" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="748" y="660" font-size="14.5" font-weight="700" fill="#0f172a">Chaîne de mise en place et preuves</text>
+  <rect x="748" y="674" width="608" height="1" fill="#e2e8f0"/>
+  <text x="748" y="700" font-size="11.6" fill="#334155"><tspan font-weight="700">1.</tspan>  ISO CE 2.7.2 (874 672 128 octets) · SHA-256 gzip vérifié · 12 fragments</text>
+  <text x="748" y="725" font-size="11.6" fill="#334155"><tspan font-weight="700">2.</tspan>  Installation ZFS sur disque SATA/AHCI ada0 · éjection CD · reboot</text>
+  <text x="748" y="750" font-size="11.6" fill="#334155"><tspan font-weight="700">3.</tspan>  Affectation vtnet0 = WAN · vtnet1 = LAN · vtnet2 = OPT1/DMZ</text>
+  <text x="748" y="775" font-size="11.6" fill="#334155"><tspan font-weight="700">4.</tspan>  LAN 10.10.0.1/24 · DMZ 10.20.0.1/24 · assistant WebGUI (pfsense-lab.lab.lan)</text>
+  <text x="748" y="800" font-size="11.6" fill="#334155"><tspan font-weight="700">5.</tspan>  Renommage OPT1 → DMZ · durcissement admin · SSH activé · logs 00 à 04</text>
+  <text x="748" y="825" font-size="11.6" fill="#334155"><tspan font-weight="700">6.</tspan>  14 captures réelles (installateur, console, WebGUI) · config XML anonymisée</text>
+  <rect x="748" y="852" width="608" height="58" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="762" y="874" font-size="10.8" fill="#475569">Livrable : maquette de base pfSense opérationnelle en VM avec trois interfaces</text>
+  <text x="762" y="892" font-size="10.8" fill="#475569">WAN / LAN / DMZ, routage, NAT et filtrage par défaut vérifiés par pfctl et l’interface web.</text>
+
+  <text x="720" y="966" font-size="10.5" fill="#64748b" text-anchor="middle">Projet 04-151 · sysadmin-lab · sources : configs/config-pfsense-extrait.xml, logs/, schemas/architecture.svg</text>
+</svg>

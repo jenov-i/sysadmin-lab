@@ -1,0 +1,200 @@
+
+===== 2026-12-21T08:04:40+01:00 — Système pfSense =====
+2.7.2-RELEASE
+20231206-2010
+FreeBSD pfsense-lab.lab.lan 14.0-CURRENT FreeBSD 14.0-CURRENT amd64 1400094 #1 RELENG_2_7_2-n255948-8d2b56da39c: Wed Dec  6 20:45:47 UTC 2023     root@freebsd:/var/jenkins/workspace/pfSense-CE-snapshots-2_7_2-main/obj/amd64/StdASW5b/var/jenkins/workspace/pfSense-CE-snapshots-2_7_2-main/sources/FreeBSD-src-RELENG_2_7_2/amd64.amd64/sys/pfSense amd64
+pfsense-lab.lab.lan
+
+===== 2026-12-21T08:04:40+01:00 — Interfaces WAN, LAN et DMZ =====
+vtnet0: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	description: WAN
+	options=80028<VLAN_MTU,JUMBO_MTU,LINKSTATE>
+	ether 52:54:00:15:10:01
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	inet6 fe80::5054:ff:fe15:1001%vtnet0 prefixlen 64 scopeid 0x1
+	inet6 fec0::5054:ff:fe15:1001 prefixlen 64 autoconf pltime 14400 vltime 86400
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=23<PERFORMNUD,ACCEPT_RTADV,AUTO_LINKLOCAL>
+vtnet1: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	description: LAN
+	options=80028<VLAN_MTU,JUMBO_MTU,LINKSTATE>
+	ether 52:54:00:15:10:02
+	inet 10.10.0.1 netmask 0xffffff00 broadcast 10.10.0.255
+	inet6 fe80::5054:ff:fe15:1002%vtnet1 prefixlen 64 scopeid 0x2
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+vtnet2: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	description: DMZ
+	options=80028<VLAN_MTU,JUMBO_MTU,LINKSTATE>
+	ether 52:54:00:15:10:03
+	inet 10.20.0.1 netmask 0xffffff00 broadcast 10.20.0.255
+	inet6 fe80::5054:ff:fe15:1003%vtnet2 prefixlen 64 scopeid 0x3
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+
+===== 2026-12-21T08:04:40+01:00 — Table de routage IPv4 =====
+Routing tables
+
+Internet:
+Destination        Gateway            Flags     Netif Expire
+default            10.0.2.2           UGS      vtnet0
+10.0.2.0/24        link#1             U        vtnet0
+10.0.2.2           link#1             UHS      vtnet0
+10.0.2.3           link#1             UHS      vtnet0
+10.0.2.15          link#5             UHS         lo0
+10.10.0.0/24       link#2             U        vtnet1
+10.10.0.1          link#5             UHS         lo0
+10.20.0.0/24       link#3             U        vtnet2
+10.20.0.1          link#5             UHS         lo0
+127.0.0.1          link#5             UH          lo0
+
+===== 2026-12-21T08:04:41+01:00 — Règles de filtrage actives (pfctl -sr) =====
+scrub from any to <vpn_networks> fragment no reassemble
+scrub from <vpn_networks> to any fragment no reassemble
+scrub on vtnet0 inet all fragment reassemble
+scrub on vtnet0 inet6 all fragment reassemble
+scrub on vtnet1 inet all fragment reassemble
+scrub on vtnet1 inet6 all fragment reassemble
+scrub on vtnet2 inet all fragment reassemble
+scrub on vtnet2 inet6 all fragment reassemble
+anchor "openvpn/*" all
+anchor "ipsec/*" all
+block drop in log quick inet from 169.254.0.0/16 to any label "Block IPv4 link-local" ridentifier 1000000101
+block drop in log quick inet from any to 169.254.0.0/16 label "Block IPv4 link-local" ridentifier 1000000102
+block drop in log inet all label "Default deny rule IPv4" ridentifier 1000000103
+block drop out log inet all label "Default deny rule IPv4" ridentifier 1000000104
+block drop in log inet6 all label "Default deny rule IPv6" ridentifier 1000000105
+block drop out log inet6 all label "Default deny rule IPv6" ridentifier 1000000106
+pass quick inet6 proto ipv6-icmp all icmp6-type unreach keep state ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type toobig keep state ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type neighbrsol keep state ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type neighbradv keep state ridentifier 1000000107
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type echorep keep state ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routersol keep state ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routeradv keep state ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbrsol keep state ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbradv keep state ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type echorep keep state ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routersol keep state ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routeradv keep state ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbrsol keep state ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbradv keep state ridentifier 1000000109
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type echoreq keep state ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routersol keep state ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routeradv keep state ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbrsol keep state ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbradv keep state ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type echoreq keep state ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type routersol keep state ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type routeradv keep state ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type neighbrsol keep state ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type neighbradv keep state ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type echoreq keep state ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routersol keep state ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routeradv keep state ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbrsol keep state ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbradv keep state ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type echoreq keep state ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type routersol keep state ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type routeradv keep state ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type neighbrsol keep state ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type neighbradv keep state ridentifier 1000000113
+block drop log quick inet proto tcp from any port = 0 to any label "Block traffic from port 0" ridentifier 1000000114
+block drop log quick inet proto udp from any port = 0 to any label "Block traffic from port 0" ridentifier 1000000114
+block drop log quick inet proto tcp from any to any port = 0 label "Block traffic to port 0" ridentifier 1000000115
+block drop log quick inet proto udp from any to any port = 0 label "Block traffic to port 0" ridentifier 1000000115
+block drop log quick inet6 proto tcp from any port = 0 to any label "Block traffic from port 0" ridentifier 1000000116
+block drop log quick inet6 proto udp from any port = 0 to any label "Block traffic from port 0" ridentifier 1000000116
+block drop log quick inet6 proto tcp from any to any port = 0 label "Block traffic to port 0" ridentifier 1000000117
+block drop log quick inet6 proto udp from any to any port = 0 label "Block traffic to port 0" ridentifier 1000000117
+block drop log quick from <snort2c> to any label "Block snort2c hosts" ridentifier 1000000118
+block drop log quick from any to <snort2c> label "Block snort2c hosts" ridentifier 1000000119
+block drop in log quick proto tcp from <sshguard> to (self) port = ssh label "sshguard" ridentifier 1000000301
+block drop in log quick proto tcp from <sshguard> to (self) port = https label "GUI Lockout" ridentifier 1000000351
+block drop in log quick from <virusprot> to any label "virusprot overload table" ridentifier 1000000400
+pass in quick on vtnet0 proto udp from any port = bootps to any port = bootpc keep state label "allow dhcp replies in WAN" ridentifier 1000000461
+pass out quick on vtnet0 proto udp from any port = bootpc to any port = bootps keep state label "allow dhcp client out WAN" ridentifier 1000000462
+pass in quick on vtnet0 inet6 proto udp from fe80::/10 port = dhcpv6-client to fe80::/10 port = dhcpv6-client keep state label "allow dhcpv6 client in WAN" ridentifier 1000000463
+pass in quick on vtnet0 proto udp from any port = dhcpv6-server to any port = dhcpv6-client keep state label "allow dhcpv6 client in WAN" ridentifier 1000000464
+pass out quick on vtnet0 proto udp from any port = dhcpv6-client to any port = dhcpv6-server keep state label "allow dhcpv6 client out WAN" ridentifier 1000000465
+block drop in log quick on vtnet0 from <bogons> to any label "block bogon IPv4 networks from WAN" ridentifier 11003
+block drop in log quick on vtnet0 from <bogonsv6> to any label "block bogon IPv6 networks from WAN" ridentifier 11004
+block drop in log on ! vtnet0 inet6 from fec0::/64 to any ridentifier 1000001470
+block drop in log on vtnet0 inet6 from fe80::5054:ff:fe15:1001 to any ridentifier 1000001470
+block drop in log inet6 from fec0::5054:ff:fe15:1001 to any ridentifier 1000001470
+block drop in log on ! vtnet0 inet from 10.0.2.0/24 to any ridentifier 1000001470
+block drop in log inet from 10.0.2.15 to any ridentifier 1000001470
+block drop in log quick on vtnet0 inet from 10.0.0.0/8 to any label "Block private networks from WAN block 10/8" ridentifier 12006
+block drop in log quick on vtnet0 inet from 127.0.0.0/8 to any label "Block private networks from WAN block 127/8" ridentifier 12007
+block drop in log quick on vtnet0 inet from 172.16.0.0/12 to any label "Block private networks from WAN block 172.16/12" ridentifier 12008
+block drop in log quick on vtnet0 inet from 192.168.0.0/16 to any label "Block private networks from WAN block 192.168/16" ridentifier 12009
+block drop in log quick on vtnet0 inet6 from fc00::/7 to any label "Block ULA networks from WAN block fc00::/7" ridentifier 12010
+block drop in log on ! vtnet1 inet from 10.10.0.0/24 to any ridentifier 1000002520
+block drop in log inet from 10.10.0.1 to any ridentifier 1000002520
+block drop in log on vtnet1 inet6 from fe80::5054:ff:fe15:1002 to any ridentifier 1000002520
+block drop in log on ! vtnet2 inet from 10.20.0.0/24 to any ridentifier 1000003570
+block drop in log inet from 10.20.0.1 to any ridentifier 1000003570
+block drop in log on vtnet2 inet6 from fe80::5054:ff:fe15:1003 to any ridentifier 1000003570
+pass in on lo0 inet all flags S/SA keep state label "pass IPv4 loopback" ridentifier 1000003611
+pass out on lo0 inet all flags S/SA keep state label "pass IPv4 loopback" ridentifier 1000003612
+pass in on lo0 inet6 all flags S/SA keep state label "pass IPv6 loopback" ridentifier 1000003613
+pass out on lo0 inet6 all flags S/SA keep state label "pass IPv6 loopback" ridentifier 1000003614
+pass out inet all flags S/SA keep state allow-opts label "let out anything IPv4 from firewall host itself" ridentifier 1000003615
+pass out inet6 all flags S/SA keep state allow-opts label "let out anything IPv6 from firewall host itself" ridentifier 1000003616
+pass out route-to (vtnet0 10.0.2.2) inet from 10.0.2.15 to ! 10.0.2.0/24 flags S/SA keep state allow-opts label "let out anything from firewall host itself" ridentifier 1000003711
+pass out route-to (vtnet0 fe80::2) inet6 from fec0::5054:ff:fe15:1001 to ! fec0::/64 flags S/SA keep state allow-opts label "let out anything from firewall host itself" ridentifier 1000003712
+pass in quick on vtnet1 proto tcp from any to (vtnet1) port = https flags S/SA keep state label "anti-lockout rule" ridentifier 10002
+pass in quick on vtnet1 proto tcp from any to (vtnet1) port = http flags S/SA keep state label "anti-lockout rule" ridentifier 10002
+pass in quick on vtnet1 proto tcp from any to (vtnet1) port = ssh flags S/SA keep state label "anti-lockout rule" ridentifier 10002
+anchor "userrules/*" all
+pass in quick on vtnet1 inet from <LAN__NETWORK> to any flags S/SA keep state label "USER_RULE: Default allow LAN to any rule" label "id:0100000101" ridentifier 100000101
+anchor "tftp-proxy/*" all
+
+===== 2026-12-21T08:04:41+01:00 — Traduction d’adresses (pfctl -sn) =====
+no nat proto carp all
+nat-anchor "natearly/*" all
+nat-anchor "natrules/*" all
+nat on vtnet0 inet from 127.0.0.0/8 to any port = isakmp -> 10.0.2.15 static-port
+nat on vtnet0 inet from 10.10.0.0/24 to any port = isakmp -> 10.0.2.15 static-port
+nat on vtnet0 inet from 10.20.0.0/24 to any port = isakmp -> 10.0.2.15 static-port
+nat on vtnet0 inet6 from ::1 to any port = isakmp -> fec0::5054:ff:fe15:1001 static-port
+nat on vtnet0 inet from 127.0.0.0/8 to any -> 10.0.2.15 port 1024:65535
+nat on vtnet0 inet from 10.10.0.0/24 to any -> 10.0.2.15 port 1024:65535
+nat on vtnet0 inet from 10.20.0.0/24 to any -> 10.0.2.15 port 1024:65535
+nat on vtnet0 inet6 from ::1 to any -> fec0::5054:ff:fe15:1001 port 1024:65535
+no rdr proto carp all
+rdr-anchor "tftp-proxy/*" all
+
+===== 2026-12-21T08:04:41+01:00 — État du moteur pf (pfctl -si) =====
+Status: Enabled for 0 days 00:02:58           Debug: Urgent
+
+Interface Stats for vtnet1            IPv4             IPv6
+  Bytes In                           93214                0
+  Bytes Out                        1071517              304
+  Packets In
+    Passed                            1178                3
+    Blocked                              0                0
+  Packets Out
+    Passed                               0                0
+    Blocked                              0                0
+
+
+===== 2026-12-21T08:04:41+01:00 — Passerelle WAN QEMU et Internet =====
+PING 10.0.2.2 (10.0.2.2): 56 data bytes
+64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.592 ms
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.594 ms
+
+--- 10.0.2.2 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.592/0.593/0.594/0.001 ms
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: icmp_seq=0 ttl=255 time=143.590 ms
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=255 time=144.156 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=255 time=144.212 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 143.590/143.986/144.212/0.281 ms

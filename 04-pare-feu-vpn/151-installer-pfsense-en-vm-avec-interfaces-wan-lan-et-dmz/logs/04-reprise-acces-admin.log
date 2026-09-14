@@ -1,0 +1,29 @@
+Journal de session — reprise après redémarrage de l'hôte de lab et durcissement du compte admin
+
+2026-12-21T07:59:59+01:00 [HÔTE] Le laboratoire a été redémarré au changement de jour :
+  la VM QEMU pfSense est arrêtée et le dossier temporaire /tmp/opencode est vidé
+  (le fichier de mot de passe admin généré la veille n'est plus présent).
+  Le disque /lab/vms/pfsense-fw/disk.qcow2 et les captures sont intacts.
+
+2026-12-21T08:01+01:00 [VM] Relance par scripts/01-demarrer-vm-pfsense.sh disk :
+  PID 6260, disque SATA/AHCI existant, 3 NICs et redirections identiques.
+  Boot FreeBSD/pfSense : « Bootup complete » puis menu console.
+
+2026-12-21T08:02+01:00 [CONSOLE] Le menu affiche la configuration conservée :
+  WAN (wan) -> vtnet0 -> v4/DHCP4: 10.0.2.15/24
+  LAN (lan) -> vtnet1 -> v4: 10.10.0.1/24
+  DMZ (opt1) -> vtnet2 -> v4: 10.20.0.1/24
+
+2026-12-21T08:02+01:00 [CONSOLE] Option 3 (Reset webConfigurator password), confirmation « y » :
+  « The password for the WebConfigurator has been reset and the default username has been set to "admin". »
+  « Remember to set the password to something else than the default as soon as you have logged into the WebConfigurator. »
+
+2026-12-21T08:03+01:00 [WEBGUI] Connexion admin à https://127.0.0.1:8443/ puis
+  System -> User Manager -> admin : définition d'un nouveau mot de passe aléatoire,
+  conservé hors dépôt dans /tmp/opencode/pfsense-admin.env (0600). Enregistrement effectué.
+
+2026-12-21T08:04:38+01:00 [SSH] Connexion admin@127.0.0.1:2222 avec le nouveau secret :
+  OK (shell root), uname -n = pfsense-lab.lab.lan, 100 règles chargées dans pf.
+
+2026-12-21T08:04:45+01:00 [HÔTE] Ports en écoute 127.0.0.1:8080, 8443 et 2222 ;
+  bannière SSH-2.0-OpenSSH_9.4 ; WebGUI HTTPS HTTP 200 (titre « pfSense - Login », serveur nginx).

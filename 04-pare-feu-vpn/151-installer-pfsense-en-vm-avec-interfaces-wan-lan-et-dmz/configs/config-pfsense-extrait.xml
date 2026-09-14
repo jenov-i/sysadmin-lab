@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pfsense-extrait source="/conf/config.xml" anonymise="oui">
+  <version>23.3</version>
+  <system>
+    <hostname>pfsense-lab</hostname>
+    <domain>lab.lan</domain>
+    <timezone>Europe/Paris</timezone>
+    <timeservers>2.pfsense.pool.ntp.org</timeservers>
+    <dnsallowoverride>oui</dnsallowoverride>
+    <ssh>present</ssh>
+    <dnsserver>1.1.1.1</dnsserver>
+    <dnsserver>9.9.9.9</dnsserver>
+  </system>
+  <interfaces>
+    <interface nom="wan" descr="WAN" if="vtnet0" enable="oui" ipaddr="dhcp" subnet="" blockpriv="oui" blockbogons="oui" />
+    <interface nom="lan" descr="LAN" if="vtnet1" enable="oui" ipaddr="10.10.0.1" subnet="24" />
+    <interface nom="opt1" descr="DMZ" if="vtnet2" enable="oui" ipaddr="10.20.0.1" subnet="24" />
+  </interfaces>
+  <nat>
+    <outbound mode="automatic" />
+  </nat>
+  <filter>
+    <rule type="pass" interface="lan" ipprotocol="inet" descr="Default allow LAN to any rule">
+      <source>
+        <network>lan</network>
+      </source>
+      <destination>
+        <any />
+      </destination>
+    </rule>
+    <rule type="pass" interface="lan" ipprotocol="inet6" descr="Default allow LAN IPv6 to any rule">
+      <source>
+        <network>lan</network>
+      </source>
+      <destination>
+        <any />
+      </destination>
+    </rule>
+  </filter>
+</pfsense-extrait>

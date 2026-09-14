@@ -1834,9 +1834,9 @@
       "level": "Débutant",
       "title": "Installer pfSense en VM avec interfaces WAN, LAN et DMZ",
       "deliverable": "Maquette de base et captures de l’interface",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "04-pare-feu-vpn/151-installer-pfsense-en-vm-avec-interfaces-wan-lan-et-dmz",
+      "published_at": "2026-12-21"
     },
     {
       "id": "04-152",

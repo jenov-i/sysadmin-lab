@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**33 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
+**34 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
 
 ## Comment c'est construit
 
@@ -53,8 +53,9 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Configurer le routage statique entre trois routeurs](03-reseaux/03-configurer-le-routage-statique-entre-trois-routeurs)
 - [Concevoir un plan d’adressage IPv4 avec VLSM pour une entreprise de 4 sites](03-reseaux/101-concevoir-un-plan-dadressage-ipv4-avec-vlsm-pour-une-entrepr)
 
-### Pare-feu, VPN & sécurité périmétrique · 1
+### Pare-feu, VPN & sécurité périmétrique · 2
 
+- [Installer pfSense en VM avec interfaces WAN, LAN et DMZ](04-pare-feu-vpn/151-installer-pfsense-en-vm-avec-interfaces-wan-lan-et-dmz)
 - [Déployer un VPN WireGuard multi-sites avec routage](04-pare-feu-vpn/163-deployer-un-vpn-wireguard-multi-sites-avec-routage)
 
 ### Supervision & journalisation · 2
