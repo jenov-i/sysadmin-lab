@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#f5f8fc"/>
+
+  <!-- En-tete -->
+  <rect x="0" y="0" width="1440" height="108" fill="#0b1726"/>
+  <rect x="0" y="0" width="8" height="108" fill="#2496ed"/>
+  <text x="60" y="48" font-size="29" font-weight="700" fill="#ffffff">Docker Engine sur Debian 13 — trois conteneurs inspectés</text>
+  <text x="60" y="78" font-size="14.5" fill="#b9cde2">VM QEMU/KVM srv-docker · Docker CE 29.10.2 · nginx:alpine, redis:7-alpine, alpine:3.20</text>
+  <rect x="1272" y="34" width="108" height="36" rx="18" fill="#2496ed"/>
+  <text x="1326" y="57" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">14-651</text>
+
+  <!-- Chaine d'execution -->
+  <rect x="60" y="126" width="1320" height="86" rx="14" fill="#ffffff" stroke="#d7e2ee"/>
+  <text x="84" y="151" font-size="11.5" font-weight="700" fill="#5b7088" letter-spacing="0.6">CHAINE D'EXECUTION — DU DEPOT OFFICIEL AU REDEMARRAGE</text>
+  <rect x="84" y="164" width="300" height="36" rx="9" fill="#eef6fd" stroke="#c9e2f7"/>
+  <text x="98" y="187" font-size="11.3" font-weight="600" fill="#134b73">1. Depot Docker · cle 9DC8...CD88</text>
+  <rect x="404" y="164" width="300" height="36" rx="9" fill="#eef6fd" stroke="#c9e2f7"/>
+  <text x="418" y="187" font-size="11.3" font-weight="600" fill="#134b73">2. docker pull × 3 images</text>
+  <rect x="724" y="164" width="300" height="36" rx="9" fill="#eef6fd" stroke="#c9e2f7"/>
+  <text x="738" y="187" font-size="11.3" font-weight="600" fill="#134b73">3. docker run × 3 conteneurs</text>
+  <rect x="1044" y="164" width="312" height="36" rx="9" fill="#eef6fd" stroke="#c9e2f7"/>
+  <text x="1058" y="187" font-size="11.3" font-weight="600" fill="#134b73">4. inspect · logs · stats · reboot</text>
+
+  <!-- Colonne VM / moteur -->
+  <rect x="60" y="236" width="330" height="430" rx="16" fill="#ffffff" stroke="#cbd9e8"/>
+  <path d="M76,236 H374 Q390,236 390,252 V290 H60 V252 Q60,236 76,236 Z" fill="#12304a"/>
+  <text x="80" y="263" font-size="15.5" font-weight="700" fill="#ffffff">VM srv-docker — Debian 13</text>
+  <text x="80" y="281" font-size="11" fill="#a9c4db">QEMU/KVM · 2 vCPU · 967 Mio · 10.0.2.15/24</text>
+
+  <text x="80" y="316" font-size="11.5" fill="#2b4058">Noyau partagé : 6.12.57+deb13-amd64</text>
+  <text x="80" y="336" font-size="11.5" fill="#2b4058">Stockage moteur : overlayfs · cgroup v2 / systemd</text>
+  <text x="80" y="356" font-size="11.5" fill="#2b4058">Journalisation : json-file · API 1.57</text>
+
+  <rect x="78" y="374" width="294" height="146" rx="12" fill="#eef6fd" stroke="#c3def5"/>
+  <text x="92" y="398" font-size="13" font-weight="700" fill="#0b4f7a">Docker Engine 29.10.2</text>
+  <text x="92" y="417" font-size="11.2" fill="#1c547d">containerd.io 2.4.3 · runc 1.5.3</text>
+  <text x="92" y="435" font-size="11.2" fill="#1c547d">compose 5.8.1 · buildx 0.39.1</text>
+  <text x="92" y="453" font-size="11.2" fill="#1c547d">Service : enabled / active</text>
+  <text x="92" y="471" font-size="11.2" fill="#1c547d">Réseau : bridge 172.17.0.0/16</text>
+  <text x="92" y="492" font-size="11.2" font-weight="700" fill="#0b4f7a">3 images · 3 conteneurs · 173.7 Mo</text>
+  <text x="92" y="509" font-size="10.8" fill="#456b89">Images officielles téléchargées par digest</text>
+
+  <rect x="78" y="534" width="294" height="114" rx="12" fill="#f8fafc" stroke="#d7e2ee"/>
+  <text x="92" y="557" font-size="12" font-weight="700" fill="#173b57">Accès local (boucle 127.0.0.1)</text>
+  <text x="92" y="577" font-size="11.3" fill="#334e66">:8080 → web-nginx:80 (page HTML)</text>
+  <text x="92" y="596" font-size="11.3" fill="#334e66">:6379 → cache-redis:6379 (AOF)</text>
+  <text x="92" y="615" font-size="11.3" fill="#334e66">docker-proxy en écoute sur l'hôte</text>
+  <text x="92" y="635" font-size="10.8" fill="#637b91">Aucun port publié sur 0.0.0.0</text>
+
+  <!-- Fleche VM vers conteneurs -->
+  <line x1="390" y1="452" x2="430" y2="452" stroke="#2496ed" stroke-width="2.5"/>
+  <polygon points="438,452 426,446 426,458" fill="#2496ed"/>
+
+  <!-- Zone pont Docker et conteneurs -->
+  <rect x="438" y="236" width="942" height="430" rx="16" fill="#ffffff" stroke="#cbd9e8"/>
+  <text x="462" y="264" font-size="13" font-weight="700" fill="#173b57">Pont Docker « bridge » — trois conteneurs, trois images</text>
+  <text x="462" y="282" font-size="11" fill="#637b91">Chaque conteneur vit dans son espace de noms ; le noyau de la VM est partagé</text>
+
+  <!-- Conteneur nginx -->
+  <rect x="460" y="298" width="286" height="344" rx="13" fill="#fbfdff" stroke="#b9d8f2"/>
+  <path d="M474,298 H732 Q746,298 746,312 V346 H460 V312 Q460,298 474,298 Z" fill="#1f78b4"/>
+  <text x="474" y="324" font-size="14" font-weight="700" fill="#ffffff">web-nginx</text>
+  <text x="474" y="340" font-size="10.5" fill="#dbeefa">nginx:alpine · 103 Mo · 8 couches</text>
+  <text x="472" y="366" font-size="11" fill="#2b4058"><tspan font-weight="700">ID</tspan> 25a0ee122bb0 · amd64/linux</text>
+  <text x="472" y="385" font-size="11" fill="#2b4058"><tspan font-weight="700">Port</tspan> 127.0.0.1:8080 → 80/tcp</text>
+  <text x="472" y="404" font-size="11" fill="#2b4058"><tspan font-weight="700">Montage</tspan> /srv/docker-web (ro)</text>
+  <text x="472" y="423" font-size="11" fill="#2b4058"><tspan font-weight="700">Version</tspan> nginx 1.31.11</text>
+  <text x="472" y="442" font-size="11" fill="#2b4058"><tspan font-weight="700">HTTP</tspan> 200 OK · 348 octets</text>
+  <text x="472" y="461" font-size="11" fill="#2b4058">Content-Type: text/html</text>
+  <text x="472" y="480" font-size="11" fill="#2b4058"><tspan font-weight="700">Redémarrage</tspan> unless-stopped</text>
+  <rect x="472" y="494" width="262" height="56" rx="8" fill="#e8f3fc"/>
+  <text x="482" y="512" font-size="10.3" fill="#134b73">&lt;h1&gt;nginx tourne dans un conteneur Docker&lt;/h1&gt;</text>
+  <text x="482" y="528" font-size="10.3" fill="#134b73">3 PID · ~3,52 Mio · 2 workers</text>
+  <text x="482" y="542" font-size="10.3" fill="#134b73">200 GET / dans les journaux</text>
+  <text x="472" y="572" font-size="10.5" font-weight="600" fill="#31688f">Inspecté : image, conteneur, logs, stats</text>
+  <text x="472" y="590" font-size="10.3" fill="#637b91">Preuves : captures 02, 03, 06</text>
+  <text x="472" y="614" font-size="10.3" fill="#637b91">Trace HTTP : 127.0.0.1 → docker-proxy</text>
+  <text x="472" y="630" font-size="10.3" fill="#637b91">→ pont bridge → nginx:80</text>
+
+  <!-- Conteneur redis -->
+  <rect x="764" y="298" width="286" height="344" rx="13" fill="#fbfdff" stroke="#e2b8b6"/>
+  <path d="M778,298 H1036 Q1050,298 1050,312 V346 H764 V312 Q764,298 778,298 Z" fill="#b83b3b"/>
+  <text x="778" y="324" font-size="14" font-weight="700" fill="#ffffff">cache-redis</text>
+  <text x="778" y="340" font-size="10.5" fill="#fbe2e2">redis:7-alpine · 58,5 Mo · 7 couches</text>
+  <text x="776" y="366" font-size="11" fill="#2b4058"><tspan font-weight="700">ID</tspan> 7f7d30b7fdd0 · amd64/linux</text>
+  <text x="776" y="385" font-size="11" fill="#2b4058"><tspan font-weight="700">Port</tspan> 127.0.0.1:6379 → 6379/tcp</text>
+  <text x="776" y="404" font-size="11" fill="#2b4058"><tspan font-weight="700">Commande</tspan> --appendonly yes</text>
+  <text x="776" y="423" font-size="11" fill="#2b4058"><tspan font-weight="700">Version</tspan> Redis 7.4.12</text>
+  <text x="776" y="442" font-size="11" fill="#2b4058"><tspan font-weight="700">Clés</tspan> lab:projet = 14-651</text>
+  <text x="776" y="461" font-size="11" fill="#2b4058">lab:theme = conteneurs · DBSIZE 2</text>
+  <text x="776" y="480" font-size="11" fill="#2b4058"><tspan font-weight="700">Redémarrage</tspan> unless-stopped</text>
+  <rect x="776" y="494" width="262" height="56" rx="8" fill="#fdf1f0"/>
+  <text x="786" y="512" font-size="10.3" fill="#7c2424">AOF activé : aof_enabled=1</text>
+  <text x="786" y="528" font-size="10.3" fill="#7c2424">6 PID · ~3,5 Mio · volume anonyme</text>
+  <text x="786" y="542" font-size="10.3" fill="#7c2424">Clés relues après reboot (AOF)</text>
+  <text x="776" y="572" font-size="10.5" font-weight="600" fill="#8a3939">Inspecté : image, conteneur, clés, logs</text>
+  <text x="776" y="590" font-size="10.3" fill="#637b91">Preuves : captures 02, 04, 06</text>
+  <text x="776" y="614" font-size="10.3" fill="#637b91">Données : GET/SET via docker exec</text>
+  <text x="776" y="630" font-size="10.3" fill="#637b91">redis-cli, sans exposer le port</text>
+
+  <!-- Conteneur alpine -->
+  <rect x="1068" y="298" width="290" height="344" rx="13" fill="#fbfdff" stroke="#b9dcc9"/>
+  <path d="M1082,298 H1344 Q1358,298 1358,312 V346 H1068 V312 Q1068,298 1082,298 Z" fill="#2b7a57"/>
+  <text x="1082" y="324" font-size="14" font-weight="700" fill="#ffffff">outils-alpine</text>
+  <text x="1082" y="340" font-size="10.5" fill="#d9f2e4">alpine:3.20 · 12,2 Mo · 1 couche</text>
+  <text x="1080" y="366" font-size="11" fill="#2b4058"><tspan font-weight="700">ID</tspan> d9e853e87e55 · amd64/linux</text>
+  <text x="1080" y="385" font-size="11" fill="#2b4058"><tspan font-weight="700">Port</tspan> aucun port publié</text>
+  <text x="1080" y="404" font-size="11" fill="#2b4058"><tspan font-weight="700">Commande</tspan> sleep infinity</text>
+  <text x="1080" y="423" font-size="11" fill="#2b4058"><tspan font-weight="700">Système</tspan> Alpine Linux v3.20.10</text>
+  <text x="1080" y="442" font-size="11" fill="#2b4058"><tspan font-weight="700">Noyau</tspan> 6.12.57+deb13-amd64</text>
+  <text x="1080" y="461" font-size="11" fill="#2b4058">(noyau de la VM partagé)</text>
+  <text x="1080" y="480" font-size="11" fill="#2b4058"><tspan font-weight="700">Redémarrage</tspan> unless-stopped</text>
+  <rect x="1080" y="494" width="266" height="56" rx="8" fill="#edf7f1"/>
+  <text x="1090" y="512" font-size="10.3" fill="#1f5c41">PID 1 = sleep infinity · 1 PID</text>
+  <text x="1090" y="528" font-size="10.3" fill="#1f5c41">352 Kio de mémoire · 0 % CPU</text>
+  <text x="1090" y="542" font-size="10.3" fill="#1f5c41">Hostname conteneur ff82979baa73</text>
+  <text x="1080" y="572" font-size="10.5" font-weight="600" fill="#2b6f50">Inspecté : image, conteneur, exec, ps</text>
+  <text x="1080" y="590" font-size="10.3" fill="#637b91">Preuves : captures 02, 05, 06</text>
+  <text x="1080" y="614" font-size="10.3" fill="#637b91">Sert de conteneur d'outillage</text>
+  <text x="1080" y="630" font-size="10.3" fill="#637b91">sans port ni volume dédié</text>
+
+  <!-- Preuves mesurees -->
+  <rect x="60" y="692" width="640" height="246" rx="14" fill="#ffffff" stroke="#cbd9e8"/>
+  <text x="84" y="722" font-size="14.5" font-weight="700" fill="#0f2133">Vérifications mesurées</text>
+  <rect x="84" y="734" width="592" height="1" fill="#dde7f1"/>
+  <text x="84" y="762" font-size="11.5" fill="#334e66"><tspan font-weight="700">docker version</tspan> Engine 29.10.2 · API 1.57 · containerd 2.4.3 · runc 1.5.3</text>
+  <text x="84" y="788" font-size="11.5" fill="#334e66"><tspan font-weight="700">docker ps / ls</tspan> 3 conteneurs running (unless-stopped) · 3 images</text>
+  <text x="84" y="814" font-size="11.5" fill="#334e66"><tspan font-weight="700">docker system df</tspan> images 173.7 Mo · conteneurs 90,11 Ko · 1 volume</text>
+  <text x="84" y="840" font-size="11.5" fill="#334e66"><tspan font-weight="700">HTTP 127.0.0.1:8080</tspan> 200 OK · 348 octets · Server nginx/1.31.11</text>
+  <text x="84" y="866" font-size="11.5" fill="#334e66"><tspan font-weight="700">Redis 127.0.0.1:6379</tspan> GET lab:projet → 14-651 · DBSIZE 2</text>
+  <text x="84" y="892" font-size="11.5" fill="#334e66"><tspan font-weight="700">ss -tln</tspan> 127.0.0.1:8080 et :6379 via docker-proxy uniquement</text>
+  <text x="84" y="918" font-size="11.5" fill="#334e66"><tspan font-weight="700">Après reboot</tspan> boot_id changé · 3 relancés · clés et page intactes</text>
+
+  <!-- Livrables -->
+  <rect x="724" y="692" width="656" height="246" rx="14" fill="#ffffff" stroke="#cbd9e8"/>
+  <text x="748" y="722" font-size="14.5" font-weight="700" fill="#0f2133">Preuves et livrables</text>
+  <rect x="748" y="734" width="608" height="1" fill="#dde7f1"/>
+  <text x="748" y="762" font-size="11.5" fill="#334e66"><tspan font-weight="700">Scripts</tspan> 00 préparation · 01 installation · 02 lancement · 03 inspection</text>
+  <text x="772" y="782" font-size="11.5" fill="#334e66">04 affichage console · 05 persistance après redémarrage</text>
+  <text x="748" y="810" font-size="11.5" fill="#334e66"><tspan font-weight="700">Journaux</tspan> logs/00 préparation → logs/04 après redémarrage (horodatés)</text>
+  <text x="748" y="838" font-size="11.5" fill="#334e66"><tspan font-weight="700">Captures</tspan> 6 PNG 1280×800 : installation, synthèse, 3 inspections, reboot</text>
+  <text x="748" y="866" font-size="11.5" fill="#334e66"><tspan font-weight="700">Configs</tspan> docker-source.list · index-nginx.html</text>
+  <text x="748" y="894" font-size="11.5" fill="#334e66"><tspan font-weight="700">Images</tspan> digests complets dans logs/02 et rapport/audit.md</text>
+  <rect x="748" y="908" width="608" height="18" rx="4" fill="#eef6fd"/>
+  <text x="758" y="921" font-size="10.4" fill="#134b73">Aucun secret publié · ports limités à 127.0.0.1 · images officielles</text>
+
+  <text x="720" y="968" font-size="10.5" fill="#64748b" text-anchor="middle">Projet 14-651 · sysadmin-lab · sources : logs/00 à 04, configs/, scripts/00 à 05, schemas/architecture.svg</text>
+</svg>

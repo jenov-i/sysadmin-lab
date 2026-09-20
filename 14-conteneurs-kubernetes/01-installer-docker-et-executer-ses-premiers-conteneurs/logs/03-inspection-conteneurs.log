@@ -1,0 +1,106 @@
+# Transcript — VM srv-docker
+
+$ bash /root/projet/scripts/03-inspecter-conteneurs.sh
+[2026-12-21 08:26:00 · 3.7s · code 0]
+=== Vue d'ensemble : conteneurs et images ===
+NAMES           IMAGE            STATUS         PORTS
+outils-alpine   alpine:3.20      Up 3 seconds   
+cache-redis     redis:7-alpine   Up 3 seconds   127.0.0.1:6379->6379/tcp
+web-nginx       nginx:alpine     Up 4 seconds   127.0.0.1:8080->80/tcp
+
+REPOSITORY   TAG        IMAGE ID       SIZE
+nginx        alpine     25a0ee122bb0   103MB
+redis        7-alpine   7f7d30b7fdd0   58.5MB
+alpine       3.20       d9e853e87e55   12.2MB
+
+--- Espace disque Docker ---
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         3         173.7MB   0B (0%)
+Containers      3         3         90.11kB   0B (0%)
+Local Volumes   1         1         177B      0B (0%)
+Build Cache     0         0         0B        0B
+
+=== Images : identite, taille, couches ===
+--- nginx:alpine ---
+id=sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 taille=102161978 os=linux arch=amd64 couches=8 creee=2026-12-09T21:18:33.198352844Z
+digest=nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+--- redis:7-alpine ---
+id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe taille=57976413 os=linux arch=amd64 couches=7 creee=2026-11-09T20:09:32.419853068Z
+digest=redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+--- alpine:3.20 ---
+id=sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc taille=12102484 os=linux arch=amd64 couches=1 creee=2026-04-16T23:53:26.803599608Z
+digest=alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+
+=== Conteneur web-nginx ===
+nom=/web-nginx image=nginx:alpine etat=running pid=2440 redemarrage=unless-stopped
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+montage=/srv/docker-web -> /usr/share/nginx/html (false)
+--- version nginx dans le conteneur ---
+nginx version: nginx/1.31.11
+--- reponse HTTP sur 127.0.0.1:8080 ---
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Content-Type: text/html
+Content-Length: 348
+<title>Lab Docker 14-651</title>
+<h1>nginx tourne dans un conteneur Docker</h1>
+--- journaux web-nginx ---
+2026/12/21 07:25:56 [notice] 1#1: start worker process 30
+2026/12/21 07:25:56 [notice] 1#1: start worker process 31
+172.17.0.1 - - [21/Dec/2026:07:25:57 +0000] "GET / HTTP/1.1" 200 348 "-" "curl/8.14.1" "-"
+172.17.0.1 - - [21/Dec/2026:07:26:01 +0000] "GET / HTTP/1.1" 200 348 "-" "curl/8.14.1" "-"
+
+=== Conteneur cache-redis ===
+nom=/cache-redis image=redis:7-alpine etat=running pid=2553 redemarrage=unless-stopped
+ports={"6379/tcp":[{"HostIp":"127.0.0.1","HostPort":"6379"}]}
+commande=["redis-server","--appendonly","yes"]
+--- ecriture et lecture d'une cle ---
+OK
+OK
+14-651
+conteneurs
+2
+--- serveur redis ---
+redis_version:7.4.12
+os:Linux 6.12.57+deb13-amd64 x86_64
+process_id:1
+tcp_port:6379
+uptime_in_seconds:5
+--- journaux cache-redis ---
+1:M 21 Dec 2026 07:25:56.785 * Running mode=standalone, port=6379.
+1:M 21 Dec 2026 07:25:56.785 * Server initialized
+1:M 21 Dec 2026 07:25:56.796 * Creating AOF base file appendonly.aof.1.base.rdb on server start
+1:M 21 Dec 2026 07:25:56.805 * Creating AOF incr file appendonly.aof.1.incr.aof on server start
+1:M 21 Dec 2026 07:25:56.805 * Ready to accept connections tcp
+
+=== Conteneur outils-alpine ===
+nom=/outils-alpine image=alpine:3.20 etat=running pid=2639 redemarrage=unless-stopped
+commande=["sleep","infinity"]
+--- systeme dans le conteneur ---
+VERSION_ID=3.20.10
+PRETTY_NAME="Alpine Linux v3.20"
+6.12.57+deb13-amd64
+--- processus du conteneur ---
+PID   PPID  COMMAND          COMMAND
+    1     0 sleep            sleep infinity
+   19     0 ps               ps -o pid,ppid,comm,args
+
+=== Consommation instantanee des trois conteneurs ===
+NAME            CPU %     MEM USAGE / LIMIT    NET I/O          PIDS
+outils-alpine   0.00%     344KiB / 967.1MiB    1.02kB / 126B    1
+cache-redis     1.13%     3.48MiB / 967.1MiB   1.17kB / 126B    6
+web-nginx       0.00%     3.52MiB / 967.1MiB   2.5kB / 2.02kB   3
+
+=== Reseau et processus ===
+NETWORK ID     NAME      DRIVER    SCOPE
+370e96cdde70   bridge    bridge    local
+92de0a38523f   host      host      local
+e476e6bea8b3   none      null      local
+PID                 COMMAND             COMMAND
+2440                nginx               nginx: master process nginx -g daemon off;
+2514                nginx               nginx: worker process
+2515                nginx               nginx: worker process
+--- ports en ecoute sur l'hote ---
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*    users:(("docker-proxy",pid=2470,fd=8))
+LISTEN 0      4096       127.0.0.1:6379      0.0.0.0:*    users:(("docker-proxy",pid=2576,fd=8))
+

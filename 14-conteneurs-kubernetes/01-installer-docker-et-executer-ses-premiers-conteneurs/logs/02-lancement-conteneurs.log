@@ -1,0 +1,39 @@
+# Transcript — VM srv-docker
+
+$ bash /root/projet/scripts/02-lancer-trois-conteneurs.sh
+[2026-12-21 08:24:45 · 71.6s · code 0]
+=== Page servie par nginx ===
+-rw-r--r-- 1 root root 348 Dec 21 08:24 /srv/docker-web/index.html
+
+=== Telechargement des images ===
+Digest: sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+Digest: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Status: Downloaded newer image for redis:7-alpine
+docker.io/library/redis:7-alpine
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+docker.io/library/alpine:3.20
+
+=== Lancement des conteneurs ===
+470e3931207681425affd8558bf4d127230d686c2138198719bbb4ad500aba56
+61d5b2c2f7a722818b47fe729ff030e769445a336db3b17b7e020c4736d85180
+ff82979baa7338bb01cad2ce19a98d1fa9d89bd1e2cd176510a2de21da8d4241
+
+=== Attente de la disponibilite HTTP et Redis ===
+nginx repond apres 1 tentative(s)
+redis repond PONG apres 1 tentative(s)
+
+=== Conteneurs en cours ===
+NAMES           IMAGE            STATUS                  PORTS
+outils-alpine   alpine:3.20      Up Less than a second   
+cache-redis     redis:7-alpine   Up Less than a second   127.0.0.1:6379->6379/tcp
+web-nginx       nginx:alpine     Up 1 second             127.0.0.1:8080->80/tcp
+
+=== Images locales ===
+REPOSITORY   TAG        IMAGE ID       SIZE
+nginx        alpine     25a0ee122bb0   103MB
+redis        7-alpine   7f7d30b7fdd0   58.5MB
+alpine       3.20       d9e853e87e55   12.2MB
+

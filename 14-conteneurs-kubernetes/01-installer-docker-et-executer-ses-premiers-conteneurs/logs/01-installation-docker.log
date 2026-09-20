@@ -1,0 +1,79 @@
+# Transcript — VM srv-docker
+
+$ bash /root/projet/scripts/01-installer-docker.sh
+[2026-12-21 08:22:11 · 148.4s · code 0]
+=== Etat initial ===
+hote    : srv-docker
+systeme : Debian GNU/Linux 13 (trixie) (trixie), noyau 6.12.57+deb13-amd64
+docker  : absent
+
+=== Prerequis ===
+ca-certificates, curl, gnupg installes
+
+=== Cle GPG du depot Docker ===
+empreinte : 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+
+=== Depot APT Docker ===
+deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian trixie stable
+
+=== Installation des paquets Docker ===
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/docker.socket' → '/usr/lib/systemd/system/docker.socket'.
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12) ...
+
+=== Service docker ===
+enabled
+active
+MainPID   : 1724
+
+=== Versions ===
+Client: Docker Engine - Community
+ Version:           29.10.2
+ API version:       1.57
+ Go version:        go1.27.5
+ Git commit:        57d3ebd
+ Built:             Thu Dec 10 20:26:19 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.2
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.5
+  Git commit:       d47b472
+  Built:            Thu Dec 10 20:26:11 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.3
+  GitCommit:        4c315d1b6e22360ebab31214e9e4302f503988df
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+Docker Compose version v5.8.1
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+
+=== Informations du moteur ===
+Server Version   : 29.10.2
+Storage Driver   : overlayfs
+Cgroup Version   : 2
+Operating System : Debian GNU/Linux 13 (trixie)
+Kernel Version   : 6.12.57+deb13-amd64
+CPUs / RAM       : 2 CPU, 1014067200 octets
+Containers       : 0 (running 0, stopped 0)
+Images           : 0
+Logging Driver   : json-file
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+

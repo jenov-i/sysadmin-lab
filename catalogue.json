@@ -7835,9 +7835,9 @@
       "level": "Débutant",
       "title": "Installer Docker et exécuter ses premiers conteneurs",
       "deliverable": "Trois images lancées et inspectées",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "14-conteneurs-kubernetes/01-installer-docker-et-executer-ses-premiers-conteneurs",
+      "published_at": "2026-12-21"
     },
     {
       "id": "14-652",

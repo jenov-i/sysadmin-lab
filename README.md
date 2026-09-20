@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**34 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
+**35 projets publiés** dans **12 catégories**, du 2026-11-15 au 2026-12-21.
 
 ## Comment c'est construit
 
@@ -91,6 +91,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 
 - [Réaliser une attaque CSRF sur une application de test et la corriger](12-tests-intrusion/554-attaque-csrf-sur-application-de-test-et-correction)
 - [Réaliser un test d’intrusion complet sur une application volontairement vulnérable (Juice Shop)](12-tests-intrusion/561-test-dintrusion-sur-juice-shop)
+
+### 14-conteneurs-kubernetes · 1
+
+- [Installer Docker et exécuter ses premiers conteneurs](14-conteneurs-kubernetes/01-installer-docker-et-executer-ses-premiers-conteneurs)
 
 ### Bases de données & données · 2
 
