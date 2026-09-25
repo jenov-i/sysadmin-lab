@@ -1,0 +1,16 @@
+Journal de provenance documentaire — 01-loba-messagerie-instantanee-auto-hebergee
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/PROJETS/LOBA/LOBA-Documentation-Projet.pdf : taille=5436286 octets ; sha256=747537034a70275eef375aa27d52a6d001384112b8947ad00c71dd1e2d288a3a ; pages=14 ; date_document=Tue Dec  1 10:09:15 2026 WAT
+- /home/jenos/Documents/PROJETS/LOBA/LOBA-Documentation-Projet.docx : taille=4838823 octets ; sha256=450a5be57a54dca46afd1df923ade2f765641d5b1c207dbb3a6238bc6275ef96
+
+Références complémentaires :
+- https://github.com/jenov-i/loba
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.
