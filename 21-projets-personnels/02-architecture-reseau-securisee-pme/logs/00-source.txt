@@ -1,0 +1,13 @@
+Journal de provenance documentaire — 02-architecture-reseau-securisee-pme
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/reseau_securisee_entreprise.pdf : taille=2129695 octets ; sha256=3dfc5c992fef254095719dd5a3d49998128cbb5b1d8f99ca3fa782635c583c77 ; pages=69 ; date_document=Thu Oct 29 19:38:40 2026 WAT
+- /home/jenos/Documents/Memoire_Architecture_reseau_securisee_PME.docx : taille=1445158 octets ; sha256=a3bc6e3ba5df846916dedc9fe48b5a3c27e8082f6cdcc6d1045c787ed575b78d
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.
