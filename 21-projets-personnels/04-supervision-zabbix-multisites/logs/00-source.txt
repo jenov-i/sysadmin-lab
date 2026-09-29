@@ -1,0 +1,12 @@
+Journal de provenance documentaire — 04-supervision-zabbix-multisites
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/Supervision_Zabbix_Etude_et_Conception(1).pdf : taille=786058 octets ; sha256=efd132dce169d37f9b2c81c457f54fcf69af5bd9e83104fb57e7963c5e7d5260 ; pages=35 ; date_document=Mon Nov 23 21:37:51 2026 WAT
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.
