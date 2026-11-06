@@ -47,6 +47,7 @@ CATEGORIES = {
     "18-veille": "Veille & renseignement technique",
     "19-certifications": "Certifications & parcours",
     "20-visibilite": "Visibilité professionnelle",
+    "21-projets-personnels": "Projets personnels & académiques",
 }
 
 HEAD = """<p align="center">

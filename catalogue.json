@@ -20,7 +20,8 @@
     "17": "Gouvernance & organisation IT",
     "18": "Veille & renseignement technique",
     "19": "Certifications & parcours académique",
-    "20": "Visibilité professionnelle & LinkedIn"
+    "20": "Visibilité professionnelle & LinkedIn",
+    "21": "Projets personnels & académiques"
   },
   "projects": [
     {
@@ -12026,6 +12027,174 @@
       "status": "todo",
       "slug": null,
       "published_at": null
+    },
+    {
+      "id": "21-01",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 1,
+      "level": "Avancé",
+      "title": "LOBA — messagerie auto-hébergée",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-02",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 2,
+      "level": "Avancé",
+      "title": "Architecture réseau sécurisée pour PME",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/02-architecture-reseau-securisee-pme",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-03",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 3,
+      "level": "Avancé",
+      "title": "Active Directory multi-sites — Brazzaville / Ouesso",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/03-active-directory-multisites-brazzaville-ouesso",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-04",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 4,
+      "level": "Avancé",
+      "title": "Supervision Zabbix multi-sites",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/04-supervision-zabbix-multisites",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-05",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 5,
+      "level": "Avancé",
+      "title": "Authentification centralisée LDAP / RADIUS & Wi-Fi 802.1X",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-06",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 6,
+      "level": "Avancé",
+      "title": "Sauvegarde et restauration — Bacula + NAS",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/06-sauvegarde-restauration-bacula-nas",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-07",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 7,
+      "level": "Intermédiaire",
+      "title": "Supervision Nagios Core + notifications Telegram",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/07-supervision-nagios-core-telegram",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-08",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 8,
+      "level": "Intermédiaire",
+      "title": "Serveur de messagerie Postfix / Dovecot",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/08-serveur-messagerie-postfix-dovecot",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-09",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 9,
+      "level": "Avancé",
+      "title": "Téléphonie IP — Kamailio, Asterisk & Linphone",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/09-telephonie-ip-kamailio-asterisk-linphone",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-10",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 10,
+      "level": "Intermédiaire",
+      "title": "LibreOffice streamé dans le navigateur",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-11",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 11,
+      "level": "Intermédiaire",
+      "title": "Sécurité web — attaques et remédiation",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/11-securite-web-dvwa-attaques-et-remediation",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-12",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 12,
+      "level": "Intermédiaire",
+      "title": "API REST Node.js / MongoDB documentée",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/12-api-rest-nodejs-mongodb-documentee",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-13",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 13,
+      "level": "Intermédiaire",
+      "title": "Labs réseau — OSPF, ACL & VPN IPSec",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec",
+      "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-14",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 14,
+      "level": "Avancé",
+      "title": "Assistant IA local avec Ollama",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/14-assistant-ia-local-ollama",
+      "published_at": "2026-12-22"
     }
   ]
 }
