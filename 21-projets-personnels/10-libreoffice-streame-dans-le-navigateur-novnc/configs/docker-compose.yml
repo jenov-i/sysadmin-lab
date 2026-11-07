@@ -1,0 +1,47 @@
+# docker-compose.yml — extrait du rapport (p. 14–15)
+# Remarques de traçabilité :
+#  - la clé « version: '3.8' » provoque un avertissement d’obsolescence (capture p. 13) ;
+#  - le service déclare restart: always, alors que la note p. 15 cite unless-stopped
+#    et que le docker run de la p. 12 utilise --restart unless-stopped ;
+#  - le montage « /usr/share/fonts » n’a pas de source:destination explicite ;
+#  - le healthcheck appelle curl, présent dans la capture du Dockerfile (p. 11)
+#    mais absent du Dockerfile imprimé (p. 10).
+version: '3.8'
+
+services:
+  appmetier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: appmetier-libreoffice:1.0
+    container_name: appmetier
+    restart: always
+    stop_grace_period: 30s
+    stdin_open: true
+    ports:
+      - '6080:6080'   # noVNC WebSocket — accès clients
+      - '5900:5900'   # VNC brut — administration interne
+    shm_size: '512mb'
+    environment:
+      - DISPLAY=:1
+      - SCREEN_GEOMETRY=1280x720x24
+      - TZ=Africa/Brazzaville
+    volumes:
+      - app_data:/root/Documents
+      - /usr/share/fonts
+    networks:
+      - appnet
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:6080']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  app_data:
+    driver: local
+
+networks:
+  appnet:
+    driver: bridge

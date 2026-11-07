@@ -1,0 +1,43 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE — RÉSEAU VMWARE, NETPLAN ET PRÉPARATION DU SERVEUR
+Projet 21-10 · LibreOffice streamé dans le navigateur (Docker + X11 + noVNC)
+Source : rapport CFI-CIRAS M1 STI 2026, 23 pages (pages 1 à 6).
+NATURE : extrait rédigé à partir du document de référence ; ce n'est PAS un
+journal d'exécution horodaté. Aucune valeur n'est mesurée ici.
+================================================================================
+
+[Périmètre — p. 1–3]
+- Titre : Virtualisation et Streaming d’Applications Métiers — App isolation avec
+  Docker et X11/Web — LibreOffice + noVNC + Ubuntu Server.
+- Environnement : VMware Workstation + Ubuntu Server 22.04 LTS + Docker Engine.
+- Technologies : Docker, noVNC, x11vnc, Xvfb, LibreOffice, UFW.
+- Réseau : 192.168.50.0/24 — VMnet Host-Only (isolation complète).
+- Objectif : centraliser LibreOffice dans un conteneur Docker isolé et le diffuser
+  aux agents Windows via navigateur web.
+
+[Adressage des trois machines — p. 3]
+Machine 1  Serveur Docker + noVNC  Ubuntu 22.04 LTS  192.168.50.10  2 Go / 2 vCPU
+Machine 2  Client agent 1          Windows 10/11    192.168.50.20  2 Go / 2 vCPU
+Machine 3  Client agent 2          Windows 10/11    192.168.50.30  2 Go / 2 vCPU
+
+[Ports réseau utilisés — p. 3]
+5900/TCP     VNC brut (x11vnc)      interne uniquement
+6080/TCP-WS  noVNC WebSocket        clients -> serveur
+22/TCP       SSH administration     admin -> serveur
+
+[VMware Workstation — p. 4]
+- VMnet1 (Host-only) : sous-réseau 192.168.50.0, masque 255.255.255.0,
+  serveur DHCP désactivé (adresses IP statiques).
+- VM Ubuntu Server : Linux/Ubuntu 64-bit, RAM 2048 Mo minimum (4096 Mo
+  recommandé), 2 vCPU, disque 20 Go, adaptateur VMnet1, ISO
+  ubuntu-22.04-live-server-amd64.iso.
+- Clients Windows 10/11 : même adaptateur VMnet1, licences d'évaluation 90 jours.
+
+[Netplan — p. 5–6]
+- Interface typique sous VMware : ens33 (vérifier avec « ip a »).
+- /etc/netplan/net-config.yaml : network version 2, renderer networkd,
+  ethernets.ens33, dhcp4 no, adresse 192.168.50.10/24,
+  nameservers 8.8.8.8 et 1.1.1.1.
+- Commandes : sudo netplan apply ; ip a ; ping -c 3 192.168.50.1.
+- Mise à jour : sudo apt update && sudo apt upgrade -y ; installation de
+  curl, wget, git, net-tools.
