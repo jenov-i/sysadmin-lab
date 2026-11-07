@@ -10,8 +10,9 @@ avec `freshclam`, un chiffrement **TLS** par certificat auto-signé OpenSSL et u
 serveur **Bind9** pour le domaine `lab.local` (zones directe et inverse, MX, SPF,
 PTR). Les deux postes clients (Ubuntu Desktop 22.04 et Windows 10) utilisent
 Thunderbird. Ce dossier publie les extraits de configuration, des scripts de
-contrôle, des journaux de synthèse et des rendus fidèles des 30 pages du rapport
-de TP ; aucun mot de passe ni clé privée n’est reproduit.
+contrôle, des journaux de synthèse et des rendus fidèles de 14 pages du rapport
+de 30 pages ; aucun mot de passe ni clé privée n’est reproduit dans les fichiers
+texte, et le PDF source est joint dans [`document/`](document/).
 
 ## Environnement
 
@@ -27,7 +28,7 @@ de TP ; aucun mot de passe ni clé privée n’est reproduit.
 | Ports serveur | 25/TCP SMTP · 587/TCP Submission STARTTLS · 143/TCP IMAP · 993/TCP IMAPS · 995/TCP POP3S · 53/UDP+TCP DNS |
 | Logiciels | Postfix, Dovecot (`core`, `imapd`, `pop3d`, `lmtpd`), `spamassassin`, `spamc`, `spamass-milter`, `clamav`, `clamav-daemon`, `bind9`, `bind9utils`, OpenSSL, Thunderbird |
 | DNS | A `mail-srv → 192.168.20.10`, MX 10, TXT SPF `v=spf1 ip4:192.168.20.10 mx -all`, PTR `.10/.20/.30` |
-| Secrets | Aucun mot de passe, hash, clé privée ni hash base64 d’authentification publié ; les pages 29–30 du rapport, qui contiennent des identifiants de test en clair, ne sont pas capturées |
+| Secrets | Le PDF source (pages 29–30) et les captures 13–14 contiennent des identifiants de test du laboratoire (environnement de test, dépôt privé) ; aucun n’est recopié dans les fichiers texte, configs, scripts ou journaux |
 
 ## Architecture
 
@@ -123,9 +124,11 @@ reprise dans [`scripts/`](scripts/).
 ## Résultat prouvé
 
 Le rapport de 30 pages imprime des copies d’écran de terminal et de Thunderbird.
-Les 12 captures ci-dessous sont des **rendus fidèles de pages entières du PDF**
-à 120 dpi (993 × 1404 px), et non des recréations. Les pages 29–30 sont
-volontairement exclues : elles contiennent des identifiants de test en clair.
+Les 14 captures ci-dessous sont des **rendus fidèles de pages entières du PDF**
+à 120 dpi (993 × 1404 px), et non des recréations. Les pages 29–30 montrent
+des tests en ligne de commande avec les identifiants de test du laboratoire ;
+elles sont publiées telles quelles, et le PDF source est joint dans
+[`document/Examen_M1_TP_Linux_messagerie_serveur_DANDOU_GOMA_MANPOUYA.pdf`](document/Examen_M1_TP_Linux_messagerie_serveur_DANDOU_GOMA_MANPOUYA.pdf).
 
 | Capture | Ce que la page documente |
 |---|---|
@@ -141,6 +144,8 @@ volontairement exclues : elles contiennent des identifiants de test en clair.
 | ![Vérification DNS et clients](screenshots/10-dns-verification.png) | Page 23 — `named-checkzone`, tests `dig` A/MX/TXT/inverse, configuration Netplan de VM2 et capture nano (VM2 `192.168.20.20/24`) |
 | ![Configuration Thunderbird](screenshots/11-thunderbird-config.png) | Page 25 — installation de Thunderbird et tableaux de paramètres : entrant IMAP `mail.lab.local:993` SSL/TLS, sortant SMTP `mail.lab.local:587` STARTTLS, alerte certificat auto-signé |
 | ![Tests Thunderbird](screenshots/12-tests-thunderbird.png) | Page 27 — compte Thunderbird `Jeremy <jeremy@lab.local>` créé, puis procédure de test d’envoi VM2 → VM3, `journalctl -u postfix -f` et contrôle du Maildir de `jeremy` |
+| ![Tests SMTP et IMAP en ligne de commande](screenshots/13-tests-smtp-imap-cli.png) | Page 29 — Test 2 SMTP authentifié (hash base64 `AUTH PLAIN`, `openssl s_client -starttls smtp` sur 587, dialogue EHLO/MAIL/RCPT/DATA) et début du Test 3 IMAP chiffré (port 993, compte de test) ; identifiants de test du laboratoire visibles dans le PDF |
+| ![Tableau de validation](screenshots/14-tableau-validation.png) | Page 30 — tableau de validation (Postfix/Dovecot, ports 25/587/993, sockets, TLS, DNS A/MX/SPF, SpamAssassin, GTUBE, ClamAV, EICAR, envoi Thunderbird) et fin du Test 3 IMAP (`LOGIN`, `SELECT INBOX`, `FETCH`) avec les identifiants de test du laboratoire |
 
 Valeurs et sorties documentées dans le rapport (copies d’écran des pages
 ci-dessus ; il s’agit de constats imprimés dans le rapport, pas de journaux
@@ -175,17 +180,18 @@ Journaux de synthèse (extraits du rapport, sans secret ni chemin local) :
 | Destinataire du test Thunderbird | Le message est adressé à `steven@lab.local` mais la vérification porte sur le `Maildir/new` de `jeremy`, compte configuré dans Thunderbird | Adresser le test au compte réellement configuré ou vérifier la boîte de `steven` |
 | Compte `test` | `test` est utilisé dans les tests (`LOGIN test`, boucle Maildir) mais les commandes `useradd` visibles ne créent que `steven`, `jeremy`, `jenovi` | Créer explicitement `test` ou retirer ce compte des tests |
 | Certificat auto-signé | Thunderbird affiche une alerte de sécurité ; le sujet réel (`O=Lab Universite`, `OU=Informatique`) diffère de la commande (`O=Lab`, `OU=Info`) | Accepter l’exception uniquement en laboratoire ; en production prévoir une CA interne ou Let’s Encrypt |
-| Secrets dans le rapport | Les pages 29–30 impriment des mots de passe de test et un hash base64 d’authentification | Pages non capturées, secrets non recopiés dans les configs, scripts et journaux |
+| Secrets dans le rapport | Les pages 29–30 impriment des mots de passe de test et un hash base64 d’authentification, dans le cadre d’un laboratoire | Pages 29–30 capturées et PDF source joint à la demande de l’auteur (dépôt privé) ; aucun identifiant recopié dans les configs, scripts, journaux ou textes |
 
 ## Durée et publication
 
 - **Source** : rapport de TP de 30 pages, créé le 15 mai 2026 avec ONLYOFFICE
   9.3.1.8, équipe DANDOU Jenovi, GOMA BIYOT Glade et MAMPOUYA Joslin (Master 1
-  STN, UE Administration Système & Réseau sous Linux, 2024–2025). Les copies
-  d’écran internes portent des dates des 8–9 mai 2026 et du 15 mai 2026.
+  STN, UE Administration Système & Réseau sous Linux, 2024–2025), publié dans
+  [`document/`](document/). Les copies d’écran internes portent des dates des
+  8–9 mai 2026 et du 15 mai 2026.
 - **Durée d’exécution** : non renseignée dans le rapport ; aucune durée n’est
   avancée. La refonte de cette fiche (extraction des configs, scripts, journaux,
-  12 rendus de pages et schéma) a été réalisée le 23 décembre 2026.
+  14 rendus de pages et schéma) a été réalisée le 23 décembre 2026.
 - **Publication** : fiche publiée le 22 décembre 2026 dans `sysadmin-lab`,
   catégorie *Projets personnels & académiques* (`21-projets-personnels`), puis
   refondue le 23 décembre 2026 sur la base du rapport d’équipe fourni.

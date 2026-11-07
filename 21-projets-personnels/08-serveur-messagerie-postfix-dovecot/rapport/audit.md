@@ -27,9 +27,9 @@ ses tests de validation.
 | Domaine | `lab.local` ; zone inverse `20.168.192.in-addr.arpa` |
 | Ports | 25/TCP SMTP · 587/TCP Submission STARTTLS · 143/TCP IMAP · 993/TCP IMAPS · 995/TCP POP3S · 53/UDP+TCP DNS |
 | Logiciels | Postfix, Dovecot (`core`, `imapd`, `pop3d`, `lmtpd`), SpamAssassin, `spamc`, `spamass-milter`, ClamAV, `clamav-daemon`, Bind9, OpenSSL, Thunderbird |
-| Livrables publiés | `README.md`, ce rapport, 12 captures de pages, 1 schéma SVG/PNG, 12 fichiers de configuration, 4 scripts, 3 journaux de synthèse |
+| Livrables publiés | `README.md`, ce rapport, PDF source dans `document/`, 14 captures de pages, 1 schéma SVG/PNG, 12 fichiers de configuration, 4 scripts, 3 journaux de synthèse |
 | Hors périmètre | Relais sortant réel vers Internet, DKIM/DMARC, haute disponibilité, filtrage de contenu avancé |
-| Secrets | Aucun mot de passe, hash, clé privée ni hash base64 d’authentification publié ; pages 29–30 du rapport non capturées |
+| Secrets | Le PDF source et les captures 13–14 montrent les identifiants de test du laboratoire (pages 29–30), publiés à la demande de l’auteur dans le dépôt privé ; aucun identifiant n’est recopié dans les fichiers texte |
 
 ## Fiche 3 — Prérequis
 
@@ -185,9 +185,12 @@ VM1 192.168.20.10 — Postfix (25, 587) ── spamass-milter / SpamAssassin ─
 
 Le rapport présente un tableau de validation (page 30) et des copies d’écran
 intégrées aux pages. Les preuves publiées sont les **rendus fidèles des pages
-2, 3, 6, 8, 12, 14, 15, 17, 21, 23, 25 et 27** (120 dpi, 993 × 1404 px), listés
-dans le README avec leur légende. Les pages 29–30, qui contiennent des
-identifiants de test en clair, ne sont pas publiées.
+2, 3, 6, 8, 12, 14, 15, 17, 21, 23, 25, 27, 29 et 30** (120 dpi, 993 × 1404 px),
+listés dans le README avec leur légende. Les pages 29–30, qui montrent les
+tests SMTP/IMAP en ligne de commande et le tableau de validation, contiennent
+les identifiants de test du laboratoire ; elles sont publiées telles quelles
+avec le PDF source dans `document/`, sans que ces identifiants soient recopiés
+dans les fichiers texte.
 
 | Test | Vérification | Résultat documenté |
 |---|---|---|
@@ -200,13 +203,16 @@ identifiants de test en clair, ne sont pas publiées.
 | SpamAssassin | `systemctl status spamassassin`, GTUBE | service actif (capture p. 17) ; `X-Spam-Status: Yes` attendu (score 1000.0) |
 | ClamAV | `clamscan` sur fichier EICAR | `Eicar-Signature FOUND` attendu |
 | Thunderbird | envoi VM2 → VM3, `journalctl -u postfix -f` | compte `jeremy@lab.local` créé (capture p. 27) ; message reçu et `status=sent (250 2.0.0 Saved)` attendus |
+| SMTP authentifié CLI (p. 29) | `openssl s_client -starttls smtp` sur 587, hash `AUTH PLAIN`, EHLO/MAIL/RCPT/DATA | procédure documentée avec le compte de test `steven` ; identifiants de test du laboratoire |
+| IMAP chiffré CLI (p. 29–30) | `openssl s_client -connect ...:993`, `LOGIN`, `SELECT INBOX`, `FETCH ENVELOPE` | procédure documentée avec le compte de test `test` ; identifiants de test du laboratoire |
 
 **Niveau de preuve** : les copies d’écran prouvent la configuration réalisée et
 certaines sorties (certificat, sockets, service SpamAssassin, message local
 remis avec score 2.4, compte Thunderbird). Les autres lignes du tableau de
 validation sont des **attendus du rapport** : aucun journal d’exécution horodaté
-n’est joint et les pages 29–30 (tests SMTP/IMAP en ligne de commande) sont
-exclues pour ne pas publier de secrets.
+n’est joint. Les pages 29–30 montrent des procédures de test en ligne de
+commande avec identifiants de laboratoire ; elles sont diffusées dans le dépôt
+privé à la demande de l’auteur, dans un environnement de test.
 
 ## Fiche 9 — Sécurité, limites et problèmes
 
@@ -226,21 +232,23 @@ exclues pour ne pas publier de secrets.
 | Socket milter | Chapitre 4 : `/spamass/spamass.sock` ; chapitre 9 : `/var/run/spamass-milter/spamass-milter.sock` | Chemin du chapitre 9 retenu dans `configs/postfix-main.cf` |
 | Test Thunderbird | Envoi vers `steven@lab.local`, vérification dans le Maildir de `jeremy` | Vérifier la boîte réellement destinataire |
 | Compte `test` | Utilisé dans les tests et la boucle Maildir, création non montrée | Créer explicitement le compte ou l’ôter des tests |
-| Secrets du rapport | Pages 29–30 avec identifiants de test et hash base64 | Non capturées, non recopiées ; scripts demandent les identifiants interactivement |
+| Secrets du rapport | Pages 29–30 avec identifiants de test et hash base64 | Capturées et PDF joint à la demande de l’auteur (dépôt privé, environnement de test) ; identifiants non recopiés dans les fichiers texte |
 
 ## Fiche 10 — Traçabilité
 
 - **Document de référence** : `Examen_M1_TP_Linux_messagerie_serveur_DANDOU_GOMA_MANPOUYA.pdf`,
   30 pages, 3 293 300 octets, SHA-256
   `eb0fef247683acc19c0b99c606aca329f4ffcc99aa1574564af438a93c363ece`,
-  créé le 15 mai 2026 15:59:29 WAT avec ONLYOFFICE 9.3.1.8.
+  créé le 15 mai 2026 15:59:29 WAT avec ONLYOFFICE 9.3.1.8 ; copie publiée
+  dans [`../document/Examen_M1_TP_Linux_messagerie_serveur_DANDOU_GOMA_MANPOUYA.pdf`](../document/Examen_M1_TP_Linux_messagerie_serveur_DANDOU_GOMA_MANPOUYA.pdf).
 - **Auteurs du rapport** : DANDOU Jenovi, GOMA BIYOT Glade, MAMPOUYA Joslin —
   Master 1 Sciences et Technologies du Numérique, UE Administration Système &
   Réseau sous Linux, année 2024–2025.
-- **Captures** : 12 rendus de pages entières du PDF à 120 dpi (pages 2, 3, 6, 8,
-  12, 14, 15, 17, 21, 23, 25, 27), publiés dans `screenshots/`. Les copies
-  d’écran qu’elles contiennent sont celles imprimées dans le rapport ; les pages
-  29–30 sont écartées pour cause de secrets.
+- **Captures** : 14 rendus de pages entières du PDF à 120 dpi (pages 2, 3, 6, 8,
+  12, 14, 15, 17, 21, 23, 25, 27, 29, 30), publiés dans `screenshots/`. Les
+  copies d’écran qu’elles contiennent sont celles imprimées dans le rapport ;
+  les pages 29–30 montrent les tests en ligne de commande et le tableau de
+  validation, avec les identifiants de test du laboratoire.
 - **Configurations** : 12 fichiers dans `configs/`, extraits fidèlement des
   pages du rapport (avec la note sur le chemin milter retenu).
 - **Scripts** : 4 scripts de reprise/contrôle dans `scripts/`, sans secret ni
@@ -250,4 +258,7 @@ exclues pour ne pas publier de secrets.
   journaux d’exécution. Aucun fichier de provenance séparé n’est conservé.
 - **Écart de version** : la fiche antérieure s’appuyait sur un guide de
   43 pages présenté par un autre auteur ; elle est remplacée par le présent
-  rapport d’équipe. Aucun secret, hash ou chemin local n’est publié.
+  rapport d’équipe. Le PDF source et les captures 13–14 sont publiés dans le
+  dépôt privé à la demande de l’auteur (environnement de test) ; aucun secret
+  n’est recopié dans les fichiers texte, configs, scripts ou journaux, et aucun
+  chemin local n’est publié.
