@@ -1,0 +1,19 @@
+; /etc/bind/zones/db.lab.local — extrait du document (p. 21)
+; Zone directe : A, MX et SPF pour lab.local.
+
+$TTL 604800
+@ IN SOA mail-srv.lab.local. admin.lab.local. (
+    2024010101 ; Serial
+    3600       ; Refresh
+    1800       ; Retry
+    604800     ; Expire
+    86400 )    ; Negative TTL
+
+@ IN NS mail-srv.lab.local.
+
+mail-srv IN A    192.168.20.10
+client1  IN A    192.168.20.20
+client2  IN A    192.168.20.30
+
+@ IN MX 10 mail-srv.lab.local.
+@ IN TXT "v=spf1 ip4:192.168.20.10 mx -all"

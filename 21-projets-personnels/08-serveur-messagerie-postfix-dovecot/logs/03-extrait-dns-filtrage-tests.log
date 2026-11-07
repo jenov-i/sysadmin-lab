@@ -1,0 +1,42 @@
+# Extrait du document de référence — DNS, anti-spam, antivirus et validation (p. 17–30)
+# Source : rapport de TP « Déploiement d’un Serveur de Messagerie Postfix + Dovecot avec Anti-Spam ».
+# Nature : configuration et résultats ATTENDUS explicités dans le rapport ; aucun journal d’exécution n’est joint.
+# Les identifiants de test et le hash d’authentification ne sont pas reproduits.
+
+[SpamAssassin — /etc/spamassassin/local.cf]
+required_score 5.0
+rewrite_header Subject [SPAM]
+add_header all Report _REPORT_
+use_bayes 1
+bayes_auto_learn 1
+Intégration milter : smtpd_milters et non_smtpd_milters =
+unix:/var/run/spamass-milter/spamass-milter.sock ; milter_default_action = accept.
+Note : le chapitre 4 citait /spamass/spamass.sock ; le chapitre 9 fixe /var/run/spamass-milter.
+
+[Test GTUBE — résultat attendu]
+X-Spam-Status: Yes, score=1000.0
+Sujet modifié : [SPAM] Test GTUBE SpamAssassin
+
+[ClamAV — résultat attendu]
+clamav-daemon actif ; freshclam met à jour les signatures.
+clamscan du fichier de test EICAR → Eicar-Signature FOUND ; Infected files: 1
+
+[Bind9 — zones et vérifications]
+Zone directe lab.local : SOA, NS mail-srv.lab.local., MX 10 mail-srv.lab.local.,
+A mail-srv 192.168.20.10, client1 .20, client2 .30,
+TXT "v=spf1 ip4:192.168.20.10 mx -all"
+Zone inverse 20.168.192.in-addr.arpa : PTR 10/20/30.
+named-checkzone annoncé : OK pour les deux zones.
+dig @127.0.0.1 lab.local MX → 10 mail.lab.local. ; TXT → SPF ; -x 192.168.20.10 → PTR.
+
+[Clients DNS]
+VM2 Netplan : 192.168.20.20/24, passerelle 192.168.20.1, DNS 192.168.20.10 + 8.8.8.8, search lab.local.
+VM3 Windows : DNS préféré 192.168.20.10, auxiliaire 8.8.8.8.
+Thunderbird : IMAP mail.lab.local:993 SSL/TLS ; SMTP mail.lab.local:587 STARTTLS.
+
+[Tableau de validation — attendus du rapport]
+Postfix actif / ports 25 et 587 en écoute ; Dovecot actif / port 993 en écoute ;
+sockets auth + LMTP présents ; TLS 587 et IMAPS 993 opérationnels ;
+A/MX/SPF résolus ; SpamAssassin et ClamAV actifs ; GTUBE et EICAR détectés ;
+envoi Thunderbird VM2 → VM3 reçu. Journal Postfix attendu :
+postfix/lmtp: to=<jeremy@lab.local>, status=sent (250 2.0.0 Saved)

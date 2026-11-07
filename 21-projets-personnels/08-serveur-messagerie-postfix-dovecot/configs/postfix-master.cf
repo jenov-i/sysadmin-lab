@@ -1,0 +1,12 @@
+# /etc/postfix/master.cf — extrait du document de référence (p. 8)
+# Service submission (port 587) : envoi authentifié des clients (STARTTLS).
+
+submission inet n - y - - smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt     # TLS obligatoire sur ce port
+  -o smtpd_sasl_auth_enable=yes           # Authentification requise
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+  -o smtpd_reject_unlisted_recipient=no
+  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING

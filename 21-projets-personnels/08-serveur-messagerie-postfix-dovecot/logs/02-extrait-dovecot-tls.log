@@ -1,0 +1,47 @@
+# Extrait du document de référence — Dovecot, comptes, TLS et LMTP (p. 10–15)
+# Source : rapport de TP « Déploiement d’un Serveur de Messagerie Postfix + Dovecot avec Anti-Spam ».
+# Nature : configuration et tests documentés dans le rapport ; aucun journal d’exécution n’est joint.
+# Aucun mot de passe n’est reproduit dans cet extrait.
+
+[Paquets Dovecot]
+dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd
+Ports annoncés en écoute : 143, 993, 110, 995.
+
+[10-mail.conf]
+mail_location = maildir:~/Maildir
+mail_privileged_group = mail
+
+[10-auth.conf]
+disable_plaintext_auth = yes
+auth_mechanisms = plain login
+!include auth-system.conf.ext
+
+[10-master.conf — sockets partagés avec Postfix]
+/var/spool/postfix/private/auth        (SASL, mode 0660, user/group postfix)
+/var/spool/postfix/private/dovecot-lmtp (LMTP, mode 0600, user/group postfix)
+
+[Comptes Linux créés]
+test, steven, jeremy, jenovi — useradd -m -s /bin/bash, mot de passe saisi via passwd
+Répertoire Maildir : {cur,new,tmp}, permissions 700 (propriétaire uniquement).
+
+[Test de remise locale documenté]
+echo 'Test de messagerie local' | sendmail -f test@lab.local steven@lab.local
+Vérification du message dans Maildir/new de steven.
+
+[Certificat TLS auto-signé — OpenSSL]
+openssl req -new -x509 -days 3650 -nodes \
+  -out /etc/ssl/certs/mail.crt \
+  -keyout /etc/ssl/private/mail.key \
+  -subj "/C=FR/ST=Paris/L=Paris/O=Lab/OU=Info/CN=mail.lab.local"
+Permissions : mail.crt 644 ; mail.key 640 ; groupe ssl-cert ; dovecot ajouté au groupe ssl-cert.
+
+[10-ssl.conf]
+ssl = required
+ssl_cert = </etc/ssl/certs/mail.crt
+ssl_key = </etc/ssl/private/mail.key
+ssl_min_protocol = TLSv1.2
+ssl_cipher_list = ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:!RC4:!aNULL:!MD5
+
+[Tests TLS annoncés (résultats attendus)]
+openssl s_client -starttls smtp -connect localhost:587  → Protocol: TLSv1.3 (ou TLSv1.2+)
+openssl s_client -connect localhost:993               → * OK Dovecot ready.
