@@ -1,0 +1,113 @@
+====================================================================
+Journal de synthèse 01 — Réseau, hôtes, installation et validation
+Projet 21-07 · Supervision Nagios Core + Telegram (Groupe 2)
+NATURE : extrait de synthèse rédigé à partir du rapport (pages 2–14,
+20 et 26). Ce n'est PAS un journal d'exécution horodaté.
+====================================================================
+
+[1] Cadre et versions de référence (chapitre 2, page 2)
+- Rapport : Projet de groupe n° 2, CFI-CIRAS Brazzaville, Master 1
+  Sciences et Technologies du Numérique, option Administration et
+  Supervision des Réseaux. 37 pages.
+- Auteurs : NGABOMI Riddan, DANDOU Jenovi, BALLEY Bovice, MBERI Christian.
+- Enseignant : Mr Martial PANGUI.
+- VMware Workstation : 25.0.0.24995812.
+- Ubuntu Server (nagios-srv et srv-linux) : 22.04 LTS.
+- Nagios Core : 4.5.14 (publiée le 5 août 2026 selon le rapport).
+- Nagios Plugins : 2.5.
+- Apache HTTP Server : 2.4.52 (dépôt Ubuntu).
+- Bind9 : 9.18.39 (dépôt Ubuntu).
+- Poste Windows : 10 Pro (pc-w10) — le tableau du § 2.2 indique
+  toutefois « Ubuntu Server 24.04 LTS » et « pc-win11 / Windows 11 »
+  alors que les chapitres 4 à 8, la conclusion et les configurations
+  utilisent Ubuntu 22.04 LTS et pc-w10 sous Windows 10 (écart consigné).
+
+[2] Réseau VMnet9 (chapitres 2–3, pages 2–5)
+- Type : NAT VMware.
+- Sous-réseau : 192.168.99.0/24, masque 255.255.255.0.
+- Passerelle NAT : 192.168.99.2.
+- Hôte physique (Debian, navigateur) : 192.168.99.1.
+- Plage DHCP VMware : 192.168.99.128 à 192.168.99.254.
+- Adresses statiques hors plage DHCP :
+  nagios-srv 192.168.99.10/24 (2 vCPU / 2 Go / 20 Go) ;
+  srv-linux  192.168.99.20/24 (1 vCPU / 1 Go / 20 Go) ;
+  pc-w10     192.168.99.30/24 (2 vCPU / 4 Go / 20 Go).
+- Le § 3, étape 2, mentionne « Subnet IP = 192.168.100.0 » alors que
+  la capture Figure 2 et tout le reste du rapport utilisent
+  192.168.99.0/24 (écart consigné).
+
+[3] nagios-srv : système et réseau (chapitre 4, pages 6–7)
+- Nom d'hôte : nagios-srv ; fuseau horaire : Africa/Brazzaville.
+- Netplan : ens33, dhcp4: false, 192.168.99.10/24, route par défaut
+  via 192.168.99.2, DNS 192.168.99.2 et 1.1.1.1 (fichier en mode 600).
+- Configuration cloud-init désactivée (99-disable-network-config.cfg).
+- Contrôles prévus : ping passerelle et 1.1.1.1, résolution de
+  api.telegram.org, code HTTP renvoyé par https://api.telegram.org.
+- Résultat illustré : Figure 3 « Configuration réseau et accès Internet
+  de nagios-srv » (adresse statique et accès Internet confirmés).
+
+[4] srv-linux : services et DNS (chapitre 5, pages 7–10)
+- Netplan : ens33, 192.168.99.20/24, passerelle 192.168.99.2,
+  DNS 192.168.99.2 et 1.1.1.1.
+- Paquets : apache2, ssl-cert, bind9, bind9-utils, bind9-dnsutils,
+  openssh-server ; page d'accueil HTML « srv-linux - Projet 2
+  supervision » ; modules ssl et site default-ssl activés.
+- Zone m1.lab : SOA ns1.m1.lab. admin.m1.lab., sérial 2026101401,
+  rafraîchissement 604800, retry 86400, expire 2419200, cache négatif
+  604800 ; NS ns1.m1.lab. ; A ns1 et srv-linux -> 192.168.99.20,
+  nagios-srv -> 192.168.99.10, pc-w10 -> 192.168.99.30.
+- Validation prévue : named-checkconf, named-checkzone, dig sur
+  srv-linux.m1.lab, écoute des ports 22, 53, 80 et 443, curl HTTP et
+  HTTPS, systemctl is-active apache2 bind9.
+- Preuves : Figure 4 « Validation de la disponibilité du site »
+  (page 8) et Figure 4 « Validation de la zone DNS m1.lab » (page 10)
+  — même numéro de figure utilisé deux fois (écart consigné).
+
+[5] pc-w10 (chapitre 5.2, page 10)
+- IP statique 192.168.99.30, masque 255.255.255.0, passerelle et DNS
+  192.168.99.2 ; Bureau à distance activé (port 3389/TCP en écoute).
+- Règle de pare-feu PowerShell : autoriser ICMPv4 Echo (type 8) en
+  entrée ; vérification depuis nagios-srv par ping et check_tcp 3389.
+
+[6] Installation de Nagios Core 4.5.14 (chapitre 6, pages 11–13)
+- Dépendances : autoconf, gcc, make, apache2, php, libapache2-mod-php,
+  libgd-dev, openssl, libssl-dev, snmp, gettext, curl, jq,
+  bind9-dnsutils, etc.
+- Source : nagios-4.5.14.tar.gz depuis les releases GitHub de
+  NagiosEnterprises ; empreinte SHA-256 à noter au journal du projet.
+- Séquence : ./configure --with-httpd-conf=/etc/apache2/sites-enabled,
+  make all, install-groups-users, usermod -a -G nagios www-data,
+  make install, install-daemoninit, install-commandmode,
+  install-config, install-webconf, a2enmod rewrite cgi.
+- Compte web : nagiosadmin créé par htpasswd (mot de passe saisi de
+  façon interactive, absent du rapport).
+- Service : systemctl enable/start nagios ; version relevée
+  Nagios Core 4.5.14 (Figures 5 et 6, page 12).
+- Interface web : http://192.168.99.10/nagios (Figure 7, page 13).
+
+[7] Installation des plugins (chapitre 7, pages 13–14)
+- Source : nagios-plugins-2.5.tar.gz (release-2.5), configuration
+  --with-nagios-user=nagios --with-nagios-group=nagios.
+- Plugins vérifiés : check_ping, check_ssh, check_http, check_dns,
+  check_tcp, check_disk, check_load ; Figure 8 (page 14) : tests
+  manuels des plugins avant intégration.
+
+[8] Configuration Nagios et validation (chapitre 9, pages 19–26)
+- Fichiers propres au projet dans /usr/local/nagios/etc/servers/ :
+  commands-m1.cfg, contacts-m1.cfg, templates-m1.cfg, hosts-m1.cfg,
+  services-m1.cfg ; cfg_dir activé, localhost.cfg commenté.
+- Modèles m1-host / m1-service : check_interval 1, retry_interval 1,
+  max_check_attempts 3, notification_period 24x7,
+  notification_interval 30 ; options hôte d,u,r ; service w,u,c,r.
+- Hôtes : nagios-srv (.10), srv-linux (.20), pc-w10 (.30) ; groupe
+  d'hôtes m1-lab.
+- Services déclarés : 12 contrôles (nagios-srv : SSH, HTTP, disque
+  racine, charge ; srv-linux : PING, SSH, HTTP, HTTPS, DNS ; pc-w10 :
+  PING, RDP 3389).
+- Commande personnalisée m1_check_dns :
+  check_dns -H "$ARG1$" -s "$HOSTADDRESS$" -a "$ARG2$" -w "$ARG3$" -c "$ARG4$".
+- Validation : chown -R nagios:nagios puis
+  /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg ;
+  le rapport indique comme résultat attendu « Total Warnings: 0 » et
+  « Total Errors: 0 » ; Figure 11 (page 26) : validation de la
+  configuration Nagios, puis redémarrage et état actif.

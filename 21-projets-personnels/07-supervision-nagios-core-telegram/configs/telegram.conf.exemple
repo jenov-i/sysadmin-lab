@@ -1,0 +1,6 @@
+# /usr/local/nagios/etc/telegram.conf
+# Propriétaire : nagios:nagios — mode 600
+# Remplacer les valeurs entre chevrons lors du déploiement ; ne jamais
+# committer le fichier renseigné.
+BOT_TOKEN="<jeton fourni par BotFather>"
+CHAT_ID="<identifiant du chat ou du groupe>"

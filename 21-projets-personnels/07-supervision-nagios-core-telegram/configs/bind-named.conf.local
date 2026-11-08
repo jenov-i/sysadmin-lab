@@ -1,0 +1,6 @@
+// srv-linux — déclaration de la zone directe m1.lab
+// Fichier cible : /etc/bind/named.conf.local
+zone "m1.lab" {
+    type master;
+    file "/etc/bind/db.m1.lab";
+};

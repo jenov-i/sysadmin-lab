@@ -1,0 +1,16 @@
+; srv-linux — zone directe m1.lab
+; Fichier cible : /etc/bind/db.m1.lab
+; Le sérial suit le format AAAAMMJJNN et doit être incrémenté à chaque modification.
+$TTL    604800
+@       IN      SOA     ns1.m1.lab. admin.m1.lab. (
+                        2026101401  ; Serial (AAAAMMJJNN)
+                        604800      ; Refresh
+                        86400       ; Retry
+                        2419200     ; Expire
+                        604800 )    ; Negative Cache TTL
+;
+@           IN      NS      ns1.m1.lab.
+ns1         IN      A       192.168.99.20
+srv-linux   IN      A       192.168.99.20
+nagios-srv  IN      A       192.168.99.10
+pc-w10      IN      A       192.168.99.30

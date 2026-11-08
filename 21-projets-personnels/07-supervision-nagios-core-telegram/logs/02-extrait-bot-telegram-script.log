@@ -1,0 +1,72 @@
+====================================================================
+Journal de synthèse 02 — Bot Telegram et script de notification
+Projet 21-07 · Supervision Nagios Core + Telegram (Groupe 2)
+NATURE : extrait de synthèse rédigé à partir du rapport (chapitre 8,
+pages 15–19, et § 9.3–9.4). Ce n'est PAS un journal d'exécution.
+Aucun jeton ni identifiant de chat réel n'est reproduit ici.
+====================================================================
+
+[1] Création du bot avec BotFather (chapitre 8.1, page 15)
+- Conversation @BotFather, commande /newbot.
+- Nom affiché : « Nagios M1 Groupe 2 ».
+- Nom d'utilisateur indiqué : nagios_m1_g2_bot (le texte du rapport
+  l'écrit entre double accolades {{nagios_m1_g2_bot}}).
+- Le jeton d'API renvoyé par BotFather est un secret : il ne doit
+  apparaître ni dans le rapport, ni dans une capture, ni dans un dépôt.
+- Preuve : Figure 9 « Création du bot Nagios avec BotFather »
+  (images 10 à 13, pages 15–16). La capture du jeton (image 12) est
+  volontairement floutée ; les captures Telegram portent des horodatages
+  du 20 octobre 2026 (12:24 à 12:29 pour BotFather).
+- Un message /start (ou un message dans le groupe où le bot a été
+  ajouté) est envoyé pour permettre la récupération du chat_id.
+
+[2] Fichier de configuration sécurisé (chapitre 8.2, page 16)
+- Création : install -m 600 -o nagios -g nagios /dev/null
+  /usr/local/nagios/etc/telegram.conf.
+- Contenu : BOT_TOKEN et CHAT_ID (valeurs non publiées).
+- Obtention du chat_id : lecture de getUpdates via jq, sans saisir le
+  jeton en clair dans la commande ; le champ id est positif pour un
+  chat privé et négatif pour un groupe.
+- Le script refuse de fonctionner si le fichier est illisible ou si
+  BOT_TOKEN / CHAT_ID est vide (sortie code 2).
+
+[3] Script notify_telegram.sh (chapitre 8.3, pages 16–18)
+- Emplacement : /usr/local/nagios/libexec/notify_telegram.sh.
+- Droits : propriétaire nagios:nagios, mode 750.
+- Arguments : TYPE NOTIFTYPE HOST STATE ADDRESS OUTPUT DATE [SERVICE].
+- États et apparence : OK/UP -> NORMAL ; WARNING -> AVERTISSEMENT ;
+  CRITICAL/DOWN -> CRITIQUE ; UNKNOWN/UNREACHABLE -> INCONNU /
+  INJOIGNABLE ; autre -> état transmis tel quel.
+- Titre : ALERTE SERVICE ou ALERTE HÔTE ; ajout du nom du service et
+  de l'adresse IP.
+- Envoi : POST https://api.telegram.org/bot<jeton>/sendMessage avec
+  chat_id, text et parse_mode=HTML ; délais curl --connect-timeout 5
+  et --max-time 15.
+- Journalisation dans /usr/local/nagios/var/telegram.log :
+  « SUCCESS: ... -> HTTP 200 » si le code HTTP vaut 200 et que la
+  réponse contient "ok": true ; sinon « ERROR: ... » et sortie 2.
+- Point de vigilance relevé dans le rapport : le texte annonce un
+  message « envoyé en texte brut », alors que le script transmet
+  parse_mode=HTML et des balises <b>, <pre>, <i> (écart consigné).
+
+[4] Commandes de notification et contact (chapitre 9.3–9.4)
+- notify-host-by-telegram et notify-service-by-telegram appellent
+  notify_telegram.sh avec les macros Nagios $NOTIFICATIONTYPE$,
+  $HOSTNAME$, $HOSTSTATE$ / $SERVICESTATE$, $HOSTADDRESS$,
+  $HOSTOUTPUT$ / $SERVICEOUTPUT$, $LONGDATETIME$ et $SERVICEDESC$.
+- Contact telegram-admin (modèle generic-contact) et groupe de contacts
+  telegram-admins, utilisés par les modèles m1-host et m1-service.
+
+[5] Test manuel et preuve de réception (chapitre 8.4–8.5, page 19)
+- Commande documentée :
+  sudo -u nagios /usr/local/nagios/libexec/notify_telegram.sh \
+    SERVICE PROBLEM srv-linux CRITICAL 192.168.99.20 \
+    "Test manuel du script" "$(date)" HTTP
+- Résultat annoncé par le rapport : message « 🔴 NAGIOS PROBLEM »
+  reçu dans Telegram et ligne de journal terminée par « HTTP 200 ».
+  Le titre réellement construit par le script est « ALERTE SERVICE »
+  avec l'état « CRITIQUE » (écart de libellé consigné).
+- Figure 10 « Message de test reçu sur Telegram » (page 19) : capture
+  horodatée du 20 octobre 2026 vers 12:50, considérée par le rapport
+  comme la preuve de réception de la chaîne script -> Internet -> API
+  Telegram -> bot -> chat.

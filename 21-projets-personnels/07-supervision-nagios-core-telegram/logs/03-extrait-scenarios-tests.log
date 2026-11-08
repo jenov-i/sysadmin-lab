@@ -1,0 +1,91 @@
+====================================================================
+Journal de synthèse 03 — Scénarios de test, résultats et limites
+Projet 21-07 · Supervision Nagios Core + Telegram (Groupe 2)
+NATURE : extrait de synthèse rédigé à partir du rapport (chapitres
+10 à 12 et conclusion, pages 27–37). Ce n'est PAS un journal
+d'exécution horodaté ; les seuls horodatages observés sont ceux des
+captures du rapport (20 octobre 2026).
+====================================================================
+
+[1] Tableaux de bord (chapitre 10, pages 26–28)
+- Contrôles toutes les minutes (check_interval 1), 3 essais avant
+  état HARD (max_check_attempts 3), notification uniquement en HARD.
+- Vues consultées : Tactical Overview, Hosts, Services, Host Groups >
+  Overview, Status Map.
+- Figures 12 et 13 (pages 27–28) : vue tactique et détail de tous les
+  services supervisés.
+
+[2] Scénario 1 — Fonctionnement normal et notification personnalisée
+- État de référence : tous les hôtes UP et tous les services OK
+  (Figure 14, page 29).
+- Envoi d'une notification personnalisée depuis la page du service
+  srv-linux – HTTP (commentaire « Test notification scénario 1 »).
+- Attendu : message de type CUSTOM reçu dans Telegram et trace dans
+  nagios.log. Captures Telegram horodatées du 20 octobre 2026.
+
+[3] Scénario 2 — Panne du serveur Web Apache (pages 30–32)
+- Action : sudo systemctl stop apache2 sur srv-linux.
+- Comportement : HTTP et HTTPS de srv-linux passent CRITICAL en état
+  SOFT (1/3, 2/3) puis HARD (3/3) ; sortie plugin « Connection refused ».
+- Notification : alerte Telegram CRITICAL pour HTTP et HTTPS
+  (Figure 16, page 31).
+- Rétablissement : sudo systemctl start apache2 ; retour à OK et
+  messages RECOVERY (Figure 17, page 31).
+- Preuve : Figure 18 « Journal Nagios du scénario 2 » (page 32) :
+  succession SOFT -> HARD -> notification -> retour à OK.
+- Les services SSH, DNS et PING restent OK pendant la panne.
+
+[4] Scénario 3 — Panne du service DNS Bind9 (pages 32–34)
+- Action : sudo systemctl stop bind9 sur srv-linux.
+- Comportement : le service DNS passe CRITICAL (SOFT puis HARD) ;
+  contrôle check_dns sur srv-linux.m1.lab avec adresse attendue
+  192.168.99.20, seuils 1 s / 3 s.
+- Notification : alerte CRITICAL puis message RECOVERY après
+  sudo systemctl start bind9 (Figure 20, page 34 ; Figure 19,
+  page 33 pour la détection).
+- Les autres services restent OK.
+
+[5] Scénario 4 — Dégradation réseau : WARNING puis CRITICAL (page 34)
+- Action : sudo tc qdisc add dev ens33 root netem delay 300ms.
+- Comportement attendu : le service PING de srv-linux passe WARNING
+  (RTA > 100 ms) ; puis sudo tc qdisc change ... delay 700ms le fait
+  passer CRITICAL (RTA > 500 ms).
+- Rétablissement : sudo tc qdisc del dev ens33 root -> retour OK et
+  message RECOVERY.
+- Attendu : succession OK -> WARNING -> CRITICAL -> OK avec une
+  notification à chaque changement d'état confirmé ; HTTP, HTTPS et
+  DNS peuvent aussi passer WARNING du fait de la latence ajoutée.
+- Le rapport n'imprime pas de figure dédiée à ce scénario.
+
+[6] Scénario 5 — Indisponibilité de l'hôte pc-w10 (pages 35–36)
+- Action : déconnecter la carte réseau de pc-w10 dans VMware ou
+  éteindre la machine.
+- Comportement : hôte pc-w10 DOWN (SOFT puis HARD) et services de
+  l'hôte en CRITICAL (Figure 23, page 35).
+- Notification : message d'hôte DOWN via notify-host-by-telegram
+  (format sans nom de service), puis UP/RECOVERY après reconnexion
+  (Figure 24, page 36).
+- Le texte du résultat attendu mentionne « pc-win11 » alors que
+  l'hôte déclaré et testé est pc-w10 (écart consigné).
+
+[7] Analyse, limites et sécurité (chapitre 12, pages 36–37)
+- Délai théorique maximal de détection : environ 3 minutes
+  (3 essais à 1 minute) ; aucune durée globale de projet n'est fournie.
+- Limites : supervision sans agent (pas de CPU ni de mémoire des hôtes
+  distants), pas d'historique graphique ni de découverte automatique,
+  alertes multiples en cas de panne d'hôte sans dépendances,
+  dépendance à Internet/Telegram, serveur de supervision unique.
+- Sécurité : jeton dans telegram.conf en mode 600 (nagios:nagios),
+  jamais dans le script ni dans le rapport ; révocation via BotFather
+  (/revoke) conseillée en cas de fuite ; jeton visible brièvement dans
+  la liste des processus lors de l'appel curl (option -K envisagée) ;
+  interface web en HTTP avec authentification de base, à passer en
+  HTTPS et restreindre par IP en production ; script exécuté avec le
+  compte nagios (moindre privilège).
+- Améliorations proposées : NRPE ou NCPA, PNP4Nagios ou NagiosGraph,
+  dépendances entre hôtes et services, seconde voie de notification
+  (e-mail), HTTPS sur l'interface, configuration versionnée (Git).
+- Conclusion (page 37) : supervision mise en place avec Nagios Core
+  4.5.14 et Nagios Plugins 2.5 sur Ubuntu Server 22.04 LTS ; contrôles
+  ICMP, SSH, HTTP, HTTPS, DNS et TCP ; détection, notification Telegram
+  et rétablissement observés lors des tests.
