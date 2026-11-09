@@ -1,0 +1,86 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 01 — VM Ubuntu, MongoDB 7.0 et prise en main mongosh
+Projet 21-12 · API REST Node.js / MongoDB documentée avec Swagger
+Source : Rapport_detaille_TP3_DANDOU_Jenovi_M1.pdf, 13 pages (pages 1 à 5).
+NATURE : extrait rédigé à partir du rapport de TP3 de DANDOU Jenovi ; ce n'est
+PAS un journal d'exécution horodaté. Les commandes citées sont celles du
+rapport ; certaines sorties ne sont pas imprimées.
+================================================================================
+
+[1] Cadre et objectif (p. 1–2)
+- Titre : « Rapport détaillé — TP3 — API REST avec Node.js, MongoDB et l'ORM
+  Mongoose », cadre CFI-CIRAS, réalisé par DANDOU Jenovi.
+- Fil rouge : simulation d'une application de gestion de comptes bancaires.
+- Le rapport annonce documenter les tests via Swagger UI par des captures
+  d'écran (Figures 1, 2, 4 et 5, pages 10 à 13).
+- Objectifs : installer et administrer MongoDB sur Ubuntu ; comprendre le
+  modèle document ; utiliser mongosh ; définir un schéma Mongoose ; construire
+  une API REST CRUD avec Express et Mongoose ; organiser le projet Node.js ;
+  documenter l'API avec Swagger ; diagnostiquer les erreurs courantes.
+
+[2] Versions réellement installées annoncées (p. 2)
+- Node.js v20.20.2
+- Express ^5.2.1
+- Mongoose ^9.9.1
+- body-parser ^2.3.0
+- swagger-autogen ^2.23.7 / swagger-ui-express ^5.0.1
+- Remarque du rapport : ces versions sont plus récentes que celles du support
+  de cours (Express 4 / Mongoose 8), d'où des ajustements sur les options de
+  connexion Mongoose.
+- La procédure d'installation de Node.js v20.20.2 elle-même n'est pas décrite.
+
+[3] Architecture en trois couches (p. 2)
+- Persistance : MongoDB, base « banque », collection « clients ».
+- Accès aux données : Mongoose, schéma structuré au-dessus de la base.
+- Présentation / API : Express, routes REST consommées par Swagger, un
+  navigateur ou une application front.
+
+[4] Machine virtuelle et système (p. 2–3, partie A)
+- VMware Workstation (ou VirtualBox en alternative), ISO Ubuntu Server 22.04
+  LTS, 2 vCPU, 4 Go de RAM minimum, disque 20 Go en un seul fichier.
+- VM nommée par exemple « node-mongo-api ».
+- Installation : langue/clavier, Ubuntu Server minimal, IP statique
+  192.168.50.20, partitionnement guidé, utilisateur principal, OpenSSH server.
+- Mise à jour : sudo apt update && sudo apt upgrade -y ; installation de curl,
+  gnupg et net-tools.
+- Accès depuis l'hôte : récupérer l'IP avec ip a, puis
+  ssh test@192.168.50.20 ; le réseau NAT/Bridged de VMware doit permettre
+  d'atteindre le port 3500.
+- Vérification Node.js : node -v (v20.20.2) et npm -v ; aucune version npm
+  n'est imprimée.
+- Aucune configuration Netplan n'est fournie : seule l'IP statique .20 est
+  indiquée.
+
+[5] Installation de MongoDB 7.0 (p. 3–4, partie B)
+- Clé GPG :
+  curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc |
+  sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+- Dépôt Ubuntu 22.04 « jammy » :
+  deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ]
+  https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse
+- apt-get update puis apt-get install -y mongodb-org.
+- Service : systemctl start mongod, daemon-reload, enable mongod, puis
+  systemctl status mongod (la sortie n'est pas recopiée dans le rapport).
+
+[6] Prise en main avec mongosh (p. 4, partie C)
+- Connexion : mongosh ; sélection de la base : use banque.
+- Insertion d'un document de démonstration :
+  nom "N", prenom "Philippe", numcompte "1001", solde 1000000, code "12345".
+- Lecture : db.clients.find().
+- Mise à jour :
+  db.clients.findOneAndUpdate({numcompte:'1001'}, {$inc: {solde: 2000000}}).
+- Les sorties mongosh de ces commandes ne sont pas imprimées dans le rapport ;
+  le document réapparaît plus tard dans la réponse curl (solde 1000000).
+
+[7] Initialisation du projet Node.js (p. 4–5, partie D.1–D.3)
+- mkdir mongo_app && cd mongo_app ; npm init -y.
+- Commande d'installation D.2 :
+  npm install mongoose express body-parser swagger-autogen
+  swagger-ui-express cors --save.
+- Remarque du rapport : cors a été ajouté après un incident, jugé indispensable
+  pour l'accès via Swagger depuis une autre machine que la VM.
+- package.json imprimé en capture nano (p. 5) : name mongo_app, version 1.0.0,
+  main server_mongo.js, scripts start/swagger-autogen/test, dépendances
+  body-parser ^2.3.0, express ^5.2.1, mongoose ^9.9.1, swagger-autogen
+  ^2.23.7, swagger-ui-express ^5.0.1. Écart : cors ne figure pas dans cette
+  capture de package.json.
