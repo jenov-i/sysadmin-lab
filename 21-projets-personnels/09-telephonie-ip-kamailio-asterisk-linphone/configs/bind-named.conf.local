@@ -1,0 +1,35 @@
+// Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 27)
+// Cible : /etc/bind/named.conf.local sur asterisk-server (192.168.50.30)
+//
+// Note : la zone inverse 50.168.192.in-addr.arpa est déclarée ici, mais le
+// guide ne fournit pas le contenu de /etc/bind/db.192.168.50 (écart consigné).
+// Créer ce fichier avant de redémarrer Bind9, sinon le chargement échoue.
+
+// Zone directe rtn.sn
+zone "rtn.sn" {
+    type master;
+    file "/etc/bind/db.rtn.sn";
+    allow-query { any; };
+    allow-transfer { none; };
+};
+
+// Zone directe ec2lt.sn
+zone "ec2lt.sn" {
+    type master;
+    file "/etc/bind/db.ec2lt.sn";
+    allow-query { any; };
+};
+
+// Zone ENUM pour le plan de numérotation E.164
+zone "e164.arpa" {
+    type master;
+    file "/etc/bind/db.e164.arpa";
+    allow-query { any; };
+};
+
+// Zone inverse 192.168.50.x
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.50";
+    allow-query { any; };
+};

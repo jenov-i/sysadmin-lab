@@ -1,0 +1,14 @@
+# Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 23)
+# Cible : /etc/kamailio/kamctlrc
+# Placeholder : les mots de passe de laboratoire du guide ne sont pas recopiés.
+DBENGINE=MYSQL
+DBHOST=localhost
+DBNAME=kamailio
+DBRWUSER="kamailio"
+DBRWPW="<MOT_DE_PASSE_DB>"
+DBROUSER="kamailio"
+DBROPW="<MOT_DE_PASSE_DB>"
+DBPORT=3306
+SIP_DOMAIN=rtn.sn
+ALIASES_DB_TABLE=aliases
+USERCOL="username"

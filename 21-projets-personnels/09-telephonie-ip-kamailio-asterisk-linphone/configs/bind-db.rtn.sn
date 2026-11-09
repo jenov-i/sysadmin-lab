@@ -1,0 +1,33 @@
+; Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 28)
+; Cible : /etc/bind/db.rtn.sn sur asterisk-server (192.168.50.30)
+; Domaine de signalisation Kamailio : rtn.sn
+
+$TTL       86400
+@          IN       SOA          ns1.rtn.sn. admin.rtn.sn. (
+                                2024010101 ; Serial
+                                3600        ; Refresh
+                                1800        ; Retry
+                                604800      ; Expire
+                                86400 )     ; Negative TTL
+
+; ── Serveurs de noms ──────────────────────────
+@               IN      NS      ns1.rtn.sn.
+
+; ── Enregistrements A ────────────────────────
+ns1             IN      A       192.168.50.30
+kamailio        IN      A       192.168.50.20
+asterisk        IN      A       192.168.50.30
+client1         IN      A       192.168.50.40
+client2         IN      A       192.168.50.41
+
+; ── Enregistrements SRV SIP ──────────────────
+; Format : _service._proto.domain TTL IN SRV priority weight port target
+_sip._udp.rtn.sn.   IN SRV 10 60 5060 kamailio.rtn.sn.
+_sip._tcp.rtn.sn.   IN SRV 10 60 5060 kamailio.rtn.sn.
+_sips._tcp.rtn.sn.  IN SRV 10 60 5061 kamailio.rtn.sn.
+
+; ── Enregistrements NAPTR SIP ────────────────
+; Format : domain TTL IN NAPTR order pref flags services regexp replacement
+rtn.sn. IN NAPTR 10 10 "s" "SIP+D2U" "" _sip._udp.rtn.sn.
+rtn.sn. IN NAPTR 20 10 "s" "SIP+D2T" "" _sip._tcp.rtn.sn.
+rtn.sn. IN NAPTR 30 10 "s" "SIPS+D2T" "" _sips._tcp.rtn.sn.

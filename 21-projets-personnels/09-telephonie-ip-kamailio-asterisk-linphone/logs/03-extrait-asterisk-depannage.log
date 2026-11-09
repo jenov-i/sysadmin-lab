@@ -1,0 +1,115 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 03 — Asterisk, voicemail, conférence et dépannage
+Projet 21-09 · Laboratoire VoIP/SIP avancé — Kamailio, Asterisk, Linphone, Bind9
+Source : guide_voip_sip.pdf, 49 pages (pages 37 à 49).
+NATURE : extrait rédigé à partir du document de référence ; ce n'est PAS un
+journal d'exécution horodaté. Les sorties « attendues » sont des attendus du
+guide, non des mesures jointes.
+Aucun mot de passe de laboratoire du guide n'est recopié ici.
+================================================================================
+
+[1] TP6 — Installation d'Asterisk 20 LTS (p. 37–38)
+- Dépendances : build-essential, libssl-dev, libncurses5-dev, libnewt-dev,
+  libxml2-dev, libsqlite3-dev, uuid-dev, libjansson-dev, libedit-dev, wget,
+  git, curl.
+- Téléchargement de asterisk-20-current.tar.gz depuis downloads.asterisk.org,
+  extraction dans /usr/src, script contrib/scripts/get_mp3_source.sh (optionnel),
+  contrib/scripts/install_prereq install, ./configure --with-jansson-bundled,
+  make menuselect (CORE-SOUNDS-FR-GSM, codec_opus si disponible), make -j,
+  make install, make samples, make config, ldconfig.
+- Compte système asterisk (home /var/lib/asterisk), groupes audio et dialout,
+  permissions sur /etc/asterisk et /var/{lib,log,spool}/asterisk,
+  systemctl enable/start asterisk.
+
+[2] PJSIP et dialplan (p. 38–41)
+- pjsip.conf : transports udp et tcp sur 0.0.0.0:5060.
+- Endpoints 1000 (Alice) et 2000 (Bob) dans le contexte lab-context :
+  disallow=all, allow=ulaw/alaw/gsm/opus, auth=auth1000/2000,
+  aors=aor1000/2000, direct_media=no, rtp_symmetric=yes, force_rport=yes,
+  rewrite_contact=yes.
+- auth : type=auth, auth_type=userpass, username=1000/2000 (mots de passe
+  remplacés par des placeholders dans les fichiers publiés).
+- aor : max_contacts=1, remove_existing=yes, qualify_frequency=30.
+- Trunk vers Kamailio : endpoint kamailio-trunk (context from-kamailio,
+  allow ulaw/alaw, aors kamailio-trunk-aor, direct_media=no) ; aor
+  contact=sip:192.168.50.20:5060 ; identify match=192.168.50.20.
+- extensions.conf : contexte lab-context ; postes 1000 et 2000 avec
+  Dial(PJSIP/...,30,rT) puis Voicemail(...,@lab-voicemail,u) et Hangup ;
+  9999 Echo ; 8000 ConfBridge ; 8500 VoicemailMain ; 8600 SayUnixTime
+  (Europe/Paris) ; _1XXXX routage inter-domaine vers kamailio-trunk.
+- CLI : asterisk -rvvv ; core show version, channels, pjsip show endpoints /
+  endpoint 1000 / registrations / aors / contacts, dialplan show lab-context,
+  dialplan reload, rtp set debug on, pjsip set logger on, module reload
+  res_pjsip, core reload.
+- Test annoncé : comptes Linphone sip:1000@ec2lt.sn et sip:2000@ec2lt.sn
+  enregistrés sur 192.168.50.30 ; appel 2000 ; core show channels doit montrer
+  2 canaux pendant l'appel.
+- Erreurs fréquentes Asterisk : 401 (identifiants), 404 (extension absente),
+  Unable to find endpoint (nom PJSIP/xxxx), No codecs (disallow=all sans allow),
+  démarrage (journal /var/log/asterisk/full).
+
+[3] TP7 — Messagerie vocale (p. 43–44)
+- voicemail.conf : format wav49|gsm|wav, serveremail asterisk@ec2lt.sn,
+  attach=yes, maxmsg=100, maxsecs=300, minsecs=3, maxgreet=60, skipms=3000,
+  maxsilence=10, silencethreshold=128, maxlogins=3, sendvoicemail=yes,
+  language=fr, tz=Europe/Paris.
+- Contexte lab-voicemail : boîtes 1000 (Alice Dupont) et 2000 (Bob Martin),
+  PIN remplacés par des placeholders dans les fichiers publiés.
+- Test décrit : client2 (2000) appelle 1000, ne pas répondre 30 s, message
+  vocal, raccrocher ; client1 (1000) compose 8500, saisit le PIN, écoute.
+- Stockage : /var/spool/asterisk/voicemail/lab-voicemail/1000/INBOX/ avec
+  msg0000.wav, msg0000.gsm, msg0000.txt (callerid, origtime, duration).
+
+[4] TP8 — Conférence ConfBridge (p. 45–47)
+- confbridge.conf : default_user (music_on_hold_when_empty, wait_marked=no,
+  end_marked=no, talk_detection_events, dsp_drop_silence, annonces) ;
+  moderator_user (marked=yes, end_marked=yes, admin=yes) ;
+  default_bridge (max_members=10, record_conference=no,
+  internal_sample_rate=auto, mixing_interval=20, language=fr) ;
+  recording_bridge (max_members=20, record_conference=yes).
+- Dialplan : 8000 ConfBridge(default_bridge/default_user) ; 8001 salle
+  sécurisée par PIN saisi au clavier (Read/GotoIf) ; 8002 ConfBridge
+  recording_bridge.
+- Analyse : pour 3 participants (1000, 2000, 3000), chaque participant reçoit
+  le mix des autres (exclusion de soi) ; 6 flux RTP au total (3 entrants +
+  3 sortants) ; mixage PCM avec normalisation.
+- CLI : confbridge list, list 8000, kick 8000 all, mute/unmute 8000 1000,
+  startrecord/stoprecord.
+
+[5] Guide de dépannage global (p. 48–49)
+- 401 en boucle : mauvais mot de passe ou nonce expiré -> vérifier pjsip.conf
+  / kamctl, synchroniser NTP.
+- 403 Forbidden : authentification OK mais accès refusé -> contexte pjsip.conf,
+  check_from() Kamailio.
+- 404 Not Found : utilisateur non enregistré -> kamctl ul show, pjsip show contacts.
+- 408 Request Timeout : UA injoignable -> réseau, ping entre VM.
+- 480 Temporarily Unavailable : UA hors ligne ou DND -> Linphone, pare-feu.
+- 486 Busy Here : appelé déjà en communication -> attendre ou renvoi.
+- Pas de son one-way : NAT ou codec mismatch -> direct_media=no, vérifier SDP.
+- Pas de son no audio : pare-feu RTP -> ufw allow proto udp port 10000:20000.
+- Kamailio ne démarre pas : syntaxe -> kamailio -c -f /etc/kamailio/kamailio.cfg.
+- Asterisk No such dialplan extension : dialplan show <contexte>, extensions.conf.
+- Bind9 ne résout pas SRV : named-checkzone nom /etc/bind/db.nom.
+- Linphone ne s'enregistre pas : vérifier l'IP/port du proxy.
+- Diagnostic : ping, traceroute, ss -tulnp | grep 5060, tcpdump, sngrep,
+  kamctl ul show/stats/monitor, journalctl -u kamailio, asterisk -rvvv,
+  pjsip show endpoints/contacts, core show channels, tail -f
+  /var/log/asterisk/full, dig SRV/NAPTR, named-checkconf.
+
+[6] Limites et écarts relevés dans le guide
+- Support de TP sans captures d'exécution ni journaux horodatés : les trames,
+  compteurs RTP et sorties sont des exemples ou des attendus.
+- Mots de passe de laboratoire (base, comptes SIP, PIN) imprimés en clair dans
+  le PDF : remplacés par des placeholders dans les fichiers texte publiés.
+- Zone inverse 50.168.192.in-addr.arpa déclarée sans contenu db.192.168.50.
+- Objectif TP3 « configurer Asterisk pour la résolution DNS ENUM » non détaillé
+  dans le guide (seule la zone Bind9 et les tests dig sont fournis).
+- Deux plans de nommage coexistent : rtn.sn via Kamailio (TP2) et ec2lt.sn via
+  Asterisk (TP6) ; aucun test de bout en bout Kamailio -> Asterisk n'est imprimé.
+- route[TOVOICEMAIL] vide dans kamailio.cfg ; le renvoi vers messagerie n'est
+  pas implémenté côté Kamailio.
+- La conclusion TP2 qualifie le routage de « stateless » alors que la
+  configuration charge tm, usrloc (db_mode 2), registrar et accdb.
+- Pas de TLS/SRTP configuré bien que kamailio-tls-modules soit installé ;
+  aucun chiffrement de la signalisation ni du média.
+- Page 42 du PDF sans contenu (en-tête/pied de page seulement).

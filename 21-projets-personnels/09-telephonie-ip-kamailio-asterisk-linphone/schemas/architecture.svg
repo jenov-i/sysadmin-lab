@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#f4f7fb"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="104" fill="#0b2545"/>
+  <rect x="0" y="0" width="8" height="104" fill="#14b8a6"/>
+  <text x="52" y="44" font-size="26" font-weight="700" fill="#ffffff">Laboratoire VoIP/SIP avancé — Kamailio, Asterisk, Linphone, Bind9</text>
+  <text x="52" y="75" font-size="14" fill="#c7d7ea">VMware Workstation Host-Only · Ubuntu 24.04 LTS · réseau 192.168.50.0/24 · TP0 à TP8</text>
+  <rect x="1286" y="31" width="106" height="38" rx="19" fill="#14b8a6"/>
+  <text x="1339" y="55" font-size="13" font-weight="700" fill="#042f2e" text-anchor="middle">21-09</text>
+
+  <!-- Parcours des TP -->
+  <rect x="48" y="122" width="1344" height="82" rx="14" fill="#ffffff" stroke="#d7e0ea"/>
+  <text x="68" y="145" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.7">PARCOURS DES TRAVAUX PRATIQUES — DE L'APPEL P2P À LA CONFÉRENCE AUDIO</text>
+  <g font-size="10.6" font-weight="700" text-anchor="middle">
+    <rect x="66" y="158" width="132" height="32" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="132" y="178" fill="#075985">TP0 · Linphone P2P</text>
+    <rect x="208" y="158" width="132" height="32" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="274" y="178" fill="#075985">TP1 · Wireshark SIP</text>
+    <rect x="350" y="158" width="132" height="32" rx="8" fill="#dbeafe" stroke="#bfdbfe"/><text x="416" y="178" fill="#1e40af">TP2 · Kamailio</text>
+    <rect x="492" y="158" width="132" height="32" rx="8" fill="#dbeafe" stroke="#bfdbfe"/><text x="558" y="178" fill="#1e40af">TP3 · DNS / ENUM</text>
+    <rect x="634" y="158" width="132" height="32" rx="8" fill="#ede9fe" stroke="#ddd6fe"/><text x="700" y="178" fill="#5b21b6">TP4 · SDP / SIMPLE</text>
+    <rect x="776" y="158" width="132" height="32" rx="8" fill="#ede9fe" stroke="#ddd6fe"/><text x="842" y="178" fill="#5b21b6">TP5 · RTP / QoS</text>
+    <rect x="918" y="158" width="132" height="32" rx="8" fill="#ccfbf1" stroke="#99f6e4"/><text x="984" y="178" fill="#115e59">TP6 · Asterisk PJSIP</text>
+    <rect x="1060" y="158" width="132" height="32" rx="8" fill="#ccfbf1" stroke="#99f6e4"/><text x="1126" y="178" fill="#115e59">TP7 · Voicemail</text>
+    <rect x="1202" y="158" width="172" height="32" rx="8" fill="#fef3c7" stroke="#fde68a"/><text x="1288" y="178" fill="#854d0e">TP8 · ConfBridge audio</text>
+  </g>
+
+  <!-- Colonne gauche : réseau et hôtes -->
+  <rect x="48" y="222" width="300" height="578" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <path d="M64,222 H332 Q348,222 348,238 V276 H48 V238 Q48,222 64,222 Z" fill="#0f3d5e"/>
+  <text x="68" y="250" font-size="14.5" font-weight="700" fill="#ffffff">Réseau Host-Only VMware</text>
+  <text x="68" y="267" font-size="10.8" fill="#b6d4e8">VMnet Host-Only · 192.168.50.0/24 · DHCP off</text>
+
+  <rect x="66" y="290" width="264" height="96" rx="11" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="80" y="310" font-size="12.2" font-weight="700" fill="#155e75">kamailio-server — 192.168.50.20</text>
+  <text x="80" y="327" font-size="10.6" fill="#155e75">Ubuntu Server 24.04 · 2 vCPU / 2 Go / 20 Go</text>
+  <text x="80" y="344" font-size="10.6" fill="#155e75">Kamailio SIP Proxy + Registrar</text>
+  <text x="80" y="361" font-size="10.6" fill="#155e75">MariaDB · domaine rtn.sn</text>
+  <text x="80" y="377" font-size="10.2" fill="#0e7490">écoute SIP 5060/UDP-TCP · kamctl/kamcmd</text>
+
+  <rect x="66" y="396" width="264" height="96" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="80" y="416" font-size="12.2" font-weight="700" fill="#115e59">asterisk-server — 192.168.50.30</text>
+  <text x="80" y="433" font-size="10.6" fill="#115e59">Ubuntu Server 24.04 · 2 vCPU / 4 Go / 30 Go</text>
+  <text x="80" y="450" font-size="10.6" fill="#115e59">Asterisk 20 LTS (chan_pjsip) + Bind9</text>
+  <text x="80" y="467" font-size="10.6" fill="#115e59">IP-PBX · domaine ec2lt.sn</text>
+  <text x="80" y="483" font-size="9.8" fill="#0f766e">DNS 53 · postes 1000/2000 · voicemail · 8000+</text>
+
+  <rect x="66" y="502" width="264" height="82" rx="11" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="80" y="522" font-size="12.2" font-weight="700" fill="#1e3a5f">client1 — 192.168.50.40</text>
+  <text x="80" y="539" font-size="10.6" fill="#334f68">Ubuntu Desktop 24.04 · 2 vCPU / 4 Go / 25 Go</text>
+  <text x="80" y="556" font-size="10.6" fill="#334f68">Linphone · alice · Wireshark</text>
+  <text x="80" y="573" font-size="10.2" fill="#54708a">SIP P2P : sip:alice@192.168.50.40</text>
+
+  <rect x="66" y="594" width="264" height="82" rx="11" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="80" y="614" font-size="12.2" font-weight="700" fill="#1e3a5f">client2 — 192.168.50.41</text>
+  <text x="80" y="631" font-size="10.6" fill="#334f68">Ubuntu Desktop 24.04 · 2 vCPU / 4 Go / 25 Go</text>
+  <text x="80" y="648" font-size="10.6" fill="#334f68">Linphone · bob · Wireshark</text>
+  <text x="80" y="665" font-size="10.2" fill="#54708a">SIP P2P : sip:bob@192.168.50.41</text>
+
+  <text x="68" y="700" font-size="10.4" font-weight="700" fill="#64748b" letter-spacing="0.6">PORTS ET PASSERELLE</text>
+  <line x1="68" y1="709" x2="328" y2="709" stroke="#e2e8f0"/>
+  <text x="68" y="727" font-size="10.5" fill="#264256">5060/UDP-TCP — SIP (Kamailio et Asterisk)</text>
+  <text x="68" y="745" font-size="10.5" fill="#264256">5061/TLS — non configuré dans le guide</text>
+  <text x="68" y="763" font-size="10.5" fill="#264256">53/UDP-TCP — Bind9 (asterisk-server)</text>
+  <text x="68" y="781" font-size="10.5" fill="#264256">RTP dynamique (ex. 49172, plage 10000–20000)</text>
+
+  <!-- Colonne centrale : flux -->
+  <rect x="390" y="222" width="630" height="578" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <text x="414" y="251" font-size="14.5" font-weight="700" fill="#1e293b">Signalisation SIP, DNS et média RTP</text>
+  <text x="414" y="269" font-size="10.8" fill="#64748b">Du REGISTER Digest à l'appel, puis au flux vocal bidirectionnel analysé dans Wireshark</text>
+
+  <rect x="414" y="284" width="582" height="54" rx="10" fill="#eef4ff" stroke="#c9dbf5"/>
+  <text x="430" y="305" font-size="12.4" font-weight="700" fill="#1e3f75">Clients Linphone — client1 (.40) et client2 (.41)</text>
+  <text x="430" y="323" font-size="10.0" fill="#46628a">TP0 : appel direct sip:bob@192.168.50.41 · TP2/TP6 : comptes sur Kamailio (.20) ou Asterisk (.30)</text>
+
+  <line x1="560" y1="338" x2="560" y2="360" stroke="#0ea5a4" stroke-width="2.2"/>
+  <polygon points="560,366 554,355 566,355" fill="#0ea5a4"/>
+  <line x1="850" y1="338" x2="850" y2="360" stroke="#0ea5a4" stroke-width="2.2"/>
+  <polygon points="850,366 844,355 856,355" fill="#0ea5a4"/>
+
+  <rect x="414" y="370" width="276" height="102" rx="11" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="428" y="390" font-size="12" font-weight="700" fill="#155e75">Kamailio .20 — proxy / registrar</text>
+  <text x="428" y="407" font-size="10.4" fill="#155e75">Authentification Digest MD5 · rtn.sn</text>
+  <text x="428" y="423" font-size="10.4" fill="#155e75">usrloc MySQL (db_mode 2) · acc · dialog</text>
+  <text x="428" y="439" font-size="10.4" fill="#155e75">REGISTER → 401 → REGISTER Digest → 200</text>
+  <text x="428" y="455" font-size="10.1" fill="#0e7490">Record-Route / Route · kamctl · sngrep</text>
+
+  <rect x="720" y="370" width="276" height="102" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="734" y="390" font-size="12" font-weight="700" fill="#115e59">Asterisk .30 — IP-PBX B2BUA</text>
+  <text x="734" y="407" font-size="10.4" fill="#115e59">PJSIP transports UDP/TCP 5060 · ec2lt.sn</text>
+  <text x="734" y="423" font-size="10.4" fill="#115e59">Endpoints 1000 / 2000 · direct_media=no</text>
+  <text x="734" y="439" font-size="10.4" fill="#115e59">Dialplan lab-context · voicemail · ConfBridge</text>
+  <text x="734" y="455" font-size="10.1" fill="#0f766e">Trunk kamailio-trunk → sip:192.168.50.20:5060</text>
+
+  <line x1="705" y1="435" x2="720" y2="435" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="560" y1="472" x2="560" y2="492" stroke="#64748b" stroke-width="1.8"/>
+  <polygon points="560,497 555,488 565,488" fill="#64748b"/>
+
+  <rect x="414" y="500" width="582" height="68" rx="10" fill="#eef4ff" stroke="#c9dbf5"/>
+  <text x="430" y="520" font-size="11.8" font-weight="700" fill="#1e3f75">Bind9 .30 — résolution SIP et ENUM (TP3)</text>
+  <text x="430" y="537" font-size="10.4" fill="#46628a">Zones rtn.sn et ec2lt.sn : A, SRV _sip._udp/_sip._tcp 5060 (et _sips._tcp 5061), NAPTR SIP+D2U/D2T</text>
+  <text x="430" y="553" font-size="10.4" fill="#46628a">e164.arpa : NAPTR E2U+sip (numéros d'exemple) → ordre de résolution NAPTR → SRV → A</text>
+
+  <line x1="705" y1="568" x2="705" y2="588" stroke="#64748b" stroke-width="1.8"/>
+  <polygon points="705,593 700,584 710,584" fill="#64748b"/>
+
+  <rect x="414" y="596" width="582" height="94" rx="11" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="430" y="616" font-size="11.8" font-weight="700" fill="#4c1d95">Média RTP / RTCP et QoS (TP1, TP4, TP5, TP8)</text>
+  <text x="430" y="633" font-size="10.4" fill="#5b21b6">RTP UDP : en-tête 12 B + payload (G.711 160 B / 20 ms) · RTCP SR/RR sur port RTP+1</text>
+  <text x="430" y="649" font-size="10.4" fill="#5b21b6">G.711 ≈ 80 kbps/appel (160 kbps bidirectionnel) · GSM 29 · G.729A 24 · Opus 32</text>
+  <text x="430" y="665" font-size="10.4" fill="#5b21b6">ConfBridge : mixage N entrants + N sortants · dsp_drop_silence=yes</text>
+  <text x="430" y="681" font-size="10.1" fill="#6d28d9">Wireshark : sip || rtp · Telephony → RTP → RTP Streams (jitter, perte, SSRC)</text>
+
+  <rect x="414" y="702" width="582" height="80" rx="10" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="430" y="722" font-size="11.2" font-weight="700" fill="#334155">Cycle d'appel documenté</text>
+  <text x="430" y="740" font-size="10.4" fill="#475569">INVITE → 100 Trying → 180 Ringing → 200 OK (SDP answer) → ACK → RTP ↔ → BYE → 200 OK</text>
+  <text x="430" y="757" font-size="10.4" fill="#475569">SDP : offre/réponse RFC 3264, codec commun le mieux classé · SIP SIMPLE : MESSAGE, SUBSCRIBE/NOTIFY PIDF</text>
+  <text x="430" y="773" font-size="10.2" fill="#64748b">Exemples du guide (TP1/TP5) : 2543 paquets, 0 perdu, jitter max 1,2 ms — illustratifs, non mesurés</text>
+
+  <!-- Colonne droite : repères, sécurité, écarts -->
+  <rect x="1044" y="222" width="348" height="578" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <path d="M1060,222 H1376 Q1392,222 1392,238 V276 H1044 V238 Q1044,222 1060,222 Z" fill="#7c2d12"/>
+  <text x="1064" y="250" font-size="14.2" font-weight="700" fill="#ffffff">Repères, sécurité et limites</text>
+  <text x="1064" y="267" font-size="10.8" fill="#fed7aa">Adressage · secrets · niveau de preuve</text>
+
+  <text x="1064" y="297" font-size="10.4" font-weight="700" fill="#64748b" letter-spacing="0.6">PLAN D'ADRESSAGE</text>
+  <rect x="1064" y="304" width="308" height="104" rx="10" fill="#fff7ed" stroke="#f7d6ad"/>
+  <text x="1078" y="323" font-size="10.5" fill="#7c3a10">192.168.50.1   passerelle Host-Only</text>
+  <text x="1078" y="340" font-size="10.5" fill="#7c3a10">192.168.50.20  kamailio-server</text>
+  <text x="1078" y="357" font-size="10.5" fill="#7c3a10">192.168.50.30  asterisk-server + Bind9</text>
+  <text x="1078" y="374" font-size="10.5" fill="#7c3a10">192.168.50.40  client1 (alice)</text>
+  <text x="1078" y="391" font-size="10.5" fill="#7c3a10">192.168.50.41  client2 (bob)</text>
+
+  <text x="1064" y="430" font-size="10.4" font-weight="700" fill="#64748b" letter-spacing="0.6">SECURITE DU LABORATOIRE</text>
+  <rect x="1064" y="437" width="308" height="108" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="1078" y="456" font-size="10.4" fill="#166534">Réseau Host-Only isolé, DHCP désactivé</text>
+  <text x="1078" y="473" font-size="10.4" fill="#166534">SIP Digest MD5 (jamais le mot de passe en clair)</text>
+  <text x="1078" y="490" font-size="10.4" fill="#166534">TLS 5061 et SRTP non configurés</text>
+  <text x="1078" y="507" font-size="10.4" fill="#166534">Secrets du guide remplacés par placeholders</text>
+  <text x="1078" y="524" font-size="10.4" fill="#166534">UFW : autoriser ICMP et RTP en labo</text>
+
+  <text x="1064" y="564" font-size="10.4" font-weight="700" fill="#64748b" letter-spacing="0.6">ECARTS ET LIMITES DU GUIDE</text>
+  <rect x="1064" y="571" width="308" height="132" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="1078" y="590" font-size="10.2" fill="#991b1b">Aucune capture d'exécution ni journal horodaté</text>
+  <text x="1078" y="607" font-size="10.2" fill="#991b1b">Zone inverse déclarée sans fichier db.192.168.50</text>
+  <text x="1078" y="624" font-size="10.2" fill="#991b1b">Objectif ENUM côté Asterisk non détaillé</text>
+  <text x="1078" y="641" font-size="10.2" fill="#991b1b">Deux domaines SIP : rtn.sn / ec2lt.sn</text>
+  <text x="1078" y="658" font-size="10.2" fill="#991b1b">route[TOVOICEMAIL] vide · TP2 dit « stateless »</text>
+  <text x="1078" y="675" font-size="10.2" fill="#991b1b">malgré tm/usrloc MySQL</text>
+  <text x="1078" y="692" font-size="10.2" fill="#991b1b">Page 42 blanche · codec_opus à ajouter</text>
+
+  <text x="1064" y="728" font-size="10.4" font-weight="700" fill="#64748b" letter-spacing="0.6">SOURCE ET TRACABILITE</text>
+  <rect x="1064" y="735" width="308" height="46" rx="10" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="1078" y="753" font-size="10.2" fill="#334155">guide_voip_sip.pdf — 49 pages · ONLYOFFICE 9.3.1.8</text>
+  <text x="1078" y="769" font-size="10.2" fill="#334155">11 mai 2026 · SHA-256 a479fcd6…6b19f14</text>
+
+  <!-- Bandeau bas : livrables et niveau de preuve -->
+  <rect x="48" y="818" width="1344" height="140" rx="14" fill="#ffffff" stroke="#d7e0ea"/>
+  <text x="68" y="842" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.7">LIVRABLES DE LA FICHE ET NIVEAU DE PREUVE</text>
+  <rect x="66" y="854" width="310" height="84" rx="10" fill="#eef4ff" stroke="#c9dbf5"/>
+  <text x="80" y="874" font-size="11.4" font-weight="700" fill="#1e3f75">1. Document source</text>
+  <text x="80" y="891" font-size="10.3" fill="#334f68">PDF 49 pages dans document/ · 49 rendus</text>
+  <text x="80" y="907" font-size="10.3" fill="#334f68">de pages à 120 dpi (993 × 1404 px)</text>
+  <text x="80" y="924" font-size="10.3" fill="#334f68">dans screenshots/ (01 à 49)</text>
+
+  <rect x="396" y="854" width="310" height="84" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="410" y="874" font-size="11.4" font-weight="700" fill="#115e59">2. Configurations et scripts</text>
+  <text x="410" y="891" font-size="10.3" fill="#115e59">14 configs (Netplan, Kamailio, Bind9,</text>
+  <text x="410" y="907" font-size="10.3" fill="#115e59">PJSIP, dialplan, voicemail, ConfBridge)</text>
+  <text x="410" y="924" font-size="10.3" fill="#115e59">7 scripts · 3 journaux de synthèse</text>
+
+  <rect x="726" y="854" width="310" height="84" rx="10" fill="#fff7ed" stroke="#f7d6ad"/>
+  <text x="740" y="874" font-size="11.4" font-weight="700" fill="#7c3a10">3. Publication</text>
+  <text x="740" y="891" font-size="10.3" fill="#7c3a10">README 7 sections + audit 10 fiches</text>
+  <text x="740" y="907" font-size="10.3" fill="#7c3a10">Schéma vectoriel/PNG · secrets absents</text>
+  <text x="740" y="924" font-size="10.3" fill="#7c3a10">des fichiers texte · dépôt privé</text>
+
+  <rect x="1056" y="854" width="316" height="84" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="1070" y="874" font-size="11.4" font-weight="700" fill="#991b1b">Niveau de preuve</text>
+  <text x="1070" y="891" font-size="10.3" fill="#991b1b">Guide de TP : configurations et attendus,</text>
+  <text x="1070" y="907" font-size="10.3" fill="#991b1b">sans traces d'exécution réelles jointes.</text>
+  <text x="1070" y="924" font-size="10.3" fill="#991b1b">Les exemples TP1/TP5 restent illustratifs.</text>
+
+  <text x="48" y="985" font-size="10.5" fill="#64748b">Projet 21-09 · Téléphonie IP avec Kamailio, Asterisk et Linphone · fiche refondue le 23 décembre 2026 à partir du guide de laboratoire VoIP/SIP avancé (49 pages).</text>
+</svg>

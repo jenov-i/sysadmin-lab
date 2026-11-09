@@ -1,0 +1,21 @@
+; Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 28–29)
+; Cible : /etc/bind/db.e164.arpa sur asterisk-server (192.168.50.30)
+; Numéros E.164 d'exemple du guide (inversion chiffre par chiffre + .e164.arpa).
+; Le SOA et le NS pointent vers ns1.rtn.sn., hors de la zone e164.arpa :
+; à valider avec named-checkzone et à adapter pour un usage réel.
+
+$TTL       86400
+@          IN      SOA         ns1.rtn.sn. admin.rtn.sn. (
+                               2024010101 3600 1800 604800 86400 )
+
+@                  IN          NS         ns1.rtn.sn.
+
+; ── ENUM pour +221338205000 (Alice) ──────────
+; Numéro inversé : 0.0.0.5.0.2.8.3.3.1.2.2
+0.0.0.5.0.2.8.3.3.1.2.2     IN NAPTR 10 10 "u" "E2U+sip" "!^.*$!sip:alice@rtn.sn!" .
+
+; ── ENUM pour +221338205001 (Bob) ────────────
+1.0.0.5.0.2.8.3.3.1.2.2     IN NAPTR 10 10 "u" "E2U+sip" "!^.*$!sip:bob@rtn.sn!" .
+
+; ── ENUM pour +221338206000 (Asterisk ext 1000) ──
+0.0.0.6.0.2.8.3.3.1.2.2     IN NAPTR 10 10 "u" "E2U+sip" "!^.*$!sip:1000@ec2lt.sn!" .

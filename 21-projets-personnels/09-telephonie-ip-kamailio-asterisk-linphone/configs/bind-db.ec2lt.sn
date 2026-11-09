@@ -1,0 +1,17 @@
+; Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 28)
+; Cible : /etc/bind/db.ec2lt.sn sur asterisk-server (192.168.50.30)
+; Domaine de signalisation Asterisk : ec2lt.sn
+
+$TTL       86400
+@          IN       SOA          ns1.ec2lt.sn. admin.ec2lt.sn. (
+                                2024010101 3600 1800 604800 86400 )
+
+@                   IN           NS         ns1.ec2lt.sn.
+ns1                 IN           A          192.168.50.30
+asterisk            IN           A          192.168.50.30
+sip                 IN           A          192.168.50.30
+
+_sip._udp.ec2lt.sn.        IN    SRV   10    60   5060    asterisk.ec2lt.sn.
+_sip._tcp.ec2lt.sn.        IN    SRV   10    60   5060    asterisk.ec2lt.sn.
+
+ec2lt.sn.    IN    NAPTR    10    10   "s"    "SIP+D2U"      ""    _sip._udp.ec2lt.sn.

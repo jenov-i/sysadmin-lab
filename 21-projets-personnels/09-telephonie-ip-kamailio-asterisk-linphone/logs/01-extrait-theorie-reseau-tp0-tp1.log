@@ -1,0 +1,99 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 01 — Théorie VoIP/SIP, réseau VMware, Netplan et TP0–TP1
+Projet 21-09 · Laboratoire VoIP/SIP avancé — Kamailio, Asterisk, Linphone, Bind9
+Source : guide_voip_sip.pdf, 49 pages (pages 1 à 18).
+NATURE : extrait rédigé à partir du document de référence ; ce n'est PAS un
+journal d'exécution horodaté. Les compteurs RTP et les trames SIP reproduits
+dans le TP1 sont des exemples pédagogiques du guide, pas des mesures réelles.
+Aucun mot de passe de laboratoire du guide n'est recopié ici.
+================================================================================
+
+[1] Cadre et périmètre du guide (p. 1–2, 8)
+- Titre : « Guide de laboratoire VoIP/SIP avancé — TP0 à TP8 ».
+- Environnement : VMware Workstation, réseau Host-Only 192.168.50.0/24.
+- OS : Ubuntu Server 24.04 LTS (serveurs) et Ubuntu Desktop 24.04 LTS (clients).
+- Serveur SIP Proxy : Kamailio — 192.168.50.20.
+- IP-PBX / DNS : Asterisk + Bind9 — 192.168.50.30.
+- Clients Linphone : client1 192.168.50.40, client2 192.168.50.41.
+- Chaîne couverte : vocale sur IP, signalisation SIP, média RTP/RTCP,
+  DNS SRV/NAPTR/ENUM, PJSIP, dialplan, messagerie vocale et conférence.
+
+[2] Bases protocolaires (p. 2–7)
+- SIP (RFC 3261) : signalisation texte sur 5060/UDP ou TCP ; SIP over TLS 5061.
+- Méthodes : INVITE, ACK, BYE, CANCEL, REGISTER, OPTIONS, INFO, REFER,
+  SUBSCRIBE, NOTIFY, MESSAGE, UPDATE, PRACK.
+- Réponses : 1xx provisoire, 2xx succès, 3xx redirection, 4xx erreur client,
+  5xx erreur serveur, 6xx erreur globale.
+- SDP (RFC 4566) : description des médias (adresse IP, port, codecs) transportée
+  dans le corps SIP (Content-Type: application/sdp) ; négociation offre/réponse
+  RFC 3264 par intersection des codecs.
+- RTP (RFC 3550) : média UDP, en-tête 12 octets minimum (V, P, X, CC, M, PT,
+  Sequence Number, Timestamp, SSRC) ; RTCP sur port RTP+1 pour les rapports QoS.
+- Types RTCP : SR 200, RR 201, SDES 202, BYE 203, APP 204, XR 207.
+- Codecs cités : G.711 PCMU/PCMA 64 kbps MOS 4.4 ; G.729A 8 kbps MOS 3.9 ;
+  G.722 48–64 kbps MOS 4.5 ; GSM 6.10 13 kbps MOS 3.7 ; Opus 6–510 kbps MOS 4.5 ;
+  iLBC 13–15 kbps MOS 4.1 ; Speex 2–44 kbps MOS 3.8.
+- Rôles : Kamailio = proxy / registrar / authentification Digest ; Asterisk =
+  B2BUA / IP-PBX (dialplan, voicemail, conférence) ; Bind9 = DNS SRV/NAPTR/ENUM.
+
+[3] Cycle d'appel et en-têtes (p. 5–7)
+- INVITE -> 100 Trying -> 180 Ringing -> 200 OK (SDP answer) -> ACK -> RTP
+  bidirectionnel -> BYE -> 200 OK.
+- En-têtes suivis : From, To (tag ajouté dans le 200 OK), Via, Contact,
+  Call-ID, CSeq, Max-Forwards, Content-Type, Content-Length, Record-Route,
+  Route, Authorization / WWW-Authenticate, Expires.
+- ENUM (RFC 6116) : numéro E.164 inversé + suffixe .e164.arpa, résolu par NAPTR.
+
+[4] Infrastructure VMware et adressage (p. 8–10)
+- VMnet Host-Only (le guide cite « vmnet2 ou vmnet non utilisé »), sous-réseau
+  192.168.50.0/24, DHCP désactivé, passerelle 192.168.50.1.
+- Tableau des VM :
+  kamailio-server  Ubuntu Server 24.04  2 vCPU / 2 Go / 20 Go  192.168.50.20
+  asterisk-server  Ubuntu Server 24.04  2 vCPU / 4 Go / 30 Go  192.168.50.30
+  client1          Ubuntu Desktop 24.04 2 vCPU / 4 Go / 25 Go  192.168.50.40
+  client2          Ubuntu Desktop 24.04 2 vCPU / 4 Go / 25 Go  192.168.50.41
+- Netplan serveurs : renderer networkd, interface ens33, dhcp4 false,
+  route par défaut via 192.168.50.1.
+  kamailio-server DNS : 192.168.50.30 et 8.8.8.8.
+  asterisk-server DNS : 192.168.50.30 et 8.8.8.8.
+- Netplan clients : renderer NetworkManager, interface ens33, dhcp4 false,
+  DNS 192.168.50.30, route par défaut via 192.168.50.1 ; client2 utilise .41.
+- Contrôles annoncés : ping .20/.30/.41, nc -zvu 192.168.50.20 5060,
+  nslookup kamailio-server.rtn.sn 192.168.50.30,
+  dig @192.168.50.30 rtn.sn SRV _sip._udp.rtn.sn.
+- Précaution du guide : vérifier que toutes les VM sont sur le même VMnet
+  Host-Only et autoriser ICMP avec « sudo ufw allow proto icmp ».
+
+[5] TP0 — Linphone, Wireshark et appels SIP directs (p. 11–14)
+- Installation : linphone, wireshark/wireshark-qt, pulseaudio, alsa-utils ;
+  utilisateur ajouté au groupe wireshark (dumpcap).
+- Configuration P2P : aucun proxy ; client1 sip:alice@192.168.50.40,
+  client2 sip:bob@192.168.50.41 ; codecs PCMU, PCMA, GSM, Opus.
+- Appel direct : composer sip:bob@192.168.50.41 depuis client1, accepter sur
+  client2 ; capture tcpdump ens33 avant l'appel.
+- Filtres Wireshark cités : sip, sip || rtp, sip.Method == "INVITE",
+  sip.Status-Code 200–299, rtp, ip.addr entre .40 et .41, udp.port == 5060,
+  rtp.ssrc == 0x12345678 ; Telephony > RTP > RTP Streams / RTP Player.
+- Exemple d'INVITE (p. 13–14) : From alice .40, To bob .41, SDP m=audio 49172
+  RTP/AVP 0 8 3 97 (PCMU, PCMA, GSM, Opus).
+- Comparaison des codecs (p. 14) : G.711 ~80 kbps (160 B payload + 40 B
+  IP/UDP/RTP, 50 pps), GSM ~29 kbps, Opus ~32–40 kbps.
+- Formule : BW = (payload + en-tête 40 B) x 8 x (1000 / ptime).
+  Exemple G.711 20 ms : (160 + 40) x 8 x 50 = 80 000 bps = 80 kbps/appel.
+
+[6] TP1 — Analyse des trames SIP avec Wireshark (p. 15–18)
+- Capture : tcpdump -i ens33 -w /tmp/sip_capture.pcap 'port 5060 or
+  portrange 10000-20000' (exemple de commande du guide).
+- Séquence complète : INVITE, 100 Trying, 180 Ringing, 200 OK, ACK, RTP,
+  BYE, 200 OK.
+- Exemple de 200 OK (p. 16) : To tag présent, SDP answer à un seul codec
+  PCMU (PT 0), port RTP 49000.
+- Exemple de statistiques RTP (p. 17) : flux .40 -> .41 SSRC 0xAB12CD34,
+  2543 paquets, 0 perdu, jitter max 1.2 ms ; flux inverse SSRC 0xEF56AB78,
+  2541 paquets, 0 perdu, jitter max 0.8 ms. Ces valeurs sont des exemples
+  illustratifs, pas des mesures issues d'une capture publiée.
+- Exemple RTCP Sender Report (p. 17) : type 200, SSRC 0xAB12CD34, 408 paquets,
+  65280 octets, fraction lost 0/256, jitter 1.
+- Points clés : dialogue identifié par (From-tag, To-tag, Call-ID) ; To-tag
+  absent de l'INVITE et créé dans le 200 OK ; RTP démarre après l'ACK (ou dès
+  le 183 en early media) ; chaque direction possède son propre SSRC.
