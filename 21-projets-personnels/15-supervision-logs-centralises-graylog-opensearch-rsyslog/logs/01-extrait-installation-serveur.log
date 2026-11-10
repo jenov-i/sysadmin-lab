@@ -1,0 +1,61 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 01 — VM Ubuntu, réseau, Java, MongoDB 6.0 et OpenSearch 2.x
+Projet 21-15 · Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog
+Source : MEMOIRE Graylog.pdf (68 pages, ESGAE, LP-ARS 2024-2025, juillet 2025),
+partie technique « Installation et configuration » (pages 26 à 35).
+NATURE : extrait de synthèse rédigé pour la fiche ; ce n'est PAS un journal
+d'exécution brut. Les noms des auteurs et des membres du jury ne sont pas repris.
+Aucun secret, hash ni mot de passe réel n'est recopié.
+================================================================================
+
+[1] Laboratoire VMware (figures 3 à 6)
+- Deux machines virtuelles Ubuntu Server 22.04 LTS sous VMware Workstation 17.5.x.
+- Réseau NAT dédié « Vmnet4 » en 192.168.20.0/24, passerelle 192.168.20.2.
+- Dimensionnement annoncé : 2 vCPU, 8 Go de RAM (8192 Mo), disque 100 Go
+  (un seul fichier pour la VM graylog-srv), ISO Ubuntu 64-bit.
+- VM 1 « graylog-srv » : 192.168.20.10/24 — serveur de logs.
+- VM 2 « srv-test »  : 192.168.20.20/24 — machine cliente source de journaux.
+- Installation : langue française, utilisateur « admin », fuseau Brazzaville,
+  OpenSSH non coché. Les mots de passe d'installation ne sont pas publiés.
+
+[2] Configuration réseau Netplan (figures 5 et 6)
+Fichier /etc/netplan/net-conf.yaml sur chaque VM : version 2, renderer
+NetworkManager, interface ens33, adresse statique /24, route par défaut via
+192.168.20.2, DNS 8.8.8.8 et 8.8.4.4, dhcp4 et dhcp6 à false.
+Configurations publiées : configs/netplan-graylog.yaml et configs/netplan-srv-test.yaml.
+
+[3] Prérequis et Java 17 (page 29, figure 7)
+- sudo apt update && sudo apt upgrade -y
+- sudo apt install curl lsb-release ca-certificates gnupg2 pwgen
+- sudo apt install openjdk-17-jre-headless -y
+  Sortie visible : 0 mis à jour, 19 paquets nouvellement installés, 51,1 Mo
+  téléchargés, 202 Mo d'espace disque supplémentaires utilisés.
+
+[4] MongoDB 6.0 (pages 30 et 31, figures 8 et 9)
+- Clé GPG : wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
+  (avertissement apt-key obsolète visible dans la capture).
+- Dépôt : deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu
+  jammy/mongodb-org/6.0 multiverse -> /etc/apt/sources.list.d/mongodb-org-6.0.list.
+- sudo apt update puis sudo apt install -y mongodb-org.
+- Remarque : le mémoire télécharge aussi un paquet libssl1.1 sans montrer sa
+  commande d'installation ; l'étape n'est pas reprise dans les scripts.
+- systemctl status mongod (capture du 26 juin 2025, 13:44:59 UTC) :
+  service mongod.service activé, actif (running), PID 20106, mémoire 68,0 Mo,
+  « Started MongoDB Database Server » ; /usr/bin/mongod --config /etc/mongod.conf.
+
+[5] OpenSearch 2.x (pages 31 à 34, figures 10 à 14)
+- Clé : curl -o- https://artifacts.opensearch.org/publickeys/opensearch.pgp |
+  sudo gpg --dearmor --batch --yes -o /usr/share/keyrings/opensearch-keyring.
+- Dépôt : deb [signed-by=/usr/share/keyrings/opensearch-keyring]
+  https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt stable main.
+- Installation du paquet opensearch avec une variable d'environnement de mot de
+  passe initial (valeur non publiée ici ; utiliser un placeholder dans les scripts).
+- /etc/opensearch/opensearch.yml : cluster.name: graylog, node.name: ${HOSTNAME},
+  network.host: 127.0.0.1, discovery.type: single-node,
+  action.auto_create_index: false, plugins.security.disabled: true.
+- /etc/opensearch/jvm.options : heap fixé à 4 Go (-Xms4g / -Xmx4g sur la capture ;
+  le texte répète « -Xms4g » deux fois, coquille à ignorer).
+- systemctl daemon-reload, enable et restart opensearch ; status (capture du
+  4 juillet 2025, 13:29:18 UTC) : service actif (running), PID 1013 (java),
+  mémoire 4,6 Go, 70 tâches, « /usr/share/opensearch/jdk/bin/java ».
+================================================================================

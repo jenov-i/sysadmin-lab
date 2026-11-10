@@ -1,0 +1,62 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 03 — Client rsyslog sur srv-test et recherches dans Graylog
+Projet 21-15 · Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog
+Source : MEMOIRE Graylog.pdf (68 pages), pages 47 à 54 (figures 34 à 39).
+NATURE : extrait de synthèse ; les événements proviennent des captures horodatées
+du mémoire (5 juillet 2025), pas d'un journal brut joint au dépôt.
+================================================================================
+
+[1] Installation et service rsyslog sur srv-test (pages 47 et 48, figure 34)
+- sudo apt-get update ; sudo apt-get install rsyslog.
+- systemctl status rsyslog : service actif (running) depuis le 4 juillet 2025
+  14:27:42 UTC (capture prise le 5 juillet vers 10:53 UTC), PID 943
+  (/usr/sbin/rsyslogd -n -iNONE), 1,8 Mo de mémoire.
+- La session de test s'est ouverte le 5 juillet 2025 à 10:53:56 depuis
+  192.168.20.1 ; un redémarrage système était requis.
+
+[2] Configuration /etc/rsyslog.d/10-graylog.conf (page 49, figure 35)
+- Ligne unique : *.* @192.168.20.10:514;RSYSLOG_SyslogProtocol23Format
+- *.* = tous les journaux ; @ = UDP (@@ = TCP) ; 192.168.20.10:514 = Graylog ;
+  RSYSLOG_SyslogProtocol23Format = format Syslog 23.
+- Puis sudo systemctl restart rsyslog.service.
+- Remarque : le mémoire ne montre pas la commande de redémarrage dans une
+  capture, ni de test avec Wireshark ; la preuve de réception est la recherche
+  Graylog ci-dessous.
+
+[3] Réception des journaux de srv-test (pages 50 et 51, figure 36)
+- Recherche : source:srv\-test dans le stream Linux Stream, fenêtre 5 minutes,
+  exécutée le 5 juillet 2025 à 12:46:31 en 11 ms -> 5 résultats.
+- Lignes visibles (toutes source srv-test) :
+  12:42:04.443 Removed session 3.
+  12:42:04.442 session-3.scope: Deactivated successfully.
+  12:42:04.416 pam_unix(sudo:session): session closed for user root
+  12:42:04.402 Session 3 logged out. Waiting for processes to exit.
+  12:42:04.356 (en-tête suivant tronqué en bas de la capture).
+
+[4] Échecs de connexion SSH et filtres (pages 51 à 54, figures 37 à 39)
+- Test : ssh test@192.168.20.20 puis saisie volontaire d'un mauvais mot de passe.
+- Capture figure 37 (12:59:05, 18 ms) : recherche sans filtre sur le stream,
+  fenêtre 2 heures ; le compteur de résultats est tronqué en bord d'image
+  (commence par « 3 ») ; le graphique montre plusieurs barres entre 11:15 et 13:00.
+  Lignes visibles : 12:58:18.450 « Failed password for test from 192.168.20.1
+  port 50294 ssh2 » ; 12:58:16.278 « pam_unix(sshd:auth): authentication
+  failure ; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.20.1 user=test » ;
+  puis des messages de fin de session (Removed session 8, Session 8 logged out).
+- Capture figure 38 (13:01:53, 130 ms) : requête
+  message:Failed password AND application_name:sshd AND source:srv\-test -> 2 résultats.
+  Ligne 12:58:18.450 « Failed password for test from 192.168.20.1 port 50294 ssh2 »
+  et ligne 12:06:46.268 « Accepted password for test from 192.168.20.1 port 49982 ssh2 ».
+  ANOMALIE : la seconde ligne est une connexion acceptée, ce qui contredit le
+  filtre « Failed password » ; à rejouer (syntaxe/opérateur ou rafraîchissement).
+- Capture figure 39 (13:10:12, 17 ms) : requête message:"192.168.20.1" -> 5 résultats
+  (Failed password 12:58:18.450 ; pam_unix failure 12:58:16.278 ; Disconnected from
+  user test 192.168.20.1 port 49982 à 12:58:07.970 ; Received disconnect
+  12:58:07.961 ; Accepted password 12:06:46.268).
+
+[5] Limites de preuve constatées
+- Aucune durée globale de projet n'est donnée dans le mémoire.
+- Les dashboards, règles d'alerte, pare-feu, routeur et switchs sont annoncés
+  dans la conclusion ou les objectifs, mais aucune capture ne les montre.
+- Les figures 40 et 41 (Microsoft Project, diagramme de Gantt) contiennent des
+  noms de tiers et ne présentent pas d'intérêt technique : elles sont exclues.
+================================================================================

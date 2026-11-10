@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**49 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-22.
+**49 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-24.
 
 ## Comment c'est construit
 
@@ -101,7 +101,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [PostgreSQL : première base avec des tables liées](16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees)
 - [Mettre en place une procédure de migration de schéma de base de données sans interruption](16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base)
 
-### Projets personnels & académiques · 13
+### Projets personnels & académiques · 14
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
 - [Architecture réseau sécurisée pour une PME : segmentation, supervision et détection d’intrusion](21-projets-personnels/02-architecture-reseau-securisee-pme)
@@ -116,6 +116,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [API REST Node.js / MongoDB documentée avec Swagger](21-projets-personnels/12-api-rest-nodejs-mongodb-documentee)
 - [Labs réseau : OSPF, ACL et VPN IPSec](21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec)
 - [Assistant IA local avec Ollama et qwen2.5-coder](21-projets-personnels/14-assistant-ia-local-ollama)
+- [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
 
 <!-- PROJETS:END -->
 

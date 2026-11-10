@@ -1,0 +1,54 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 02 — Graylog 6.1, interface web, Input, Index et Stream
+Projet 21-15 · Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog
+Source : MEMOIRE Graylog.pdf (68 pages), pages 34 à 47 (figures 15 à 33).
+NATURE : extrait de synthèse, pas un journal d'exécution horodaté. Les captures
+réelles du mémoire sont publiées dans screenshots/ (28 captures sélectionnées).
+================================================================================
+
+[1] Installation de Graylog 6.1 (page 34, figure 15)
+- Téléchargement du paquet de dépôt graylog-6.1-repository_latest.deb depuis
+  https://packages.graylog2.org/repo/packages/ puis dpkg -i, apt update,
+  apt install graylog-server -y.
+- Messages visibles : graylog-server est déjà la version la plus récente (6.1.12).
+
+[2] Génération des secrets et configuration (pages 35 à 37, figures 16 à 18)
+- Secret de chiffrement : PASSWORD_SECRET=$(pwgen -N 1 -s 96).
+- Hash du mot de passe admin : echo -n "<mot de passe admin>" | shasum -a 256.
+- Les figures 16 et 17 du mémoire affichent le secret et le hash réels : elles
+  ne sont PAS publiées. La fiche fournit des placeholders dans
+  configs/graylog-server.conf.
+- Valeurs publiées dans /etc/graylog/server/server.conf (figure 18) :
+  root_username = admin ; http_bind_address = 0.0.0.0:9000 ;
+  http_publish_uri = http://192.168.20.10:9000/.
+- Démarrage : systemctl daemon-reexec, systemctl enable --now graylog-server,
+  systemctl status graylog-server. Capture du 4 juillet 2025, 13:28:37 UTC :
+  service actif (running), PID 1112 (graylog-server), mémoire 1,2 Go, 261 tâches.
+
+[3] Interface web (pages 38 et 39, figures 20 et 21)
+- URL : http://192.168.20.10:9000 (connexion dans Firefox, mention « Non sécurisé »).
+- Écran d'accueil : Search, Streams, Alerts, Dashboards, Enterprise, Security,
+  System ; activité récente « The stream Linux Stream was created by Administrator ».
+- Le mémoire recommande de créer un compte nominatif ensuite ; la capture de la
+  liste des comptes (figure 22) contient des noms et adresses e-mail de tiers :
+  elle est exclue de la publication.
+
+[4] Input Syslog UDP (pages 41 à 43, figures 24 à 27)
+- System > Inputs > sélection du type « Syslog UDP » > Launch new input.
+- Titre : Rsyslog_Linux ; nœud f2f5f37c / graylog ; bind address 0.0.0.0 ;
+  port 514 ; options Allow overriding date et Store full message cochées.
+- Input actif (RUNNING), identifiant 6867dc8a1c2f2c7be2dbeda0, 0 msg/s au départ.
+- Paramètres visibles : charset_name UTF-8, expand_structured_data false,
+  force_rdns false, number_worker_threads 2, override_source <empty>,
+  recv_buffer_size 262144, store_full_message true, timezone NotSet.
+
+[5] Index set et stream (pages 43 à 47, figures 28 à 33)
+- System > Indices > Create Index Set : titre « Linux Index », description
+  « Index pours Logs Linux », préfixe « linux_index ».
+- Streams > Create stream : titre « Linux Stream », index set « Linux Index ».
+- Règle de routage : type « match input », input « Rsyslog_Linux (Syslog UDP) »,
+  résultat « gl_source_input must match input Rsyslog_Linux ». Le stream apparaît
+  dans la liste (figure 32) à 0 msg/s avant l'envoi des journaux.
+- Première recherche sur Linux Stream le 4 juillet 2025 à 16:45:05 : 0 résultat
+  en 54 ms (capture 22), fenêtre « 5 minutes ago ».
+================================================================================
