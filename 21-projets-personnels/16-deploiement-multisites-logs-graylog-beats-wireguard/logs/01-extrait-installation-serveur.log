@@ -1,0 +1,69 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 01 — VM, réseaux, MongoDB 6.0, OpenSearch 2.x et Graylog 6.1
+Projet 21-16 · Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard
+Source : mémoire ESGAE 2025-2026 (81 pages), pages 24 à 39 (figures 3 à 10).
+NATURE : extrait de synthèse rédigé pour la fiche ; ce n'est PAS un journal
+d'exécution brut ni une capture réseau. Les noms d'auteurs, de jury et de tiers
+ne sont pas repris. Aucun secret, hash ou mot de passe réel n'est recopié.
+================================================================================
+
+[1] Laboratoire VMware (pages 26 à 29, figure 3 = capture 01)
+- Trois machines virtuelles sous VMware Workstation, chacune avec une interface
+  NAT (accès Internet) et une interface Host-Only dédiée à son site.
+- Site central (Host-Only 192.168.20.0/24) : graylog-srv, 4 vCPU, 8 Go de RAM,
+  80 Go de disque, Ubuntu 22.04, adresse 192.168.20.10.
+- Site A Linux (Host-Only 192.168.40.0/24) : client-srv, 2 vCPU, 4 Go de RAM,
+  40 Go de disque, Ubuntu 22.04, adresse 192.168.40.10.
+- Site B Windows (Host-Only 192.168.30.0/24) : winserv25, 4 vCPU, 6 Go de RAM,
+  60 Go de disque, Windows Server 2025, adresse 192.168.30.10.
+- Écart relevé : le texte donne 192.168.20.10 pour graylog-srv, tandis que les
+  captures 08, 11 et 12 affichent 192.168.20.4 (web :9000 et endpoint VPN).
+
+[2] Préparation et Java 17 (pages 29 à 30)
+- Commandes : sudo apt update && sudo apt upgrade -y ;
+  sudo apt install curl lsb-release ca-certificates gnupg2 pwgen ;
+  sudo apt install openjdk-17-jre-headless -y.
+
+[3] MongoDB 6.0 (pages 30 à 31, figure 4 = capture 02)
+- Clé GPG server-6.0.asc ajoutée avec apt-key (avertissement de dépréciation
+  visible dans la source), dépôt jammy/mongodb-org/6.0, installation de
+  mongodb-org, puis sudo systemctl enable --now mongod.
+- Un paquet libssl1.1 est téléchargé sans commande d'installation montrée :
+  étape non reprise dans les scripts.
+- Preuve : mongod.service actif depuis le lundi 1er juin 2026 17:33:16 WAT,
+  PID 1903, 329,6 Mo (pic 353,4 Mo), commande /usr/bin/mongod --config /etc/mongod.conf.
+
+[4] OpenSearch 2.x (pages 31 à 35, figures 5 à 7 = captures 03 à 05)
+- Clé opensearch.pgp déarmée dans /usr/share/keyrings/opensearch-keyring,
+  dépôt 2.x/apt, paquet opensearch installé avec le mot de passe admin initial
+  passé par variable d'environnement (valeur réelle non publiée).
+- /etc/opensearch/opensearch.yml : cluster.name: graylog ; node.name: ${HOSTNAME} ;
+  network.host: 127.0.0.1 ; discovery.type: single-node ;
+  action.auto_create_index: false ; plugins.security.disabled: true.
+- /etc/opensearch/jvm.options : -Xms4g et -Xmx4g (heap 4 Go).
+- Incident visible dans la capture 05 : le premier démarrage échoue à 17:46:47
+  WAT sur un timeout de systemd (Consumed 1min 38.095s CPU time) ; après
+  « sudo systemctl restart opensearch », le service devient actif depuis
+  17:48:15 WAT, PID 4177 (Java), 4,4 Go, 63 tâches.
+
+[5] Graylog 6.1 (pages 35 à 39, figures 8 à 10 = captures 06 à 08)
+- Dépôt graylog-6.1-repository_latest.deb téléchargé, installé par dpkg -i,
+  puis graylog-server installé via apt.
+- Génération du secret de chiffrement : PASSWORD_SECRET=$(pwgen -N 1 -s 96).
+- Le mot de passe admin et son hash SHA-256 figurent en clair dans le mémoire
+  (pages 36 et 38, figures 8 et 10) : ces valeurs ne sont PAS reproduites ici.
+  La capture 06 publiée les remplace par <SECRET_GENERE_PAR_PWGEN_96_CARACTERES>
+  et <HASH_SHA256_DU_MOT_DE_PASSE_ADMIN>. root_username = admin,
+  http_bind_address = 0.0.0.0:9000, http_publish_uri =
+  http://192.168.20.10:9000/, root_email vide.
+- Démarrage : sudo systemctl daemon-reexec ; sudo systemctl enable --now
+  graylog-server. Preuve : service actif depuis le 1er juin 2026 17:33:16 WAT,
+  PID 1897, 725,9 Mo (pic 743,3 Mo), 129 tâches.
+- Interface web : capture 08 sur http://192.168.20.4:9000/welcome, champ
+  utilisateur « admin », mot de passe affiché en points uniquement.
+
+[6] Limites de sécurité constatées
+- Graylog est servi en HTTP clair ; OpenSearch écoute en local avec la sécurité
+  désactivée ; MongoDB est supposé local sans authentification décrite.
+- Ce montage est celui d'un laboratoire isolé et ne doit pas être exposé tel quel.
+================================================================================

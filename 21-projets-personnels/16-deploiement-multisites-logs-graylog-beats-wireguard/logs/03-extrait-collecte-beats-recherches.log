@@ -1,0 +1,110 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 03 — Beats Input, Filebeat, Winlogbeat et recherches Graylog
+Projet 21-16 · Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard
+Source : mémoire ESGAE 2025-2026 (81 pages), pages 46 à 65 (figures 15 à 23).
+NATURE : extrait de synthèse rédigé à partir du texte et des captures réelles ;
+ce n'est PAS un journal d'exécution brut. Les captures référencées sont dans
+screenshots/ ; le PDF source n'est pas publié.
+================================================================================
+
+[1] Beats Input dans Graylog (pages 46 à 47, figure 15)
+- Chemin indiqué : System > Inputs > Beats > Launch new input.
+- Paramètres du tableau : Title = Beats-Input ; Bind address = 0.0.0.0 ;
+  Port = 5044 ; No. of worker threads = 2 ; TLS = Désactivé (le VPN assure le
+  chiffrement). Statut attendu : Running.
+- Pare-feu : sudo ufw allow 5044/tcp ; sudo ufw reload ; sudo ufw status.
+- Aucune capture d'écran de cet Input n'est publiée : la réception des messages
+  par Filebeat (capture 17) et le test de sortie Winlogbeat (capture 19)
+  constituent les preuves fonctionnelles de l'écoute sur 5044.
+
+[2] Filebeat 9.3.2 sur client-srv (Site A) — pages 47 à 52, figures 16 à 21
+- Installation depuis le dépôt Elastic 8.x : clé GPG elasticsearch déarmée,
+  fichier elastic-8.x.list, apt install filebeat -y, puis filebeat version.
+  La figure 16 (capture de version) est trop courte (1282 × 327 px) et n'est
+  pas publiée ; la version 9.3.2 et le build sont visibles dans les journaux
+  de la capture 14.
+- Configuration : la capture 13 montre filebeat.inputs avec type: filestream,
+  enabled: true, paths (/var/log/syslog, auth.log, kern.log, *.log), fields
+  site: site-A, os: ubuntu, beat_type: filebeat, fields_under_root: true, et
+  un parser multiline (pattern '^[[:space:]]', negate false, match after).
+  Le texte de la page 48 écrit type: log et des clés multiline.* ; l'écart est
+  signalé et la forme réellement capturée (filestream) est retenue dans
+  configs/filebeat.yml avec un id explicite.
+- Sortie : output.logstash hosts ["10.10.10.1:5044"] ; logging.level info,
+  logging.to_files true, /var/log/filebeat, keepfiles 7, permissions 0644.
+- Un module system optionnel est décrit dans le texte (pages 49 à 50) sans
+  capture : non repris dans la configuration publiée.
+- Tests et service : sudo filebeat test config -e (capture 14) puis
+  sudo filebeat test output (capture 15) ; la sortie montre « Config OK » et
+  le chargement de filebeat.yml. La capture 14 montre Filebeat 9.3.2
+  (commit 45ad74566fce5c8c6f1df8a6b90cfa76310cfcfb, linux/amd64, build
+  2026-03-16T11:24:41.000Z) et l'hôte client-srv (Ubuntu 24.04.4 LTS dans le
+  journal système de l'agent, adresses 192.168.30.10 et 10.10.10.2).
+- Démarrage : sudo systemctl start filebeat ; enable ; status (capture 16).
+  Preuve : filebeat.service actif depuis le 1er juin 2026 18:03:26 WAT,
+  PID 1316, 269,1 Mo (pic 286,2 Mo), 8 tâches. La commande journalctl -u
+  filebeat -f est citée par le texte sans capture.
+- Écart d'OS : le texte annonce Ubuntu 22.04 pour client-srv ; le journal
+  système visible dans la capture 14 indique Ubuntu 24.04.4 LTS (Noble).
+
+[3] Recherche Graylog côté Site A (page 52, figure 21 = capture 17)
+- Le texte propose la requête site:site-A. La capture 17, prise le 1er juin
+  2026 à 18:31 WAT (horloge du poste ; l'interface Graylog affiche l'heure en
+  UTC, soit 17:31:18), montre la requête filebeat_site:site\-A dans la barre
+  de recherche, fenêtre « 5 minutes ago », tous les streams, avec
+  9 résultats en 559 ms.
+- Lignes visibles : messages systemd de sysstat-collect (Finished, Deactivated,
+  Starting), une ligne CRON (invoke-rc.d anacron), et update-notifier
+  (assertion GTK_IS_WIDGET). Les champs affichés incluent source
+  client-srv-VMware-Virtual-Platform ; les champs site, os et beat_type sont
+  annoncés par le texte.
+- L'écart site:site-A (texte) / filebeat_site:site\-A (capture) est consigné ;
+  aucun compteur n'est extrapolé au-delà des 9 résultats affichés.
+
+[4] Winlogbeat 9.3.2 sur winserv25 (Site B) — pages 52 à 56, figures 22 et 23
+- Installation et service : Set-ExecutionPolicy RemoteSigned, test config -e,
+  test output, .\install-service-winlogbeat.ps1, Start-Service winlogbeat,
+  Set-Service -StartupType Automatic, Get-Service winlogbeat, lecture des
+  journaux C:\ProgramData\winlogbeat\logs\winlogbeat, recherche 'ERROR', et
+  règle de pare-feu sortante New-NetFirewallRule -DisplayName 'Winlogbeat
+  outbound' -Direction Outbound -Program 'C:\winlogbeat\winlogbeat.exe'
+  -Action Allow.
+- Configuration : le texte (page 53) liste Security, System, Application et
+  Windows PowerShell, avec fields site-B / os windows-server / beat_type
+  winlogbeat / fields_under_root true et output.logstash ["10.10.10.1:5044"].
+  La capture 18 (winlogbeat.yml dans Bloc-notes) détaille : Security avec
+  event_id 4624,4625,4634,4648,4720,4726,4740 et ignore_older 72h ; System
+  (level critical, error, warning) ; Application (level error, warning) ;
+  Microsoft-Windows-PowerShell/Operational (event_id 4103,4104) ;
+  Microsoft-Windows-Sysmon/Operational (level information) ; name winserv25 ;
+  tags ["windows","site-b"] ; fields site: site-b. La sortie n'apparaît pas
+  dans la capture 18 mais provient du texte et du test de la capture 19.
+- Preuve capture 19 (1er juin 2026, 18:35 UTC) : « Config OK » après
+  .\winlogbeat.exe test config -e, puis .\winlogbeat.exe test output :
+  logstash: 10.10.10.1:5044, parse host OK, dns lookup OK, addresses
+  10.10.10.1, dial up OK, TLS WARN « secure connection disabled »,
+  talk to server OK. Le journal de démarrage indique Winlogbeat 9.3.2,
+  Windows Server 2025 Standard Evaluation (build 10.0.26100), hôte
+  WIN-GFSD7P78E99, timezone GMT.
+- Aucune capture ne montre les événements Site B reçus dans Graylog
+  (site:site-B, EventID:4624 ou EventID:4625) : seule la chaîne de test côté
+  Windows est visuellement prouvée.
+
+[5] Streams, dashboards et alertes (pages 56 à 61)
+- Le texte décrit trois Streams : Site-A (logs Linux), Site-B (logs Windows)
+  et Sécurité (EventID:4624 pour les connexions réussies, EventID:4625 pour
+  les échecs).
+- Quatre dashboards sont décrits : global (volume total, répartition A/B,
+  évolution temporelle), Site A (logs Ubuntu, authentifications SSH, erreurs),
+  Site B (4624, 4625, erreurs système et applicatives, filtre Site-B) et
+  sécurité (connexions échouées, activités suspectes, pics d'authentification,
+  filtre EventID:4624 OR EventID:4625).
+- Trois alertes sont décrites : EventID:4625 (échecs d'authentification
+  Windows), message:*error* OR message:*failed* (erreurs système Linux),
+  et augmentation soudaine du volume de logs. Actions citées : notification
+  dans l'interface, enregistrement dans un stream dédié, notification externe
+  (e-mail ou webhook selon configuration).
+- Aucune capture, aucun seuil chiffré et aucun test de déclenchement d'alerte
+  ne sont fournis : ces éléments sont déclarés par le mémoire, pas prouvés
+  visuellement dans la fiche.
+================================================================================

@@ -12195,6 +12195,18 @@
       "status": "done",
       "slug": "21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog",
       "published_at": "2026-12-24"
+    },
+    {
+      "id": "21-16",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 16,
+      "level": "Avancé",
+      "title": "Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard",
+      "published_at": "2026-12-24"
     }
   ]
 }

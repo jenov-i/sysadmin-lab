@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.1" fill="#16283e"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="1" stop-color="#0a1526"/>
+    </linearGradient>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="1000" fill="url(#bg)"/>
+  <rect width="1440" height="1000" fill="url(#dots)"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="108" fill="#0c1a2c"/>
+  <rect x="0" y="0" width="9" height="108" fill="#f59e0b"/>
+  <text x="48" y="44" font-size="25" font-weight="700" fill="#f8fafc">Déploiement multi-sites de logs centralisés — Graylog 6.1, Beats et WireGuard</text>
+  <text x="48" y="73" font-size="13" fill="#93c5fd">3 VM VMware · 3 réseaux Host-Only · tunnel WireGuard 10.10.10.0/24 · Filebeat et Winlogbeat 9.3.2 vers Beats Input 5044</text>
+  <text x="48" y="93" font-size="10.8" fill="#7d96b3">Mémoire ESGAE 2025-2026 (81 pages) · PDF source non diffusé · 19 captures, 10 configurations, 12 scripts et 3 extraits de synthèse publiés</text>
+  <rect x="1284" y="30" width="112" height="42" rx="21" fill="#f59e0b"/>
+  <text x="1340" y="57" font-size="15" font-weight="700" fill="#231603" text-anchor="middle">21-16</text>
+
+  <!-- Parcours -->
+  <rect x="44" y="124" width="1352" height="82" rx="14" fill="#0e1e33" stroke="#1f3b59" stroke-width="1.3"/>
+  <text x="64" y="146" font-size="10.2" font-weight="700" fill="#7fa3c7" letter-spacing="1">PARCOURS TECHNIQUE — DE L’HYPERVISEUR À LA RECHERCHE DANS GRAYLOG</text>
+  <g font-size="10.4" font-weight="700" text-anchor="middle">
+    <rect x="64" y="158" width="315" height="34" rx="8" fill="#2a1c05" stroke="#78460a"/>
+    <text x="221" y="179" fill="#fcd34d">1 · Graylog 6.1 · OpenSearch 2.x · MongoDB 6.0</text>
+    <rect x="397" y="158" width="302" height="34" rx="8" fill="#062a32" stroke="#0e5a6a"/>
+    <text x="548" y="179" fill="#67e8f9">2 · WireGuard 10.10.10.0/24 · UDP 51820</text>
+    <rect x="717" y="158" width="336" height="34" rx="8" fill="#0b2440" stroke="#1e4e7a"/>
+    <text x="885" y="179" fill="#93c5fd">3 · Agents : Filebeat (Linux) &amp; Winlogbeat (Windows)</text>
+    <rect x="1071" y="158" width="305" height="34" rx="8" fill="#1b2a10" stroke="#3f6212"/>
+    <text x="1223" y="179" fill="#bef264">4 · Beats Input 0.0.0.0:5044 · TLS désactivé</text>
+  </g>
+
+  <!-- Carte Site A -->
+  <rect x="44" y="226" width="356" height="500" rx="16" fill="#0e1c2e" stroke="#8a5a0a" stroke-width="1.5"/>
+  <path d="M60,226 H384 Q400,226 400,242 V288 H44 V242 Q44,226 60,226 Z" fill="#78350f"/>
+  <text x="64" y="255" font-size="14" font-weight="700" fill="#ffffff">SITE A · client-srv (Linux)</text>
+  <text x="64" y="275" font-size="10.8" fill="#fde68a">Ubuntu 22.04 · Host-Only 192.168.40.0/24</text>
+
+  <text x="64" y="312" font-size="11.4" font-weight="700" fill="#fcd34d">Machine virtuelle</text>
+  <text x="64" y="331" font-size="10.4" fill="#cbd5e1">2 vCPU · 4 Go RAM · 40 Go · interface NAT + Host-Only</text>
+  <text x="64" y="349" font-size="10.4" fill="#cbd5e1">Adresse Host-Only : 192.168.40.10 — tunnel : 10.10.10.2/24</text>
+
+  <rect x="62" y="364" width="320" height="100" rx="10" fill="#15253a" stroke="#334b68"/>
+  <text x="76" y="386" font-size="11.4" font-weight="700" fill="#fbbf24">Filebeat 9.3.2 — collecte Linux</text>
+  <text x="76" y="404" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">type: filestream · /var/log/syslog</text>
+  <text x="76" y="420" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">/var/log/auth.log · kern.log · *.log</text>
+  <text x="76" y="437" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#fcd34d">fields: site-A · ubuntu · filebeat</text>
+  <text x="76" y="454" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#fcd34d">output.logstash: 10.10.10.1:5044</text>
+
+  <rect x="62" y="478" width="320" height="90" rx="10" fill="#15253a" stroke="#334b68"/>
+  <text x="76" y="500" font-size="11.4" font-weight="700" fill="#fbbf24">Tunnel WireGuard client</text>
+  <text x="76" y="518" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Address = 10.10.10.2/24</text>
+  <text x="76" y="534" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Endpoint = 192.168.20.4:51820</text>
+  <text x="76" y="550" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">AllowedIPs 10.10.10.0/24 · keepalive 25</text>
+
+  <rect x="62" y="582" width="320" height="72" rx="10" fill="#1c2738" stroke="#3d4f66"/>
+  <text x="76" y="603" font-size="10.6" font-weight="700" fill="#fde68a">Preuves liées au Site A</text>
+  <text x="76" y="620" font-size="9.8" fill="#cbd5e1">Capture 11 : wg show (18:06) · Captures 13–17 :</text>
+  <text x="76" y="637" font-size="9.8" fill="#cbd5e1">config, tests, service actif et recherche (9 résultats).</text>
+
+  <text x="64" y="684" font-size="9.8" fill="#94a3b8">Secrets masqués : clé privée et clé publique remplacées</text>
+  <text x="64" y="700" font-size="9.8" fill="#94a3b8">par des placeholders dans la capture 11 et les configs.</text>
+
+  <!-- Carte Site central -->
+  <rect x="466" y="226" width="516" height="500" rx="16" fill="#0b2333" stroke="#0e7490" stroke-width="1.6"/>
+  <path d="M482,226 H966 Q982,226 982,242 V288 H466 V242 Q466,226 482,226 Z" fill="#155e75"/>
+  <text x="486" y="255" font-size="14" font-weight="700" fill="#ffffff">SITE CENTRAL · graylog-srv (Ubuntu 22.04)</text>
+  <text x="486" y="275" font-size="10.8" fill="#cffafe">Host-Only 192.168.20.0/24 · 4 vCPU · 8 Go · 80 Go · tunnel 10.10.10.1/24</text>
+
+  <rect x="484" y="302" width="480" height="102" rx="10" fill="#093142" stroke="#22d3ee"/>
+  <text x="498" y="323" font-size="11.6" font-weight="700" fill="#67e8f9">Graylog Server 6.1 — service graylog-server (PID 1897)</text>
+  <text x="498" y="341" font-size="9.6" fill="#cbd5e1">Web HTTP :9000 (admin) · IP texte 192.168.20.10 ; captures : 192.168.20.4</text>
+  <rect x="498" y="352" width="180" height="40" rx="7" fill="#0d3b4d" stroke="#155e75"/>
+  <text x="588" y="369" font-size="10" font-weight="700" fill="#a5f3fc" text-anchor="middle">Beats Input « Beats-Input »</text>
+  <text x="588" y="383" font-size="9.4" fill="#7dd3fc" text-anchor="middle">0.0.0.0:5044 · 2 workers · TLS off</text>
+  <line x1="678" y1="372" x2="728" y2="372" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="734,372 724,366 724,378" fill="#22d3ee"/>
+  <rect x="738" y="352" width="102" height="40" rx="7" fill="#0d3b4d" stroke="#155e75"/>
+  <text x="789" y="369" font-size="10" font-weight="700" fill="#a5f3fc" text-anchor="middle">Streams</text>
+  <text x="789" y="383" font-size="9.2" fill="#7dd3fc" text-anchor="middle">Site-A · Site-B · Sécurité</text>
+  <line x1="840" y1="372" x2="860" y2="372" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="866,372 856,366 856,378" fill="#22d3ee"/>
+  <rect x="870" y="352" width="80" height="40" rx="7" fill="#0d3b4d" stroke="#155e75"/>
+  <text x="910" y="369" font-size="10" font-weight="700" fill="#a5f3fc" text-anchor="middle">Index Set</text>
+  <text x="910" y="383" font-size="9.2" fill="#7dd3fc" text-anchor="middle">Linux · Windows</text>
+
+  <rect x="484" y="416" width="480" height="86" rx="10" fill="#0a2630" stroke="#14b8a6"/>
+  <text x="498" y="437" font-size="11.4" font-weight="700" fill="#5eead4">OpenSearch 2.x — nœud unique</text>
+  <text x="498" y="455" font-size="10" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">network.host: 127.0.0.1 · discovery.type: single-node · heap 4 Go</text>
+  <text x="498" y="472" font-size="10" fill="#99f6e4">plugins.security.disabled: true · action.auto_create_index: false</text>
+  <text x="498" y="490" font-size="9.6" fill="#94a3b8">Indexe les journaux ; actif après restart à 17:48:15 WAT (PID 4177, 4,4 Go).</text>
+
+  <rect x="484" y="514" width="480" height="62" rx="10" fill="#10291f" stroke="#22c55e"/>
+  <text x="498" y="535" font-size="11.4" font-weight="700" fill="#86efac">MongoDB 6.0 — service mongod</text>
+  <text x="498" y="553" font-size="9.4" fill="#bbf7d0">127.0.0.1:27017 · configuration Graylog (utilisateurs, streams, index sets), pas les journaux.</text>
+  <text x="498" y="568" font-size="9.6" fill="#86efac">Actif depuis 17:33:16 WAT (PID 1903, 329,6 Mo) ; OpenJDK 17 pour Graylog.</text>
+
+  <rect x="484" y="588" width="480" height="92" rx="10" fill="#0b2638" stroke="#38bdf8"/>
+  <text x="498" y="609" font-size="11.4" font-weight="700" fill="#7dd3fc">WireGuard serveur — wg0</text>
+  <text x="498" y="627" font-size="10" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Address = 10.10.10.1/24 · ListenPort = 51820 · UFW 51820/udp</text>
+  <text x="498" y="644" font-size="9.4" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Peer Site A : AllowedIPs 10.10.10.2/32   Peer Site B : AllowedIPs 10.10.10.3/32</text>
+  <text x="498" y="661" font-size="9.4" fill="#93c5fd">ip_forward activé (PostUp/PostDown) · UFW 5044/tcp pour le Beats Input · clés non publiées.</text>
+  <text x="498" y="677" font-size="9.4" fill="#64748b">Handshakes actifs sur les deux peers dans les captures 10 et 11.</text>
+
+  <text x="484" y="706" font-size="9.5" fill="#7d96b3">HTTP clair, OpenSearch sans authentification, TLS Beats désactivé : montage de laboratoire isolé.</text>
+
+  <!-- Carte Site B -->
+  <rect x="1040" y="226" width="356" height="500" rx="16" fill="#0e1c2e" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path d="M1056,226 H1380 Q1396,226 1396,242 V288 H1040 V242 Q1040,226 1056,226 Z" fill="#1e40af"/>
+  <text x="1060" y="255" font-size="14" font-weight="700" fill="#ffffff">SITE B · winserv25 (Windows)</text>
+  <text x="1060" y="275" font-size="10.8" fill="#dbeafe">Windows Server 2025 · Host-Only 192.168.30.0/24</text>
+
+  <text x="1060" y="312" font-size="11.4" font-weight="700" fill="#93c5fd">Machine virtuelle</text>
+  <text x="1060" y="331" font-size="10.4" fill="#cbd5e1">4 vCPU · 6 Go RAM · 60 Go · interface NAT + Host-Only</text>
+  <text x="1060" y="349" font-size="10.4" fill="#cbd5e1">Adresse Host-Only : 192.168.30.10 — tunnel : 10.10.10.3/24</text>
+
+  <rect x="1058" y="364" width="320" height="112" rx="10" fill="#15253a" stroke="#334b68"/>
+  <text x="1072" y="386" font-size="11.4" font-weight="700" fill="#60a5fa">Winlogbeat 9.3.2 — événements Windows</text>
+  <text x="1072" y="404" font-size="9.6" fill="#cbd5e1">Security (4624, 4625, 4634, 4648, 4720, 4726, 4740)</text>
+  <text x="1072" y="420" font-size="9.6" fill="#cbd5e1">System · Application · PowerShell/Operational</text>
+  <text x="1072" y="436" font-size="9.6" fill="#cbd5e1">Sysmon/Operational · ignore_older: 72h</text>
+  <text x="1072" y="453" font-size="9.6" font-family="DejaVu Sans Mono, monospace" fill="#93c5fd">fields: site-B · windows-server · winlogbeat</text>
+  <text x="1072" y="469" font-size="9.6" font-family="DejaVu Sans Mono, monospace" fill="#93c5fd">output.logstash: 10.10.10.1:5044</text>
+
+  <rect x="1058" y="490" width="320" height="90" rx="10" fill="#15253a" stroke="#334b68"/>
+  <text x="1072" y="512" font-size="11.4" font-weight="700" fill="#60a5fa">Tunnel WireGuard Windows</text>
+  <text x="1072" y="530" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Address = 10.10.10.3/24</text>
+  <text x="1072" y="546" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">Endpoint = 192.168.20.4:51820</text>
+  <text x="1072" y="562" font-size="9.8" font-family="DejaVu Sans Mono, monospace" fill="#cbd5e1">AllowedIPs 10.10.10.0/24 · keepalive 25</text>
+
+  <rect x="1058" y="594" width="320" height="74" rx="10" fill="#1c2738" stroke="#3d4f66"/>
+  <text x="1072" y="615" font-size="10.6" font-weight="700" fill="#bfdbfe">Preuves liées au Site B</text>
+  <text x="1072" y="632" font-size="9.8" fill="#cbd5e1">Capture 12 : tunnel · Capture 18 : winlogbeat.yml</text>
+  <text x="1072" y="649" font-size="9.8" fill="#cbd5e1">Capture 19 : Config OK et test output OK.</text>
+
+  <text x="1060" y="696" font-size="9.8" fill="#94a3b8">Clé privée et clés publiques masquées (capture 12 et configs).</text>
+
+  <!-- Liaisons entre sites -->
+  <line x1="400" y1="438" x2="462" y2="438" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <rect x="401" y="414" width="64" height="18" rx="5" fill="#08111f"/>
+  <text x="433" y="427" font-size="8.6" font-weight="700" fill="#fcd34d" text-anchor="middle">Beats 5044</text>
+
+  <line x1="400" y1="640" x2="462" y2="640" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowCyan)"/>
+  <rect x="401" y="616" width="64" height="18" rx="5" fill="#08111f"/>
+  <text x="433" y="629" font-size="8.6" font-weight="700" fill="#67e8f9" text-anchor="middle">WG · 51820</text>
+
+  <line x1="1040" y1="438" x2="986" y2="438" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <rect x="975" y="414" width="66" height="18" rx="5" fill="#08111f"/>
+  <text x="1008" y="427" font-size="8.6" font-weight="700" fill="#fcd34d" text-anchor="middle">Beats 5044</text>
+
+  <line x1="1040" y1="640" x2="986" y2="640" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowSky)"/>
+  <rect x="975" y="616" width="66" height="18" rx="5" fill="#08111f"/>
+  <text x="1008" y="629" font-size="8.6" font-weight="700" fill="#7dd3fc" text-anchor="middle">WG · 51820</text>
+
+  <text x="433" y="470" font-size="8.2" fill="#94a3b8" text-anchor="middle">dans tunnel</text>
+  <text x="1008" y="470" font-size="8.2" fill="#94a3b8" text-anchor="middle">dans tunnel</text>
+  <text x="433" y="666" font-size="8.2" fill="#94a3b8" text-anchor="middle">chiffré</text>
+  <text x="1008" y="666" font-size="8.2" fill="#94a3b8" text-anchor="middle">chiffré</text>
+
+  <!-- Preuves -->
+  <rect x="44" y="746" width="436" height="194" rx="14" fill="#0e1e33" stroke="#1f3b59"/>
+  <text x="62" y="771" font-size="10.6" font-weight="700" fill="#fbbf24" letter-spacing="0.7">PREUVES DES SERVICES — 1er JUIN 2026</text>
+  <text x="62" y="794" font-size="10.4" fill="#e2e8f0">• mongod actif dès 17:33:16 WAT — PID 1903, 329,6 Mo</text>
+  <text x="62" y="812" font-size="10.4" fill="#e2e8f0">• OpenSearch : échec timeout à 17:46:47, puis restart →</text>
+  <text x="74" y="828" font-size="10.4" fill="#e2e8f0">actif à 17:48:15 WAT — PID 4177, 4,4 Go (capture 05)</text>
+  <text x="62" y="846" font-size="10.4" fill="#e2e8f0">• graylog-server actif dès 17:33:16 WAT — PID 1897, 725,9 Mo</text>
+  <text x="62" y="864" font-size="10.4" fill="#e2e8f0">• Filebeat actif depuis 18:03:26 WAT — PID 1316, 269,1 Mo</text>
+  <text x="62" y="882" font-size="10.4" fill="#e2e8f0">• Winlogbeat : Config OK, test output vers 10.10.10.1:5044 OK</text>
+  <text x="62" y="900" font-size="10.4" fill="#fbbf24">  (TLS WARN : connexion non chiffrée côté Beats Input)</text>
+  <text x="62" y="923" font-size="9.4" fill="#7d96b3">Captures 02, 05, 07, 10, 11, 15, 16, 19 — services et tests réels.</text>
+
+  <rect x="502" y="746" width="436" height="194" rx="14" fill="#0e1e33" stroke="#1f3b59"/>
+  <text x="520" y="771" font-size="10.6" font-weight="700" fill="#22d3ee" letter-spacing="0.7">TUNNEL, COLLECTE ET ANOMALIES</text>
+  <text x="520" y="794" font-size="10.4" fill="#e2e8f0">• Handshakes actifs : serveur 17:59, Site A 18:06</text>
+  <text x="520" y="812" font-size="10.4" fill="#e2e8f0">• Endpoint affiché : 192.168.20.4:51820 (captures 11–12)</text>
+  <text x="532" y="828" font-size="10.4" fill="#e2e8f0">texte : 192.168.20.10 / 192.168.20.X — écart à vérifier</text>
+  <text x="520" y="846" font-size="10.4" fill="#e2e8f0">• Beats Input 5044 décrit p. 46–47 (2 threads, TLS off) :</text>
+  <text x="532" y="862" font-size="10.4" fill="#e2e8f0">aucune capture de l’écran Input ; réception prouvée par 17</text>
+  <text x="520" y="880" font-size="10.4" fill="#e2e8f0">• Filebeat : type filestream sur capture 13 ; texte : type log</text>
+  <text x="520" y="898" font-size="10.4" fill="#e2e8f0">• Capture 06 : secret et hash Graylog masqués par placeholders</text>
+  <text x="520" y="923" font-size="9.4" fill="#7d96b3">Captures 06, 09–12 : WireGuard et Graylog, secrets masqués.</text>
+
+  <rect x="960" y="746" width="436" height="194" rx="14" fill="#0e1e33" stroke="#1f3b59"/>
+  <text x="978" y="771" font-size="10.6" font-weight="700" fill="#86efac" letter-spacing="0.7">RÉSULTAT PROUVÉ ET LIMITES</text>
+  <text x="978" y="794" font-size="10.4" fill="#e2e8f0">• Recherche Graylog : filebeat_site:site\-A</text>
+  <text x="990" y="810" font-size="10.4" fill="#e2e8f0">9 résultats en 559 ms — 17:31:18 UTC (18:31 WAT)</text>
+  <text x="978" y="828" font-size="10.4" fill="#e2e8f0">• Champs visibles : site, os, beat_type, source client-srv</text>
+  <text x="978" y="846" font-size="10.4" fill="#e2e8f0">• Streams Site-A / Site-B / Sécurité, 4 dashboards et</text>
+  <text x="990" y="862" font-size="10.4" fill="#e2e8f0">3 alertes : décrits dans le texte, aucune capture fournie</text>
+  <text x="978" y="880" font-size="10.4" fill="#e2e8f0">• Aucune capture d’un flux Site B reçu ni d’un tunnel arrêté</text>
+  <text x="978" y="898" font-size="10.4" fill="#e2e8f0">• Figure 16 (version Filebeat) exclue : 1282 × 327 px</text>
+  <text x="978" y="923" font-size="9.4" fill="#7d96b3">Figure 1, 15, 24–26 non publiées (noms, mise en page, taille).</text>
+
+  <!-- Pied -->
+  <text x="44" y="972" font-size="9.8" fill="#64748b">Schéma original redessiné pour la fiche — ne reproduit aucune page du PDF source · SHA-256 5b98bab5…d81c · 4 270 870 octets</text>
+  <text x="1396" y="972" font-size="9.8" fill="#64748b" text-anchor="end">sysadmin-lab · 21-16 · 24 décembre 2026</text>
+</svg>
