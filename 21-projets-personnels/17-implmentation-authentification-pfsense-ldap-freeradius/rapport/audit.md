@@ -21,8 +21,10 @@ des secrets en clair (mot de passe LDAP, secret partagé RADIUS, secret de test
 `radtest`).
 
 Les figures 2, 4, 5, 13 et 14 sont exclues de la publication sur demande
-explicite ; les figures 9, 10 et 17 ont été retravaillées pour respecter le
-seuil minimal de 400 px de hauteur.
+explicite ; les captures 02, 04, 05, 13 et 14 (figures 3, 7, 8, 19 et 20) ont
+également été retirées, portant le corpus publié à 16 captures. Les figures 9,
+10 et 17 ont été retravaillées pour respecter le seuil minimal de 400 px de
+hauteur.
 
 ## Fiche 2 — Périmètre
 
@@ -30,7 +32,7 @@ seuil minimal de 400 px de hauteur.
 |---|---|
 | Cadre | Mémoire LP-ASR 2024-2025, 60 pages, 2 440 603 octets, SHA-256 `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5` ; PDF non publié |
 | Hyperviseur | VMware Workstation 17.5 (capture 07) ; 3 VM : `ldap-srv`, `radius-srv`, `pfSense` |
-| pfSense | 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT (capture 14) ; `em0` WAN DHCP, `em1` LAN_EMPLOYES `192.168.10.1/24`, `em2` LAN_INVITES `192.168.20.1/24` |
+| pfSense | 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT ; `em0` WAN DHCP, `em1` LAN_EMPLOYES `192.168.10.1/24`, `em2` LAN_INVITES `192.168.20.1/24` |
 | Réseau employés | `LAN_EMPLOYES` `192.168.10.0/24`, DHCP `192.168.10.100`–`.200` |
 | Réseau invités | `LAN_INVITES` `192.168.20.0/24`, DHCP `192.168.20.100`–`.200` ; le tableau 5 indique `.20.2` — écart documenté |
 | OpenLDAP | Ubuntu Server 22.04 LTS, `slapd` + `ldap-utils`, `192.168.10.10/24`, domaine `test.local`, base `dc=test,dc=local` |
@@ -40,7 +42,7 @@ seuil minimal de 400 px de hauteur.
 | Client RADIUS | `client pfSense` : `ipaddr = 192.168.10.1/24`, secret partagé masqué |
 | Points d’accès | 2 × D-Link DWL-2600AP ; `WIFI_EMPLOYES` (Open System, portail captif) et `WIFI_INVITES` (WPA2-PSK, accès direct) |
 | Secrets | Mot de passe admin LDAP, secret partagé RADIUS, secret `radtest`, mots de passe utilisateurs : valeurs réelles non publiées |
-| Livrables publiés | `README.md`, ce rapport (10 fiches), 21 captures, 12 configurations, 12 scripts, 3 extraits de synthèse, schéma SVG + PNG 1440 × 1000 |
+| Livrables publiés | `README.md`, ce rapport (10 fiches), 16 captures, 12 configurations, 12 scripts, 3 extraits de synthèse, schéma SVG + PNG 1440 × 1000 |
 | Hors périmètre prouvé | Page finale du portail captif, test `Diagnostics > Authentication` sur pfSense, rejet d’identifiants, interface web des AP, journaux d’accounting |
 
 ## Fiche 3 — Prérequis
@@ -112,13 +114,14 @@ seuil minimal de 400 px de hauteur.
   [`../configs/netplan-ldap-srv.yaml`](../configs/netplan-ldap-srv.yaml) et
   [`../configs/netplan-radius-srv.yaml`](../configs/netplan-radius-srv.yaml)
   (`192.168.10.20/24`).
-- **OpenLDAP (p. 25-26, figure 7 = capture 04)** :
+- **OpenLDAP (p. 25-26)** :
   `sudo apt update && sudo apt install slapd ldap-utils -y` ; installation de
   `slapd` et `ldap-utils` (téléchargement de 128 ko, 10 paquets). Vérification :
   `sudo systemctl status slapd` → service actif depuis le **27 mai 2025
-  07:53:11 UTC**, documentation `man:slapd-config(5)` et `man:slapd(8)`.
+  07:53:11 UTC** (capture 06), documentation `man:slapd-config(5)` et
+  `man:slapd(8)`.
   Script [`../scripts/01-preparer-serveur-ldap.sh`](../scripts/01-preparer-serveur-ldap.sh).
-- **FreeRADIUS (p. 26-27, figures 8 à 10 = captures 05 et 06)** :
+- **FreeRADIUS (p. 26-27, figures 9 et 10 = capture 06)** :
   `sudo apt update && sudo apt install freeradius freeradius-ldap -y` ;
   installation de `freeradius`, `freeradius-config`, `freeradius-utils`,
   `freeradius-common`, `freeradius-ldap` et bibliothèques associées. Vérification :
@@ -222,11 +225,12 @@ seuil minimal de 400 px de hauteur.
   `192.168.20.2/24` pour `LAN_INVITES`, la console et le reste du texte
   `192.168.20.1/24` ; cette dernière valeur est retenue et signalée. Fichier :
   [`../configs/pfsense-interfaces-dhcp.md`](../configs/pfsense-interfaces-dhcp.md).
-- **Interface web (p. 41-42, figures 19 et 20 = captures 13 et 14)** : accès
-  `https://192.168.10.1`, page de connexion (mot de passe en points), tableau
-  de bord pfSense 2.7.2-RELEASE avec interfaces `WAN`, `LAN_EMPLOYES`
-  `192.168.10.1/24` et `LAN_INVITES` `192.168.20.1/24` ; statut du portail
-  captif visible (zone `WIFI_EMPLOYES`, 1 utilisateur sur la capture 14).
+- **Interface web (p. 41-42, figures 19 et 20 retirées)** : le mémoire décrit
+  l'accès `https://192.168.10.1`, une page de connexion et un tableau de bord
+  pfSense 2.7.2-RELEASE avec interfaces `WAN`, `LAN_EMPLOYES`
+  `192.168.10.1/24` et `LAN_INVITES` `192.168.20.1/24`, ainsi que le statut du
+  portail captif (zone `WIFI_EMPLOYES`). Les captures 13 et 14 correspondantes
+  ont été retirées sur demande.
 - **Règles de pare-feu (p. 42-43, figure 21 = capture 15)** : sur
   `LAN_EMPLOYES`, deux règles UDP vers `192.168.10.20` ports `1812`–`1813`
   (FreeRADIUS), des règles IPv6 bloquées/refusées et une règle par défaut
@@ -254,12 +258,12 @@ seuil minimal de 400 px de hauteur.
 ## Fiche 9 — Tests, sécurité, limites et problèmes
 
 - **Tests réellement prouvés par capture** :
-  - services `slapd` et `freeradius` actifs (`systemctl status`, captures 04 à 06) ;
+  - services `slapd` et `freeradius` actifs (`systemctl status`, capture 06) ;
   - structure LDAP lisible via `ldapsearch` (capture 09) ;
   - `radtest` local : `Received Access-Accept` pour `employe1` (capture 12) ;
   - configuration pfSense : interfaces, règles 1812–1813, serveur
     d’authentification `FreeRADIUS-LDAP`, zone et méthode du portail captif
-    (captures 13 à 19).
+    (captures 15 à 19).
 - **Tests décrits mais non capturés** : connexion d’un invité (IP
   `192.168.20.x`, `ping 8.8.8.8`, navigation), connexion d’un employé (IP
   `192.168.10.x`, redirection vers le portail, authentification, accès Internet
@@ -311,13 +315,20 @@ seuil minimal de 400 px de hauteur.
   octets, SHA-256
   `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5`. Non
   copié dans le dépôt ; aucune copie dans `document/`.
-- **Captures (21 fichiers dans `screenshots/`)** : de
-  `01-organigramme-cadre-institutionnel.png` à
-  `21-diagramme-gantt-planning.png`, correspondant aux figures 1, 3, 6 à 12,
-  15 à 27 du mémoire ; figures 9 et 10 assemblées en une capture composite
-  (06), figures 2, 4, 5, 13 et 14 exclues. Toutes ≥ 800 px de large et
-  ≥ 400 px de haut (minimum : capture 11, 1916 × 475 px). Masquages vérifiés
-  visuellement sur les captures 07, 10, 11 et 12.
+- **Captures (16 fichiers dans `screenshots/`)** : `01-organigramme-cadre-institutionnel.png`,
+  `03-configuration-netplan-openldap.png`, `06-services-systemd-slapd-freeradius.png`,
+  `07-vmware-pfsense-vm.png`, `08-installation-pfsense-ecran-accueil.png`,
+  `09-ldapsearch-annuaire-openldap.png`, `10-module-ldap-freeradius.png`,
+  `11-clients-freeradius-pfsense.png`, `12-test-radtest-accept.png`,
+  `15-pfsense-regles-lan-employes.png`, `16-pfsense-serveurs-authentification.png`,
+  `17-pfsense-zones-portail-captif.png`, `18-pfsense-portail-captif-config.png`,
+  `19-pfsense-methode-authentification.png`, `20-planning-projet-ms-project.png`
+  et `21-diagramme-gantt-planning.png`. Elles correspondent aux figures 1, 6,
+  9 à 12, 15 à 18 et 21 à 27 ; figures 9 et 10 assemblées en une capture
+  composite (06), figures 2, 4, 5, 13 et 14 exclues, captures 02, 04, 05, 13
+  et 14 (figures 3, 7, 8, 19 et 20) retirées sur demande. Toutes ≥ 800 px de
+  large et ≥ 400 px de haut (minimum : capture 11, 1916 × 475 px). Masquages
+  vérifiés visuellement sur les captures 07, 10, 11 et 12.
 - **Configurations (12 fichiers dans `configs/`)** :
   `netplan-ldap-srv.yaml`, `netplan-radius-srv.yaml`, `openldap-base.ldif`,
   `openldap-utilisateurs-exemple.ldif`, `openldap-groupes.ldif`,
