@@ -1,0 +1,16 @@
+# Groupes de l'annuaire — extraits du mémoire (p. 31-32).
+# Le mémoire cite aussi un groupe invités dans le fonctionnement ; seuls
+# cn=admins et cn=employes sont documentés par des LDIF explicites.
+# Import après les utilisateurs :
+#   ldapadd -x -D "cn=admin,dc=test,dc=local" -W -f openldap-groupes.ldif
+
+dn: cn=admins,ou=users,dc=test,dc=local
+objectClass: groupOfNames
+cn: admins
+member: uid=admin1,ou=users,dc=test,dc=local
+
+dn: cn=employes,ou=users,dc=test,dc=local
+objectClass: groupOfNames
+cn: employes
+member: uid=employe1,ou=users,dc=test,dc=local
+member: uid=employe2,ou=users,dc=test,dc=local

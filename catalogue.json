@@ -12207,6 +12207,18 @@
       "status": "done",
       "slug": "21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard",
       "published_at": "2026-12-24"
+    },
+    {
+      "id": "21-17",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 17,
+      "level": "Avancé",
+      "title": "Authentification centralisée avec pfSense, OpenLDAP et FreeRADIUS",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius",
+      "published_at": "2026-12-25"
     }
   ]
 }

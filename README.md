@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**50 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-24.
+**51 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-25.
 
 ## Comment c'est construit
 
@@ -101,7 +101,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [PostgreSQL : première base avec des tables liées](16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees)
 - [Mettre en place une procédure de migration de schéma de base de données sans interruption](16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base)
 
-### Projets personnels & académiques · 15
+### Projets personnels & académiques · 16
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
 - [Architecture réseau sécurisée pour une PME : segmentation, supervision et détection d’intrusion](21-projets-personnels/02-architecture-reseau-securisee-pme)
@@ -118,6 +118,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Assistant IA local avec Ollama et qwen2.5-coder](21-projets-personnels/14-assistant-ia-local-ollama)
 - [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
 - [Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard](21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard)
+- [Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS](21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius)
 
 <!-- PROJETS:END -->
 

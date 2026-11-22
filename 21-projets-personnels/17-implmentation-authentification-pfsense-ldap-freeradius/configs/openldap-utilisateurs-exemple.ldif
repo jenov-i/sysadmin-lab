@@ -1,0 +1,47 @@
+# Utilisateurs d'exemple — comptes de démonstration du mémoire source.
+# Les empreintes {SSHA} réelles ne sont pas publiées : générer la valeur avec
+#   slappasswd -s "<mot_de_passe>"
+# puis remplacer le placeholder ci-dessous avant import.
+# Import : ldapadd -x -D "cn=admin,dc=test,dc=local" -W -f openldap-utilisateurs-exemple.ldif
+
+dn: uid=admin1,ou=users,dc=test,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Admin One
+sn: One
+uid: admin1
+uidNumber: 1006
+gidNumber: 1006
+homeDirectory: /home/admin1
+loginShell: /bin/bash
+userPassword: {SSHA}<EMPREINTE_A_GENERER_AVEC_SLAPPASSWD>
+mail: admin1@test.local
+
+dn: uid=employe1,ou=users,dc=test,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Employe One
+sn: One
+uid: employe1
+uidNumber: 1005
+gidNumber: 1005
+homeDirectory: /home/employe1
+loginShell: /bin/bash
+userPassword: {SSHA}<EMPREINTE_A_GENERER_AVEC_SLAPPASSWD>
+mail: employe1@test.local
+
+dn: uid=employe2,ou=users,dc=test,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Employe Two
+sn: Two
+uid: employe2
+uidNumber: 1007
+gidNumber: 1007
+homeDirectory: /home/employe2
+loginShell: /bin/bash
+userPassword: {SSHA}<EMPREINTE_A_GENERER_AVEC_SLAPPASSWD>
+mail: employe2@test.local
