@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="640" fill="#f7f9fc"/>
+  <text x="40" y="52" font-size="28" font-weight="bold" fill="#1b2a41">Attaque CSRF sur une application de test, et correction</text>
+  <text x="40" y="82" font-size="16" fill="#51637a">Debian 13 · QEMU/KVM · deux applications sur le même hôte · jeton de session et contrôle d'origine</text>
+
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#51637a"/>
+    </marker>
+    <marker id="fleche-rouge" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c0392b"/>
+    </marker>
+    <marker id="fleche-verte" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2f8f7b"/>
+    </marker>
+  </defs>
+
+  <!-- Navigateur -->
+  <rect x="40" y="130" width="250" height="180" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="60" y="160" font-size="17" font-weight="bold" fill="#1b2a41">Navigateur d'alice</text>
+  <text x="60" y="188" font-size="14" fill="#51637a">onglet 1 : /compte</text>
+  <text x="60" y="210" font-size="14" fill="#51637a">onglet 2 : page de l'attaquant</text>
+  <rect x="60" y="228" width="210" height="52" rx="6" fill="#eef3f8" stroke="#d5dee9"/>
+  <text x="70" y="248" font-size="13" fill="#1b2a41">cookie de session</text>
+  <text x="70" y="268" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#2f8f7b">sid=aZ3… (HttpOnly)</text>
+
+  <!-- Page de l'attaquant -->
+  <rect x="350" y="130" width="250" height="180" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="370" y="160" font-size="17" font-weight="bold" fill="#1b2a41">Page de l'attaquant</text>
+  <text x="370" y="186" font-size="14" fill="#51637a">http://127.0.0.1:8081</text>
+  <rect x="370" y="200" width="210" height="88" rx="6" fill="#fdf1ef" stroke="#e8b5ae"/>
+  <text x="380" y="220" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">&lt;form action=</text>
+  <text x="380" y="238" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">  "…:8080/virement"&gt;</text>
+  <text x="380" y="256" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">montant=500 · vers=mallory</text>
+  <text x="380" y="274" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">&lt;script&gt;submit()&lt;/script&gt;</text>
+
+  <!-- Banque -->
+  <rect x="660" y="130" width="250" height="180" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="680" y="160" font-size="17" font-weight="bold" fill="#1b2a41">Banque du Labo</text>
+  <text x="680" y="186" font-size="14" fill="#51637a">http://127.0.0.1:8080</text>
+  <text x="680" y="212" font-size="14" fill="#1b2a41">POST /virement</text>
+  <text x="680" y="238" font-size="13" fill="#c0392b">ni jeton anti-CSRF</text>
+  <text x="680" y="258" font-size="13" fill="#c0392b">ni contrôle de l'origine</text>
+  <text x="680" y="288" font-size="13" fill="#51637a">python3 · systemd · 0.0.0.0</text>
+
+  <!-- État sur disque -->
+  <rect x="960" y="130" width="200" height="180" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="978" y="160" font-size="15" font-weight="bold" fill="#1b2a41">etat.json</text>
+  <text x="978" y="180" font-size="12" fill="#51637a">/var/lib/banque/</text>
+  <text x="978" y="206" font-size="13" fill="#51637a">alice</text>
+  <text x="1075" y="206" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1b2a41">990 €</text>
+  <text x="978" y="226" font-size="13" fill="#c0392b">après : 490 €</text>
+  <text x="978" y="252" font-size="13" fill="#51637a">mallory</text>
+  <text x="1075" y="252" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1b2a41">0 €</text>
+  <text x="978" y="272" font-size="13" fill="#c0392b">après : 500 €</text>
+  <text x="978" y="296" font-size="12" fill="#51637a">JSON, pas de base</text>
+
+  <!-- Flèches du haut -->
+  <line x1="290" y1="220" x2="345" y2="220" stroke="#51637a" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="292" y="208" font-size="12" fill="#51637a">GET</text>
+  <line x1="600" y1="210" x2="655" y2="210" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#fleche-rouge)"/>
+  <text x="604" y="196" font-size="12" fill="#c0392b">POST + cookie</text>
+  <line x1="910" y1="220" x2="955" y2="220" stroke="#51637a" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="906" y="208" font-size="12" fill="#51637a">écrit</text>
+
+  <!-- Journal -->
+  <rect x="350" y="400" width="420" height="150" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="370" y="428" font-size="16" font-weight="bold" fill="#1b2a41">Journal — /var/log/banque/evenements.log</text>
+  <text x="370" y="454" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#1b2a41">POST /virement 303 alice → mallory 500.00 €</text>
+  <text x="370" y="474" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#51637a">origine=http://127.0.0.1:8081</text>
+  <text x="370" y="494" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">aucun contrôle CSRF</text>
+  <text x="370" y="524" font-size="12" fill="#51637a">même hôte, autre port = même site : cookie envoyé.</text>
+
+  <!-- Correction -->
+  <rect x="800" y="400" width="360" height="150" rx="10" fill="#f0f8f5" stroke="#8fc9b8" stroke-width="2"/>
+  <text x="820" y="428" font-size="16" font-weight="bold" fill="#1f6b58">La correction</text>
+  <text x="820" y="454" font-size="13" fill="#1b2a41">1. jeton de session dans le formulaire,</text>
+  <text x="836" y="474" font-size="13" fill="#1b2a41">comparé avec hmac.compare_digest</text>
+  <text x="820" y="498" font-size="13" fill="#1b2a41">2. en-tête Origin attendu</text>
+  <text x="820" y="526" font-size="12" fill="#2f8f7b">→ attaque : 403 · virement légitime : 303</text>
+
+  <!-- Flèches du bas -->
+  <line x1="785" y1="310" x2="700" y2="395" stroke="#51637a" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="676" y="345" font-size="12" fill="#51637a">303</text>
+
+  <!-- Bandeau du bas -->
+  <rect x="40" y="420" width="270" height="130" rx="10" fill="#ffffff" stroke="#d5dee9" stroke-width="2"/>
+  <text x="60" y="448" font-size="15" font-weight="bold" fill="#1b2a41">Mesures</text>
+  <text x="60" y="474" font-size="13" fill="#51637a">attaque acceptée : 303</text>
+  <text x="60" y="496" font-size="13" fill="#51637a">après correction : 403</text>
+  <text x="60" y="518" font-size="13" fill="#51637a">virement légitime : 303</text>
+  <text x="60" y="540" font-size="13" fill="#51637a">après redémarrage : 403</text>
+</svg>

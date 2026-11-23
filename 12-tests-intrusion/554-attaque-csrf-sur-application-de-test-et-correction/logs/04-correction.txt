@@ -1,0 +1,33 @@
+# Transcript — VM srv-csrf
+
+$ bash /root/projet/scripts/04-corriger.sh
+[2026-11-23 07:49:31 · 1.3s · code 0]
+=== Soldes au moment de la correction ===
+  alice 490.00 €, bob 260.00 €, mallory 500.00 €
+
+=== Ce qui change dans le code ===
+  lignes ajoutées : 43 · retirées : 12
+  contrôles introduits :
+    Version corrigée : chaque session porte un jeton anti-CSRF imprévisible, exigé
+    import hmac
+    "csrf": secrets.token_urlsafe(24),
+    # SameSite=Lax explicite : le cookie ne suit pas une navigation
+    # jeton et le contrôle d'origine restent les vraies protections.
+    f"sid={sid}; Path=/; Max-Age=3600; HttpOnly; SameSite=Lax")])
+    if "csrf" not in sess:
+    sess["csrf"] = secrets.token_urlsafe(24)
+    jeton = sess["csrf"]
+    <input type="hidden" name="csrf" value="{jeton}">
+    origine = self.headers.get("Origin")
+    if origine and origine != attendu:
+    journaliser(f"{self.client_address[0]} POST /virement 403 "
+    f"origine refusée : {origine} ≠ {attendu}")
+
+=== Déploiement et redémarrage ===
+     Active: active (running) since Mon 2026-11-23 07:49:31 WAT; 1s ago
+   Main PID: 1557 (python3)
+
+=== Le formulaire porte maintenant un jeton ===
+  name="csrf" value="APBSW8vMnHg0
+  (jeton propre à la session, créé à la volée pour les sessions existantes)
+

@@ -1,0 +1,14 @@
+[Unit]
+Description=Banque du Labo — application de test (exercice CSRF)
+After=network.target
+
+[Service]
+Type=simple
+Environment=PORT=8080
+ExecStart=/usr/bin/python3 /opt/banque/application.py
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

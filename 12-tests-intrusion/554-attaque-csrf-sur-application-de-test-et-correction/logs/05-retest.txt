@@ -1,0 +1,26 @@
+# Transcript — VM srv-csrf
+
+$ bash /root/projet/scripts/05-retester.sh
+[2026-11-23 07:49:45 · 0.4s · code 0]
+=== Attaque identique : page de l'attaquant, port 8081 ===
+  soldes : alice 490.00 €, bob 260.00 €, mallory 500.00 €
+  réponse : 403
+  <h1>403 — origine refusée</h1>
+  soldes : alice 490.00 €, bob 260.00 €, mallory 500.00 €
+
+=== Attaquant qui imite l'origine de la banque, sans jeton ===
+  réponse : 403
+  <h1>403 — jeton CSRF absent ou invalide</h1>
+  soldes : alice 490.00 €, bob 260.00 €, mallory 500.00 €
+
+=== Virement légitime : formulaire du compte, jeton inclus ===
+  jeton : Dyoe8T5b-dyr… (32 caractères)
+  réponse : 303 (303 = accepté)
+  soldes : alice 480.00 €, bob 270.00 €, mallory 500.00 €
+
+=== Journal du serveur ===
+  2026-11-23T07:49:14 127.0.0.1 POST /virement 303 alice → mallory 500.00 € origine=http://127.0.0.1:8081 aucun contrôle CSRF
+  2026-11-23T07:49:45 127.0.0.1 POST /virement 403 origine refusée : http://127.0.0.1:8081 ≠ http://127.0.0.1:8080
+  2026-11-23T07:49:45 127.0.0.1 POST /virement 403 jeton CSRF absent ou invalide (reçu '')
+  2026-11-23T07:49:46 127.0.0.1 POST /virement 303 alice → bob 10.00 € origine=http://127.0.0.1:8080 jeton valide
+
