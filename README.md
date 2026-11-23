@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**51 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-25.
+**46 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-25.
 
 ## Comment c'est construit
 
@@ -101,12 +101,9 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [PostgreSQL : première base avec des tables liées](16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees)
 - [Mettre en place une procédure de migration de schéma de base de données sans interruption](16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base)
 
-### Projets personnels & académiques · 16
+### Projets personnels & académiques · 11
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
-- [Architecture réseau sécurisée pour une PME : segmentation, supervision et détection d’intrusion](21-projets-personnels/02-architecture-reseau-securisee-pme)
-- [Supervision Zabbix multi-sites](21-projets-personnels/04-supervision-zabbix-multisites)
-- [Authentification centralisée LDAP / RADIUS & Wi-Fi 802.1X](21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x)
 - [Sauvegarde et restauration centralisées avec Bacula et NAS OpenMediaVault](21-projets-personnels/06-sauvegarde-restauration-bacula-nas)
 - [Supervision Nagios Core et notifications Telegram](21-projets-personnels/07-supervision-nagios-core-telegram)
 - [Serveur de messagerie Postfix / Dovecot avec anti-spam et antivirus](21-projets-personnels/08-serveur-messagerie-postfix-dovecot)
@@ -114,8 +111,6 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [LibreOffice streamé dans le navigateur avec Docker, X11 et noVNC](21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc)
 - [Sécurité web : attaques et remédiation avec DVWA et OWASP ZAP](21-projets-personnels/11-securite-web-dvwa-attaques-et-remediation)
 - [API REST Node.js / MongoDB documentée avec Swagger](21-projets-personnels/12-api-rest-nodejs-mongodb-documentee)
-- [Labs réseau : OSPF, ACL et VPN IPSec](21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec)
-- [Assistant IA local avec Ollama et qwen2.5-coder](21-projets-personnels/14-assistant-ia-local-ollama)
 - [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
 - [Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard](21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard)
 - [Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS](21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius)
