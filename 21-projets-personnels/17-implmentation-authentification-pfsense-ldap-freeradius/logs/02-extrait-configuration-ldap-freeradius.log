@@ -1,0 +1,74 @@
+===============================================================================
+Extrait de synthèse — Configuration OpenLDAP et FreeRADIUS
+Source : mémoire (60 pages, 2 440 603 octets, SHA-256 01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5)
+Synthèse rédigée, pas un journal brut. Secrets et mots de passe masqués.
+===============================================================================
+
+[Initialisation slapd]
+$ sudo dpkg-reconfigure slapd
+- Supprimer la base de données existante : Oui
+- Nom de domaine DNS : test.local
+- Nom de l'organisation : MFPTSS
+- Mot de passe administrateur LDAP : [masqué]
+- Base de données : MDB
+- Supprimer la base lors de la purge : Non
+- Déplacer l'ancienne base : Oui
+Base résultante : dc=test,dc=local ; admin : cn=admin,dc=test,dc=local.
+
+[Structure et comptes (capture 09)]
+$ ldapsearch -x -D "cn=admin,dc=test,dc=local" -W -b "dc=test,dc=local"
+# test.local
+dn: dc=test,dc=local
+objectClass: top / dcObject / organization
+o: MFPTSS
+dc: test
+
+# users, test.local
+dn: ou=users,dc=test,dc=local
+objectClass: organizationalUnit
+ou: users
+
+Groupes : cn=admins,ou=users,dc=test,dc=local (member uid=admin1)
+          cn=employes,ou=users,dc=test,dc=local (member uid=employe1, employe2)
+Utilisateurs : uid=admin1 (uidNumber 1006), uid=employe1 (1005),
+uid=employe2 (1007), objectClass inetOrgPerson, posixAccount, shadowAccount.
+userPassword stocké haché {SSHA} via slappasswd : empreinte réelle non publiée.
+
+[Module LDAP de FreeRADIUS (capture 10)]
+/etc/freeradius/3.0/mods-available/ldap :
+  server = 'ldap://192.168.10.10'
+  port = 389
+  identity = 'cn=admin,dc=test,dc=local'
+  password = [masqué]
+  base_dn = 'dc=test,dc=local'
+  filter = '(uid=%{%{Stripped-User-Name}:-%{User-Name}})'
+  start_tls = no
+  tls_require_cert = never
+Activation : sudo ln -s /etc/freeradius/3.0/mods-available/ldap
+             /etc/freeradius/3.0/mods-enabled/ldap
+
+[Client RADIUS pfSense (capture 11)]
+/etc/freeradius/3.0/clients.conf :
+  client pfSense {
+      ipaddr = 192.168.10.1/24
+      secret = [masqué]
+  }
+
+[Intégration dans le site par défaut]
+/etc/freeradius/3.0/sites-available/default :
+  authorize { ... ldap }
+  authenticate { ... Auth-Type LDAP { ldap } }
+Contrôle : sudo freeradius -XC ; redémarrage : sudo systemctl restart freeradius.
+
+[Test local radtest (capture 12)]
+$ radtest employe1 [mot_de_passe_masqué] 127.0.0.1 0 [secret_de_test_masqué]
+Sent Access-Request Id 168 from 0.0.0.0:42341 to 127.0.0.1:1812 length 78
+  User-Name = "employe1"
+  User-Password = [masqué]
+  NAS-IP-Address = 127.0.0.1
+  NAS-Port = 0
+  Cleartext-Password = [masqué]
+Received Access-Accept Id 168 from 127.0.0.1:1812 to 127.0.0.1:42341 length 38
+  Message-Authenticator = 0x684af0d5de713f086a24186c9e76029b
+Conclusion : le mot de passe est vérifié auprès d'OpenLDAP et la réponse
+Access-Accept confirme la chaîne FreeRADIUS → OpenLDAP pour employe1.

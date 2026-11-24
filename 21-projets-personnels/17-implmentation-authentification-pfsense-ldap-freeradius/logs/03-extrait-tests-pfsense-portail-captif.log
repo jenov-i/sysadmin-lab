@@ -1,0 +1,48 @@
+===============================================================================
+Extrait de synthèse — pfSense, portail captif et tests d'infrastructure
+Source : mémoire (60 pages, 2 440 603 octets, SHA-256 01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5)
+Synthèse rédigée, pas un journal brut. Secrets masqués.
+===============================================================================
+
+[Interface web pfSense — captures 13 et 14 retirées]
+URL : https://192.168.10.1 — page de connexion pfSense.
+Le texte source décrit le tableau de bord : pfSense 2.7.2-RELEASE (amd64),
+FreeBSD 14.0-CURRENT, Netgate 1100, interfaces WAN em0 DHCP, LAN_EMPLOYES em1
+192.168.10.1/24, LAN_INVITES em2 192.168.20.1/24, statut du portail captif
+(zone WIFI_EMPLOYES, interface LAN_EMPLOYES).
+
+[Règles de pare-feu LAN_EMPLOYES (capture 15)]
+- Pass IPv4 UDP, source LAN_EMPLOYES net, destination 192.168.10.20,
+  ports 1812-1813 (FreeRADIUS) — deux règles affichées.
+- Blocage/refus IPv6 et règle par défaut « Default allow LAN to any rule ».
+- LAN_INVITES : règle « Allow Internet », portail captif non appliqué.
+
+[Serveur d'authentification pfSense (capture 16)]
+System > User Manager > Authentication Servers :
+  Name: FreeRADIUS-LDAP | Type: RADIUS | Host: 192.168.10.20
+  Ports: 1812 / 1813 | Protocole: PAP | Shared secret: [masqué]
+  Second serveur présent : Local Database (pfSense).
+
+[Portail captif (captures 17 à 19)]
+Services > Captive Portal : zone WIFI_EMPLOYES, interface LAN_EMPLOYES,
+description LAN_EMPLOYES, 0 utilisateur sur la capture 17.
+Configuration : Enable Captive Portal coché ; zone liée à LAN_EMPLOYES.
+Méthode : « Use an authentication backend » ; serveur FreeRADIUS-LDAP
+sélectionné (capture 19).
+
+[SSID des points d'accès (texte p. 40-41)]
+WIFI_EMPLOYES : Open System, réseau 192.168.10.0/24, redirection portail captif.
+WIFI_INVITES   : WPA2-PSK, réseau 192.168.20.0/24, accès Internet direct.
+Aucune capture de l'interface web D-Link n'est publiée.
+
+[Scénarios de test décrits]
+1. Invité : association WIFI_INVITES, IP 192.168.20.x, ping 8.8.8.8 et accès web.
+2. Employé : association WIFI_EMPLOYES, IP 192.168.10.x, redirection portail,
+   saisie des identifiants LDAP, attente d'un accès Internet et réseau interne.
+3. Diagnostics > Authentication sur pfSense avec FreeRADIUS-LDAP :
+   résultat attendu « Authentication Successful » ; identifiants invalides
+   rejetés.
+Preuve publiée : capture 12 (radtest local Access-Accept pour employe1).
+Limite : aucune capture finale de la page du portail ni du test Diagnostics >
+Authentication n'est fournie ; les résultats des scénarios 1 et 2 sont déclarés
+par le texte, pas prouvés par image.

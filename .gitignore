@@ -17,6 +17,8 @@
 
 # Logs de production
 logs/
+# Exception : extraits de synthèse publiés du projet 21-17
+!21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius/logs/
 
 # Python
 __pycache__/
