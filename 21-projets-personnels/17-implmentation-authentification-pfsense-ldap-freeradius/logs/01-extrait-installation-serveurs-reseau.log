@@ -1,0 +1,76 @@
+===============================================================================
+Extrait de synthèse — Installation des serveurs et du réseau
+Source : mémoire « Implémentation d'une solution d'authentification via pfSense »
+(60 pages, 2 440 603 octets, SHA-256 01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5)
+Ce fichier est une synthèse rédigée à partir du mémoire et des captures
+publiées ; ce n'est pas un journal d'exécution brut. Aucun secret n'est reproduit.
+===============================================================================
+
+[Environnement]
+Hyperviseur ........: VMware Workstation 17.5 ou ultérieur (capture 07)
+pfSense ............: 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT
+OpenLDAP / FreeRADIUS : Ubuntu Server 22.04 LTS, deux VM distinctes
+Réseau employés ....: LAN_EMPLOYES 192.168.10.0/24, passerelle 192.168.10.1
+Réseau invités .....: LAN_INVITES  192.168.20.0/24, passerelle 192.168.20.1
+Serveurs ...........: ldap-srv 192.168.10.10 ; radius-srv 192.168.10.20
+
+[Création des VM]
+ldap-srv : 1 à 2 vCPU, 2 à 4 Go RAM, 20 Go disque, Ubuntu Server 22.04 LTS.
+radius-srv : même profil, Ubuntu Server 22.04 LTS.
+pfSense : 1 à 2 vCPU, 1 à 2 Go RAM, 10 Go disque, 3 cartes réseau bridgées
+(em0 WAN, em1 LAN_EMPLOYES, em2 LAN_INVITES).
+Installation Ubuntu : langue française, fuseau Brazzaville, utilisateur local
+générique, OpenSSH non coché (accès local). Les figures 4 et 5 du mémoire
+(écrans d'installation Ubuntu) ne sont pas publiées.
+
+[Configuration réseau Netplan — ldap-srv (capture 03)]
+/etc/netplan/config-static.yaml :
+  network:
+    version: 2
+    renderer: NetworkManager
+    ethernets:
+      eth0:
+        dhcp4: false
+        addresses: [192.168.10.10/24]
+        routes:
+          - to: default
+            via: 192.168.10.1
+        nameservers:
+          addresses: [8.8.8.8, 8.8.4.4]
+Commande appliquée : sudo netplan apply (le mémoire écrit aussi netplan try).
+radius-srv reprend le même modèle avec 192.168.10.20/24 (fichier
+configs/netplan-radius-srv.yaml).
+
+[Installation OpenLDAP — ldap-srv]
+$ sudo apt update && sudo apt install slapd ldap-utils -y
+Lecture des listes de paquets... Fait
+Les NOUVEAUX paquets suivants seront installés : ldap-utils slapd
+Service vérifié : $ sudo systemctl status slapd
+  Loaded: loaded (/lib/systemd/system/slapd.service; enabled)
+  Active: active (running) depuis Tue 2025-05-27 07:53:11 UTC
+  Docs: man:slapd-config(5) man:slapd(8)
+  Processus principal : slapd -h ldapi:///
+
+[Installation FreeRADIUS — radius-srv]
+$ sudo apt update && sudo apt install freeradius freeradius-ldap -y
+Paquets installés : freeradius, freeradius-config, freeradius-utils,
+freeradius-common, freeradius-ldap, libfreeradius3, libfreeradius-ldap3,
+libldap-2.5-0, libltdl7, libtalloc2, libwbclient0, ssl-cert.
+Service vérifié : $ sudo systemctl status freeradius
+  Active: active (running) depuis Mon 2025-05-26 13:06:16 UTC
+  Docs: man:freeradius(8) man:raddb(5)
+  Tâches: 5 (limit: 2302) ; Mémoire: 3.9M
+
+[Installation pfSense (capture 08)]
+Démarrage sur l'ISO netgate-installer-amd64.iso : écran « Welcome to pfSense »
+avec options Install, Install pfSense, Rescue Shell, Launch a shell for rescue
+operations. Installation sur disque 10 Go, redémarrage, attribution des
+interfaces : em0 = WAN, em1 = LAN_EMPLOYES, em2 = LAN_INVITES.
+LAN_EMPLOYES : 192.168.10.1/24, DHCP 192.168.10.100-192.168.10.200.
+LAN_INVITES  : 192.168.20.1/24, DHCP 192.168.20.100-192.168.20.200.
+Écart documenté : le tableau 5 indique 192.168.20.2/24 mais la configuration
+console et le reste du texte retiennent 192.168.20.1/24.
+
+[Points d'accès (non capturés)]
+Deux D-Link DWL-2600AP : SSID WIFI_EMPLOYES (Open System, portail captif) et
+WIFI_INVITES (WPA2-PSK, accès direct). Aucune capture de l'interface de l'AP.
