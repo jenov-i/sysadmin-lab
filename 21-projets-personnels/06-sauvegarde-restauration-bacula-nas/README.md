@@ -107,7 +107,7 @@ Réseau NAT VMware 192.168.20.0/24 (VMnet4)
    `192.168.20.20:/export/backups` (98 Go, 183 Mo utilisés) ; le texte du mémoire
    cite aussi le chemin interne OMV
    `/srv/dev-disk-by-label-bacula-data/backups` (écart documenté). Fichier
-   [`configs/fstab-montage-nfs.txt`](configs/fstab-montage-nfs.txt) ; script
+   [`configs/fstab-montage-nfs.fstab`](configs/fstab-montage-nfs.fstab) ; script
    [`scripts/03-monter-nas-nfs.sh`](scripts/03-monter-nas-nfs.sh).
 5. **Base MariaDB** — installation de `mariadb-server` et `mariadb-client`,
    `mysql_secure_installation`, création de la base `bacula` (`utf8mb4`) et de

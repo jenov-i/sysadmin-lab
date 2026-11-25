@@ -17,8 +17,9 @@
 
 # Logs de production
 logs/
-# Exception : extraits de synthèse publiés du projet 21-17
+# Exception : extraits de synthèse publiés des projets 21-17 et 21-06
 !21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius/logs/
+!21-projets-personnels/06-sauvegarde-restauration-bacula-nas/logs/
 
 # Python
 __pycache__/

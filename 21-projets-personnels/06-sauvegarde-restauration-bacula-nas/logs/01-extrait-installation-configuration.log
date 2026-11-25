@@ -1,0 +1,63 @@
+===============================================================================
+Extrait de synthèse — Installation de l'infrastructure et du NAS
+Source : mémoire LP-ASR 2025-2026 « Mise en place d'un système de sauvegarde et
+de restauration des fichiers via Bacula dans un NAS à l'ESGAE » (73 pages,
+2 570 231 octets, SHA-256 039a5a3987e00217061c0910e2ae650290ce1079aec75a214199bd64c26cd211)
+Version publiée : document/rapport-bacula-nas-anonymise.pdf (noms et secrets retirés)
+Ce fichier est une synthèse rédigée ; ce n'est pas un journal d'exécution brut.
+===============================================================================
+
+[Environnement]
+Hyperviseur ...........: VMware Workstation, réseau NAT VMnet4 192.168.20.0/24
+bacula-srv ............: Ubuntu Server 22.04 LTS, 2 vCPU, 3 Go, 50 Go, 192.168.20.10
+client-srv ............: Ubuntu Server 22.04 LTS, 2 vCPU, 3 Go, 50 Go, 192.168.20.30
+nas-srv ...............: OpenMediaVault, 2 vCPU, 4 Go, 20 Go + 100 Go, 192.168.20.20
+Passerelle / DNS ......: 192.168.20.2 / 8.8.8.8
+Fuseau ................: Brazzaville ; langue française
+
+[Configuration réseau — bacula-srv et client-srv]
+/etc/netplan/00-installer-config.yaml (capture 05) :
+  network:
+    version: 2
+    renderer: networkd
+    ethernets:
+      ens33:
+        dhcp4: no
+        addresses: [192.168.20.10/24]
+        routes:
+          - to: default
+            via: 192.168.20.2
+        nameservers:
+          addresses: [8.8.8.8]
+Application : sudo netplan apply.
+Le NAS est configuré dans l'interface web OMV : 192.168.20.20/24, masque
+255.255.255.0, passerelle 192.168.20.2, DNS 8.8.8.8. Identifiants par défaut
+de l'interface : identifiant et mot de passe masqués dans le PDF anonymisé et
+les captures (mot de passe par défaut à changer immédiatement).
+Tests : ping croisé entre les trois machines.
+
+[OpenMediaVault — disque et NFS]
+1. Storage > Disks : /dev/sdb détecté (100 Go).
+2. Storage > File Systems > Create : ext4, label bacula-data, puis Mount.
+3. Dossier partagé bacula-backup ; Services > NFS activé.
+4. Export NFS : client 192.168.20.20 -> autorisé uniquement 192.168.20.10 ;
+   options rw,sync,no_subtree_check,no_root_squash.
+5. Chemin exporté : /srv/dev-disk-by-label-bacula-data/backups.
+6. Test depuis bacula-srv : nfs-common, montage temporaire /mnt/test-nas,
+   création de test-access.txt, umount.
+
+[Installation du serveur Bacula]
+- apt update && apt upgrade -y ; apt autoremove -y
+- hostnamectl set-hostname bacula-server
+- apt install -y curl wget vim net-tools htop tree
+- apt install -y mariadb-server mariadb-client
+- systemctl start/enable mariadb ; mysql_secure_installation
+- Base : CREATE DATABASE bacula CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci ;
+  CREATE USER 'bacula'@'localhost' ; GRANT ALL PRIVILEGES ON bacula.* ...
+  Mots de passe root et bacula : [masqués] dans le dépôt.
+- apt install -y bacula-director-mysql bacula-storage bacula-console bacula-client
+  Assistant dbconfig-common : base configurée pour bacula-director-mysql.
+- Schéma : create_mysql_database, make_mysql_tables, grant_mysql_privileges
+  (wrappers /usr/lib/bacula/, compte système bacula).
+- Vérification : sudo mysql -u bacula -p bacula -e 'SHOW TABLES;' (capture 11).
+- systemctl status bacula-director / bacula-sd / bacula-fd (captures 12 à 14).

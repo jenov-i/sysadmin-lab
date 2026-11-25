@@ -1,0 +1,60 @@
+===============================================================================
+Extrait de synthèse — Évaluation du projet, planning et limites
+Source : mémoire LP-ASR 2025-2026 (73 pages, 2 570 231 octets, SHA-256
+039a5a3987e00217061c0910e2ae650290ce1079aec75a214199bd64c26cd211)
+Version publiée : document/rapport-bacula-nas-anonymise.pdf
+Synthèse rédigée ; aucun nom de personne ni secret n'est reproduit.
+===============================================================================
+
+[Organisation — chapitre II.1, p. 60]
+Cinq phases :
+1. Analyse des besoins et étude de l'infrastructure existante (contraintes
+   techniques, protection des données).
+2. Conception : architecture réseau, machines virtuelles, rôles et interactions
+   entre composants Bacula et NAS.
+3. Mise en œuvre de l'infrastructure virtuelle : VMware Workstation, Ubuntu
+   Server et OpenMediaVault installés et configurés.
+4. Déploiement Bacula : composants, services, intégration du NAS, politiques
+   de sauvegarde.
+5. Essais et validation : tests de sauvegarde et de restauration.
+
+[Planning — §2.3 et §2.4, p. 61]
+Microsoft Project, du 06/02/2026 au 07/07/2026 :
+- Compréhension du thème .......... 6 jours  (06/02 -> 13/02/2026)
+- Élaboration du plan de travail ... 9 jours  (16/02 -> 26/02/2026)
+- Rédaction puis correction de l'introduction 32 jours (27/02 -> 13/04/2026)
+- Configuration des outils ........ 7 jours  (14/04 -> 22/04/2026)
+- Configuration et présentation des outils 5 jours (23/04 -> 29/04/2026)
+- Création des dossiers et fichiers 10 jours (30/04 -> 13/05/2026)
+- Sauvegarde, suppression et restauration des dossiers 12 jours (14/05 -> 29/05/2026)
+- Tests sur le fonctionnement des machines 15 jours (01/06 -> 19/06/2026)
+- Conclusion ....................... 12 jours (22/06 -> 07/07/2026)
+Captures publiées : 31-planification-ms-project.png et 32-diagramme-gantt.png.
+
+[Estimation des charges — §2.5, p. 62]
+Ressources gratuites : VMware Workstation (Broadcom), OpenMediaVault Project,
+Bacula System SA (Community), Ubuntu Server 22.04 (Canonical Ltd.) : 0 FCFA.
+Serveur HP ProLiant ML30 G10 : 960 000 FCFA (environ, sur Amazon.fr).
+Main-d'œuvre (profils junior) : 900 000 FCFA (2 personnes sur 15 jours, soit
+30 000 FCFA par jour et par personne).
+
+[Problèmes, limites et points de vigilance]
+- Mots de passe en clair dans le mémoire source (figures 16 à 19, 22 et texte
+  des pages 41 à 56) : retirés du PDF anonymisé, masqués dans les captures,
+  variables d'environnement dans configs/ et scripts/.
+- Mot de passe d'administration OpenMediaVault par défaut visible p. 37 :
+  [masqué] dans le PDF anonymisé ; le mémoire recommande de le changer.
+- Noms des auteurs en pied de page sur les 73 pages, dédicaces, remerciements
+  et tableau des intervenants : supprimés ou remplacés par [anonymisé].
+- UUID de disques locaux dans /etc/fstab (figure 21) : masqués.
+- Écart de chemin NFS : le texte cite
+  /srv/dev-disk-by-label-bacula-data/backups, la capture df/fstab montre
+  /export/backups ; même partage bacula-backup, écart signalé sans invention.
+- Figure 6 (VMware, 194 × 142 px) trop petite : écartée des captures publiées.
+- Procédure de restauration complète en production : risque d'écrasement des
+  données ; le mémoire impose de sauvegarder le Where ou de restaurer dans un
+  dossier temporaire avant remplacement.
+- Labo VMware NAT unique, mono-site : pas de plan de reprise externalisé ni
+  de haute disponibilité ; chiffrement des sauvegardes non détaillé.
+- Services et ports : UFW autorise 9102 uniquement depuis 192.168.20.10 ;
+  9101/9103 restent à restreindre au réseau 192.168.20.0/24.

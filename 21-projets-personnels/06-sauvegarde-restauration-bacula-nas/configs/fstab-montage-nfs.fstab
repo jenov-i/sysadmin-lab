@@ -1,0 +1,15 @@
+# Montage NFS permanent du NAS sur bacula-server (p. 33 et 48)
+# Ligne réellement visible dans /etc/fstab sur la capture 19 (figures 20 et 21) :
+# le NAS expose le dossier partagé bacula-backup sous le chemin NFS
+# /export/backups (visible aussi dans df -h : 192.168.20.20:/export/backups).
+# Le texte du mémoire (p. 33 et 48) donne de son côté le chemin interne OMV
+# /srv/dev-disk-by-label-bacula-data/backups : même dossier partagé, deux
+# écritures selon l'outil (interface OMV ou export NFS). Écart documenté.
+# Le montage manuel de test (p. 33) utilisait le chemin interne OMV ; le
+# montage permanent visible en capture utilise /export/backups.
+#
+# Test manuel :
+#   sudo mount -t nfs -o rw,sync 192.168.20.20:/export/backups /mnt/nas-backups
+# Validation : sudo mount -a && df -h /mnt/nas-backups
+
+192.168.20.20:/export/backups  /mnt/nas-backups  nfs  rw,sync,hard,intr,timeo=14,_netdev  0  0
