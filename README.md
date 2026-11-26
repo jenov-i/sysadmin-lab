@@ -113,7 +113,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [API REST Node.js / MongoDB documentée avec Swagger](21-projets-personnels/12-api-rest-nodejs-mongodb-documentee)
 - [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
 - [Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard](21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard)
-- [Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS](21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius)
+- [Projet de Licence — Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS](21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius)
 
 <!-- PROJETS:END -->
 
