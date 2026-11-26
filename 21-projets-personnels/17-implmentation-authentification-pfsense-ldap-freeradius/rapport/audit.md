@@ -1,24 +1,25 @@
-# Rapport d’audit — Implémentation d’une solution d’authentification via pfSense, OpenLDAP et FreeRADIUS
+# Rapport d’audit — Projet de Licence : implémentation d’une solution d’authentification via pfSense, OpenLDAP et FreeRADIUS
 
-Projet `21-17` · *Projets personnels & académiques* · 25 décembre 2026
+Projet `21-17` · **Projet de Licence** (mémoire de Licence Professionnelle LP-ASR 2024-2025) · *Projets personnels & académiques* · 25 décembre 2026, complété le 29 décembre 2026
 
 ## Fiche 1 — Contexte et besoin
 
-Le mémoire source (LP-ASR 2024-2025, 60 pages, 2 440 603 octets) décrit la mise
-en place d’une **authentification Wi-Fi centralisée** pour une institution
-publique : un portail captif **pfSense 2.7.2** pour le réseau des employés, un
-serveur **FreeRADIUS 3.0** comme intermédiaire d’authentification et un annuaire
-**OpenLDAP** comme référentiel unique des comptes et des groupes. Un second
-réseau Wi-Fi, `WIFI_INVITES`, offre un accès Internet direct en WPA2-PSK sans
-passer par le portail captif.
+Le mémoire de **Licence Professionnelle** source (LP-ASR 2024-2025, 60 pages,
+2 440 603 octets) décrit la mise en place d’une **authentification Wi-Fi
+centralisée** pour une institution publique : un portail captif **pfSense
+2.7.2** pour le réseau des employés, un serveur **FreeRADIUS 3.0** comme
+intermédiaire d’authentification et un annuaire **OpenLDAP** comme référentiel
+unique des comptes et des groupes. Un second réseau Wi-Fi, `WIFI_INVITES`,
+offre un accès Internet direct en WPA2-PSK sans passer par le portail captif.
 
 Le laboratoire est entièrement virtualisé sous **VMware Workstation** : trois
 machines virtuelles (`ldap-srv`, `radius-srv`, `pfSense`) et deux points d’accès
 D-Link DWL-2600AP. Le besoin documentaire est de conserver la chaîne de preuves
-réelle (captures, configurations, scripts, résultats) **sans publier le mémoire**,
-qui comporte les noms des auteurs en pied de page, un tableau d’intervenants et
-des secrets en clair (mot de passe LDAP, secret partagé RADIUS, secret de test
-`radtest`).
+réelle (captures, configurations, scripts, résultats) **sans publier le mémoire
+source**, qui comporte les noms des auteurs en pied de page, un tableau
+d’intervenants et des secrets en clair (mot de passe LDAP, secret partagé
+RADIUS, secret de test `radtest`). Une **version anonymisée** du mémoire, qui
+affiche explicitement la mention « Licence », est publiée dans `document/`.
 
 Les figures 2, 4, 5, 13 et 14 sont exclues de la publication sur demande
 explicite ; les figures 9, 10 et 17 ont été retravaillées pour respecter le
@@ -28,7 +29,8 @@ seuil minimal de 400 px de hauteur.
 
 | Élément | Valeur |
 |---|---|
-| Cadre | Mémoire LP-ASR 2024-2025, 60 pages, 2 440 603 octets, SHA-256 `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5` ; PDF non publié |
+| Cadre | **Projet de Licence** — mémoire de Licence Professionnelle LP-ASR 2024-2025, 60 pages, 2 440 603 octets, SHA-256 `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5` ; PDF source non publié |
+| Version publiée | `document/memoire-licence-authentification-pfsense-ldap-freeradius-anonymise.pdf` — 60 pages, 2 496 112 octets, SHA-256 `76bce938fe38e6d9eca07b7928f6debb6754586827f4a9f54620d0c269013eee` ; mention « Licence » en page 1, dans les 60 pieds de page et les métadonnées |
 | Hyperviseur | VMware Workstation 17.5 (capture 07) ; 3 VM : `ldap-srv`, `radius-srv`, `pfSense` |
 | pfSense | 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT (capture 14) ; `em0` WAN DHCP, `em1` LAN_EMPLOYES `192.168.10.1/24`, `em2` LAN_INVITES `192.168.20.1/24` |
 | Réseau employés | `LAN_EMPLOYES` `192.168.10.0/24`, DHCP `192.168.10.100`–`.200` |
@@ -39,8 +41,8 @@ seuil minimal de 400 px de hauteur.
 | Module LDAP | `server = 'ldap://192.168.10.10'`, `base_dn = 'dc=test,dc=local'`, filtre `uid`, `start_tls = no`, `tls_require_cert = never` |
 | Client RADIUS | `client pfSense` : `ipaddr = 192.168.10.1/24`, secret partagé masqué |
 | Points d’accès | 2 × D-Link DWL-2600AP ; `WIFI_EMPLOYES` (Open System, portail captif) et `WIFI_INVITES` (WPA2-PSK, accès direct) |
-| Secrets | Mot de passe admin LDAP, secret partagé RADIUS, secret `radtest`, mots de passe utilisateurs : valeurs réelles non publiées |
-| Livrables publiés | `README.md`, ce rapport (10 fiches), 21 captures, 12 configurations, 12 scripts, 3 extraits de synthèse, schéma SVG + PNG 1440 × 1000 |
+| Secrets | Mot de passe admin LDAP, secret partagé RADIUS, secret `radtest`, mots de passe utilisateurs : valeurs réelles non publiées (masquées dans le PDF anonymisé, les captures 10 à 12, `configs/` et `scripts/`) |
+| Livrables publiés | `README.md`, ce rapport (10 fiches), PDF anonymisé du mémoire de Licence, 21 captures, 12 configurations, 12 scripts, 3 extraits de synthèse + `logs/00-source.txt`, schéma SVG + PNG 1440 × 1000 |
 | Hors périmètre prouvé | Page finale du portail captif, test `Diagnostics > Authentication` sur pfSense, rejet d’identifiants, interface web des AP, journaux d’accounting |
 
 ## Fiche 3 — Prérequis
@@ -266,16 +268,33 @@ seuil minimal de 400 px de hauteur.
   et réseau interne), test `Diagnostics > Authentication` sur pfSense
   (`Authentication Successful` attendu) et rejet d’identifiants invalides.
   Aucune image ne montre la page finale du portail ni le résultat de ces tests.
-- **Secrets de laboratoire** : le PDF affiche le mot de passe admin LDAP
+- **Secrets de laboratoire** : le PDF source affiche le mot de passe admin LDAP
   (figure 16), le secret partagé du client pfSense (figure 17) et le mot de
-  passe `radtest` avec le secret de test local (figure 18). Aucune valeur n’est
-  reproduite : captures 10 à 12 masquées, configs en placeholders, scripts en
-  variables d’environnement ou saisie interactive.
+  passe `radtest` avec le secret de test local (figure 18), ainsi que des
+  secrets en clair dans le texte et les figures des pages 44 à 48 et 51. Aucune
+  valeur n’est reproduite : **PDF anonymisé** avec lignes réécrites en
+  `[masqué]` / `[masquée]` (pages 44, 45, 46, 47, 48 et 51) et images XObject
+  remplacées (pages 45, 46 et 47), captures 10 à 12 masquées, configs en
+  placeholders, scripts en variables d’environnement ou saisie interactive.
 - **Données personnelles** : noms des auteurs en pied de page sur les 60 pages,
-  tableau des intervenants (p. 47) et organigramme nominatif dans la source.
-  Le PDF n’est pas publié ; les captures sont recadrées sans pied de page ; la
-  figure 1 conservée est un organigramme d’institution sans nom de personne ;
-  le chemin VMware nominatif de la figure 11 est masqué.
+  dédicaces et remerciements nominatifs (pages 1-2), tableau des intervenants
+  (page 54 du PDF, page imprimée 47) et organigramme nominatif dans la source.
+  Dans le **PDF anonymisé publié**, les 60 pieds de page sont remplacés par
+  `Mémoire de Licence Professionnelle — LP-ASR 2024-2025`, les pages 1-2 sont
+  réécrites avec des textes génériques sans nom, le tableau est remplacé par
+  des rôles neutres (`Encadrant`, `Auteur 1`, `Auteur 2`), les chemins VMware
+  `/home/[user]/...` sont masqués (pages 31 et 35, images XObject remplacées) et
+  l’empreinte `{SSHA}` de la page 40 est masquée. Les captures sont recadrées
+  sans pied de page ; la figure 1 conservée est un organigramme d’institution
+  sans nom de personne ; le chemin VMware nominatif de la figure 11 est masqué.
+  Métadonnées : auteur vidé, XMP supprimé.
+- **Mention « Licence »** : le mémoire source n’affiche que `LP-ASR 2024-2025`
+  et jamais le mot « Licence ». La version publiée l’ajoute explicitement :
+  page 1 `MÉMOIRE DE LICENCE PROFESSIONNELLE` et `LP-ASR 2024-2025 · Édition
+  anonymisée`, pied de page des 60 pages `Mémoire de Licence Professionnelle —
+  LP-ASR 2024-2025`, métadonnées `Title`, `Subject` et `Keywords` avec
+  « Licence Professionnelle » ; le README, le catalogue et le portfolio
+  intitulent le projet « Projet de Licence ».
 - **Sécurité insuffisante pour la production** : LDAP sans TLS
   (`start_tls = no`, `tls_require_cert = never`), RADIUS/PAP en clair entre
   pfSense et FreeRADIUS, compte de bind `cn=admin` trop privilégié, pas de
@@ -292,9 +311,10 @@ seuil minimal de 400 px de hauteur.
 
 | Problème / écart | Détail dans la source | Traitement ou précaution |
 |---|---|---|
-| Secrets exposés | Figures 16, 17, 18 | Captures 10 à 12 masquées ; configs et scripts sans valeur réelle ; PDF non publié |
-| Noms d’auteurs et de tiers | Pieds de page, tableau p. 47 | PDF non publié ; captures recadrées ; aucun nom dans les textes |
-| Chemin VMware nominatif | Figure 11 | Masqué par `[user]` sur la capture 07 |
+| Secrets exposés | Figures 16, 17, 18 ; texte et figures p. 44-48, 51 | PDF anonymisé (`[masqué]`, images remplacées) ; captures 10 à 12 masquées ; configs et scripts sans valeur réelle |
+| Noms d’auteurs et de tiers | Pieds de page, pages 1-2, tableau p. 54 du PDF (p. imprimée 47) | PDF anonymisé (pieds de page, pages 1-2 et tableau remplacés) ; captures recadrées ; aucun nom dans les textes |
+| Mention « Licence » absente de la source | Le PDF source n’affiche que `LP-ASR 2024-2025` | PDF anonymisé avec « Mémoire de Licence Professionnelle » en page 1, dans les 60 pieds de page et les métadonnées ; README, catalogue et portfolio en « Projet de Licence » |
+| Chemin VMware nominatif | Figure 11 ; figures 4 et 11 du PDF | Masqué par `[user]` sur la capture 07 et dans le PDF anonymisé (pages 31 et 35) ; la figure 4 reste exclue des captures |
 | Adresse `LAN_INVITES` contradictoire | `.20.2` (tableau 5) vs `.20.1` (console) | `.20.1` retenu, écart documenté |
 | Client RADIUS en `/24` | `ipaddr = 192.168.10.1/24` | Repris pour fidélité ; `/32` recommandé en production |
 | TLS et PAP | `start_tls = no`, PAP | Labo isolé ; TLS/EAP-TTLS/RadSec en production |
@@ -307,10 +327,26 @@ seuil minimal de 400 px de hauteur.
 
 ## Fiche 10 — Traçabilité
 
-- **Document de référence** : mémoire LP-ASR 2024-2025, 60 pages, 2 440 603
-  octets, SHA-256
-  `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5`. Non
-  copié dans le dépôt ; aucune copie dans `document/`.
+- **Document de référence** : mémoire de Licence Professionnelle LP-ASR
+  2024-2025, 60 pages, 2 440 603 octets, SHA-256
+  `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5`. Le PDF
+  source n’est **pas copié dans le dépôt** (noms d’auteurs et de tiers,
+  secrets de laboratoire).
+- **Version publiée** :
+  `document/memoire-licence-authentification-pfsense-ldap-freeradius-anonymise.pdf`,
+  60 pages, 2 496 112 octets, SHA-256
+  `76bce938fe38e6d9eca07b7928f6debb6754586827f4a9f54620d0c269013eee`.
+  Anonymisation par PyMuPDF : pieds de page des 60 pages remplacés par
+  `Mémoire de Licence Professionnelle — LP-ASR 2024-2025` ; pages 1-2 réécrites
+  (titre `MÉMOIRE DE LICENCE PROFESSIONNELLE`, dédicaces et remerciements
+  génériques sans aucun nom) ; tableau des intervenants (page 54 du PDF)
+  remplacé par des rôles neutres ; lignes de secrets remplacées par
+  `[masqué]` / `[masquée]` aux pages 44-48 et 51 ; images XObject des pages 31,
+  35, 40, 45, 46 et 47 remplacées par leurs versions assainies (pas d’image
+  originale résiduelle) ; métadonnées auteur vidées, titre/sujet/mots-clés avec
+  « Licence Professionnelle », XMP supprimé. Contrôle par extraction textuelle
+  (`pdftotext`) : aucune occurrence des noms d’auteurs, de tiers ou des secrets ;
+  60 occurrences de « Mémoire de Licence Professionnelle » (une par page).
 - **Captures (21 fichiers dans `screenshots/`)** : de
   `01-organigramme-cadre-institutionnel.png` à
   `21-diagramme-gantt-planning.png`, correspondant aux figures 1, 3, 6 à 12,
@@ -334,12 +370,15 @@ seuil minimal de 400 px de hauteur.
   `01-extrait-installation-serveurs-reseau.log`,
   `02-extrait-configuration-ldap-freeradius.log`,
   `03-extrait-tests-pfsense-portail-captif.log`. Ce sont des synthèses
-  rédigées, pas des journaux d’exécution bruts.
+  rédigées, pas des journaux d’exécution bruts. Provenance et empreintes :
+  [`../logs/00-source.txt`](../logs/00-source.txt).
 - **Schéma** : `schemas/architecture.svg` (thème sombre rouge pfSense / bleu
   acier / ambre, distinct des fiches précédentes) rendu en PNG 1440 × 1000 via
   Chromium headless et vérifié visuellement.
-- **Publication** : fiche `21-17` publiée le 25 décembre 2026 dans
-  `sysadmin-lab`, catégorie *Projets personnels & académiques*
-  (`21-projets-personnels`). Le PDF source reste hors dépôt. Contrôles :
-  `python3 tools/check_projects.py 17-implmentation --strict` (0 erreur,
-  0 avertissement) et `python3 bin/verifier_catalogue.py` (catalogue cohérent).
+- **Publication** : fiche `21-17` **Projet de Licence** publiée le 25 décembre
+  2026 dans `sysadmin-lab`, catégorie *Projets personnels & académiques*
+  (`21-projets-personnels`), enrichie le 29 décembre 2026 avec le PDF anonymisé
+  du mémoire de Licence et `logs/00-source.txt`. Le PDF source reste hors
+  dépôt. Contrôles : `python3 tools/check_projects.py 17-implmentation --strict`
+  (0 erreur, 0 avertissement) et `python3 bin/verifier_catalogue.py` (catalogue
+  cohérent).
