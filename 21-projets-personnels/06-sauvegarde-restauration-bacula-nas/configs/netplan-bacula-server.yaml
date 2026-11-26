@@ -1,0 +1,19 @@
+# /etc/netplan/00-installer-config.yaml — bacula-server (192.168.20.10)
+# Extrait du mémoire (p. 30). Le client-srv (192.168.20.30) utilise le même
+# modèle avec l'adresse 192.168.20.30/24 et la même passerelle 192.168.20.2.
+# Application : sudo netplan apply
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: no
+      addresses:
+        - 192.168.20.10/24
+      routes:
+        - to: default
+          via: 192.168.20.2
+      nameservers:
+        addresses:
+          - 8.8.8.8
