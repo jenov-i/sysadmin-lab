@@ -1,0 +1,50 @@
+== Préparation de l'assistant Wazuh 4.14 ==
+readonly wazuh_major="4.14"
+readonly wazuh_version="4.14.12"
+  patch SOC-DEMO-11-538-DISABLE-VD appliqué à wazuh-install.sh
+3359:    # SOC-DEMO-11-538-DISABLE-VD : disque du lab trop petit pour le miroir VD
+  ports Wazuh libres
+
+== Installation all-in-one (indexer + manager + dashboard, port 8443) ==
+code de sortie de l'assistant : 0
+
+== Extrait de l'installation (lignes sensibles masquées) ==
+31/12/2026 10:31:11 INFO: Starting Wazuh installation assistant. Wazuh version: 4.14.12
+31/12/2026 10:31:29 INFO: Generating Wazuh indexer certificates.
+31/12/2026 10:31:30 INFO: Generating Wazuh dashboard certificates.
+31/12/2026 10:31:30 INFO: --- Wazuh indexer ---
+31/12/2026 10:31:30 INFO: Starting Wazuh indexer installation.
+31/12/2026 10:31:42 INFO: Wazuh indexer installation finished.
+31/12/2026 10:31:42 INFO: Wazuh indexer post-install configuration finished.
+31/12/2026 10:31:42 INFO: Starting service wazuh-indexer.
+31/12/2026 10:31:52 INFO: Initializing Wazuh indexer cluster security settings.
+31/12/2026 10:31:54 INFO: Wazuh indexer cluster security configuration initialized.
+31/12/2026 10:31:54 INFO: Wazuh indexer cluster initialized.
+31/12/2026 10:31:54 INFO: Starting the Wazuh manager installation.
+31/12/2026 10:32:33 INFO: Wazuh manager installation finished.
+31/12/2026 10:32:34 INFO: Wazuh manager vulnerability detection configuration finished.
+31/12/2026 10:32:34 INFO: Starting service wazuh-manager.
+31/12/2026 10:32:49 INFO: Starting Filebeat installation.
+31/12/2026 10:33:07 INFO: Starting service filebeat.
+31/12/2026 10:33:08 INFO: --- Wazuh dashboard ---
+31/12/2026 10:33:08 INFO: Starting Wazuh dashboard installation.
+31/12/2026 10:38:04 INFO: Wazuh dashboard installation finished.
+31/12/2026 10:38:04 INFO: Wazuh dashboard post-install configuration finished.
+31/12/2026 10:38:04 INFO: Starting service wazuh-dashboard.
+31/12/2026 10:38:45 INFO: Initializing Wazuh dashboard web application.
+31/12/2026 10:38:45 INFO: Wazuh dashboard web application initialized.
+31/12/2026 10:38:45 INFO: You can access the web interface https://<wazuh-dashboard-ip>:8443
+31/12/2026 10:38:45 INFO: Installation finished.
+
+== Unités systemd ==
+  wazuh-indexer    active (enabled)
+  wazuh-manager    active (enabled)
+  wazuh-dashboard  active (enabled)
+
+== Ports d'écoute Wazuh ==
+  0.0.0.0:1514  users:(("wazuh-remoted",pid=194473,fd=4))
+  0.0.0.0:1515  users:(("wazuh-authd",pid=194341,fd=6))
+  0.0.0.0:55000  users:(("python3",pid=194297,fd=46))
+  0.0.0.0:8443  users:(("node",pid=196204,fd=21))
+  [::]:55000  users:(("python3",pid=194297,fd=48))
+  [::ffff:127.0.0.1]:9200  users:(("java",pid=140953,fd=619))
