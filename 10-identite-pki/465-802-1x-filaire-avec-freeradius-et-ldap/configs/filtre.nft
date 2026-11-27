@@ -1,0 +1,14 @@
+# Le port est fermé par défaut : seuls les EAPOL passent tant que la MAC
+# du client n'est pas dans l'ensemble « autorises ».
+table bridge filtre
+delete table bridge filtre
+table bridge filtre {
+    set autorises {
+        type ether_addr
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy accept;
+        iifname "veth-p" ether type != 0x888e ether saddr != @autorises drop
+    }
+}

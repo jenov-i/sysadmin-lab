@@ -1,0 +1,30 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/05-topologie.sh
+[2026-11-26 19:41:33 · 4.6s · code 0]
+=== Installation des fichiers ===
+
+=== Démarrage de la topologie et du serveur protégé ===
+
+=== Démarrage de hostapd ===
+  état : active
+  br0: interface state UNINITIALIZED->ENABLED
+  br0: AP-ENABLED
+  Started hostapd.service - Access point and authentication server for Wi-Fi and Ethernet.
+
+=== Topologie ===
+  br0              UP             1a:53:dd:4a:7f:bf <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  veth-p@if13      UP             fe80::38c7:cff:fe7a:6ed4/64 
+  client : veth-c@if14      UP             10.10.0.2/24 fe80::50ed:c0ff:fe03:f578/64 
+  lan    : veth-s@if16      UP             10.10.0.1/24 fe80::80f1:1eff:fe32:9ede/64 
+
+=== Ports autorisés (le jeu doit être vide) ===
+  table bridge filtre {
+  	set autorises {
+  		type ether_addr
+  	}
+  }
+
+=== Serveur du réseau protégé ===
+  reseau protege du lab 802.1X
+

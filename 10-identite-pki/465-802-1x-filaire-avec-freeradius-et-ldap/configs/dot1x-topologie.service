@@ -1,0 +1,12 @@
+[Unit]
+Description=Topologie 802.1X (pont, namespaces, filtres nftables)
+Before=hostapd.service
+Wants=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/dot1x-topologie.sh
+
+[Install]
+WantedBy=multi-user.target

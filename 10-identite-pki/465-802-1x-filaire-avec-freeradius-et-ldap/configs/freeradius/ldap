@@ -1,0 +1,18 @@
+# Module LDAP : recherche du compte dans ou=people, puis bind avec le mot
+# de passe fourni par le client (TTLS/PAP).
+ldap {
+    server = 'localhost'
+    port = 389
+    identity = 'cn=admin,dc=lab,dc=local'
+    password = admin-lab
+    base_dn = 'dc=lab,dc=local'
+
+    user {
+        base_dn = 'ou=people,dc=lab,dc=local'
+        filter = "(uid=%{User-Name})"
+    }
+
+    update {
+        control:Password-With-Header += 'userPassword'
+    }
+}

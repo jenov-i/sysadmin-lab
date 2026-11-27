@@ -1,0 +1,8 @@
+# Module exec : appelle le script qui ajoute la MAC au jeu nftables.
+exec ouvrir {
+    wait = yes
+    program = "/usr/local/sbin/ouvrir-port.sh %{Calling-Station-Id}"
+    input_pairs = request
+    shell_escape = yes
+    timeout = 5
+}

@@ -1,0 +1,22 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/01-preparer-serveur.sh
+[2026-11-24 18:01:09 · 0.9s · code 0]
+=== Système ===
+  Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64
+  python3 3.13.5
+
+=== Outils déjà présents ===
+  ip             /usr/sbin/ip
+  nft            /usr/sbin/nft
+  hostapd        absent
+  freeradius     absent
+  wpa_supplicant absent
+  ldapsearch     absent
+
+=== Réseau de la VM (QEMU user) ===
+  ens3             UP             10.0.2.15/24 
+
+=== Dépôt Debian joignable ===
+  deb.debian.org : HTTP 200
+

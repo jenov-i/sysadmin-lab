@@ -1,0 +1,12 @@
+[Unit]
+Description=Serveur HTTP du reseau protege (namespace lan)
+After=dot1x-topologie.service
+Requires=dot1x-topologie.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/dot1x-serveur.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

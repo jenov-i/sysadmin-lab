@@ -1,0 +1,31 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/04-configurer-radius.sh
+[2026-11-26 19:41:14 · 1.6s · code 0]
+=== Configuration dans /etc/freeradius/3.0 ===
+	ttls {
+		tls = tls-common
+		default_eap_type = pap
+		copy_request_to_tunnel = no
+		use_tunneled_reply = no
+		virtual_server = inner-dot1x
+	}
+  journalisation des authentifications : auth = yes
+
+=== Contrôle de la configuration ===
+    	ipaddr = 127.0.0.1
+    	port = 1812
+  }
+  Configuration appears to be OK
+
+=== Redémarrage ===
+  état : active
+  127.0.0.1:18120
+  127.0.0.1:1812
+
+=== Journal du service ===
+  Compiling Post-Auth-Type REJECT for attr Post-Auth-Type
+  radiusd: #### Skipping IP addresses and Ports ####
+  Configuration appears to be OK
+  Started freeradius.service - FreeRADIUS multi-protocol policy server.
+

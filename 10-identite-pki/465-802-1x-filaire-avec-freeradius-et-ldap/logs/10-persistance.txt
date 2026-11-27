@@ -1,0 +1,28 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/10-persistance.sh
+[2026-11-27 17:29:08 · 7.6s · code 0]
+=== Après redémarrage ===
+  démarré : 2026-11-27 17:28:51
+  maintenant : 2026-11-27T17:29:08+01:00
+
+=== Services ===
+  slapd           enabled  active
+  freeradius      enabled  active
+  hostapd         enabled  active
+  dot1x-topologie enabled  active
+  dot1x-serveur   enabled  active
+
+=== Topologie recréée au démarrage ===
+  br0              UP             1a:53:dd:4a:7f:bf <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  lan : veth-s@if6       UP             10.10.0.1/24 fe80::e40e:24ff:fe0b:ade6/64 
+
+=== Port fermé avant toute authentification ===
+  jeu vide
+  ping : injoignable
+
+=== Nouvelle authentification d'alice ===
+  port de 02:5b:1c:d4:31:da : ouvert
+reseau protege du lab 802.1X
+  HTTP 200
+

@@ -7,6 +7,7 @@ Projets d'administration systèmes, réseaux et cybersécurité réalisés en la
 <!-- PROJETS:START -->
 | Projet | Catégorie | Date |
 |---|---|---|
+| [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap) | Identité, annuaires & PKI | 2026-11-27 |
 | [Réaliser une attaque CSRF sur une application de test et la corriger](12-tests-intrusion/554-attaque-csrf-sur-application-de-test-et-correction) | 12-tests-intrusion | 2026-11-23 |
 | [Configurer le fuseau horaire et la synchronisation NTP avec chrony](01-linux/06-fuseau-horaire-et-synchronisation-ntp-avec-chrony) | Linux | 2026-11-19 |
 | [Installer Nginx et configurer un site statique avec HTTPS](08-services-reseau/354-installer-nginx-et-configurer-un-site-statique-avec-https) | Services réseau & applicatifs | 2026-11-18 |

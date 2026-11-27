@@ -1,0 +1,6 @@
+# Transcript — VM srv-dot1x
+
+$ bash /root/projet/scripts/09-redemarrer.sh
+[2026-11-27 17:28:43 · 0.2s · code 0]
+redémarrage demandé à 2026-11-27T17:28:43+01:00
+
