@@ -1,0 +1,4 @@
+==== exécutions n8n du workflow socWazuhIris001 · relevé du 2026-12-31 19:50:12 CET ====
+  execution #1 | workflow socWazuhIris001 | statut success | mode webhook | debut 2026-12-31 15:07:40.762 UTC | fin 2026-12-31 15:07:41.265 UTC
+  execution #2 | workflow socWazuhIris001 | statut success | mode webhook | debut 2026-12-31 15:10:37.511 UTC | fin 2026-12-31 15:10:38.077 UTC
+  execution #3 | workflow socWazuhIris001 | statut success | mode webhook | debut 2026-12-31 15:11:09.762 UTC | fin 2026-12-31 15:11:09.860 UTC
