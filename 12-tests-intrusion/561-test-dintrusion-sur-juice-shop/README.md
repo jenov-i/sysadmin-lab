@@ -209,5 +209,5 @@ Journaux :
   publication.
 - VM `srv-juice` arrêtée proprement après les captures ; aucun conteneur ni
   processus laissé actif sur l’hôte.
-- Publication : commit initial sur `main` du dépôt public `sysadmin-lab`.
+- Publication : commit `a2542cb` sur `main` du dépôt public `sysadmin-lab`.
 - Post LinkedIn : à venir.
