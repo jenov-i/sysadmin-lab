@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .t { font-size: 26px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 15px; fill: #4a5568; }
+      .box { fill: #ffffff; stroke: #4a5568; stroke-width: 2; }
+      .svc { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .sec { fill: #fff5f5; stroke: #c53030; stroke-width: 2; }
+      .web { fill: #f0fff4; stroke: #276749; stroke-width: 2; }
+      .log { fill: #fffaf0; stroke: #b7791f; stroke-width: 2; }
+      .l { font-size: 16px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12.5px; fill: #2d3748; }
+      .n { font-size: 12.5px; fill: #4a5568; }
+      .f { stroke: #4a5568; stroke-width: 2; fill: none; marker-end: url(#ar); }
+      .r { stroke: #c53030; stroke-width: 2; fill: none; marker-end: url(#ar); }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text class="t" x="40" y="52">AppArmor sur nginx — confinement, refus et correction</text>
+  <text class="s" x="40" y="78">srv-38 · Debian 13.2 · nginx 1.26.3 · profil /etc/apparmor.d/usr.sbin.nginx · mode enforce</text>
+
+  <!-- client -->
+  <rect class="box" x="40" y="150" width="200" height="110" rx="8"/>
+  <text class="l" x="60" y="182">Client HTTP</text>
+  <text class="m" x="60" y="210">curl localhost</text>
+  <text class="n" x="60" y="234">requete GET /</text>
+
+  <!-- nginx svc -->
+  <rect class="svc" x="380" y="140" width="270" height="130" rx="8"/>
+  <text class="l" x="400" y="172">nginx (master + workers)</text>
+  <text class="m" x="400" y="200">port 80/tcp</text>
+  <text class="m" x="400" y="222">utilisateur www-data</text>
+  <text class="n" x="400" y="248">profil AppArmor applique au binaire</text>
+
+  <!-- apparmor -->
+  <rect class="sec" x="380" y="330" width="270" height="150" rx="8"/>
+  <text class="l" x="400" y="362">Noyau Linux — AppArmor</text>
+  <text class="m" x="400" y="390">mode : enforce</text>
+  <text class="m" x="400" y="412">fichier : /etc/nginx/** r</text>
+  <text class="m" x="400" y="434">capacites : dac_override…</text>
+  <text class="m" x="400" y="456">logs : /var/log/nginx/** rw</text>
+
+  <!-- web root -->
+  <rect class="web" x="780" y="140" width="250" height="110" rx="8"/>
+  <text class="l" x="800" y="172">Contenu web</text>
+  <text class="m" x="800" y="200">/var/www/html</text>
+  <text class="n" x="800" y="224">autorise en lecture (r)</text>
+
+  <!-- audit -->
+  <rect class="log" x="780" y="330" width="250" height="150" rx="8"/>
+  <text class="l" x="800" y="362">Journal d'audit</text>
+  <text class="m" x="800" y="390">dmesg / auditd</text>
+  <text class="m" x="800" y="412">apparmor="DENIED"</text>
+  <text class="m" x="800" y="434">name="/etc/nginx/nginx.conf"</text>
+  <text class="m" x="800" y="456">capname="dac_override"</text>
+
+  <!-- correction -->
+  <rect class="box" x="380" y="550" width="650" height="120" rx="8"/>
+  <text class="l" x="400" y="582">Correction du profil (aa-logprof + revue manuelle)</text>
+  <text class="m" x="400" y="610">+ /etc/nginx/ r, /etc/nginx/** r      + /var/log/nginx/** rw</text>
+  <text class="m" x="400" y="632">+ capability dac_override, setuid, setgid, chown, fowner, net_bind_service</text>
+  <text class="n" x="400" y="654">Rechargement : apparmor_parser -r … → HTTP 200, aucun nouveau refus</text>
+
+  <!-- arrows -->
+  <path class="f" d="M 240 200 L 372 200"/>
+  <path class="f" d="M 650 205 L 772 195"/>
+  <path class="r" d="M 515 270 L 515 322"/>
+  <path class="f" d="M 650 405 L 772 405"/>
+  <path class="f" d="M 905 480 L 905 542"/>
+  <path class="r" d="M 380 405 L 300 405 L 300 600 L 372 600"/>
+  <text class="n" x="258" y="390">refus</text>
+</svg>

@@ -8,6 +8,7 @@ Projets d'administration systèmes, réseaux et cybersécurité réalisés en la
 | Projet | Catégorie | Date |
 |---|---|---|
 | [Réaliser un test d’intrusion complet sur une application volontairement vulnérable (Juice Shop)](12-tests-intrusion/561-test-dintrusion-sur-juice-shop) | 12-tests-intrusion | 2026-11-30 |
+| [Mettre en place SELinux ou AppArmor sur un service web et corriger les refus](01-linux/38-mettre-en-place-selinux-ou-apparmor-sur-un-service-web-et-co) | Linux | 2026-11-30 |
 | [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap) | Identité, annuaires & PKI | 2026-11-27 |
 | [Réaliser une attaque CSRF sur une application de test et la corriger](12-tests-intrusion/554-attaque-csrf-sur-application-de-test-et-correction) | 12-tests-intrusion | 2026-11-23 |
 | [Configurer le fuseau horaire et la synchronisation NTP avec chrony](01-linux/06-fuseau-horaire-et-synchronisation-ntp-avec-chrony) | Linux | 2026-11-19 |

@@ -1,0 +1,42 @@
+abi <abi/4.0>,
+
+include <tunables/global>
+
+profile nginx /usr/sbin/nginx {
+  include <abstractions/base>
+  include <abstractions/apache2-common>
+
+  capability dac_override,
+  capability chown,
+  capability fowner,
+  capability setgid,
+  capability setuid,
+  capability net_bind_service,
+  capability sys_resource,
+  capability kill,
+
+  network inet stream,
+  network inet6 stream,
+
+  # Configuration nginx (refus corrige)
+  /etc/nginx/ r,
+  /etc/nginx/** r,
+  /usr/share/nginx/** r,
+  /var/lib/nginx/** rw,
+  /run/nginx.pid rw,
+
+  # Contenu web
+  /var/www/** r,
+  /var/log/nginx/ rw,
+  /var/log/nginx/** rw,
+  /var/run/nginx/** rw,
+
+  /bin/cat mr,
+  /bin/ls mr,
+  /usr/bin/curl mr,
+  /usr/bin/wget mr,
+
+  /var/log/syslog w,
+
+  include if exists <local/nginx>
+}
