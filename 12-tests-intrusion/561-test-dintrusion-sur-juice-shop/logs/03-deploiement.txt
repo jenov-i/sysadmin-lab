@@ -1,0 +1,20 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/03-deployer-juice-shop.sh
+[2026-11-30 08:44:26 · 3.6s · code 0]
+=== Récupération de l’image ===
+  Status: Image is up to date for bkimminich/juice-shop:latest
+  docker.io/bkimminich/juice-shop:latest
+
+=== Unité systemd et démarrage ===
+  HTTP / : 200 après 1 s
+  unité  : enabled / active
+
+=== Conteneur ===
+juice · bkimminich/juice-shop:latest · Up 42 seconds · 0.0.0.0:3000->3000/tcp, :::3000->3000/tcp
+  version applicative : 20.5.0
+  digest de l’image   : sha256:bf5cb00387fe6dee800d8…
+
+=== Réponse HTTP ===
+  HTTP/1.1 200 OK
+

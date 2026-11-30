@@ -1,0 +1,11 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/02b-navigateur.sh
+[2026-11-30 08:48:52 · 277.3s · code 0]
+=== Installation ===
+  paquets installés (détail : /tmp/apt-navigateur.log)
+
+=== Versions ===
+  chromium         156.0.8078.114
+  chromedriver     156.0.8078.114
+

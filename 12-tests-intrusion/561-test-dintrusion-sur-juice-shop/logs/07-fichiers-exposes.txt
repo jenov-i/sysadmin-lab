@@ -1,0 +1,85 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/07-fichiers-exposes.sh
+[2026-11-30 08:57:18 · 6.3s · code 0]
+=== Indice dans robots.txt ===
+  User-agent: *
+  Disallow: /ftp
+=== Liste du répertoire ===
+  .
+  quarantine
+  acquisitions.md
+  announcement_encrypted.md
+  coupons_2013.md.bak
+  eastere.gg
+  encrypt.pyc
+  incident-support.kdbx
+  legal.md
+  package-lock.json.bak
+  package.json.bak
+  suspicious_errors.yml
+
+=== Téléchargement des fichiers sensibles ===
+  acquisitions.md          HTTP 200 · 909 octets
+  incident-support.kdbx    HTTP 200 · 3246 octets
+  package.json.bak         HTTP 403 · 1934 octets
+
+=== Document confidentiel ===
+  # Planned Acquisitions
+  
+  > This document is confidential! Do not distribute!
+  
+  Our company plans to acquire several competitors within the next year.
+
+=== Base KeePass ===
+  signature : 
+  type      : inconnu
+
+=== Contournement de l’interdiction sur package.json.bak ===
+  accès direct          : HTTP 403
+  octet nul (%2500.md) : HTTP 200
+  nom : juice-shop
+  version : 6.2.0-SNAPSHOT
+/root/projet/scripts/07-fichiers-exposes.sh: line 26: xxd: command not found
+
+$ bash /root/projet/scripts/07-fichiers-exposes.sh
+[2026-11-30 08:58:04 · 6.3s · code 0]
+=== Indice dans robots.txt ===
+  User-agent: *
+  Disallow: /ftp
+=== Liste du répertoire ===
+  .
+  quarantine
+  acquisitions.md
+  announcement_encrypted.md
+  coupons_2013.md.bak
+  eastere.gg
+  encrypt.pyc
+  incident-support.kdbx
+  legal.md
+  package-lock.json.bak
+  package.json.bak
+  suspicious_errors.yml
+
+=== Téléchargement des fichiers sensibles ===
+  acquisitions.md          HTTP 200 · 909 octets
+  incident-support.kdbx    HTTP 200 · 3246 octets
+  package.json.bak         HTTP 403 (corps d’erreur non conservé)
+
+=== Document confidentiel ===
+  # Planned Acquisitions
+  
+  > This document is confidential! Do not distribute!
+  
+  Our company plans to acquire several competitors within the next year.
+
+=== Base KeePass ===
+  signature : 03d9a29a67fb4bb5
+  type      : Keepass 2.x (KDBX)
+
+=== Contournement de l’interdiction sur package.json.bak ===
+  accès direct          : HTTP 403
+  octet nul (%2500.md) : HTTP 200
+  nom : juice-shop
+  version : 6.2.0-SNAPSHOT
+

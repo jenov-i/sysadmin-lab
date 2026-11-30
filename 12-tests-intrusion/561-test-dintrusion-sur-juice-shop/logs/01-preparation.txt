@@ -1,0 +1,29 @@
+# Transcript — VM srv-juice
+
+$ bash /root/projet/scripts/01-preparer-serveur.sh
+[2026-11-30 08:38:35 · 1.9s · code 0]
+=== Système ===
+  Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64
+  nom d’hôte : srv-juice
+  démarrée   : 2026-11-30 08:37:47
+
+=== Ressources ===
+  CPU    : 2 vCPU
+  RAM    : 1.9Gi (disponible 1.7Gi)
+  disque : 5.6G (libre 4.6G)
+
+=== Réseau ===
+  ens3             UP             10.0.2.15/24 fec0::2af9:e9b0:f804:a8f9/64 fe80::38b8:1370:6b1f:bfa0/64 
+  default via 10.0.2.2 dev ens3 proto dhcp src 10.0.2.15 metric 1002 
+
+=== Dépôts et registre ===
+  deb.debian.org : HTTP 200
+  Docker Hub     : HTTP 401
+
+=== Outils présents ===
+  docker   absent
+  curl     /usr/bin/curl
+  jq       absent
+  nmap     absent
+  python3  /usr/bin/python3
+

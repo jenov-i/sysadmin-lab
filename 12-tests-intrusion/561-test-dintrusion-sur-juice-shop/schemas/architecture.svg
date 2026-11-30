@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#33415c"/>
+    </marker>
+    <marker id="fleche-rouge" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#f7f8fa"/>
+  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1b2a41">Test d'intrusion sur Juice Shop : 10 vulnérabilités prouvées</text>
+  <text x="40" y="74" font-size="15" fill="#5c677d">Application volontairement vulnérable, isolée dans une VM. Outils d’audit sur la boucle locale.</text>
+
+  <!-- Poste d'audit -->
+  <rect x="40" y="120" width="250" height="300" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="60" y="150" font-size="16" font-weight="bold" fill="#1b2a41">Poste d'audit</text>
+  <text x="60" y="172" font-size="13" fill="#5c677d">shell SSH dans la VM</text>
+
+  <rect x="60" y="192" width="210" height="72" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="76" y="217" font-size="14" font-weight="bold" fill="#1b2a41">curl · jq · nmap</text>
+  <text x="76" y="237" font-size="12" fill="#33415c">requêtes HTTP et analyse</text>
+  <text x="76" y="253" font-size="12" fill="#33415c">des réponses</text>
+
+  <rect x="60" y="278" width="210" height="62" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="76" y="302" font-size="14" font-weight="bold" fill="#1b2a41">Chromium headless</text>
+  <text x="76" y="322" font-size="12" fill="#33415c">preuve d'exécution XSS</text>
+
+  <rect x="60" y="352" width="210" height="50" rx="8" fill="#fff7e6" stroke="#e0c48a"/>
+  <text x="76" y="373" font-size="12" fill="#33415c">boucle locale</text>
+  <text x="76" y="391" font-size="12" fill="#33415c">127.0.0.1:3000</text>
+
+  <!-- VM cible -->
+  <rect x="360" y="105" width="420" height="390" rx="10" fill="#ffffff" stroke="#8fa3c4" stroke-dasharray="6 4"/>
+  <text x="380" y="133" font-size="16" font-weight="bold" fill="#1b2a41">VM srv-juice — Debian 13.2</text>
+  <text x="380" y="153" font-size="12" fill="#5c677d">QEMU/KVM · 2 vCPU · 2 Gio · NAT 10.0.2.15/24</text>
+
+  <rect x="380" y="175" width="380" height="90" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="396" y="199" font-size="14" font-weight="bold" fill="#1b2a41">Docker</text>
+  <text x="396" y="219" font-size="12" fill="#33415c">conteneur bkimminich/juice-shop</text>
+  <text x="396" y="237" font-size="12" fill="#33415c">port 3000 · réseau bridge Docker</text>
+  <text x="396" y="255" font-size="12" fill="#33415c">aucun accès entrant hors de la VM</text>
+
+  <rect x="380" y="285" width="380" height="190" rx="8" fill="#fde8e8" stroke="#e3b4b4"/>
+  <text x="396" y="309" font-size="14" font-weight="bold" fill="#a4161a">Surface exposée</text>
+  <text x="396" y="331" font-size="12" fill="#7f1d1d">/rest/user/login · /rest/products/search</text>
+  <text x="396" y="349" font-size="12" fill="#7f1d1d">/rest/basket/:id · /rest/user/security-question</text>
+  <text x="396" y="367" font-size="12" fill="#7f1d1d">/ftp/ · /file-upload · /api/BasketItems</text>
+  <text x="396" y="389" font-size="12" fill="#7f1d1d">JWT dans localStorage · pas de limitation</text>
+  <text x="396" y="407" font-size="12" fill="#7f1d1d">des tentatives · erreurs verbeuses</text>
+
+  <rect x="380" y="440" width="380" height="35" rx="8" fill="#fff7e6" stroke="#e0c48a"/>
+  <text x="396" y="463" font-size="12" fill="#7a5a16">but : 10 vulnérabilités distinctes, 10 preuves</text>
+
+  <!-- Résultats -->
+  <rect x="830" y="120" width="330" height="360" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="850" y="150" font-size="16" font-weight="bold" fill="#1b2a41">Résultats par gravité</text>
+
+  <rect x="850" y="170" width="290" height="82" rx="8" fill="#fde8e8" stroke="#e3b4b4"/>
+  <text x="866" y="194" font-size="13" font-weight="bold" fill="#a4161a">Critique — 3</text>
+  <text x="866" y="214" font-size="12" fill="#7f1d1d">SQLi d'authentification</text>
+  <text x="866" y="230" font-size="12" fill="#7f1d1d">SQLi d'extraction · mot de passe admin</text>
+  <text x="866" y="246" font-size="12" fill="#7f1d1d">faible</text>
+
+  <rect x="850" y="262" width="290" height="94" rx="8" fill="#fff1e0" stroke="#e6c79c"/>
+  <text x="866" y="286" font-size="13" font-weight="bold" fill="#9a4b00">Élevé — 4</text>
+  <text x="866" y="306" font-size="12" fill="#6b3a12">XSS réfléchi · IDOR panier</text>
+  <text x="866" y="322" font-size="12" fill="#6b3a12">fichiers sensibles exposés</text>
+  <text x="866" y="338" font-size="12" fill="#6b3a12">énumération de comptes</text>
+
+  <rect x="850" y="366" width="290" height="94" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="866" y="390" font-size="13" font-weight="bold" fill="#33415c">Moyen — 3</text>
+  <text x="866" y="410" font-size="12" fill="#33415c">pas de limitation des tentatives</text>
+  <text x="866" y="426" font-size="12" fill="#33415c">quantité négative acceptée</text>
+  <text x="866" y="442" font-size="12" fill="#33415c">en-têtes absents · versions divulguées</text>
+
+  <!-- Chaîne -->
+  <line x1="290" y1="230" x2="356" y2="230" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche-rouge)"/>
+  <text x="290" y="220" font-size="12" fill="#a4161a">HTTP local</text>
+
+  <line x1="780" y1="230" x2="826" y2="230" stroke="#33415c" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="786" y="220" font-size="12" fill="#33415c">preuves</text>
+
+  <!-- Flux -->
+  <rect x="40" y="490" width="1120" height="110" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="60" y="518" font-size="14" font-weight="bold" fill="#1b2a41">Déroulé</text>
+  <text x="60" y="543" font-size="12" fill="#33415c">1. Reconnaissance : versions, en-têtes, robots.txt, /ftp</text>
+  <text x="60" y="562" font-size="12" fill="#33415c">2. Exploitation contrôlée : injection, XSS, contrôle d'accès, comptes</text>
+  <text x="60" y="581" font-size="12" fill="#33415c">3. Preuve reproductible : chaque constat a sa requête et sa réponse réelles</text>
+
+  <text x="600" y="543" font-size="12" fill="#33415c">4. Qualification : gravité, impact, recommandation</text>
+  <text x="600" y="562" font-size="12" fill="#33415c">5. Rapport : 10 fiches, journal et captures</text>
+  <text x="600" y="581" font-size="12" fill="#5c677d">Aucune cible hors du laboratoire ; aucune donnée réelle.</text>
+</svg>
