@@ -1,0 +1,22 @@
+=== Service systemd — 2026-12-01 00:02:53 ===
+
+● tableau-bord.service - Tableau de bord systeme (serveur web leger)
+     Loaded: loaded (/etc/systemd/system/tableau-bord.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 00:02:42 WAT; 11s ago
+ Invocation: 1bf76129e12b469e87fd282e9eb25138
+   Main PID: 1435 (python3)
+      Tasks: 1 (limit: 2298)
+     Memory: 9.9M (peak: 13.9M)
+        CPU: 83ms
+     CGroup: /system.slice/tableau-bord.service
+             └─1435 /usr/bin/python3 /opt/tableau-bord/serveur-web.py
+
+Dec 01 00:02:42 srv-38 systemd[1]: Started tableau-bord.service - Tableau de bord systeme (serveur web leger).
+Dec 01 00:02:43 srv-38 python3[1435]: Tableau de bord sur http://0.0.0.0:8090 (Ctrl+C pour arrêter)
+Dec 01 00:02:45 srv-38 python3[1435]: 127.0.0.1 - "GET / HTTP/1.1" 200 -
+
+=== Test HTTP local ===
+GET / -> HTTP 200 en 0.027151s
+
+=== Processus ecouteur ===
+LISTEN 0      5            0.0.0.0:8090      0.0.0.0:*    users:(("python3",pid=1435,fd=3))                                           

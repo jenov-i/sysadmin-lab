@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .t { font-size: 25px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 14px; fill: #4a5568; }
+      .box { fill: #ffffff; stroke: #4a5568; stroke-width: 2; }
+      .tbl { fill: #f0fff4; stroke: #276749; stroke-width: 2; }
+      .view { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .l { font-size: 15.5px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12px; fill: #2d3748; }
+      .pk { font-family: DejaVu Sans Mono, monospace; font-size: 12px; font-weight: 700; fill: #276749; }
+      .n { font-size: 12px; fill: #4a5568; }
+      .rel { stroke: #b7791f; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text class="t" x="40" y="52">Tableau de bord système — architecture</text>
+  <text class="s" x="40" y="78">srv-38 · Debian 13.2 · script Bash · serveur web léger · surveillance CPU/RAM/Disque</text>
+  
+  <!-- System host -->
+  <rect class="box" x="40" y="130" width="300" height="120" rx="8"/>
+  <text class="l" x="60" y="162">srv-38 (VM QEMU)</text>
+  <text class="m" x="60" y="190">Debian 13.2, 2 vCPU, 2 Gio RAM</text>
+  <text class="m" x="60" y="212">SSH 2222, IP 10.0.2.15/24</text>
+  
+  <!-- Script -->
+  <rect class="tbl" x="40" y="270" width="300" height="100" rx="8"/>
+  <text class="l" x="60" y="302">Script de surveillance</text>
+  <text class="m" x="60" y="330">watch -h -n 1 'CPU RAM Disk'</text>
+  <text class="m" x="60" y="352">Cat /proc/loadavg / df -h</text>
+  
+  <!-- Web server -->
+  <rect class="view" x="400" y="130" width="300" height="120" rx="8"/>
+  <text class="l" x="420" y="162">Serveur web léger</text>
+  <text class="m" x="420" y="190">Script Python/Bash</text>
+  <text class="m" x="420" y="212">Port 8090 (nginx occupe 8080)</text>
+  
+  <!-- Monitoring output -->
+  <rect class="tbl" x="400" y="270" width="300" height="100" rx="8"/>
+  <text class="l" x="420" y="302">Sortie surveillance</text>
+  <text class="m" x="420" y="330">CPU : xx%, RAM : xx Gio</text>
+  <text class="m" x="420" y="352">Disque : xx Gio / xx Gio</text>
+  
+  <!-- Arrows -->
+  <path class="f" d="M 340 200 L 392 200"/>
+  <path class="f" d="M 340 340 L 392 340"/>
+  <path class="r" d="M 365 260 L 300 260 L 300 500 L 365 500"/>
+  <path class="f" d="M 740 340 L 800 340"/>
+</svg>

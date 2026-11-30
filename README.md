@@ -7,6 +7,8 @@ Projets d'administration systèmes, réseaux et cybersécurité réalisés en la
 <!-- PROJETS:START -->
 | Projet | Catégorie | Date |
 |---|---|---|
+| [Créer un tableau de bord d'état système en temps réel avec un script et un serveur web léger](01-linux/48-creer-un-tableau-de-bord-d-etat-systeme-en-temps-reel-avec-u) | Linux | 2026-12-01 |
+| [Personnaliser le shell : alias, prompt, .bashrc et profils par utilisateur](01-linux/07-personnaliser-le-shell-alias-prompt-bashrc-et-profils-par-ut) | Linux | 2026-12-01 |
 | [Réaliser un test d’intrusion complet sur une application volontairement vulnérable (Juice Shop)](12-tests-intrusion/561-test-dintrusion-sur-juice-shop) | 12-tests-intrusion | 2026-11-30 |
 | [Mettre en place SELinux ou AppArmor sur un service web et corriger les refus](01-linux/38-mettre-en-place-selinux-ou-apparmor-sur-un-service-web-et-co) | Linux | 2026-11-30 |
 | [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap) | Identité, annuaires & PKI | 2026-11-27 |

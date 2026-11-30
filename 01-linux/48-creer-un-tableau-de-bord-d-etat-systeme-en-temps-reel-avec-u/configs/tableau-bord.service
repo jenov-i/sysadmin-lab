@@ -1,0 +1,25 @@
+[Unit]
+Description=Tableau de bord systeme (serveur web leger)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/tableau-bord
+Environment=PORT=8090
+ExecStart=/usr/bin/python3 /opt/tableau-bord/serveur-web.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/proc /sys
+# Le script lit /proc, /sys et df ; aucune écriture n'est necessaire.
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

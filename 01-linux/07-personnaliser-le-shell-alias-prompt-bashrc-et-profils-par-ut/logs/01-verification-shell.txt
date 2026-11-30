@@ -1,0 +1,37 @@
+=== Verification shell sur srv-38 — 2026-12-01 ===
+
+--- Compte sysadmin ---
+sysadmin:x:1000:1000::/home/sysadmin:/bin/bash
+
+--- .bashrc : prompt et aliases (extraits) ---
+19:PS1='\[\e[01;34m\]\u@\h\[\e[00m\]:\[\e[01;32m\]\w\[\e[00m\]\$ '
+21:# Colorized ls
+22:alias ls='ls --color=auto'
+23:alias ll='ls -lhF'
+24:alias la='ls -AlhF'
+26:# Handy aliases
+27:alias ..='cd ..'
+28:alias ...='cd ../..'
+29:alias ...3='cd ../../..'
+30:alias grep='grep --color=auto'
+33:alias update='apt-get update && apt-get upgrade -y'
+34:alias reboot='systemctl reboot'
+35:alias halt='systemctl halt'
+38:alias py='python3'
+42:alias ipa='ip addr show'
+43:alias ips='ip -4 route show'
+
+--- .bash_profile ---
+# Personal profile for sysadmin user
+if [ -n "$BASH_VERSION" ]; then
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+alias h='history'
+alias j='jobs -l'
+export PATH="$PATH":$HOME/.local/bin
+
+--- Resultat ---
+Compte sysadmin operationnel, .bashrc et .bash_profile charges,
+prompt colore et aliases actifs.
