@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="780" viewBox="0 0 1240 780" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size: 26px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 14px; fill: #4a5568; }
+      .client { fill: #f7fafc; stroke: #4a5568; stroke-width: 2; }
+      .lb { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 2; }
+      .master { fill: #f0fff4; stroke: #276749; stroke-width: 2.5; }
+      .web { fill: #fffaf0; stroke: #b7791f; stroke-width: 2; }
+      .l { font-size: 16px; font-weight: 700; fill: #1a202c; }
+      .m { font-family: DejaVu Sans Mono, monospace; font-size: 12.5px; fill: #2d3748; }
+      .vip { font-family: DejaVu Sans Mono, monospace; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .badge { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b6cb0"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="780" fill="#ffffff"/>
+  <text class="t" x="40" y="52">Cluster web haute disponibilité — Keepalived + HAProxy</text>
+  <text class="s" x="40" y="78">VMware Workstation · vmnet8 192.168.99.0/24 · Ubuntu 22.04.5 · HAProxy 2.4 · Keepalived 2.2 · Nginx 1.18</text>
+
+  <!-- Client -->
+  <rect class="client" x="470" y="110" width="300" height="86" rx="10"/>
+  <text class="l" x="492" y="142">Client HTTP</text>
+  <text class="m" x="492" y="166">http://192.168.99.100:8088/</text>
+  <text class="m" x="492" y="184">adresse virtuelle (VIP)</text>
+
+  <!-- VIP -->
+  <rect x="530" y="228" width="180" height="46" rx="23" fill="#276749"/>
+  <text class="vip" x="553" y="257" fill="#ffffff">VIP .100</text>
+  <path d="M 620 196 L 620 222" stroke="#4a5568" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- LB nodes -->
+  <rect class="master" x="120" y="318" width="420" height="150" rx="12"/>
+  <rect x="120" y="318" width="120" height="26" rx="12" fill="#276749"/>
+  <text class="badge" x="140" y="336">MASTER</text>
+  <text class="l" x="142" y="372">lab-linux-01 · 192.168.99.11</text>
+  <text class="m" x="142" y="398">HAProxy : écoute 8088 (toute adresse)</text>
+  <text class="m" x="142" y="420">Stats : 127.0.0.1:8404</text>
+  <text class="m" x="142" y="442">Keepalived priorité 150</text>
+
+  <rect class="lb" x="700" y="318" width="420" height="150" rx="12"/>
+  <rect x="700" y="318" width="110" height="26" rx="12" fill="#2b6cb0"/>
+  <text class="badge" x="718" y="336">BACKUP</text>
+  <text class="l" x="722" y="372">lab-linux-02 · 192.168.99.12</text>
+  <text class="m" x="722" y="398">HAProxy : écoute 8088 (toute adresse)</text>
+  <text class="m" x="722" y="420">Stats : 127.0.0.1:8404</text>
+  <text class="m" x="722" y="442">Keepalived priorité 100</text>
+
+  <path d="M 620 274 C 620 300 540 300 540 312" stroke="#2b6cb0" stroke-width="2.5" fill="none" marker-end="url(#b)"/>
+  <path d="M 620 274 C 620 300 700 300 700 312" stroke="#2b6cb0" stroke-width="2.5" fill="none" marker-end="url(#b)"/>
+
+  <!-- VRRP heartbeat -->
+  <path d="M 540 393 L 700 393" stroke="#276749" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+
+  <!-- Web servers -->
+  <rect class="web" x="180" y="540" width="360" height="120" rx="12"/>
+  <text class="l" x="202" y="574">web-01 · lab-linux-03</text>
+  <text class="m" x="202" y="600">192.168.99.13 · nginx :8080</text>
+  <text class="m" x="202" y="622">sonde GET /health → « OK web-01 »</text>
+  <text class="m" x="202" y="644">en-tête X-Serveur: web-01</text>
+
+  <rect class="web" x="700" y="540" width="360" height="120" rx="12"/>
+  <text class="l" x="722" y="574">web-02 · lab-linux-04</text>
+  <text class="m" x="722" y="600">192.168.99.14 · nginx :8080</text>
+  <text class="m" x="722" y="622">sonde GET /health → « OK web-02 »</text>
+  <text class="m" x="722" y="644">en-tête X-Serveur: web-02</text>
+
+  <path d="M 300 468 C 300 505 320 520 330 534" stroke="#b7791f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M 330 468 C 500 490 560 520 600 534" stroke="#b7791f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M 900 468 C 900 505 860 520 850 534" stroke="#b7791f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M 880 468 C 760 490 720 520 700 534" stroke="#b7791f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <text class="s" x="40" y="704">VRRP monodiffusion (UDP 112) entre les deux nœuds ; suivi de HAProxy : poids -60, priorité 150 → 90.</text>
+  <text class="s" x="40" y="730">Mesures : 150/150 requêtes réussies pendant la bascule ; VIP reprise en 1 s ; web-01 en panne → 100 % du trafic sur web-02.</text>
+</svg>

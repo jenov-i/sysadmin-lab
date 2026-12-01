@@ -1,0 +1,36 @@
+### État nominal : la VIP est portée par lab-linux-01 (MASTER)
+ens33            UP             192.168.99.11/24 192.168.99.100/24 fe80::20c:29ff:fe61:fb1e/64 
+active
+active
+HTTP 200 via la VIP
+
+### Test de continuité : 150 requêtes (0,2 s d'intervalle) puis arrêt du MASTER
+Arrêt de keepalived sur lab-linux-01 : 2026-12-01T19:30:25+01:00
+  inactive
+  ens33            UP             192.168.99.11/24 fe80::20c:29ff:fe61:fb1e/64 
+
+### Après bascule : état de lab-linux-02
+  active
+  ens33            UP             192.168.99.12/24 192.168.99.100/24 fe80::20c:29ff:fe98:d900/64 
+  2026-12-01T19:30:26+01:00  MASTER     hote=lab-linux-02 vip_portee=oui  haproxy=actif
+
+### Journal du nœud maître (lab-linux-01)
+
+### Résultat du test de continuité (exécuté depuis lab-linux-03)
+  == 150 requêtes vers http://192.168.99.100:8088/ ==
+  
+  == Résultat ==
+  Requêtes réussies : 150/150
+  Requêtes échouées : 0/150
+  Taux de réussite  : 100,0 %
+  Durée du test     : 35.0 s
+  Interruption max  : 0,00 s
+  
+  == Répartition par serveur (en-tête X-Serveur) ==
+    web-02 : 75
+    web-01 : 75
+
+### Redémarrage du MASTER
+  192.168.99.100/24
+  2026-12-01T19:31:00+01:00  BACKUP     hote=lab-linux-01 vip_portee=non  haproxy=actif
+  2026-12-01T19:31:04+01:00  MASTER     hote=lab-linux-01 vip_portee=oui  haproxy=actif

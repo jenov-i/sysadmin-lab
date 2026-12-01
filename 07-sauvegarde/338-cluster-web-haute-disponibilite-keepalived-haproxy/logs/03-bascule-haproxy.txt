@@ -1,0 +1,37 @@
+### État nominal : HAProxy actif sur les deux nœuds, VIP sur lab-linux-01
+haproxy=actif
+192.168.99.100/24
+
+### Statistiques HAProxy avant panne (nœud MASTER)
+  # pxname,svname,status
+  cluster_http,FRONTEND,OPEN
+  serveurs_web,web-01,UP
+  serveurs_web,web-02,UP
+
+### Arrêt de HAProxy sur lab-linux-01 : 2026-12-01T19:31:47+01:00
+  inactive
+
+### Après 9 s : poids -60, la VIP doit être sur lab-linux-02
+--- lab-linux-01 ---
+  active
+  ens33            UP             192.168.99.11/24 fe80::20c:29ff:fe61:fb1e/64 
+  2026-12-01T19:31:00+01:00  BACKUP     hote=lab-linux-01 vip_portee=non  haproxy=actif
+  2026-12-01T19:31:04+01:00  MASTER     hote=lab-linux-01 vip_portee=oui  haproxy=actif
+  2026-12-01T19:31:53+01:00  BACKUP     hote=lab-linux-01 vip_portee=non  haproxy=arrete
+--- lab-linux-02 ---
+  ens33            UP             192.168.99.12/24 192.168.99.100/24 fe80::20c:29ff:fe98:d900/64 
+  2026-12-01T19:31:04+01:00  BACKUP     hote=lab-linux-02 vip_portee=non  haproxy=actif
+  2026-12-01T19:31:53+01:00  MASTER     hote=lab-linux-02 vip_portee=oui  haproxy=actif
+
+### Le service reste joignable pendant la panne de HAProxy
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
+  HTTP 200  x-serveur: web-02
+  HTTP 200  x-serveur: web-01
+
+### Redémarrage de HAProxy sur lab-linux-01 : 2026-12-01T19:31:58+01:00
+  active
+  active
+  ens33            UP             192.168.99.11/24 192.168.99.100/24 fe80::20c:29ff:fe61:fb1e/64 
+  2026-12-01T19:31:53+01:00  BACKUP     hote=lab-linux-01 vip_portee=non  haproxy=arrete
+  2026-12-01T19:32:03+01:00  MASTER     hote=lab-linux-01 vip_portee=oui  haproxy=actif
