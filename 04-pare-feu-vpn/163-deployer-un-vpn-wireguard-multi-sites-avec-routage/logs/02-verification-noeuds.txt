@@ -1,0 +1,96 @@
+############################################################
+### lab-linux-01 — 192.168.99.11
+############################################################
+enabled
+active
+---
+wg0              UNKNOWN        10.10.0.1/24 
+---ROUTES-VERS-LES-AUTRES-SITES---
+10.10.0.0/24 dev wg0 proto kernel scope link src 10.10.0.1 
+10.10.1.0/24 dev veth-site proto kernel scope link src 10.10.1.1 
+10.10.2.0/24 dev wg0 scope link 
+10.10.3.0/24 dev wg0 scope link 
+10.10.4.0/24 dev wg0 scope link 
+---PAIRES---
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=
+---HANDSHAKE---
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=	1796148572
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=	1796148574
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=	1796148576
+---SITE-WEB---
+active
+
+############################################################
+### lab-linux-02 — 192.168.99.12
+############################################################
+enabled
+active
+---
+wg0              UNKNOWN        10.10.0.2/24 
+---ROUTES-VERS-LES-AUTRES-SITES---
+10.10.0.0/24 dev wg0 proto kernel scope link src 10.10.0.2 
+10.10.1.0/24 dev wg0 scope link 
+10.10.2.0/24 dev veth-site proto kernel scope link src 10.10.2.1 
+10.10.3.0/24 dev wg0 scope link 
+10.10.4.0/24 dev wg0 scope link 
+---PAIRES---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=
+---HANDSHAKE---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=	1796148572
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=	1796148574
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=	1796148576
+---SITE-WEB---
+active
+
+############################################################
+### lab-linux-03 — 192.168.99.13
+############################################################
+enabled
+active
+---
+wg0              UNKNOWN        10.10.0.3/24 
+---ROUTES-VERS-LES-AUTRES-SITES---
+10.10.0.0/24 dev wg0 proto kernel scope link src 10.10.0.3 
+10.10.1.0/24 dev wg0 scope link 
+10.10.2.0/24 dev wg0 scope link 
+10.10.3.0/24 dev veth-site proto kernel scope link src 10.10.3.1 
+10.10.4.0/24 dev wg0 scope link 
+---PAIRES---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=
+---HANDSHAKE---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=	1796148574
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=	1796148574
+OoP/gaEGSH6WHfW3M9TiuZiTvyKUZSC2bgkmBoLtbFQ=	1796148576
+---SITE-WEB---
+active
+
+############################################################
+### lab-linux-04 — 192.168.99.14
+############################################################
+enabled
+active
+---
+wg0              UNKNOWN        10.10.0.4/24 
+---ROUTES-VERS-LES-AUTRES-SITES---
+10.10.0.0/24 dev wg0 proto kernel scope link src 10.10.0.4 
+10.10.1.0/24 dev wg0 scope link 
+10.10.2.0/24 dev wg0 scope link 
+10.10.3.0/24 dev wg0 scope link 
+10.10.4.0/24 dev veth-site proto kernel scope link src 10.10.4.1 
+---PAIRES---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=
+---HANDSHAKE---
+gX2tR/vEL9sIgzeOqXj5Cwn6RMb0mmFfCmw8Ixf+rwQ=	1796148576
+Y9cXq3pNUyZamNxcBpIb6zea4XkU85ndkI6Y0DsZnS8=	1796148576
+zZQFVs/B/m65eGLxXyWuDIKsnxhZfoz3YTxhOru7BSE=	1796148576
+---SITE-WEB---
+active
+
