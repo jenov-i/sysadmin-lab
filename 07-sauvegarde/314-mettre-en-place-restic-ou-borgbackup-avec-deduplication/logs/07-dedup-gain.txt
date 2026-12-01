@@ -1,0 +1,17 @@
+=== lab-linux-02 (192.168.99.12) ===
+All archives:               97.76 MB             90.69 MB             12.54 MB
+
+
+premier-2026-12-01
+deuxieme-2026-12-01
+auto-lab-linux-02-2026-12-01T18-56-55
+auto-lab-linux-02-2026-12-01T18-57-16
+
+=== lab-linux-03 (192.168.99.13) ===
+All archives:               69.35 MB             64.99 MB             11.26 MB
+
+
+premier-2026-12-01
+auto-lab-linux-03-2026-12-01T17-56-59
+auto-lab-linux-03-2026-12-01T17-57-21
+

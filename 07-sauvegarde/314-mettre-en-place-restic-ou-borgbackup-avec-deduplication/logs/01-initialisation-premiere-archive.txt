@@ -1,0 +1,16 @@
+=== lab-linux-02 — initialisation et premiere archive ===
+---LISTE---
+premier-2026-12-01                   Tue, 2026-12-01 18:54:44 [32418773c8ffcfaa4b64219864620ef3b249dfc5a9a5b3bdc00f92a33edce118]
+deuxieme-2026-12-01                  Tue, 2026-12-01 18:55:24 [2b2a7873eb188c2d25c923ff6ec641bc5d76f67ac3e9d0d167def5f9920fbd64]
+auto-lab-linux-02-2026-12-01T18-56-55 Tue, 2026-12-01 18:56:56 [0759bce111b47581ee9824f2a96a304f3c12b76849488e75e7af2559596cee1e]
+auto-lab-linux-02-2026-12-01T18-57-16 Tue, 2026-12-01 18:57:17 [9b52ac7b4a842dfbb05b29988e5ac09e2a6c8d7ecd82335f3d2f7de2b92bdc5c]
+
+---PREMIERE-ARCHIVE---
+Archive name: premier-2026-12-01
+Number of files: 1051
+                       Original size      Compressed size    Deduplicated size
+This archive:               23.65 MB             21.89 MB             14.37 kB
+All archives:               97.76 MB             90.69 MB             12.54 MB
+
+                       Unique chunks         Total chunks
+Chunk index:                    1018                 4210

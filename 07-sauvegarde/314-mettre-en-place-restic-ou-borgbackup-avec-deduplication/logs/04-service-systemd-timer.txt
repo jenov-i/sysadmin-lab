@@ -1,0 +1,49 @@
+===SERVICE===
+○ borg-backup.service - Sauvegarde Borg chiffrée et dédupliquée
+     Loaded: loaded (/etc/systemd/system/borg-backup.service; disabled; vendor preset: enabled)
+     Active: inactive (dead) since Tue 2026-12-01 18:57:20 WAT; 12s ago
+TriggeredBy: ● borg-backup.timer
+       Docs: file:///usr/local/bin/borg-backup.sh
+    Process: 4109 ExecStartPre=/bin/mkdir -p /var/cache/borg/cache /var/cache/borg/config (code=exited, status=0/SUCCESS)
+    Process: 4110 ExecStart=/usr/local/bin/borg-backup.sh (code=exited, status=0/SUCCESS)
+   Main PID: 4110 (code=exited, status=0/SUCCESS)
+        CPU: 1.821s
+
+===TIMER===
+NEXT                        LEFT    LAST PASSED UNIT              ACTIVATES
+Wed 2026-12-02 02:34:49 WAT 7h left n/a  n/a    borg-backup.timer borg-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+===JOURNAL===
+borg prune: error: argument REPOSITORY: "::auto-*": No archive can be specified
+borg-backup.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+borg-backup.service: Failed with result 'exit-code'.
+Failed to start Sauvegarde Borg chiffrée et dédupliquée.
+borg-backup.service: Consumed 1.611s CPU time.
+Starting Sauvegarde Borg chiffrée et dédupliquée...
+[2026-12-01T18:57:16+01:00] Début de la sauvegarde vers ssh://borg@192.168.99.11/srv/backup/lab-linux-02
+------------------------------------------------------------------------------
+Repository: ssh://borg@192.168.99.11/srv/backup/lab-linux-02
+Archive name: auto-lab-linux-02-2026-12-01T18-57-16
+Archive fingerprint: 9b52ac7b4a842dfbb05b29988e5ac09e2a6c8d7ecd82335f3d2f7de2b92bdc5c
+Time (start): Tue, 2026-12-01 18:57:17
+Time (end):   Tue, 2026-12-01 18:57:17
+Duration: 0.18 seconds
+Number of files: 1055
+Utilization of max. archive size: 0%
+------------------------------------------------------------------------------
+                       Original size      Compressed size    Deduplicated size
+This archive:               24.70 MB             22.94 MB                706 B
+All archives:               97.76 MB             90.69 MB             12.54 MB
+                       Unique chunks         Total chunks
+Chunk index:                    1018                 4210
+------------------------------------------------------------------------------
+[2026-12-01T18:57:18+01:00] Rétention
+Keeping archive (rule: daily #1):        auto-lab-linux-02-2026-12-01T18-57-16 Tue, 2026-12-01 18:57:17 [9b52ac7b4a842dfbb05b29988e5ac09e2a6c8d7ecd82335f3d2f7de2b92bdc5c]
+Keeping archive (rule: daily[oldest] #2): auto-lab-linux-02-2026-12-01T18-56-55 Tue, 2026-12-01 18:56:56 [0759bce111b47581ee9824f2a96a304f3c12b76849488e75e7af2559596cee1e]
+[2026-12-01T18:57:20+01:00] Sauvegarde terminée : auto-lab-linux-02-2026-12-01T18-57-16
+borg-backup.service: Deactivated successfully.
+Finished Sauvegarde Borg chiffrée et dédupliquée.
+borg-backup.service: Consumed 1.821s CPU time.

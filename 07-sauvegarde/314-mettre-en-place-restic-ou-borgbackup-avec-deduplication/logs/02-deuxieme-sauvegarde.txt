@@ -1,0 +1,11 @@
+===DEUXIEME-SAUVEGARDE===
+Number of files: 1053
+Utilization of max. archive size: 0%
+------------------------------------------------------------------------------
+                       Original size      Compressed size    Deduplicated size
+This archive:               24.70 MB             22.94 MB              1.05 MB
+All archives:               48.35 MB             44.82 MB             12.51 MB
+
+                       Unique chunks         Total chunks
+Chunk index:                    1013                 2102
+------------------------------------------------------------------------------

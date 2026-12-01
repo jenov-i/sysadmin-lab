@@ -1,0 +1,25 @@
+===DEPOTS-SUR-LE-SERVEUR===
+total 8
+drwx------ 3 borg borg 4096 Dec  1 18:57 lab-linux-02
+drwx------ 3 borg borg 4096 Dec  1 18:57 lab-linux-03
+
+===TAILLE-REELLE-SUR-DISQUE===
+13M	/srv/backup/lab-linux-02
+11M	/srv/backup/lab-linux-03
+
+===CONTENU-DEPOT-lab-linux-02===
+total 108
+-rw------- 1 borg borg   964 Dec  1 18:54 config
+drwx------ 3 borg borg  4096 Dec  1 18:54 data
+-rw------- 1 borg borg    82 Dec  1 18:57 hints.21
+-rw------- 1 borg borg 82138 Dec  1 18:57 index.21
+-rw------- 1 borg borg   190 Dec  1 18:57 integrity.21
+-rw------- 1 borg borg    16 Dec  1 18:57 nonce
+-rw------- 1 borg borg    73 Dec  1 18:54 README
+
+===UTILISATEUR-BORG===
+uid=1001(borg) gid=1001(borg) groups=1001(borg)
+
+===CLE-AUTORISEE-RESTREINTE===
+bash: -c: line 15: unexpected EOF while looking for matching `"'
+bash: -c: line 16: syntax error: unexpected end of file

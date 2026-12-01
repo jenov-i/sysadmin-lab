@@ -1,0 +1,23 @@
+===ARCHIVES===
+premier-2026-12-01                   Tue, 2026-12-01 18:54:44 [32418773c8ffcfaa4b64219864620ef3b249dfc5a9a5b3bdc00f92a33edce118]
+deuxieme-2026-12-01                  Tue, 2026-12-01 18:55:24 [2b2a7873eb188c2d25c923ff6ec641bc5d76f67ac3e9d0d167def5f9920fbd64]
+
+===RESTAURATION-DE-LARCHIVE-deuxieme-2026-12-01===
+Fichiers restaures :
+/tmp/restauration/srv/data/app/copie-identique.bin
+/tmp/restauration/srv/data/app/nouveau-2026-12-01.txt
+/tmp/restauration/srv/data/app/nouveau.bin
+/tmp/restauration/srv/data/app/rapport.txt
+/tmp/restauration/srv/data/app/reference.bin
+
+===COMPARAISON-DIFF===
+diff: aucune difference
+
+===EMPREINTES-SHA256===
+fb036a2bf58b478e3e4952f05b79b9f720466f6cf0419a9061028ee4027aa541  /srv/data/app/reference.bin
+fb036a2bf58b478e3e4952f05b79b9f720466f6cf0419a9061028ee4027aa541  /tmp/restauration/srv/data/app/reference.bin
+ea6f30ce8c7e3c5d73753906fadf47bd4690f35ac588f8548f965f32ad113370  /srv/data/app/nouveau.bin
+ea6f30ce8c7e3c5d73753906fadf47bd4690f35ac588f8548f965f32ad113370  /tmp/restauration/srv/data/app/nouveau.bin
+
+===TAILLE-RESTAUREE===
+22M	/tmp/restauration/srv/data
