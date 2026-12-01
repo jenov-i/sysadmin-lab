@@ -1,0 +1,6 @@
+== Arborescence de l'autorité ==
+== Clé privée de l'intermédiaire (RSA 4096, 600) ==
+== Demande de certificat (CSR) ==
+
+CSR à signer hors ligne : /etc/pki/intermediate/intermediate.csr
+subject=C = FR, O = Lab Jenovi, CN = Lab Issuing CA

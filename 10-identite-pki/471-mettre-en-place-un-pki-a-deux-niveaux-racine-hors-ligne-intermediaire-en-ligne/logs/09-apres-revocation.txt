@@ -1,0 +1,9 @@
+=== client revoque ===
+HTTP 400
+=== CRL publiee ===
+HTTP 200 983 octets
+issuer=C = FR, O = Lab Jenovi, CN = Lab Issuing CA
+lastUpdate=Dec  1 18:58:16 2026 GMT
+=== verif chaine avec CRL ===
+client.crt: OK
+client SSL certificate verify error: (23:certificate revoked) while reading client request headers, client: 192.168.99.14, server: web.lab.local, request: "GET /secure/ HTTP/1.1", host: "web.lab.local:8443"

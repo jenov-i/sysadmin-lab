@@ -1,0 +1,11 @@
+== Base de l'autorité racine et CRL ==
+Using configuration from /tmp/opencode/pki-offline/root/ca/openssl.cnf
+
+== Autorité racine ==
+subject=C=FR, O=Lab Jenovi, CN=Lab Root CA
+issuer=C=FR, O=Lab Jenovi, CN=Lab Root CA
+notBefore=Dec  1 18:53:28 2026 GMT
+notAfter=Nov 28 18:53:28 2036 GMT
+
+Répertoire : /tmp/opencode/pki-offline/root
+À copier vers les machines en service : /tmp/opencode/pki-offline/root/root.crt (uniquement).

@@ -1,0 +1,54 @@
+# Configuration de l'autorité intermédiaire (lab-linux-02).
+#
+# Le répertoire /etc/pki/intermediate est créé par 03-installer-intermediaire.sh.
+# L'autorité racine, elle, ne tourne jamais sur une machine en service : elle
+# signe le CSR de l'intermédiaire puis retourne hors ligne.
+
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = /etc/pki/intermediate
+certs             = $dir/certs
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/intermediate.key
+certificate       = $dir/certs/intermediate.crt
+default_md        = sha256
+default_days      = 825
+default_crl_days  = 30
+policy            = policy_loose
+unique_subject    = no
+copy_extensions   = none
+
+[ policy_loose ]
+countryName             = optional
+stateOrProvinceName     = optional
+localityName            = optional
+organizationName        = optional
+organizationalUnitName  = optional
+commonName              = supplied
+emailAddress            = optional
+
+[ server_ext ]
+basicConstraints       = critical,CA:FALSE
+keyUsage               = critical,digitalSignature,keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://192.168.99.13:8081/intermediate.crl.pem
+subjectAltName         = @alt_names
+
+[ alt_names ]
+DNS.1 = web.lab.local
+IP.1  = 192.168.99.13
+
+[ client_ext ]
+basicConstraints       = critical,CA:FALSE
+keyUsage               = critical,digitalSignature
+extendedKeyUsage       = clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://192.168.99.13:8081/intermediate.crl.pem
