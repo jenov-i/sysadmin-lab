@@ -1,0 +1,98 @@
+== Préparation de DFIR-IRIS v3.0.0 sur lab-linux-02 (2026-12-31T15:58:47+01:00) ==
+
+== Docker Engine et plugin compose ==
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~22.04.1
+
+== Dépôt iris-web (tag v3.0.0) ==
+  version : v3.0.0
+
+== Certificat TLS auto-signé pour 192.168.99.12 ==
+  subject=CN = 192.168.99.12
+  notBefore=Dec 31 09:42:31 2026 GMT
+  notAfter=Dec 31 09:42:31 2027 GMT
+
+== Images Docker IRIS ==
+db rabbitmq app frontend nginx worker 
+ worker Skipped - Image is already being pulled by app 
+ db Pulling 
+ rabbitmq Pulling 
+ app Pulling 
+ nginx Pulling 
+ frontend Pulling 
+ frontend Pulled 
+ db Pulled 
+ nginx Pulled 
+ rabbitmq Pulled 
+ app Pulled 
+  ghcr.io/dfir-iris/iris-backend:v3.0.0 2.06GB
+  ghcr.io/dfir-iris/iris-frontend:v3.0.0 1.15GB
+  ghcr.io/dfir-iris/iris-db:v3.0.0 448MB
+  ghcr.io/dfir-iris/iris-nginx:v3.0.0 287MB
+
+== Démarrage de la pile IRIS ==
+ Network iris_backend  Creating
+ Network iris_backend  Created
+ Network iris_frontend  Creating
+ Network iris_frontend  Created
+ Volume iris-web_server_data  Creating
+ Volume iris-web_server_data  Created
+ Volume iris-web_db_data  Creating
+ Volume iris-web_db_data  Created
+ Volume iris-web_iris-downloads  Creating
+ Volume iris-web_iris-downloads  Created
+ Volume iris-web_user_templates  Creating
+ Volume iris-web_user_templates  Created
+ Container iris_db  Creating
+ Container iris_rabbitmq  Creating
+ Container iris_frontend  Creating
+ Container iris_frontend  Created
+ Container iris_db  Created
+ Container iris_rabbitmq  Created
+ Container iris_app  Creating
+ Container iris_app  Created
+ Container iris_nginx  Creating
+ Container iris_worker  Creating
+ Container iris_nginx  Created
+ Container iris_worker  Created
+ Container iris_db  Starting
+ Container iris_frontend  Starting
+ Container iris_rabbitmq  Starting
+ Container iris_db  Started
+ Container iris_rabbitmq  Started
+ Container iris_rabbitmq  Waiting
+ Container iris_db  Waiting
+ Container iris_frontend  Started
+ Container iris_db  Healthy
+ Container iris_rabbitmq  Healthy
+ Container iris_app  Starting
+ Container iris_app  Started
+ Container iris_app  Waiting
+ Container iris_frontend  Waiting
+ Container iris_db  Waiting
+ Container iris_rabbitmq  Waiting
+ Container iris_app  Waiting
+ Container iris_db  Healthy
+ Container iris_rabbitmq  Healthy
+ Container iris_frontend  Healthy
+ Container iris_app  Healthy
+ Container iris_worker  Starting
+ Container iris_app  Healthy
+ Container iris_nginx  Starting
+ Container iris_worker  Started
+ Container iris_nginx  Started
+  SERVICE    STATUS
+  app        Up 38 seconds (healthy)
+  db         Up 44 seconds (healthy)
+  frontend   Up 44 seconds (healthy)
+  nginx      Up 20 seconds (healthy)
+  rabbitmq   Up 44 seconds (healthy)
+  worker     Up 20 seconds (healthy)
+
+== Ressources ==
+iris_worker  332MiB / 5.748GiB  0.13%
+iris_nginx  19.44MiB / 5.748GiB  0.00%
+iris_app  733.3MiB / 5.748GiB  0.24%
+iris_rabbitmq  121.8MiB / 5.748GiB  0.52%
+iris_db  110.9MiB / 5.748GiB  0.09%
+iris_frontend  115.8MiB / 5.748GiB  1.53%

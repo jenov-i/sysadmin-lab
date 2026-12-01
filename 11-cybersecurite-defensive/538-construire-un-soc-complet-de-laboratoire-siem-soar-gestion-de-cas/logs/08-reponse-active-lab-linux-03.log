@@ -1,0 +1,13 @@
+==== réponse active firewall-drop — lab-linux-03 · relevé du 2026-12-31 19:49:48 CET ====
+== Journal active-responses.log — agent lab-linux-03 (192.168.99.13) ==
+  2026/12/31 15:11:08 active-response/bin/firewall-drop: Starting
+  2026/12/31 15:11:08 active-response/bin/firewall-drop: Ended
+  2026/12/31 15:16:09 active-response/bin/firewall-drop: Starting
+  2026/12/31 15:16:09 active-response/bin/firewall-drop: Ended
+
+== Détail de l'action firewall-drop (règle 5712) ==
+  commande add | regle 5712 niveau 10 | source bloquee 192.168.99.50 | agent lab-linux-03
+  commande delete | regle 5712 niveau 10 | source bloquee 192.168.99.50 | agent lab-linux-03
+
+== État iptables INPUT après expiration du timeout (300 s) ==
+  -P INPUT ACCEPT

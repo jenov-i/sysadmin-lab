@@ -1,0 +1,8 @@
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/auth.log</location>
+</localfile>
+
+<syscheck>
+  <directories check_all="yes" report_changes="yes" realtime="yes">/opt/soc-demo</directories>
+</syscheck>

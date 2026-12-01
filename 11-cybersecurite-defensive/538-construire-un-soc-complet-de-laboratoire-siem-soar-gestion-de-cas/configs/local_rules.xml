@@ -1,0 +1,10 @@
+<group name="soc_demo,syscheck,">
+  <!-- Dépôt ou modification d'un fichier dans la zone surveillée /opt/soc-demo.
+       Le chemin est vérifié par FIM côté agent (syscheck.path). -->
+  <rule id="100210" level="12">
+    <if_sid>550,553,554</if_sid>
+    <field name="file">^/opt/soc-demo/</field>
+    <description>SOC demo: fichier suspect depose dans /opt/soc-demo</description>
+    <group>soc_demo,fim,</group>
+  </rule>
+</group>

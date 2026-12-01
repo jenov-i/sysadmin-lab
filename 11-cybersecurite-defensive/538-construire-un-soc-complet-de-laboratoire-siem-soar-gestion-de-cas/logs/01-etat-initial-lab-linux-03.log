@@ -1,0 +1,51 @@
+==== lab-linux-03 (192.168.99.13) · 01-etat-initial.sh · 2026-12-31 09:05:07 WAT · code 0 ====
+==== état initial SOC 2026-12-31T08:04:59+00:00 ====
+hôte     : lab-linux-03
+système  : Ubuntu 22.04.5 LTS — noyau 5.15.0-208-generic
+cpu/ram  : 2 vCPU · 1927 Mo RAM
+disque   : 2,1G libres / 9,8G
+adresses : ens33 192.168.99.13/24
+
+== paquets et outils ==
+  wazuh-manager      absent
+  wazuh-indexer      absent
+  wazuh-dashboard    absent
+  wazuh-agent        absent
+  docker.io          absent
+  docker-compose-v2  absent
+  curl               7.81.0-1ubuntu1.32
+  jq                 absent
+  python3            3.10.6-1~22.04.1
+  openssh-server     1:8.9p1-3ubuntu0.18
+  nginx              1.18.0-6ubuntu14.25
+  iptables           1.8.7-1ubuntu5.2
+
+== services ==
+  wazuh-manager      inactive
+  wazuh-indexer      inactive
+  wazuh-dashboard    inactive
+  wazuh-agent        inactive
+  docker             inactive
+  ssh                active
+  nginx              active
+
+== ports en écoute (TCP) ==
+  0.0.0.0:22
+  0.0.0.0:80
+  0.0.0.0:8080
+  0.0.0.0:8081
+  0.0.0.0:8443
+  127.0.0.53%lo:53
+  [::]:22
+  [::]:80
+  [::]:8080
+  [::]:8081
+  [::]:8443
+  *:9100
+
+== DNS et connectivité ==
+  Current DNS Server: 192.168.99.2
+         DNS Servers: 192.168.99.2 1.1.1.1
+
+== répertoire de test FIM ==
+  /opt/soc-demo absent

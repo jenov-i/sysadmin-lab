@@ -1,0 +1,26 @@
+<!-- Blocs ajoutés à /var/ossec/etc/ossec.conf du manager Wazuh (lab-linux-02)
+     par scripts/05-configurer-siem.sh. -->
+
+<!-- Intégration : toute alerte de niveau >= 10 est postée au webhook n8n. -->
+<integration>
+  <name>custom-soc</name>
+  <hook_url>http://192.168.99.12:5678/webhook/soc-alert</hook_url>
+  <level>10</level>
+  <alert_format>json</alert_format>
+</integration>
+
+<!-- Réponse active : blocage de l'IP source pendant 300 s sur l'agent 001
+     uniquement, sur règle 5712 (force brute SSH). -->
+<command>
+  <name>firewall-drop</name>
+  <executable>firewall-drop</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<active-response>
+  <command>firewall-drop</command>
+  <location>defined-agent</location>
+  <agent_id>001</agent_id>
+  <rules_id>5712</rules_id>
+  <timeout>300</timeout>
+</active-response>

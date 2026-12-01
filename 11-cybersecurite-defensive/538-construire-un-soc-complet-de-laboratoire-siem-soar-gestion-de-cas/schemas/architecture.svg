@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1119"/>
+      <stop offset="1" stop-color="#111c29"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="980" fill="url(#bg)"/>
+
+  <!-- Titre -->
+  <text x="44" y="58" fill="#f1f5f9" font-size="27" font-weight="700">SOC de laboratoire · Wazuh (SIEM) + n8n (SOAR) + DFIR-IRIS (gestion de cas)</text>
+  <text x="44" y="88" fill="#94a3b8" font-size="16">Projet 11-538 · VMware vmnet8 192.168.99.0/24 · incident de démonstration : force brute SSH + dépôt de fichier dans /opt/soc-demo</text>
+  <line x1="44" y1="108" x2="1356" y2="108" stroke="#263a52" stroke-width="1"/>
+
+  <!-- Carte attaquant -->
+  <rect x="44" y="132" width="292" height="322" rx="14" fill="#14202e" stroke="#3b4a5f" stroke-width="1.5"/>
+  <rect x="44" y="132" width="292" height="44" rx="14" fill="#1e2d3f"/>
+  <text x="62" y="160" fill="#e2e8f0" font-size="17" font-weight="700">lab-linux-01 · .11</text>
+  <text x="62" y="205" fill="#94a3b8" font-size="13">Simulateur d'attaque (SSH)</text>
+  <text x="62" y="246" fill="#fbbf24" font-size="14" font-weight="700">Campagne de démonstration</text>
+  <text x="62" y="272" fill="#cbd5e1" font-size="13">10 SSH · utilisateur inexistant</text>
+  <text x="62" y="292" fill="#94a3b8" font-size="12">→ .13:22 · auth.log</text>
+  <text x="62" y="326" fill="#cbd5e1" font-size="13">Dépôt de fichier suspect</text>
+  <text x="62" y="346" fill="#94a3b8" font-size="12">→ /opt/soc-demo/payload-demo.sh</text>
+  <text x="62" y="392" fill="#64748b" font-size="12">Rôle : émetteur uniquement</text>
+  <text x="62" y="411" fill="#64748b" font-size="12">Aucun agent Wazuh installé</text>
+  <text x="62" y="438" fill="#64748b" font-size="11">Ubuntu 22.04.5 LTS</text>
+
+  <!-- Flèche attaque -->
+  <line x1="336" y1="282" x2="404" y2="282" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="344" y="266" fill="#fca5a5" font-size="12" font-weight="700">SSH 22</text>
+  <text x="341" y="302" fill="#fca5a5" font-size="11">auth.log</text>
+
+  <!-- Carte agent -->
+  <rect x="410" y="132" width="304" height="322" rx="14" fill="#14202e" stroke="#2dd4bf" stroke-width="1.8"/>
+  <rect x="410" y="132" width="304" height="44" rx="14" fill="#123a3a"/>
+  <text x="428" y="160" fill="#ccfbf1" font-size="17" font-weight="700">lab-linux-03 · .13 · agent</text>
+  <text x="428" y="205" fill="#5eead4" font-size="14" font-weight="700">Wazuh agent 4.14.12</text>
+  <text x="428" y="234" fill="#cbd5e1" font-size="13">Enrôlement : manager .12:1515</text>
+  <text x="428" y="256" fill="#cbd5e1" font-size="13">Collecte : /var/log/auth.log</text>
+  <text x="428" y="278" fill="#cbd5e1" font-size="13">FIM temps réel : /opt/soc-demo</text>
+  <text x="428" y="300" fill="#cbd5e1" font-size="13">Active Response : firewall-drop</text>
+  <text x="428" y="322" fill="#94a3b8" font-size="12">→ iptables INPUT/FORWARD · 300 s</text>
+  <rect x="428" y="344" width="268" height="74" rx="8" fill="#0f1a26" stroke="#2a3d52"/>
+  <text x="442" y="366" fill="#fbbf24" font-size="12" font-weight="700">Déclencheurs</text>
+  <text x="442" y="386" fill="#cbd5e1" font-size="12">règle 5710 (5) ×10 → 5712 (10)</text>
+  <text x="442" y="404" fill="#cbd5e1" font-size="12">règle 100210 (12) · FIM /opt/soc-demo</text>
+
+  <!-- Flèche agent vers manager -->
+  <line x1="714" y1="280" x2="778" y2="280" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="718" y="258" fill="#5eead4" font-size="12" font-weight="700">1514/TCP</text>
+  <text x="718" y="300" fill="#5eead4" font-size="11">alertes JSON</text>
+
+  <!-- Carte SOC -->
+  <rect x="784" y="132" width="572" height="500" rx="14" fill="#14202e" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="784" y="132" width="572" height="44" rx="14" fill="#172b45"/>
+  <text x="802" y="160" fill="#dbeafe" font-size="17" font-weight="700">lab-linux-02 · .12 · SOC central (6 Go RAM, 2 vCPU)</text>
+
+  <!-- Sous-carte Wazuh -->
+  <rect x="804" y="192" width="532" height="126" rx="10" fill="#0f1a26" stroke="#2a3d52"/>
+  <text x="820" y="216" fill="#5eead4" font-size="14" font-weight="700">Wazuh 4.14.12 — SIEM</text>
+  <text x="820" y="238" fill="#cbd5e1" font-size="11.5">Manager : 1514/1515 · API 55000 · règles 5712 + 100210 · intégration custom-soc</text>
+  <text x="820" y="258" fill="#cbd5e1" font-size="11.5">Indexer : 9200 (OpenSearch) · Filebeat analyse · Dashboard HTTPS 8443</text>
+  <text x="820" y="278" fill="#94a3b8" font-size="12">custom-soc.py → webhook n8n pour toute alerte de niveau ≥ 10</text>
+  <text x="820" y="300" fill="#94a3b8" font-size="12">API REST : https://192.168.99.12:8443 · 127.0.0.1:9200/55000</text>
+
+  <!-- Flèche manager -> n8n -->
+  <line x1="1070" y1="318" x2="1070" y2="346" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="1080" y="338" fill="#fcd34d" font-size="11">webhook JSON</text>
+
+  <!-- Sous-carte n8n -->
+  <rect x="804" y="350" width="532" height="104" rx="10" fill="#0f1a26" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="820" y="374" fill="#c4b5fd" font-size="14" font-weight="700">n8n — SOAR (orchestration)</text>
+  <text x="820" y="396" fill="#cbd5e1" font-size="11.5">Webhook POST /webhook/soc-alert → normalisation titre, sévérité, agent, IP, règle</text>
+  <text x="820" y="416" fill="#cbd5e1" font-size="11.5">POST /api/v2/alerts (IRIS) → si niveau ≥ 10 : escalade automatique en cas</text>
+  <text x="820" y="438" fill="#94a3b8" font-size="11.5">Port 5678 · Docker · clé API IRIS injectée par variable d'environnement</text>
+
+  <!-- Flèche n8n -> IRIS -->
+  <line x1="1070" y1="454" x2="1070" y2="482" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="1080" y="474" fill="#93c5fd" font-size="11">API HTTPS 9443</text>
+
+  <!-- Sous-carte IRIS -->
+  <rect x="804" y="486" width="532" height="102" rx="10" fill="#0f1a26" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="820" y="510" fill="#93c5fd" font-size="14" font-weight="700">DFIR-IRIS v3.0.0 — gestion de cas</text>
+  <text x="820" y="532" fill="#cbd5e1" font-size="11.5">6 conteneurs Docker : app, worker, frontend, nginx, PostgreSQL 18, RabbitMQ</text>
+  <text x="820" y="552" fill="#cbd5e1" font-size="11.5">Interface HTTPS 9443 · alerte créée → cas escaladé → timeline et tâches</text>
+  <text x="820" y="574" fill="#94a3b8" font-size="12">Secrets générés sur la VM · .env 600 · absents du dépôt</text>
+
+  <!-- Carte cible .13 déjà au-dessus ; bandeau bas -->
+  <rect x="44" y="654" width="1312" height="280" rx="14" fill="#14202e" stroke="#263a52"/>
+  <text x="64" y="688" fill="#e2e8f0" font-size="18" font-weight="700">Chaîne d'incident de démonstration</text>
+
+  <rect x="64" y="706" width="236" height="132" rx="10" fill="#0f1a26" stroke="#f87171"/>
+  <text x="80" y="732" fill="#fca5a5" font-size="13" font-weight="700">1 · Détection</text>
+  <text x="80" y="756" fill="#cbd5e1" font-size="12">Force brute SSH</text>
+  <text x="80" y="774" fill="#94a3b8" font-size="11.5">règle 5712 · niveau 10</text>
+  <text x="80" y="800" fill="#cbd5e1" font-size="12">Fichier déposé</text>
+  <text x="80" y="818" fill="#94a3b8" font-size="11.5">règle 100210 · niveau 12</text>
+
+  <line x1="300" y1="772" x2="326" y2="772" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="330" y="706" width="236" height="132" rx="10" fill="#0f1a26" stroke="#a78bfa"/>
+  <text x="346" y="732" fill="#c4b5fd" font-size="13" font-weight="700">2 · Relais SOAR</text>
+  <text x="346" y="756" fill="#cbd5e1" font-size="12">Wazuh Active Response</text>
+  <text x="346" y="774" fill="#94a3b8" font-size="11.5">firewall-drop sur .13 (5712)</text>
+  <text x="346" y="800" fill="#cbd5e1" font-size="12">custom-soc.py → n8n</text>
+  <text x="346" y="818" fill="#94a3b8" font-size="11.5">webhook /webhook/soc-alert</text>
+
+  <line x1="566" y1="772" x2="592" y2="772" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="596" y="706" width="236" height="132" rx="10" fill="#0f1a26" stroke="#60a5fa"/>
+  <text x="612" y="732" fill="#93c5fd" font-size="13" font-weight="700">3 · Gestion de cas</text>
+  <text x="612" y="756" fill="#cbd5e1" font-size="12">IRIS : alerte créée</text>
+  <text x="612" y="774" fill="#94a3b8" font-size="11.5">POST /api/v2/alerts</text>
+  <text x="612" y="800" fill="#cbd5e1" font-size="12">Escalade en cas</text>
+  <text x="612" y="818" fill="#94a3b8" font-size="11.5">niveau ≥ 10 · timeline</text>
+
+  <line x1="832" y1="772" x2="858" y2="772" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="862" y="706" width="236" height="132" rx="10" fill="#0f1a26" stroke="#fbbf24"/>
+  <text x="878" y="732" fill="#fcd34d" font-size="13" font-weight="700">4 · Réponse automatique</text>
+  <text x="878" y="756" fill="#cbd5e1" font-size="12">firewall-drop (agent .13)</text>
+  <text x="878" y="774" fill="#94a3b8" font-size="11.5">drop de l'IP source SSH</text>
+  <text x="878" y="800" fill="#cbd5e1" font-size="12">Durée 300 s</text>
+  <text x="878" y="818" fill="#94a3b8" font-size="11.5">iptables · journal active-responses</text>
+
+  <line x1="1098" y1="772" x2="1124" y2="772" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1128" y="706" width="208" height="132" rx="10" fill="#0f1a26" stroke="#2dd4bf"/>
+  <text x="1144" y="732" fill="#5eead4" font-size="13" font-weight="700">5 · Preuves</text>
+  <text x="1144" y="756" fill="#cbd5e1" font-size="12">Dashboard Wazuh</text>
+  <text x="1144" y="774" fill="#94a3b8" font-size="11.5">alertes 5712 / 100210</text>
+  <text x="1144" y="800" fill="#cbd5e1" font-size="12">IRIS : alerte + cas</text>
+  <text x="1144" y="818" fill="#94a3b8" font-size="11.5">n8n : exécutions</text>
+
+  <text x="64" y="888" fill="#cbd5e1" font-size="11.5">Flux : lab-linux-01 (.11) ──SSH 22──▶ lab-linux-03 (.13, agent Wazuh) ──1514/TCP──▶ lab-linux-02 (.12, Manager → Indexer → Dashboard)</text>
+  <text x="64" y="910" fill="#94a3b8" font-size="12">Manager ──custom-soc──▶ n8n (5678) ──API──▶ DFIR-IRIS (9443) · réponse active firewall-drop locale sur .13 pour la règle 5712</text>
+
+  <text x="44" y="962" fill="#64748b" font-size="11.5">Projet 11-538 · 11-cybersecurite-defensive · architecture du laboratoire — 31 décembre 2026</text>
+</svg>

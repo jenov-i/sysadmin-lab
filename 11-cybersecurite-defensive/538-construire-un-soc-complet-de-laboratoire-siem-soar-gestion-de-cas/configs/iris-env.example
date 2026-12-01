@@ -1,0 +1,27 @@
+# Extrait assaini de /opt/iris-web/.env (DFIR-IRIS v3.0.0)
+# Les secrets sont générés sur la VM par scripts/05-installer-iris.sh et ne
+# sont jamais copiés dans le dépôt.
+IRIS_VERSION=v3.0.0
+IRIS_HOSTNAME=192.168.99.12
+SERVER_NAME=192.168.99.12
+INTERFACE_HTTPS_PORT=9443
+KEY_FILENAME=iris_dev_key.pem
+CERT_FILENAME=iris_dev_cert.pem
+IRIS_ALLOW_ORIGIN=https://192.168.99.12:9443
+POSTGRES_USER=postgres
+POSTGRES_ADMIN_USER=raptor
+POSTGRES_DB=iris_db
+POSTGRES_SERVER=db
+POSTGRES_PORT=5432
+# POSTGRES_PASSWORD, POSTGRES_ADMIN_PASSWORD, IRIS_SECRET_KEY,
+# IRIS_SECURITY_PASSWORD_SALT, IRIS_ADM_PASSWORD et IRIS_ADM_API_KEY :
+# valeurs aléatoires générées localement (hex/base64), absentes du dépôt.
+IRIS_ADM_USERNAME=administrator
+IRIS_ADM_EMAIL=admin@lab.local
+IRIS_ORGANISATION_NAME=Lab SOC 11-538
+IRIS_AUTHENTICATION_TYPE=local
+IRIS_UPSTREAM_SERVER=app
+IRIS_UPSTREAM_PORT=8000
+IRIS_FRONTEND_SERVER=frontend
+IRIS_FRONTEND_PORT=5173
+CELERY_BROKER=amqp://rabbitmq
