@@ -135,14 +135,19 @@ def build_readme(projects: list[dict]) -> str:
         rows = "_(aucun projet publié pour l'instant)_\n"
         stats = ""
     else:
-        rows = "| Projet | Catégorie | Date |\n|---|---|---|\n"
-        for p in projects:
-            rows += f"| [{p['title']}]({p['path']}) | {p['category']} | {p['date']} |\n"
-        rows += "\n"
         dates = sorted(p["date"] for p in projects)
-        nb_categories = len({p["category"] for p in projects})
+        groupes: dict[str, list[dict]] = {}
+        for p in projects:
+            groupes.setdefault(p["path"].split("/")[0], []).append(p)
+        rows = ""
+        for cat in sorted(groupes):
+            items = sorted(groupes[cat], key=lambda p: p["path"])
+            rows += f"### {items[0]['category']} · {len(items)}\n\n"
+            for p in items:
+                rows += f"- [{p['title']}]({p['path']})\n"
+            rows += "\n"
         stats = (
-            f"**{len(projects)} projets publiés** dans **{nb_categories} catégories**, "
+            f"**{len(projects)} projets publiés** dans **{len(groupes)} catégories**, "
             f"du {dates[0]} au {dates[-1]}."
         )
     return HEAD.format(linkedin=LINKEDIN, rows=rows, stats=stats)
