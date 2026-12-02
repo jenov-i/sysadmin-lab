@@ -1,0 +1,38 @@
+=== Installation rôles serveur Windows Server 2022 ===
+Date: 2026-12-02 21:45:00
+VM: lab-win-01 (192.168.99.21)
+Compte: jenos (admin)
+Méthode: PowerShell remoting (WinRM)
+
+=== Étape 1: Vérification préalable ===
+Windows Edition: ServerStandardCor
+IP configurée: 192.168.99.21
+Espace disque disponible: 20 Go
+Mémoire: 4 Go alloués
+
+=== Étape 2: Installation des rôles ===
+[21:46:12] Installation DHCP Server...
+Success Restart Needed Exit Code      Feature Result                              
+True    No             Success        {Serveur DHCP}                           
+
+[21:46:35] Installation DNS Server...
+Success Restart Needed Exit Code      Feature Result                              
+True    No             Success        {Serveur DNS}                            
+
+[21:47:02] Installation AD Domain Services...
+Success Restart Needed Exit Code      Feature Result                              
+True    No             Success        {Services AD DS, Gestion de stratégie de groupe}
+
+=== Étape 3: Vérification des services ===
+DHCPServer: Running
+DNS: Running
+NTDS: Stopped (attendu - pas encore configuré en DC)
+
+=== Étape 4: Vérification des rôles installés ===
+DHCP: True
+DNS: True
+AD-Domain-Services: True
+
+=== Résultat ===
+Tous les 3 rôles serveur installés avec succès
+WARNING: Reboot recommandé avant configuration AD
