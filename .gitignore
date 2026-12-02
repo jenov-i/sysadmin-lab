@@ -21,3 +21,12 @@ logs/
 # Python
 __pycache__/
 *.pyc
+
+# Ancienne copie de travail (le dépôt est à la racine)
+repo/
+
+# Laboratoire local : disques de VM et preseed (peuvent contenir des secrets)
+lab/vms/
+lab/preseed-*.cfg
+*.qcow2
+staging/
