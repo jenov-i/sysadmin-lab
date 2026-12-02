@@ -631,9 +631,10 @@
       "level": "Débutant",
       "title": "Installer Windows Server 2022 et configurer les rôles de base",
       "deliverable": "Fiche d’installation et checklist post-installation",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base",
+      "published_at": "2026-12-02",
+      "updated_at": "2026-12-02"
     },
     {
       "id": "02-52",
