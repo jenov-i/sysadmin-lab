@@ -1,0 +1,6 @@
+# /etc/cron.d/soc-backup — tâche root volontairement dangereuse (VM de test 12-562).
+# Le script cible appartient au compte non privilégié stagiaire, qui peut donc
+# y ajouter des commandes exécutées en root toutes les minutes.
+# Correctif : script et répertoire en root:root 755, non modifiables par les
+# utilisateurs non privilégiés.
+* * * * * root /opt/soc-tools/backup.sh

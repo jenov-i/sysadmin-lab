@@ -6768,9 +6768,9 @@
       "level": "Intermédiaire",
       "title": "Réaliser une élévation de privilèges sur une VM Linux volontairement vulnérable",
       "deliverable": "Chemin d’exploitation documenté",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "12-tests-intrusion/562-elevation-de-privileges-vm-linux-vulnerable",
+      "published_at": "2026-12-31"
     },
     {
       "id": "12-563",

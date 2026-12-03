@@ -1,0 +1,34 @@
+==== lab-linux-04 (192.168.99.14) · 07-corriger-et-verifier.sh · 2026-12-31 20:08:45 WAT · code 0 ====
+== Correction et contre-vérification · 2026-12-31T19:08:45+00:00 ==
+== 1. Correctifs ==
+  sudoers : /etc/sudoers: parsed OK
+  sudoers : /etc/sudoers.d/90-test-nopasswd: parsed OK
+  sudoers : /etc/sudoers.d/README: parsed OK
+  SUID find retiré  : -rwxr-xr-x /usr/bin/find
+  règle sudo retirée: ls: cannot access '/etc/sudoers.d/90-soc-awk': No such file or directory
+  capacité tar      : 
+  cron supprimé     : ls: cannot access '/etc/cron.d/soc-backup': No such file or directory
+  /opt/soc-tools    : -rwxr-xr-x root:root /opt/soc-tools/backup.sh
+
+== 2. Rejeu des quatre chemins en tant que stagiaire ==
+--- 2.1 SUID find ---
+  uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+  cat: /root/flag-soc.txt: Permission denied
+--- 2.2 sudo awk ---
+  sudo: a password is required
+--- 2.3 capacité tar ---
+  getcap : 
+  /usr/bin/tar: Removing leading `/' from member names
+  /usr/bin/tar: /root/flag-soc.txt: Cannot stat: Permission denied
+  /usr/bin/tar: Exiting with failure status due to previous errors
+--- 2.4 cron root ---
+  -rwxr-xr-x 1 root root 150 déc.  31 19:07 /opt/soc-tools/backup.sh
+  /etc/cron.d/soc-backup : ls: cannot access '/etc/cron.d/soc-backup': No such file or directory
+bash: line 14: /opt/soc-tools/backup.sh: Permission denied
+  écriture refusée
+
+== 3. Contrôle final ==
+  fichiers SUID root contenant find : 0
+  capacités restantes sur tar       : 0
+  règles sudo pour stagiaire        : 0
+  cron de sauvegarde restant        : 0
