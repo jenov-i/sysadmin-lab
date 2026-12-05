@@ -1,0 +1,6 @@
+# /etc/sudoers.d/90-soc-awk — mauvaise configuration volontaire (VM de test 12-562).
+# Le compte stagiaire peut lancer awk en root sans mot de passe ; awk expose
+# system() et permet donc d'exécuter n'importe quelle commande en uid 0.
+# Correctif : supprimer ce fichier et n'autoriser que des commandes dédiées,
+# avec validation explicite des arguments.
+stagiaire ALL=(ALL) NOPASSWD: /usr/bin/awk

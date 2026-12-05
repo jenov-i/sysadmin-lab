@@ -1,0 +1,45 @@
+==== lab-linux-04 (192.168.99.14) · 01-preparer-cible.sh · 2026-12-31 20:04:08 WAT · code 1 ====
+== Préparation de la cible 12-562 · 2026-12-31T19:04:08+00:00 ==
+Hôte : lab-linux-04 · Linux 5.15.0-204-generic · Ubuntu 22.04.5 LTS
+
+== 1. État initial (avant durcissement volontairement absent) ==
+  compte stagiaire : id: ‘stagiaire’: no such user
+  SUID find        : -rwxr-xr-x root:root /usr/bin/find
+  capacité tar     : 
+  cron             : active / enabled
+  /opt/soc-tools   : ls: cannot access '/opt/soc-tools': No such file or directory
+
+== 2. Fichier preuve root-only ==
+  -rw------- root:root 31 octets /root/flag-soc.txt
+
+== 3. Compte non privilégié stagiaire ==
+uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+  clé SSH de stagiaire  : 1 clé(s)
+  groupes supplémentaires : stagiaire
+  sudo -l (depuis stagiaire) :
+    sudo: a password is required
+
+== 4. Vulnérabilité 1 : /usr/bin/find en SUID root ==
+  -rwsr-xr-x root:root /usr/bin/find
+
+== 5. Vulnérabilité 2 : sudo NOPASSWD sur /usr/bin/awk ==
+  /etc/sudoers.d/90-soc-awk: parsed OK
+  fichier : -r--r----- root:root /etc/sudoers.d/90-soc-awk
+
+== 6. Vulnérabilité 3 : capacité cap_dac_read_search sur /usr/bin/tar ==
+  /usr/bin/tar cap_dac_read_search=ep
+
+== 7. Vulnérabilité 4 : script de sauvegarde root modifiable par stagiaire ==
+  -rwxrwxr-x stagiaire:stagiaire /opt/soc-tools/backup.sh
+  -rw-r--r-- root:root /etc/cron.d/soc-backup
+  règle cron : * * * * * root /opt/soc-tools/backup.sh
+
+== 8.Synthèse des quatre portes ouvertes ==
+  1. SUID root   : -rwsr-xr-x /usr/bin/find
+  2. sudo        : (ALL) NOPASSWD: /usr/bin/awk
+  3. capacité    : cap_dac_read_search=ep
+  4. cron root   : * * * * * root /opt/soc-tools/backup.sh — script appartenant à stagiaire
+
+  Test d'accès direct de stagiaire au fichier preuve :
+    uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+    cat: /root/flag-soc.txt: Permission denied
