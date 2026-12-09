@@ -6240,9 +6240,9 @@
       "level": "Intermédiaire",
       "title": "Détecter une élévation de privilèges Linux avec auditd et règles",
       "deliverable": "Journal de détection sur test",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/518-detecter-elevation-de-privileges-linux-avec-auditd",
+      "published_at": "2027-01-01"
     },
     {
       "id": "11-519",

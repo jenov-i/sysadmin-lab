@@ -1,0 +1,46 @@
+==== lab-linux-04 (192.168.99.14) · 01-installer-auditd.sh · 2027-01-01 04:31:50 WAT · code 0 ====
+== Installation d'auditd · 2027-01-01T03:31:04+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+  OS   : Ubuntu 22.04.5 LTS
+
+== État avant installation ==
+  auditctl  : absent
+  ausearch  : absent
+  auditd    : absent
+  service   : inactive
+  règles    : 
+
+== Mise à jour des dépôts et installation ==
+NEEDRESTART-KEXP: 5.15.0-203-generic
+NEEDRESTART-KSTA: 1
+NEEDRESTART-SVC: cron.service
+NEEDRESTART-SVC: dbus.service
+NEEDRESTART-SVC: ssh.service
+NEEDRESTART-SVC: systemd-journald.service
+NEEDRESTART-SVC: systemd-logind.service
+NEEDRESTART-SVC: systemd-manager
+NEEDRESTART-SVC: systemd-networkd.service
+NEEDRESTART-SVC: systemd-resolved.service
+NEEDRESTART-SVC: systemd-timesyncd.service
+NEEDRESTART-SVC: user@1000.service
+
+== Versions et service ==
+  paquet : auditd 1:3.0.7-1ubuntu0.1
+  auditd : auditd: unrecognized option '--version'
+  auditctl : Option --version is invalid
+Synchronizing state of auditd.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable auditd
+  service : active / enabled
+  règles chargées : 1
+
+== État du moteur d'audit ==
+  enabled 1
+  failure 1
+  pid 2137
+  rate_limit 0
+  backlog_limit 8192
+  lost 0
+  backlog 0
+  backlog_wait_time 60000
+  backlog_wait_time_actual 0
+  loginuid_immutable 0 unlocked

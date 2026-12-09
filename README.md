@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**48 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-31.
+**49 projets publiés** dans **13 catégories**, du 2026-11-15 au 2027-01-01.
 
 ## Comment c'est construit
 
@@ -82,10 +82,11 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap)
 - [Mettre en place un PKI à deux niveaux (racine hors ligne, intermédiaire en ligne)](10-identite-pki/471-mettre-en-place-un-pki-a-deux-niveaux-racine-hors-ligne-intermediaire-en-ligne)
 
-### 11-cybersecurite-defensive · 3
+### 11-cybersecurite-defensive · 4
 
 - [Mettre en place Suricata avec règles personnalisées](11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees)
 - [Mettre en place Zeek pour analyser le trafic réseau](11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau)
+- [Détecter une élévation de privilèges Linux avec auditd et des règles](11-cybersecurite-defensive/518-detecter-elevation-de-privileges-linux-avec-auditd)
 - [Construire un SOC complet de laboratoire (SIEM, SOAR, gestion de cas)](11-cybersecurite-defensive/538-construire-un-soc-complet-de-laboratoire-siem-soar-gestion-de-cas)
 
 ### Tests d'intrusion (lab) · 3
@@ -107,10 +108,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
 - [Sauvegarde et restauration centralisées avec Bacula et NAS OpenMediaVault](21-projets-personnels/06-sauvegarde-restauration-bacula-nas)
-- [Supervision Nagios Core et notifications Telegram](21-projets-personnels/07-supervision-nagios-core-telegram)
-- [Serveur de messagerie Postfix / Dovecot avec anti-spam et antivirus](21-projets-personnels/08-serveur-messagerie-postfix-dovecot)
+- [Supervision de services avec Nagios Core et notifications Telegram](21-projets-personnels/07-supervision-nagios-core-telegram)
+- [Serveur de messagerie Postfix + Dovecot avec anti-spam et antivirus](21-projets-personnels/08-serveur-messagerie-postfix-dovecot)
 - [Téléphonie IP avec Kamailio, Asterisk et Linphone](21-projets-personnels/09-telephonie-ip-kamailio-asterisk-linphone)
-- [LibreOffice streamé dans le navigateur avec Docker, X11 et noVNC](21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc)
+- [LibreOffice streamé dans le navigateur — Docker, X11 et noVNC](21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc)
 - [Sécurité web : attaques et remédiation avec DVWA et OWASP ZAP](21-projets-personnels/11-securite-web-dvwa-attaques-et-remediation)
 - [API REST Node.js / MongoDB documentée avec Swagger](21-projets-personnels/12-api-rest-nodejs-mongodb-documentee)
 - [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
