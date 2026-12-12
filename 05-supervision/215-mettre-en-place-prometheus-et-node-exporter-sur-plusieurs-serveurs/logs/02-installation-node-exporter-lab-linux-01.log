@@ -1,0 +1,112 @@
+==== lab-linux-01 (192.168.99.11) · 02-installer-node-exporter.sh · 2026-12-12 04:35:48 WAT · code 0 ====
+== Installation de prometheus-node-exporter ==
+Selecting previously unselected package prometheus-node-exporter.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 121155 files and directories currently installed.)
+Preparing to unpack .../0-prometheus-node-exporter_1.3.1-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking prometheus-node-exporter (1.3.1-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libio-pty-perl.
+Preparing to unpack .../1-libio-pty-perl_1%3a1.15-2build2_amd64.deb ...
+Unpacking libio-pty-perl (1:1.15-2build2) ...
+Selecting previously unselected package libipc-run-perl.
+Preparing to unpack .../2-libipc-run-perl_20200505.0-1_all.deb ...
+Unpacking libipc-run-perl (20200505.0-1) ...
+Selecting previously unselected package libtime-duration-perl.
+Preparing to unpack .../3-libtime-duration-perl_1.21-1_all.deb ...
+Unpacking libtime-duration-perl (1.21-1) ...
+Selecting previously unselected package moreutils.
+Preparing to unpack .../4-moreutils_0.66-1_amd64.deb ...
+Unpacking moreutils (0.66-1) ...
+Selecting previously unselected package prometheus-node-exporter-collectors.
+Preparing to unpack .../5-prometheus-node-exporter-collectors_0+git20211024.8eeeffb-1_all.deb ...
+Unpacking prometheus-node-exporter-collectors (0+git20211024.8eeeffb-1) ...
+Selecting previously unselected package smartmontools.
+Preparing to unpack .../6-smartmontools_7.2-1ubuntu0.1_amd64.deb ...
+Unpacking smartmontools (7.2-1ubuntu0.1) ...
+Setting up smartmontools (7.2-1ubuntu0.1) ...
+Created symlink /etc/systemd/system/smartd.service → /lib/systemd/system/smartmontools.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/smartmontools.service → /lib/systemd/system/smartmontools.service.
+Setting up libio-pty-perl (1:1.15-2build2) ...
+Setting up prometheus-node-exporter (1.3.1-1ubuntu0.22.04.3) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/prometheus-node-exporter.service → /lib/systemd/system/prometheus-node-exporter.service.
+Setting up libipc-run-perl (20200505.0-1) ...
+Setting up libtime-duration-perl (1.21-1) ...
+Setting up moreutils (0.66-1) ...
+Setting up prometheus-node-exporter-collectors (0+git20211024.8eeeffb-1) ...
+Created symlink /etc/systemd/system/timers.target.wants/prometheus-node-exporter-apt.timer → /lib/systemd/system/prometheus-node-exporter-apt.timer.
+Created symlink /etc/systemd/system/timers.target.wants/prometheus-node-exporter-ipmitool-sensor.timer → /lib/systemd/system/prometheus-node-exporter-ipmitool-sensor.timer.
+Created symlink /etc/systemd/system/timers.target.wants/prometheus-node-exporter-mellanox-hca-temp.timer → /lib/systemd/system/prometheus-node-exporter-mellanox-hca-temp.timer.
+Created symlink /etc/systemd/system/timers.target.wants/prometheus-node-exporter-nvme.timer → /lib/systemd/system/prometheus-node-exporter-nvme.timer.
+Created symlink /etc/systemd/system/timers.target.wants/prometheus-node-exporter-smartmon.timer → /lib/systemd/system/prometheus-node-exporter-smartmon.timer.
+Processing triggers for man-db (2.10.2-1) ...
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart apache2.service
+ systemctl restart haproxy.service
+ systemctl restart keepalived.service
+ systemctl restart mariadb.service
+ systemctl restart named.service
+ systemctl restart open-vm-tools.service
+ systemctl restart ovs-vswitchd.service
+ systemctl restart ovsdb-server.service
+ systemctl restart packagekit.service
+ systemctl restart polkit.service
+ systemctl restart site-web.service
+ systemctl restart ssh.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart udisks2.service
+ systemctl restart upower.service
+ systemctl restart vgauth.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+ systemctl restart user@1000.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+== Démarrage ==
+active
+LISTEN 0      4096                                            *:9100            *:*    users:(("prometheus-node",pid=139153,fd=3))                                               
+== Métriques exposées ==
+node_load1 0.44
+node_load15 0.11
+node_memory_MemTotal_bytes 3.075006464e+09
+== Version ==
+prometheus-node-exporter 1.3.1-1ubuntu0.22.04.3
+Synchronizing state of prometheus-node-exporter.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable prometheus-node-exporter

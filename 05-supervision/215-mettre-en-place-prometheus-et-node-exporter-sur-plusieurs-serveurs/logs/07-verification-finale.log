@@ -1,0 +1,42 @@
+==== lab-linux-02 (192.168.99.12) · 07-verification-finale.sh · 2026-12-12 04:49:34 WAT · code 0 ====
+==== vérification finale 2026-12-12T04:49:34+01:00 ====
+== services ==
+prometheus                   active
+prometheus-alertmanager      active
+prometheus-node-exporter     active
+
+== écouteurs ==
+LISTEN 0      4096               *:9100            *:*    users:(("prometheus-node",pid=87043,fd=3))                                                                                                                               
+LISTEN 0      4096               *:9090            *:*    users:(("prometheus",pid=88907,fd=8))                                                                                                                                    
+LISTEN 0      4096               *:9093            *:*    users:(("prometheus-aler",pid=88904,fd=8))                                                                                                                               
+
+== cibles (4 attendues) ==
+node lab-linux-01 up=1
+prometheus lab-linux-02 up=1
+node lab-linux-02 up=1
+node lab-linux-03 up=1
+
+== règles ==
+labo-disponibilite: InstanceDown
+labo-ressources: DiskSpaceLow, HighLoad, MemoryPressure
+
+== alertes en cours ==
+0
+
+== versions ==
+prometheus, version 2.31.2+ds1 (branch: debian/sid, revision: 2.31.2+ds1-1ubuntu1.22.04.3)
+alertmanager, version 0.23.0 (branch: debian/sid, revision: 0.23.0-4ubuntu0.3)
+prometheus 2.31.2+ds1-1ubuntu1.22.04.3
+prometheus-alertmanager 0.23.0-4ubuntu0.3
+prometheus-node-exporter 1.3.1-1ubuntu0.22.04.3
+
+== rétention Prometheus ==
+#  --storage.tsdb.path="/var/lib/prometheus/metrics2/"
+#  --storage.tsdb.retention.size=STORAGE.TSDB.RETENTION.SIZE
+#  --storage.tsdb.retention.time=STORAGE.TSDB.RETENTION.TIME
+#    "storage.tsdb.retention". If neither this flag nor
+#    "storage.tsdb.retention" nor "storage.tsdb.retention.size" is set, the
+#    retention time defaults to 15d. Units Supported: y, w, d, h, m, s, ms.
+#  --storage.tsdb.retention=STORAGE.TSDB.RETENTION
+#    deprecated, use "storage.tsdb.retention.time" instead.
+1.2M	/var/lib/prometheus

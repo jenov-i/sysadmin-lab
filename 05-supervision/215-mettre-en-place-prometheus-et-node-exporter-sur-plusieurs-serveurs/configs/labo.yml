@@ -1,0 +1,45 @@
+# labo.yml — règles d'alerte du laboratoire
+groups:
+  - name: labo-disponibilite
+    rules:
+      - alert: InstanceDown
+        expr: up{job="node"} == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Hôte {{ $labels.hostname }} injoignable"
+          description: "node_exporter ne répond plus sur {{ $labels.instance }} depuis 20 secondes."
+
+  - name: labo-ressources
+    rules:
+      - alert: DiskSpaceLow
+        expr: >
+          (node_filesystem_avail_bytes{job="node",mountpoint="/",fstype!~"tmpfs|overlay"}
+           / node_filesystem_size_bytes{job="node",mountpoint="/",fstype!~"tmpfs|overlay"}) < 0.15
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disque presque plein sur {{ $labels.hostname }}"
+          description: "Moins de 15 % d'espace libre sur {{ $labels.mountpoint }} ({{ $labels.instance }})."
+
+      - alert: HighLoad
+        expr: node_load1{job="node"} > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Charge élevée sur {{ $labels.hostname }}"
+          description: "Load average 1 min = {{ $value | printf \"%.2f\" }} sur {{ $labels.instance }}."
+
+      - alert: MemoryPressure
+        expr: >
+          (1 - node_memory_MemAvailable_bytes{job="node"}
+           / node_memory_MemTotal_bytes{job="node"}) > 0.90
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mémoire saturée sur {{ $labels.hostname }}"
+          description: "Plus de 90 % de la mémoire est consommée sur {{ $labels.instance }}."

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="DejaVu Sans, Verdana, sans-serif">
+  <defs>
+    <marker id="f-bleu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="780" fill="#f7f8fa"/>
+
+  <text x="60" y="56" font-size="28" font-weight="700" fill="#0f172a">Supervision de trois serveurs avec Prometheus</text>
+  <text x="60" y="86" font-size="15" fill="#475569">Métriques collectées toutes les 15 secondes · une alerte réelle déclenchée, notifiée puis résolue</text>
+  <line x1="60" y1="104" x2="1140" y2="104" stroke="#cbd5e1"/>
+
+  <!-- lab-linux-01 -->
+  <rect x="60" y="160" width="300" height="200" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="60" y="160" width="300" height="38" rx="10" fill="#e2e8f0"/>
+  <rect x="60" y="188" width="300" height="10" fill="#e2e8f0"/>
+  <text x="80" y="185" font-size="16" font-weight="700" fill="#0f172a">lab-linux-01</text>
+  <text x="80" y="222" font-size="13" fill="#334155">192.168.99.11 · Ubuntu 22.04</text>
+  <text x="80" y="246" font-size="13" fill="#334155">node_exporter :9100</text>
+  <text x="80" y="270" font-size="13" fill="#0f172a" font-weight="700">récepteur d'alertes :5001</text>
+  <text x="80" y="292" font-size="12" fill="#475569">service webhook-alertes</text>
+  <text x="80" y="316" font-size="12" fill="#475569">journal /var/log/alertes-webhook.log</text>
+  <text x="80" y="340" font-size="12" fill="#64748b">CPU, mémoire, disque, réseau</text>
+
+  <!-- lab-linux-03 -->
+  <rect x="840" y="160" width="300" height="200" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="840" y="160" width="300" height="38" rx="10" fill="#e2e8f0"/>
+  <rect x="840" y="188" width="300" height="10" fill="#e2e8f0"/>
+  <text x="860" y="185" font-size="16" font-weight="700" fill="#0f172a">lab-linux-03</text>
+  <text x="860" y="222" font-size="13" fill="#334155">192.168.99.13 · Ubuntu 22.04</text>
+  <text x="860" y="246" font-size="13" fill="#334155">node_exporter :9100</text>
+  <text x="860" y="274" font-size="12" fill="#64748b">cible du test de panne</text>
+  <text x="860" y="296" font-size="12" fill="#64748b">arrêt → alerte InstanceDown</text>
+  <text x="860" y="318" font-size="12" fill="#64748b">redémarrage → résolution</text>
+
+  <!-- Serveur Prometheus -->
+  <rect x="440" y="130" width="320" height="330" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="440" y="130" width="320" height="40" rx="10" fill="#dbeafe"/>
+  <rect x="440" y="160" width="320" height="10" fill="#dbeafe"/>
+  <text x="460" y="156" font-size="16" font-weight="700" fill="#1e3a8a">lab-linux-02 · superviseur</text>
+
+  <text x="460" y="196" font-size="13" font-weight="700" fill="#1e40af">Prometheus 2.31 · :9090</text>
+  <text x="460" y="216" font-size="12" fill="#334155">scrape_interval 15 s</text>
+  <text x="460" y="234" font-size="12" fill="#334155">rétention 15 jours</text>
+
+  <line x1="460" y1="250" x2="740" y2="250" stroke="#e2e8f0"/>
+
+  <text x="460" y="274" font-size="13" font-weight="700" fill="#92400e">Alertmanager 0.23 · :9093</text>
+  <text x="460" y="294" font-size="12" fill="#334155">route → webhook-lab</text>
+  <text x="460" y="312" font-size="12" fill="#334155">group_wait 10 s · repeat 1 h</text>
+
+  <line x1="460" y1="328" x2="740" y2="328" stroke="#e2e8f0"/>
+
+  <text x="460" y="352" font-size="13" font-weight="700" fill="#0f172a">Règles (4)</text>
+  <text x="460" y="372" font-size="12" fill="#334155">InstanceDown · DiskSpaceLow</text>
+  <text x="460" y="390" font-size="12" fill="#334155">HighLoad · MemoryPressure</text>
+  <text x="460" y="414" font-size="12" fill="#64748b">promtool / amtool : config valide</text>
+
+  <text x="460" y="442" font-size="12" fill="#64748b">node_exporter local : 192.168.99.12:9100</text>
+
+  <!-- Flux scrape 01 -> serveur -->
+  <line x1="360" y1="230" x2="432" y2="230" stroke="#2563eb" stroke-width="2.5" marker-end="url(#f-bleu)"/>
+  <text x="396" y="214" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">métriques</text>
+
+  <!-- Flux scrape 03 -> serveur -->
+  <line x1="840" y1="230" x2="768" y2="230" stroke="#2563eb" stroke-width="2.5" marker-end="url(#f-bleu)"/>
+  <text x="804" y="214" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">métriques</text>
+
+  <!-- Flux alerte serveur -> webhook 01 -->
+  <path d="M 444 386 C 408 440, 386 420, 366 330" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#f-rouge)"/>
+  <text x="400" y="488" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">POST /alerts</text>
+  <text x="400" y="505" font-size="11" fill="#b91c1c" text-anchor="middle">firing → resolved</text>
+
+  <!-- Store -->
+  <rect x="440" y="530" width="320" height="130" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="460" y="560" font-size="14" font-weight="700" fill="#166534">Séries temporelles</text>
+  <text x="460" y="586" font-size="12" fill="#14532d" font-family="DejaVu Sans Mono, monospace">/var/lib/prometheus</text>
+  <text x="460" y="608" font-size="12" fill="#14532d">1,2 Mo après quelques minutes</text>
+  <text x="460" y="630" font-size="12" fill="#14532d">signal up = 1 pour 4 cibles</text>
+  <text x="460" y="650" font-size="12" fill="#64748b">rétention 15 jours par défaut</text>
+
+  <line x1="600" y1="460" x2="600" y2="522" stroke="#475569" stroke-width="2" marker-end="url(#f-gris)"/>
+  <text x="614" y="496" font-size="11" fill="#475569">stockage TSDB</text>
+
+  <!-- Légende -->
+  <rect x="60" y="530" width="330" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="80" y="558" font-size="13" font-weight="700" fill="#0f172a">Preuves relevées</text>
+  <text x="80" y="582" font-size="12" fill="#334155">4 cibles up (3 hôtes + Prometheus)</text>
+  <text x="80" y="602" font-size="12" fill="#334155">InstanceDown détectée en 20 s</text>
+  <text x="80" y="622" font-size="12" fill="#334155">Notification reçue en 04:47:01</text>
+  <text x="80" y="642" font-size="12" fill="#334155">Résolution reçue en 04:48:01</text>
+
+  <text x="60" y="726" font-size="12" fill="#64748b">Schéma : 05-supervision/215-mettre-en-place-prometheus-et-node-exporter-sur-plusieurs-serveurs · 12 décembre 2026</text>
+</svg>

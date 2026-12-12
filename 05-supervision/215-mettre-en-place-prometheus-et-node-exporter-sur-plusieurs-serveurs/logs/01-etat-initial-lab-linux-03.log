@@ -1,0 +1,15 @@
+==== lab-linux-03 (192.168.99.13) · 01-etat-initial.sh · 2026-12-12 04:35:12 WAT · code 0 ====
+==== lab-linux-03 ====
+date       : 2026-12-12T03:35:12+00:00
+système    : Ubuntu 22.04.5 LTS
+cœurs      : 2 vCPU
+mémoire    : 1927 Mo, 1375 Mo disponibles
+disque /   : 6,4G utilisés sur 9,8G (69%)
+--- services prometheus ---
+prometheus                   inactive
+prometheus-alertmanager      inactive
+prometheus-node-exporter     inactive
+--- écouteurs 9090 / 9093 / 9100 / 5001 ---
+aucun
+--- paquets déjà présents ---
+aucun

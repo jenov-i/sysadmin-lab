@@ -1,0 +1,180 @@
+==== lab-linux-02 (192.168.99.12) · 03-installer-prometheus.sh · 2026-12-12 04:39:09 WAT · code 0 ====
+== Paquets ==
+Selecting previously unselected package libjs-jquery.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 127020 files and directories currently installed.)
+Preparing to unpack .../00-libjs-jquery_3.6.0+dfsg+~3.5.13-1_all.deb ...
+Unpacking libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Selecting previously unselected package libjs-jquery-hotkeys.
+Preparing to unpack .../01-libjs-jquery-hotkeys_0~20130707+git2d51e3a9+dfsg-2ubuntu1_all.deb ...
+Unpacking libjs-jquery-hotkeys (0~20130707+git2d51e3a9+dfsg-2ubuntu1) ...
+Selecting previously unselected package fonts-glyphicons-halflings.
+Preparing to unpack .../02-fonts-glyphicons-halflings_1.009~3.4.1+dfsg-2+deb11u2build0.22.04.1_all.deb ...
+Unpacking fonts-glyphicons-halflings (1.009~3.4.1+dfsg-2+deb11u2build0.22.04.1) ...
+Selecting previously unselected package javascript-common.
+Preparing to unpack .../03-javascript-common_11+nmu1_all.deb ...
+Unpacking javascript-common (11+nmu1) ...
+Selecting previously unselected package libjs-popper.js.
+Preparing to unpack .../04-libjs-popper.js_1.16.1+ds-5_all.deb ...
+Unpacking libjs-popper.js (1.16.1+ds-5) ...
+Selecting previously unselected package libjs-bootstrap4.
+Preparing to unpack .../05-libjs-bootstrap4_4.6.0+dfsg1-4_all.deb ...
+Unpacking libjs-bootstrap4 (4.6.0+dfsg1-4) ...
+Selecting previously unselected package libjs-bootstrap.
+Preparing to unpack .../06-libjs-bootstrap_3.4.1+dfsg-2+deb11u2build0.22.04.1_all.deb ...
+Unpacking libjs-bootstrap (3.4.1+dfsg-2+deb11u2build0.22.04.1) ...
+Selecting previously unselected package libjs-moment.
+Preparing to unpack .../07-libjs-moment_2.29.1+ds-3ubuntu0.2_all.deb ...
+Unpacking libjs-moment (2.29.1+ds-3ubuntu0.2) ...
+Selecting previously unselected package libjs-eonasdan-bootstrap-datetimepicker.
+Preparing to unpack .../08-libjs-eonasdan-bootstrap-datetimepicker_4.17.47-5_all.deb ...
+Unpacking libjs-eonasdan-bootstrap-datetimepicker (4.17.47-5) ...
+Selecting previously unselected package libjs-moment-timezone.
+Preparing to unpack .../09-libjs-moment-timezone_0.5.34+dfsg-1+2021e_all.deb ...
+Unpacking libjs-moment-timezone (0.5.34+dfsg-1+2021e) ...
+Selecting previously unselected package libjs-mustache.
+Preparing to unpack .../10-libjs-mustache_2.3.2-2_all.deb ...
+Unpacking libjs-mustache (2.3.2-2) ...
+Selecting previously unselected package libjs-d3.
+Preparing to unpack .../11-libjs-d3_3.5.17-4_all.deb ...
+Unpacking libjs-d3 (3.5.17-4) ...
+Selecting previously unselected package libjs-rickshaw.
+Preparing to unpack .../12-libjs-rickshaw_1.5.1.dfsg-5_all.deb ...
+Unpacking libjs-rickshaw (1.5.1.dfsg-5) ...
+Selecting previously unselected package prometheus.
+Preparing to unpack .../13-prometheus_2.31.2+ds1-1ubuntu1.22.04.3_amd64.deb ...
+Unpacking prometheus (2.31.2+ds1-1ubuntu1.22.04.3) ...
+Selecting previously unselected package prometheus-alertmanager.
+Preparing to unpack .../14-prometheus-alertmanager_0.23.0-4ubuntu0.3_amd64.deb ...
+Unpacking prometheus-alertmanager (0.23.0-4ubuntu0.3) ...
+Selecting previously unselected package libjs-sizzle.
+Preparing to unpack .../15-libjs-sizzle_2.3.6+ds+~2.3.3-1_all.deb ...
+Unpacking libjs-sizzle (2.3.6+ds+~2.3.3-1) ...
+Selecting previously unselected package node-jquery.
+Preparing to unpack .../16-node-jquery_3.6.0+dfsg+~3.5.13-1_all.deb ...
+Unpacking node-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Setting up javascript-common (11+nmu1) ...
+apache2_invoke: Enable configuration javascript-common
+Setting up libjs-popper.js (1.16.1+ds-5) ...
+Setting up fonts-glyphicons-halflings (1.009~3.4.1+dfsg-2+deb11u2build0.22.04.1) ...
+Setting up libjs-moment (2.29.1+ds-3ubuntu0.2) ...
+Setting up libjs-sizzle (2.3.6+ds+~2.3.3-1) ...
+Setting up libjs-d3 (3.5.17-4) ...
+Setting up libjs-moment-timezone (0.5.34+dfsg-1+2021e) ...
+Setting up prometheus-alertmanager (0.23.0-4ubuntu0.3) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/prometheus-alertmanager.service → /lib/systemd/system/prometheus-alertmanager.service.
+Setting up libjs-bootstrap4 (4.6.0+dfsg1-4) ...
+Setting up libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Setting up libjs-mustache (2.3.2-2) ...
+Setting up libjs-jquery-hotkeys (0~20130707+git2d51e3a9+dfsg-2ubuntu1) ...
+Setting up node-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Setting up libjs-bootstrap (3.4.1+dfsg-2+deb11u2build0.22.04.1) ...
+Setting up libjs-eonasdan-bootstrap-datetimepicker (4.17.47-5) ...
+Setting up libjs-rickshaw (1.5.1.dfsg-5) ...
+Setting up prometheus (2.31.2+ds1-1ubuntu1.22.04.3) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/prometheus.service → /lib/systemd/system/prometheus.service.
+Processing triggers for fontconfig (2.13.1-4.2ubuntu5) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Pending kernel upgrade!
+
+Running kernel version:
+  5.15.0-203-generic
+
+Diagnostics:
+  The currently running kernel version is not the expected kernel version 5.15.0-204-generic.
+
+Restarting the system to load the new kernel will not be handled automatically, so you should consider rebooting. [Return]
+
+Services to be restarted:
+ systemctl restart apache2.service
+ systemctl restart fwupd.service
+ systemctl restart haproxy.service
+ systemctl restart keepalived.service
+ systemctl restart nagios.service
+ systemctl restart ntopng.service
+ systemctl restart open-vm-tools.service
+ systemctl restart ovs-vswitchd.service
+ systemctl restart ovsdb-server.service
+ systemctl restart packagekit.service
+ systemctl restart redis-server.service
+ systemctl restart site-web.service
+ systemctl restart ssh.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart udisks2.service
+ systemctl restart upower.service
+ systemctl restart vgauth.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+ systemctl restart user@1000.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+== Configuration ==
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+
+Checking /etc/prometheus/rules/labo.yml
+  SUCCESS: 4 rules found
+
+Checking /etc/prometheus/rules/labo.yml
+  SUCCESS: 4 rules found
+
+Checking '/etc/prometheus/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+
+== Démarrage ==
+active
+active
+LISTEN 0      4096               *:9090            *:*    users:(("prometheus",pid=88907,fd=8))                                                                                                                                    
+LISTEN 0      4096               *:9093            *:*    users:(("prometheus-aler",pid=88904,fd=8))                                                                                                                               
+== Santé ==
+Prometheus is Healthy.
+
+OK
+== Versions ==
+prometheus, version 2.31.2+ds1 (branch: debian/sid, revision: 2.31.2+ds1-1ubuntu1.22.04.3)
+alertmanager, version 0.23.0 (branch: debian/sid, revision: 0.23.0-4ubuntu0.3)
+Synchronizing state of prometheus.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable prometheus
+Synchronizing state of prometheus-alertmanager.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable prometheus-alertmanager
