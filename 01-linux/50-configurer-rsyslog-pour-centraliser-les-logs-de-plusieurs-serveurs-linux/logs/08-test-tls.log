@@ -1,0 +1,16 @@
+==== lab-linux-02 (192.168.99.12) · 07-tester-tls.sh · 2026-12-12 04:16:37 WAT · code 0 ====
+== 1. Handshake avec un certificat client valide ==
+subject=C = FR, O = Lab Sysadmin, OU = Logs, CN = log.lab
+issuer=C = FR, O = Lab Sysadmin, OU = Logs, CN = Lab Logging CA
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+
+== 2. Handshake sans certificat client : refus côté serveur ==
+peer did not provide a certificate, not permitted to talk to it [v8.2112.0 try https://www.rsyslog.com/e/2085 ]
+netstream session 0x7fd23802b360 from 192.168.99.12 will be closed due to error [v8.2112.0 try https://www.rsyslog.com/e/2089 ]
+peer did not provide a certificate, not permitted to talk to it [v8.2112.0 try https://www.rsyslog.com/e/2085 ]
+netstream session 0x7fd238027510 from 192.168.99.12 will be closed due to error [v8.2112.0 try https://www.rsyslog.com/e/2089 ]
+
+== 3. Liste des pairs autorisés dans la configuration ==
+5:# labo et dont le CN est dans PermittedPeer sont acceptés.
+12:       PermittedPeer=["client01.lab", "client03.lab"])

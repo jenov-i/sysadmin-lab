@@ -1,0 +1,16 @@
+# remote-logs — rotation des journaux centralisés
+# 30 jours d'historique, compression, rechargement de rsyslog après rotation.
+
+/var/log/remote/*/*.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 syslog adm
+    sharedscripts
+    postrotate
+        /usr/lib/rsyslog/rsyslog-rotate
+    endscript
+}

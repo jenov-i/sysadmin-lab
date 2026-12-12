@@ -1,0 +1,16 @@
+==== lab-linux-03 (192.168.99.13) · 04-installer-client.sh · 2026-12-12 04:14:50 WAT · code 0 ====
+== Paquets ==
+== AppArmor : accès au matériel TLS ==
+1
+== Certificats ==
+== Configuration ==
+== Redémarrage ==
+active
+-- connexion vers 192.168.99.12:6514 --
+ESTAB 0      0      192.168.99.13:32932 192.168.99.12:6514  users:(("rsyslogd",pid=30402,fd=12))                   
+== Certificat client ==
+subject=C = FR, O = Lab Sysadmin, OU = Logs, CN = client03.lab
+issuer=C = FR, O = Lab Sysadmin, OU = Logs, CN = Lab Logging CA
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+rsyslogd: version 8.2112.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.

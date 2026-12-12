@@ -1,0 +1,89 @@
+==== lab-linux-01 (192.168.99.11) · 04-installer-client.sh · 2026-12-12 04:12:18 WAT · code 0 ====
+== Paquets ==
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 121150 files and directories currently installed.)
+Preparing to unpack .../rsyslog_8.2112.0-2ubuntu2.8_amd64.deb ...
+Unpacking rsyslog (8.2112.0-2ubuntu2.8) over (8.2112.0-2ubuntu2.7) ...
+Selecting previously unselected package rsyslog-gnutls.
+Preparing to unpack .../rsyslog-gnutls_8.2112.0-2ubuntu2.8_amd64.deb ...
+Unpacking rsyslog-gnutls (8.2112.0-2ubuntu2.8) ...
+Setting up rsyslog (8.2112.0-2ubuntu2.8) ...
+The user `syslog' is already a member of `adm'.
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+Setting up rsyslog-gnutls (8.2112.0-2ubuntu2.8) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart apache2.service
+ systemctl restart dmesg.service
+ systemctl restart haproxy.service
+ systemctl restart keepalived.service
+ systemctl restart mariadb.service
+ systemctl restart named.service
+ systemctl restart open-vm-tools.service
+ systemctl restart ovs-vswitchd.service
+ systemctl restart ovsdb-server.service
+ systemctl restart packagekit.service
+ systemctl restart polkit.service
+ systemctl restart site-web.service
+ systemctl restart ssh.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart udisks2.service
+ systemctl restart upower.service
+ systemctl restart vgauth.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+ systemctl restart user@1000.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+== AppArmor : accès au matériel TLS ==
+1
+== Certificats ==
+== Configuration ==
+== Redémarrage ==
+active
+-- connexion vers 192.168.99.12:6514 --
+pas encore de connexion (le serveur peut être arrêté)
+== Certificat client ==
+subject=C = FR, O = Lab Sysadmin, OU = Logs, CN = client01.lab
+issuer=C = FR, O = Lab Sysadmin, OU = Logs, CN = Lab Logging CA
+Skipping profile in /etc/apparmor.d/disable: usr.sbin.rsyslogd
+rsyslogd: version 8.2112.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.

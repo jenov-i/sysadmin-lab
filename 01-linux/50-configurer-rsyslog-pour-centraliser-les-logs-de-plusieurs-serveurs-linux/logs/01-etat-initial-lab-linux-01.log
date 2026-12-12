@@ -1,0 +1,17 @@
+==== lab-linux-01 (192.168.99.11) · 01-etat-initial.sh · 2026-12-12 04:10:32 WAT · code 0 ====
+==== lab-linux-01 ====
+date      : 2026-12-12T04:10:32+01:00
+système   : Ubuntu 22.04.5 LTS
+noyau     : 5.15.0-204-generic
+adresse   : 192.168.99.11 192.168.99.100 10.10.0.1 10.10.1.1 172.18.0.1 172.17.0.1
+rsyslog   : rsyslogd  8.2112.0 (aka 2021.12) compiled with:
+service   : active
+gnutls    : unknown ok not-installed
+--- écouteurs 514 / 6514 ---
+aucun
+--- journaux distants ---
+/var/log/remote absent
+--- pare-feu ---
+Status: inactive
+--- AppArmor ---
+1

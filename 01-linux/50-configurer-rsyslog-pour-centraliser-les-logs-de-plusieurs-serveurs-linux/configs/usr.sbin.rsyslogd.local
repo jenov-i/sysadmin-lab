@@ -1,0 +1,5 @@
+# Complément au profil AppArmor usr.sbin.rsyslogd (Ubuntu 22.04)
+# Le profil de base autorise /var/log/** mais pas /etc/rsyslog/tls.
+
+/etc/rsyslog/tls/ r,
+/etc/rsyslog/tls/** r,
