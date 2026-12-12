@@ -1,0 +1,44 @@
+==== lab-linux-04 (192.168.99.14) · 05-figer-journal.sh · 2027-01-01 04:39:42 WAT · code 0 ====
+== Gel du journal d'audit · 2027-01-01T03:39:41+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+== Rotation du journal courant ==
+   * Rotating audit daemon logs auditd
+     ...done.
+  total 1692
+  drwxr-x---  2 root adm      4096 janv.  1 03:39 .
+  drwxrwxr-x 10 root syslog   4096 janv.  1 03:31 ..
+  -rw-r-----  1 root adm       125 janv.  1 03:39 audit.log
+  -r--r-----  1 root adm    132565 janv.  1 03:39 audit.log.1
+  -r--r-----  1 root adm    211126 janv.  1 03:39 audit.log.2
+  -r--r-----  1 root adm    825338 janv.  1 03:38 audit.log.3
+  -r--r-----  1 root adm    534706 janv.  1 03:35 audit.log.4
+
+== Copie figée du scénario ==
+  fichier : -rw-r----- root:adm 132565 octets /var/log/audit/scenario-518.log
+  lignes  : 543
+  sha256  : bf01434f65b6e7db86553faa50ec0f484541c5226aae153441a8171a4f2ec0d6
+
+== Événements par clé (aureport) ==
+  
+  Key Summary Report
+  ===========================
+  total  key
+  ===========================
+  46  priv_cred_change
+  35  perm_mod
+  23  priv_suid_exec
+  8  identity_mod
+  6  priv_cap_change
+  3  cron_mod
+  2  sudoers_mod
+  1  xattr_mod
+  1  kernel_module
+  1  audit_tamper
+
+== Règles actives au moment du gel ==
+  règles actives : 19
+  enabled 1
+  pid 2137
+  backlog_limit 8192
+  lost 0
