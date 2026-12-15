@@ -6060,9 +6060,9 @@
       "level": "Débutant",
       "title": "Analyser des logs d’authentification SSH pour repérer la force brute",
       "deliverable": "Script de détection et rapport",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/503-analyser-des-logs-dauthentification-ssh-pour-reperer-la-forc",
+      "published_at": "2027-01-01"
     },
     {
       "id": "11-504",

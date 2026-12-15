@@ -1,0 +1,15 @@
+==== lab-linux-04 (192.168.99.14) · 04-bloquer-attaquant.sh · 2027-01-01 11:42:09 WAT · code 0 ====
+== Blocage iptables de l'attaquant · 2027-01-01T10:42:09+00:00 ==
+  cible : lab-linux-04 · IP source à bloquer : 192.168.99.11
+
+== Règles INPUT avant blocage ==
+  -P INPUT ACCEPT
+
+  règle ajoutée en tête de INPUT
+== Règles INPUT après blocage ==
+  -P INPUT ACCEPT
+  -A INPUT -s 192.168.99.11/32 -j DROP
+
+  ligne de contrôle : -A INPUT -s 192.168.99.11/32 -j DROP
+  lignes auth.log avant blocage : 538
+  horodatage blocage : 2027-01-01T10:42:09+00:00

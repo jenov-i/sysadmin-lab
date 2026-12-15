@@ -1,0 +1,8 @@
+==== Contrôle des lignes auth.log venant de 192.168.99.11 pendant le blocage · 2027-01-01 11:42:31 WAT ====
+fenetre de blocage : 10:42:09 -> 10:42:26 UTC (pose et levee de la regle iptables)
+lignes auth.log totales dans la fenetre : 31
+lignes auth.log provenant de 192.168.99.11 dans la fenetre : 0
+lignes sshd dans la fenetre : 15
+origine des lignes de la fenetre (compte) :
+       10 sudo:
+        9 systemd-logind
