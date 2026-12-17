@@ -1,0 +1,25 @@
+==== lab-linux-02 (192.168.99.12) · 01-etat-initial.sh · 2026-12-17 15:23:40 WAT · code 0 ====
+==== lab-linux-02 ====
+date        : 2026-12-17T15:23:40+01:00
+système     : Ubuntu 22.04.5 LTS
+noyau       : 5.15.0-203-generic
+interface   : ens33 192.168.99.12/24
+
+-- service suricata --
+inactive
+absent
+absent
+
+-- paquets --
+aucun
+
+-- écouteurs 80 / 22 --
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      511                *:80              *:*          
+LISTEN 0      128             [::]:22           [::]:*          
+
+-- répertoires Suricata --
+absents
+
+-- interfaces du réseau 192.168.99.0/24 --
+    inet 192.168.99.12/24 brd 192.168.99.255 scope global ens33

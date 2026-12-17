@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="DejaVu Sans, Verdana, sans-serif">
+  <defs>
+    <marker id="f-bleu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f-vert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="780" fill="#f7f8fa"/>
+
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#0f172a">Suricata en IDS sur le serveur surveillé</text>
+  <text x="60" y="88" font-size="15" fill="#475569">5 règles personnalisées ciblant 192.168.99.12 · 0 alerte sur trafic légitime · 7 alertes sur trafic suspect</text>
+  <line x1="60" y1="106" x2="1140" y2="106" stroke="#cbd5e1"/>
+
+  <!-- Client lab-linux-01 -->
+  <rect x="60" y="150" width="290" height="210" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="60" y="150" width="290" height="38" rx="10" fill="#e2e8f0"/>
+  <rect x="60" y="178" width="290" height="10" fill="#e2e8f0"/>
+  <text x="80" y="175" font-size="16" font-weight="700" fill="#0f172a">lab-linux-01 · source</text>
+  <text x="80" y="212" font-size="13" fill="#334155">192.168.99.11 · Ubuntu 22.04</text>
+  <text x="80" y="238" font-size="12" fill="#334155">Trafic légitime : GET / et /index.html</text>
+  <text x="80" y="260" font-size="12" fill="#334155">Trafic suspect :</text>
+  <text x="92" y="280" font-size="12" fill="#7f1d1d">ping · GET /.env</text>
+  <text x="92" y="298" font-size="12" fill="#7f1d1d">User-Agent Nikto · GET /.git/config</text>
+  <text x="92" y="316" font-size="12" fill="#7f1d1d">7 connexions SSH en 10 s</text>
+  <text x="80" y="342" font-size="12" fill="#64748b">curl, ping, /dev/tcp — aucun outil spécial</text>
+
+  <!-- Trafic -->
+  <line x1="356" y1="250" x2="430" y2="250" stroke="#2563eb" stroke-width="2.5" marker-end="url(#f-bleu)"/>
+  <text x="392" y="232" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">HTTP 80</text>
+  <text x="392" y="272" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">ICMP · SSH 22</text>
+
+  <!-- Serveur surveillé -->
+  <rect x="440" y="130" width="330" height="330" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="440" y="130" width="330" height="40" rx="10" fill="#dbeafe"/>
+  <rect x="440" y="160" width="330" height="10" fill="#dbeafe"/>
+  <text x="460" y="156" font-size="16" font-weight="700" fill="#1e3a8a">lab-linux-02 · serveur surveillé</text>
+
+  <text x="460" y="196" font-size="13" font-weight="700" fill="#0f172a">192.168.99.12 · ens33 · AF_PACKET</text>
+  <text x="460" y="218" font-size="12" fill="#334155">Apache :80 · SSH :22 (services réels)</text>
+
+  <line x1="460" y1="236" x2="750" y2="236" stroke="#e2e8f0"/>
+
+  <text x="460" y="260" font-size="14" font-weight="700" fill="#1e40af">Suricata 6.0.4 · IDS</text>
+  <text x="460" y="280" font-size="12" fill="#334155">HOME_NET = 192.168.99.0/24</text>
+  <text x="460" y="298" font-size="12" fill="#334155">Rules : local.rules (5 règles, SID 1000001-5)</text>
+  <text x="460" y="316" font-size="12" fill="#334155">pcap-log activé (ring buffer)</text>
+
+  <line x1="460" y1="334" x2="750" y2="334" stroke="#e2e8f0"/>
+
+  <text x="460" y="358" font-size="13" font-weight="700" fill="#0f172a">Règles chargées (suricata -T)</text>
+  <text x="460" y="380" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#334155">1000001  ICMP echo (ping)</text>
+  <text x="460" y="398" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#334155">1000002  URI /.env</text>
+  <text x="460" y="416" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#334155">1000003  User-Agent Nikto</text>
+  <text x="460" y="434" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#334155">1000004  SSH 5 SYN / 10 s</text>
+  <text x="460" y="452" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#334155">1000005  URI /.git/config</text>
+
+  <!-- Sorties -->
+  <line x1="776" y1="250" x2="834" y2="250" stroke="#059669" stroke-width="2.5" marker-end="url(#f-vert)"/>
+  <text x="805" y="232" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">écrit</text>
+
+  <rect x="840" y="130" width="300" height="240" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="860" y="162" font-size="15" font-weight="700" fill="#166534">Sorties Suricata</text>
+  <text x="860" y="190" font-size="12" fill="#14532d">/var/log/suricata/</text>
+  <text x="860" y="216" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#14532d">eve.json    7 alertes</text>
+  <text x="860" y="236" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#14532d">fast.log    7 lignes</text>
+  <text x="860" y="256" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#14532d">log.pcap   0 perte</text>
+  <text x="860" y="276" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#14532d">stats.log   compteurs</text>
+  <line x1="860" y1="290" x2="1120" y2="290" stroke="#bbf7d0"/>
+  <text x="860" y="312" font-size="12" fill="#166534">3 ICMP · 1 /.env · 1 Nikto</text>
+  <text x="860" y="330" font-size="12" fill="#166534">1 /.git/config · 1 SSH répété</text>
+  <text x="860" y="352" font-size="12" fill="#64748b">4 autres séries (SSH, DNS, TLS…)</text>
+
+  <!-- lab-linux-03 -->
+  <rect x="840" y="400" width="300" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="860" y="428" font-size="13" font-weight="700" fill="#334155">lab-linux-03 · 192.168.99.13</text>
+  <text x="860" y="450" font-size="12" fill="#64748b">autre serveur du parc</text>
+  <text x="860" y="468" font-size="12" fill="#64748b">hors périmètre du test d'alerte</text>
+
+  <!-- Bandeau preuves -->
+  <rect x="60" y="540" width="1080" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="80" y="570" font-size="14" font-weight="700" fill="#0f172a">Résultat du test (15:42, 2026-12-17)</text>
+  <text x="80" y="600" font-size="12" fill="#334155">Trafic légitime (2 GET) : 0 alerte</text>
+  <text x="80" y="622" font-size="12" fill="#334155">ping x3 : 3 alertes SID 1000001</text>
+  <text x="80" y="644" font-size="12" fill="#334155">GET /.env : 1 alerte SID 1000002</text>
+  <text x="80" y="666" font-size="12" fill="#334155">UA Nikto : 1 alerte SID 1000003</text>
+  <text x="80" y="688" font-size="12" fill="#334155">7 SYN SSH : 1 alerte SID 1000004 (seuil 5/10s)</text>
+
+  <text x="480" y="600" font-size="12" fill="#334155">GET /.git/config : 1 alerte SID 1000005</text>
+  <text x="480" y="622" font-size="12" fill="#334155">Compteurs : 5 378 paquets noyau, 0 perte, 7 alertes</text>
+  <text x="480" y="644" font-size="12" fill="#334155">pcap : paquets du test présents (ICMP echo + SYN :22)</text>
+  <text x="480" y="666" font-size="12" fill="#334155">Journal avant test archivé dans avant-test/</text>
+  <text x="480" y="688" font-size="12" fill="#64748b">Note : keepalived sur .12 pingue .11 ; les règles ciblent .12</text>
+
+  <text x="60" y="750" font-size="12" fill="#64748b">Schéma : 11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees · 17 décembre 2026</text>
+</svg>

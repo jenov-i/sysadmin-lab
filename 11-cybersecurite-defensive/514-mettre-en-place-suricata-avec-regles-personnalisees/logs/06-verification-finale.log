@@ -1,0 +1,44 @@
+==== lab-linux-02 (192.168.99.12) · 06-verification-finale.sh · 2026-12-17 15:43:08 WAT · code 0 ====
+==== vérification finale 2026-12-17T15:43:08+01:00 ====
+== service et version ==
+active
+This is Suricata version 6.0.4 RELEASE
+jq 1.6-2.1ubuntu3.4
+suricata 1:6.0.4-3
+
+== règles chargées ==
+5
+17/12/2026 -- 15:43:08 - <Notice> - This is Suricata version 6.0.4 RELEASE running in SYSTEM mode
+17/12/2026 -- 15:43:08 - <Notice> - Configuration provided was successfully loaded. Exiting.
+
+== configuration active (extraits) ==
+15:    HOME_NET: "[192.168.99.0/24]"
+16:    #HOME_NET: "[192.168.0.0/16]"
+581:  - interface: ens33
+661:  - interface: ens33
+1875:  - local.rules
+361:  - pcap-log:
+362-      enabled: yes
+363-      filename: log.pcap
+
+== capture en cours ==
+ 127458 /usr/bin/suricata -D --af-packet -c /etc/suricata/suricata.yaml --pidfile /run/suricata.pid
+-rw-r--r-- 1 root root  91K Dec 17 15:43 /var/log/suricata/eve.json
+-rw-r--r-- 1 root root 1.4K Dec 17 15:42 /var/log/suricata/fast.log
+-rw-r--r-- 1 root root 656K Dec 17 15:43 /var/log/suricata/log.pcap.1797518546
+
+== paquets vus par la sonde (dernier relevé stats) ==
+{"ts":"2026-12-17T15:42:58.713549+0100","kernel_packets":1827,"kernel_drops":0,"decoder_pkts":1889,"alerts":7}
+{"ts":"2026-12-17T15:43:06.714511+0100","kernel_packets":2195,"kernel_drops":0,"decoder_pkts":2264,"alerts":7}
+
+== trafic de test dans le pcap (ping + SYN vers 22) ==
+15:42:38.085267 IP 192.168.99.11 > 192.168.99.12: ICMP echo request, id 9, seq 1, length 64
+15:42:38.386053 IP 192.168.99.11 > 192.168.99.12: ICMP echo request, id 9, seq 2, length 64
+15:42:38.686634 IP 192.168.99.11 > 192.168.99.12: ICMP echo request, id 9, seq 3, length 64
+15:42:40.367616 IP 192.168.99.11.37860 > 192.168.99.12.22: Flags [S], seq 3187339229, win 64240, options [mss 1460,sackOK,TS val 1138138158 ecr 0,nop,wscale 7], length 0
+15:42:40.376341 IP 192.168.99.11.37864 > 192.168.99.12.22: Flags [S], seq 4018829426, win 64240, options [mss 1460,sackOK,TS val 1138138167 ecr 0,nop,wscale 7], length 0
+15:42:40.384290 IP 192.168.99.11.37872 > 192.168.99.12.22: Flags [S], seq 1373479881, win 64240, options [mss 1460,sackOK,TS val 1138138175 ecr 0,nop,wscale 7], length 0
+15:42:40.392141 IP 192.168.99.11.37882 > 192.168.99.12.22: Flags [S], seq 3791996949, win 64240, options [mss 1460,sackOK,TS val 1138138183 ecr 0,nop,wscale 7], length 0
+15:42:40.400987 IP 192.168.99.11.37884 > 192.168.99.12.22: Flags [S], seq 3360361479, win 64240, options [mss 1460,sackOK,TS val 1138138191 ecr 0,nop,wscale 7], length 0
+15:42:40.412549 IP 192.168.99.11.37892 > 192.168.99.12.22: Flags [S], seq 1395406735, win 64240, options [mss 1460,sackOK,TS val 1138138203 ecr 0,nop,wscale 7], length 0
+15:42:40.423883 IP 192.168.99.11.37906 > 192.168.99.12.22: Flags [S], seq 3543927746, win 64240, options [mss 1460,sackOK,TS val 1138138214 ecr 0,nop,wscale 7], length 0

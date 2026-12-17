@@ -1,0 +1,68 @@
+==== lab-linux-02 (192.168.99.12) · 03-configurer-suricata.sh · 2026-12-17 15:42:25 WAT · code 0 ====
+== Règle personnalisée ==
+19 /etc/suricata/rules/local.rules
+5
+
+== Sauvegarde et adaptation de suricata.yaml ==
+configuration déjà à jour, aucune modification
+
+== Vérification des changements ==
+581:  - interface: ens33
+661:  - interface: ens33
+1708:  - interface: ens33
+1875:  - local.rules
+361:  - pcap-log:
+362-      enabled: yes
+363-      filename: log.pcap
+364-
+
+== Test statique de la configuration ==
+17/12/2026 -- 15:42:18 - <Info> - CPUs/cores online: 2
+17/12/2026 -- 15:42:18 - <Info> - fast output device (regular) initialized: fast.log
+17/12/2026 -- 15:42:18 - <Info> - eve-log output device (regular) initialized: eve.json
+17/12/2026 -- 15:42:18 - <Info> - Using log dir /var/log/suricata/
+17/12/2026 -- 15:42:18 - <Info> - Selected pcap-log compression method: none
+17/12/2026 -- 15:42:18 - <Info> - using normal logging
+17/12/2026 -- 15:42:18 - <Info> - stats output device (regular) initialized: stats.log
+17/12/2026 -- 15:42:18 - <Info> - 1 rule files processed. 5 rules successfully loaded, 0 rules failed
+17/12/2026 -- 15:42:18 - <Info> - Threshold config parsed: 0 rule(s) found
+17/12/2026 -- 15:42:18 - <Info> - 5 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 3 inspect application layer, 0 are decoder event only
+17/12/2026 -- 15:42:18 - <Notice> - Configuration provided was successfully loaded. Exiting.
+17/12/2026 -- 15:42:18 - <Info> - cleaning up signature grouping structure... complete
+
+== Démarrage du service ==
+active
+● suricata.service - Suricata IDS/IDP daemon
+     Loaded: loaded (/lib/systemd/system/suricata.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2026-12-17 15:42:20 WAT; 5s ago
+       Docs: man:suricata(8)
+             man:suricatasc(8)
+             https://suricata-ids.org/docs/
+    Process: 127368 ExecStart=/usr/bin/suricata -D --af-packet -c /etc/suricata/suricata.yaml --pidfile /run/suricata.pid (code=exited, status=0/SUCCESS)
+   Main PID: 127369 (Suricata-Main)
+      Tasks: 8 (limit: 3378)
+     Memory: 46.3M
+        CPU: 640ms
+     CGroup: /system.slice/suricata.service
+
+== Journal Suricata ==
+17/12/2026 -- 15:42:20 - <Info> - Threshold config parsed: 0 rule(s) found
+17/12/2026 -- 15:42:20 - <Info> - 5 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 3 inspect application layer, 0 are decoder event only
+17/12/2026 -- 15:42:20 - <Info> - Going to use 2 thread(s)
+17/12/2026 -- 15:42:20 - <Info> - Initializing PCAP ring buffer for /var/log/suricata//log.pcap.
+17/12/2026 -- 15:42:20 - <Notice> - Ring buffer initialized with 1 files.
+17/12/2026 -- 15:42:20 - <Info> - Using unix socket file '/var/run/suricata-command.socket'
+17/12/2026 -- 15:42:20 - <Notice> - all 2 packet processing threads, 4 management threads initialized, engine started.
+17/12/2026 -- 15:42:20 - <Info> - All AFP capture threads are running.
+
+== Fichiers créés ==
+total 5560
+drwxr-xr-x 2 root root    4096 Dec 17 15:36 avant-test
+-rw-r--r-- 1 root root 1089172 Dec 17 15:42 eve.json
+-rw-r--r-- 1 root root    1336 Dec 17 15:36 fast.log
+-rw-r--r-- 1 root root 4313599 Dec 17 15:42 log.pcap.1797518203
+-rw-r--r-- 1 root root   61440 Dec 17 15:42 log.pcap.1797518540
+-rw-r--r-- 1 root root  166024 Dec 17 15:42 stats.log
+-rw-r--r-- 1 root root   29804 Dec 17 15:42 suricata.log
+Synchronizing state of suricata.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable suricata

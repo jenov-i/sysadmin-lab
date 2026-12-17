@@ -1,0 +1,53 @@
+==== test des règles personnalisées 2026-12-17T15:42:25+01:00 ====
+source : lab-linux-01 (192.168.99.11) → cible surveillée : lab-linux-02 (192.168.99.12)
+
+== 0. remise à zéro des journaux (archivés dans avant-test/) ==
+suricata : active
+fichiers archivés : 7
+lignes eve.json au départ : 14
+
+== 1. trafic légitime (doit rester silencieux) ==
+GET / → HTTP 200
+GET /index.html → HTTP 200
+
+== 2. trafic suspect ==
+-- 2a. ping ICMP vers le serveur surveillé --
+3 packets transmitted, 3 received, 0% packet loss, time 601ms
+rtt min/avg/max/mdev = 0.619/0.801/0.929/0.132 ms
+-- 2b. lecture de /.env --
+GET /.env → HTTP 404
+-- 2c. scanner Nikto (User-Agent) --
+GET / avec UA Nikto → HTTP 200
+-- 2d. dépôt Git exposé --
+GET /.git/config → HTTP 404
+-- 2e. 7 tentatives de connexion SSH en moins de 10 s --
+7 SYN vers 192.168.99.12:22 envoyés
+
+== 3. alertes produites par le trafic légitime ==
+  alertes : 0
+  (les requêtes HTTP légitimes ne déclenchent aucune règle)
+
+== 4. alertes produites par le trafic suspect ==
+15:42:38  sid=1000001  192.168.99.11 → 192.168.99.12:0  LAB Ping ICMP vers le serveur surveille
+15:42:38  sid=1000001  192.168.99.11 → 192.168.99.12:0  LAB Ping ICMP vers le serveur surveille
+15:42:38  sid=1000001  192.168.99.11 → 192.168.99.12:0  LAB Ping ICMP vers le serveur surveille
+15:42:39  sid=1000002  192.168.99.11 → 192.168.99.12:80  LAB Tentative de lecture /.env
+15:42:39  sid=1000003  192.168.99.11 → 192.168.99.12:80  LAB Scanner web Nikto detecte
+15:42:39  sid=1000005  192.168.99.11 → 192.168.99.12:80  LAB Acces au depot Git expose
+15:42:40  sid=1000004  192.168.99.11 → 192.168.99.12:22  LAB Tentatives SSH repetees depuis la meme source
+
+-- comptage par règle --
+      3 1000001 LAB Ping ICMP vers le serveur surveille
+      1 1000002 LAB Tentative de lecture /.env
+      1 1000003 LAB Scanner web Nikto detecte
+      1 1000004 LAB Tentatives SSH repetees depuis la meme source
+      1 1000005 LAB Acces au depot Git expose
+
+== 5. fast.log (extrait) ==
+12/17/2026-15:42:38.085267  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Priority: 3] {ICMP} 192.168.99.11:8 -> 192.168.99.12:0
+12/17/2026-15:42:38.386053  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Priority: 3] {ICMP} 192.168.99.11:8 -> 192.168.99.12:0
+12/17/2026-15:42:38.686634  [**] [1:1000001:1] LAB Ping ICMP vers le serveur surveille [**] [Classification: Generic ICMP event] [Priority: 3] {ICMP} 192.168.99.11:8 -> 192.168.99.12:0
+12/17/2026-15:42:39.083771  [**] [1:1000002:1] LAB Tentative de lecture /.env [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.99.11:35462 -> 192.168.99.12:80
+12/17/2026-15:42:39.538851  [**] [1:1000003:1] LAB Scanner web Nikto detecte [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.99.11:35470 -> 192.168.99.12:80
+12/17/2026-15:42:39.952004  [**] [1:1000005:1] LAB Acces au depot Git expose [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.99.11:35480 -> 192.168.99.12:80
+12/17/2026-15:42:40.400987  [**] [1:1000004:1] LAB Tentatives SSH repetees depuis la meme source [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.168.99.11:37884 -> 192.168.99.12:22

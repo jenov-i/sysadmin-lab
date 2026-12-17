@@ -6190,9 +6190,9 @@
       "level": "Intermédiaire",
       "title": "Mettre en place Suricata avec règles personnalisées",
       "deliverable": "Règle écrite et déclenchée en test",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees",
+      "published_at": "2026-12-17"
     },
     {
       "id": "11-515",
