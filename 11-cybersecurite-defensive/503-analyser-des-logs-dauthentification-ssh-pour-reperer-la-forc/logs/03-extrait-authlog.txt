@@ -1,0 +1,31 @@
+==== lab-linux-04 (192.168.99.14) · extrait réel du journal figé /var/log/auth.log.scenario-503 · 2027-01-01 11:49:21 WAT ====
+-- identite du journal --
+  1210 135918 /var/log/auth.log.scenario-503
+35c23368784b5c4b823bcee7eb7069d85ac514aec81d4959a1eadb24068ad029  /var/log/auth.log.scenario-503
+
+-- compteurs (lignes sshd uniquement) --
+  Failed password (invalid user) : 63
+  Failed password (compte existant) : 26
+  Accepted password : 2
+  Accepted publickey : 77
+  Marqueur MARQUEUR-DEBUT-503 : 1
+
+-- premieres lignes de la rafale --
+Jan  1 10:40:40 lab-linux-04 ssh-503: MARQUEUR-DEBUT-503 2027-01-01T10:40:40+00:00
+Jan  1 10:41:08 lab-linux-04 sshd[1709]: Failed password for root from 192.168.99.11 port 37916 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1707]: Failed password for invalid user postgres from 192.168.99.11 port 37898 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1710]: Failed password for invalid user ubuntu from 192.168.99.11 port 37924 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1716]: Failed password for invalid user admin from 192.168.99.11 port 37984 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1708]: Failed password for invalid user stagiaire from 192.168.99.11 port 37908 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1712]: Failed password for test from 192.168.99.11 port 37948 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1715]: Failed password for invalid user oracle from 192.168.99.11 port 37968 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1713]: Failed password for invalid user deploy from 192.168.99.11 port 37950 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1714]: Failed password for invalid user support from 192.168.99.11 port 37964 ssh2
+  ...
+-- derniers echecs et succes --
+Jan  1 10:41:32 lab-linux-04 sshd[1935]: Failed password for invalid user deploy from 192.168.99.11 port 47602 ssh2
+Jan  1 10:41:32 lab-linux-04 sshd[1937]: Failed password for invalid user stagiaire from 192.168.99.11 port 47616 ssh2
+Jan  1 10:41:33 lab-linux-04 sshd[1939]: Failed password for invalid user admin from 192.168.99.11 port 47618 ssh2
+Jan  1 10:41:34 lab-linux-04 sshd[1941]: Failed password for invalid user oracle from 192.168.99.11 port 47622 ssh2
+Jan  1 10:41:34 lab-linux-04 sshd[1943]: Failed password for invalid user support from 192.168.99.11 port 47624 ssh2
+Jan  1 10:41:36 lab-linux-04 sshd[1945]: Accepted password for victime from 192.168.99.11 port 44118 ssh2

@@ -1,0 +1,30 @@
+==== lab-linux-04 (192.168.99.14) · 01-preparer-cible.sh · 2027-01-01 11:40:41 WAT · code 0 ====
+== Préparation de la cible SSH · 2027-01-01T10:40:38+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+  OS   : Ubuntu 22.04.5 LTS
+
+== Services et configuration SSH ==
+  ssh      active / enabled
+  rsyslog  active / enabled
+  logingracetime 120
+  maxauthtries 6
+  permitrootlogin without-password
+  pubkeyauthentication yes
+  passwordauthentication yes
+  kbdinteractiveauthentication no
+  maxstartups 10:30:100
+
+== Remise à zéro du journal d'authentification ==
+  copie de référence : /var/log/auth.log.avant-503 (22418 octets, 222 lignes)
+  journal après remise à zéro : 1 ligne(s)
+  Jan  1 10:40:40 lab-linux-04 ssh-503: MARQUEUR-DEBUT-503 2027-01-01T10:40:40+00:00
+
+== Compte de test victime ==
+  compte : uid=1001(victime) gid=1001(victime) groups=1001(victime)
+  mot de passe aléatoire (16 caractères) : /root/.503-mot-de-passe (600, hors journal)
+
+== Outils disponibles sur la cible ==
+  sshd       /usr/sbin/sshd
+  iptables   /usr/sbin/iptables
+  python3    /usr/bin/python3
+  ausearch   absent

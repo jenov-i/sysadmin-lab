@@ -1,0 +1,11 @@
+# Dictionnaire de test pour la simulation de force brute SSH (projet 11-503).
+# Aucun secret réel : mots de passe faibles génériques, utilisés uniquement
+# contre lab-linux-04 dans le laboratoire fermé.
+123456
+password
+admin
+ubuntu
+root
+toor
+letmein
+Passw0rd!

@@ -1,0 +1,20 @@
+==== lab-linux-01 (192.168.99.11) · 02-simuler-bruteforce.sh · 2027-01-01 11:41:36 WAT · code 0 ====
+== Simulation de force brute SSH · 2027-01-01T11:41:06+01:00 ==
+  attaquant : lab-linux-01 (192.168.99.11)
+  cible     : 192.168.99.14:22
+
+  dictionnaire : 8 mots de passe faibles + 1 secret aléatoire de test
+  comptes ciblés : 10 (root admin oracle postgres ubuntu test support stagiaire victime deploy)
+  total tentatives prévues : 90
+
+-- Phase 1 : 90 tentatives en 30 s --
+  échecs : 89 · succès : 1
+  SUCCES : compte 'victime' authentifié par mot de passe depuis 192.168.99.11 à 2027-01-01T10:41:29Z
+  (le mot de passe ayant réussi est l'entrée secrète générée par 01-preparer-cible.sh)
+
+-- Commande post-exploitation exécutée sur la cible avec la session obtenue --
+  uid=1001(victime) gid=1001(victime) groups=1001(victime)
+  lab-linux-04
+  session ouverte par authentification par mot de passe
+
+== Fin de la simulation · 2027-01-01T11:41:36+01:00 ==
