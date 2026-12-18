@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**29 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-17.
+**30 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-18.
 
 ## Comment c'est construit
 
@@ -78,9 +78,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap)
 - [Mettre en place un PKI à deux niveaux (racine hors ligne, intermédiaire en ligne)](10-identite-pki/471-mettre-en-place-un-pki-a-deux-niveaux-racine-hors-ligne-intermediaire-en-ligne)
 
-### 11-cybersecurite-defensive · 1
+### 11-cybersecurite-defensive · 2
 
 - [Mettre en place Suricata avec règles personnalisées](11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees)
+- [Mettre en place Zeek pour analyser le trafic réseau](11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau)
 
 ### Tests d'intrusion (lab) · 2
 

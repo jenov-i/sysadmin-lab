@@ -1,0 +1,37 @@
+==== campagne Zeek 2026-12-18T11:06:35+01:00 ====
+source : lab-linux-01 (192.168.99.11) → cible surveillée : lab-linux-02 (192.168.99.12)
+
+== 0. journaux Zeek remis à zéro ==
+zeek         standalone localhost     running   58401  18 Dec 11:06:37
+
+== 1. trafic légitime (aucune notice attendue) ==
+GET / → HTTP 200
+GET /index.html → HTTP 200
+DNS www.lab.test → 192.168.99.12
+
+== 2. signaux suspects ==
+-- 2a. lecture de /.env --
+GET /.env → HTTP 404
+-- 2b. scanner Nikto (User-Agent) --
+GET / avec UA Nikto → HTTP 200
+-- 2c. dépôt Git exposé --
+GET /.git/config → HTTP 404
+-- 2d. requête DNS d'exfiltration --
+DNS exfil.lab.test → 192.168.99.12
+-- 2e. six connexions SSH en échec en moins de 10 s --
+  6 tentatives SSH terminées
+
+== 3. notices produites ==
+1797588408.862104	LAB::Sensitive_Path	LAB chemin sensible demande : /.env	/.env
+1797588409.108977	LAB::Scan_Web_Nikto	LAB scanner web Nikto depuis 192.168.99.11	Nikto/2.5.0
+1797588409.373682	LAB::Sensitive_Path	LAB chemin sensible demande : /.git/config	/.git/config
+1797588409.608136	LAB::DNS_Exfiltration	LAB requete DNS suspecte : exfil.lab.test	exfil.lab.test
+1797588410.208748	LAB::SSH_Burst	LAB rafale SSH : 5 connexions en 10 s depuis 192.168.99.11	-
+
+== 4. comptage des journaux ==
+   71 /opt/zeek/logs/current/conn.log
+   21 /opt/zeek/logs/current/http.log
+   19 /opt/zeek/logs/current/dns.log
+   14 /opt/zeek/logs/current/ssh.log
+   13 /opt/zeek/logs/current/notice.log
+  138 total

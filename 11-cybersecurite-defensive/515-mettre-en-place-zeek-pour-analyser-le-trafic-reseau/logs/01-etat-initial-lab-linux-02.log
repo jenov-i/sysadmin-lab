@@ -1,0 +1,34 @@
+==== lab-linux-02 (192.168.99.12) · 01-etat-initial.sh · 2026-12-18 10:53:43 WAT · code 0 ====
+==== état initial Zeek 2026-12-18T10:53:43+01:00 ====
+hôte     : lab-linux-02
+système  : Ubuntu 22.04.5 LTS
+noyau    : 5.15.0-204-generic
+adresses : ens33 192.168.99.12/24
+cpu/ram  : 2 vCPU · 2932 Mo RAM
+disque   : 17G libres / 28G
+
+== paquets ==
+  zeek           absent
+  zeekctl        absent
+  suricata       1:6.0.4-3
+  apache2        2.4.52-1ubuntu4.29
+  nginx          absent
+  openssh-server 1:8.9p1-3ubuntu0.18
+  dnsmasq        absent
+
+== binaires et dépôts ==
+  zeek       absent
+  zeekctl    absent
+  zeek-cut   absent
+  dépôt Zeek non configuré
+
+== services en écoute ==
+  0.0.0.0:22 users:(("sshd",pid=1340,fd=3))
+  127.0.0.53%lo:53 users:(("systemd-resolve",pid=938,fd=14))
+  [::]:22 users:(("sshd",pid=1340,fd=4))
+  *:80 users:(("apache2",pid=1528,fd=4),("apache2",pid=1527,fd=4),("apache2",pid=1526,fd=4),("apache2",pid=1525,fd=4),("apache2",pid=1524,fd=4),("apache2",pid=1449,fd=4))
+  service zeek : inactive
+absent
+  service suricata : active
+  service apache2 : active
+  port UDP 53 : 1 processus

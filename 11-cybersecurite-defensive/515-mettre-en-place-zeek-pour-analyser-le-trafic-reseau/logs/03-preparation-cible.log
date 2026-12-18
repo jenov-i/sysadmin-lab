@@ -1,0 +1,87 @@
+==== lab-linux-02 (192.168.99.12) · 03-preparer-cible.sh · 2026-12-18 10:57:12 WAT · code 0 ====
+== Installation de dnsmasq ==
+Selecting previously unselected package dnsmasq.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 133304 files and directories currently installed.)
+Preparing to unpack .../dnsmasq_2.91-0ubuntu0.22.04.2_all.deb ...
+Unpacking dnsmasq (2.91-0ubuntu0.22.04.2) ...
+Setting up dnsmasq (2.91-0ubuntu0.22.04.2) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/dnsmasq.service → /lib/systemd/system/dnsmasq.service.
+Job for dnsmasq.service failed because the control process exited with error code.
+See "systemctl status dnsmasq.service" and "journalctl -xeu dnsmasq.service" for details.
+invoke-rc.d: initscript dnsmasq, action "start" failed.
+[0;1;31m×[0m dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server
+     Loaded: loaded (]8;;file://lab-linux-02/lib/systemd/system/dnsmasq.service/lib/systemd/system/dnsmasq.service]8;;; enabled; vendor preset: enabled)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Fri 2026-12-18 10:57:07 WAT; 7ms ago
+    Process: 6236 ExecStartPre=/etc/init.d/dnsmasq checkconfig (code=exited, status=0/SUCCESS)
+    Process: 6244 ExecStart=/etc/init.d/dnsmasq systemd-exec [0;1;31m(code=exited, status=2)[0m
+        CPU: 27ms
+
+Dec 18 10:57:07 lab-linux-02 systemd[1]: Starting dnsmasq - A lightweight DHCP and caching DNS server...
+Dec 18 10:57:07 lab-linux-02 dnsmasq[6244]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 18 10:57:07 lab-linux-02 dnsmasq[6244]: [0;1;31m[0;1;39m[0;1;31mfailed to create listening socket for port 53: Address already in use[0m
+Dec 18 10:57:07 lab-linux-02 dnsmasq[6244]: [0;1;31m[0;1;39m[0;1;31mFAILED to start up[0m
+Dec 18 10:57:07 lab-linux-02 systemd[1]: [0;1;39m[0;1;31m[0;1;39mdnsmasq.service: Control process exited, code=exited, status=2/INVALIDARGUMENT[0m
+Dec 18 10:57:07 lab-linux-02 systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mdnsmasq.service: Failed with result 'exit-code'.[0m
+Dec 18 10:57:07 lab-linux-02 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start dnsmasq - A lightweight DHCP and caching DNS server.[0m
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart ntopng.service
+ systemctl restart suricata.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart unattended-upgrades.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+== Configuration du résolveur de labo ==
+active
+
+== Écoute sur 192.168.99.12:53 ==
+UNCONN 0      0                             127.0.0.1:53         0.0.0.0:*    users:(("dnsmasq",pid=6492,fd=6))        
+UNCONN 0      0                         192.168.99.12:53         0.0.0.0:*    users:(("dnsmasq",pid=6492,fd=4))        
+UNCONN 0      0                         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=938,fd=13))
+UNCONN 0      0                                 [::1]:53            [::]:*    users:(("dnsmasq",pid=6492,fd=10))       
+UNCONN 0      0      [fe80::20c:29ff:fe98:d900]%ens33:53            [::]:*    users:(("dnsmasq",pid=6492,fd=8))        
+
+== Test local des deux zones ==
+  www.lab.test → réponse DNS de 46 octets
+  exfil.lab.test → réponse DNS de 48 octets
+
+== Services d'appui ==
+  apache2    active
+  ssh        active
+  dnsmasq    active
+  suricata   active
+Synchronizing state of dnsmasq.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable dnsmasq

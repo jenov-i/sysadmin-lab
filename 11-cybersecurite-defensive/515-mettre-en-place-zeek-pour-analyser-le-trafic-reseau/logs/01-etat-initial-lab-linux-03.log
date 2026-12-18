@@ -1,0 +1,39 @@
+==== lab-linux-03 (192.168.99.13) · 01-etat-initial.sh · 2026-12-18 10:53:44 WAT · code 0 ====
+==== état initial Zeek 2026-12-18T09:53:44+00:00 ====
+hôte     : lab-linux-03
+système  : Ubuntu 22.04.5 LTS
+noyau    : 5.15.0-203-generic
+adresses : ens33 192.168.99.13/24
+cpu/ram  : 2 vCPU · 1927 Mo RAM
+disque   : 2,2G libres / 9,8G
+
+== paquets ==
+  zeek           absent
+  zeekctl        absent
+  suricata       absent
+  apache2        absent
+  nginx          1.18.0-6ubuntu14.25
+  openssh-server 1:8.9p1-3ubuntu0.18
+  dnsmasq        absent
+
+== binaires et dépôts ==
+  zeek       absent
+  zeekctl    absent
+  zeek-cut   absent
+  dépôt Zeek non configuré
+
+== services en écoute ==
+  0.0.0.0:22 users:(("sshd",pid=917,fd=3))
+  0.0.0.0:8080 users:(("nginx",pid=37108,fd=7),("nginx",pid=37107,fd=7),("nginx",pid=37104,fd=7))
+  0.0.0.0:80 users:(("nginx",pid=37108,fd=9),("nginx",pid=37107,fd=9),("nginx",pid=37104,fd=9))
+  127.0.0.53%lo:53 users:(("systemd-resolve",pid=828,fd=14))
+  [::]:22 users:(("sshd",pid=917,fd=4))
+  [::]:8080 users:(("nginx",pid=37108,fd=8),("nginx",pid=37107,fd=8),("nginx",pid=37104,fd=8))
+  [::]:80 users:(("nginx",pid=37108,fd=10),("nginx",pid=37107,fd=10),("nginx",pid=37104,fd=10))
+  service zeek : inactive
+absent
+  service suricata : inactive
+absent
+  service apache2 : inactive
+absent
+  port UDP 53 : 1 processus

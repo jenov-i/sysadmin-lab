@@ -1,0 +1,60 @@
+==== lab-linux-02 (192.168.99.12) · 04-configurer-zeek.sh · 2026-12-18 11:06:23 WAT · code 0 ====
+== Script de détection ==
+92 /opt/zeek/share/zeek/site/lab-detection.zeek
+
+== Interface surveillée : ens33 ==
+[zeek]
+type=standalone
+interface=ens33
+
+== Réseau du labo déclaré ==
+192.168.99.0/24	Lab VMware vmnet8
+
+== local.zeek : détections locales ==
+# Uncomment this to source zkg's package state
+# @load packages
+
+# --- Labo 11-515 : chargement des détections maison ---
+@load lab-detection
+
+== Contrôle de syntaxe des scripts ==
+  lab-detection.zeek : syntaxe valide
+  local.zeek : syntaxe valide
+
+== Déploiement ZeekControl ==
+checking configurations ...
+installing ...
+removing old policies in /opt/zeek/spool/installed-scripts-do-not-touch/site ...
+removing old policies in /opt/zeek/spool/installed-scripts-do-not-touch/auto ...
+creating policy directories ...
+installing site policies ...
+generating standalone-layout.zeek ...
+generating local-networks.zeek ...
+generating zeekctl-config.zeek ...
+generating zeekctl-config.sh ...
+stopping ...
+stopping zeek ...
+starting ...
+starting zeek ...
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     running   54971  18 Dec 11:06:18
+
+== Journaux produits ==
+  total 76K
+  -rw-r--r-- 1 root zeek 1.1K Dec 18 11:06 conn.log
+  -rw-r--r-- 1 root zeek 1.2K Dec 18 11:06 files.log
+  -rw-r--r-- 1 root zeek  997 Dec 18 11:06 http.log
+  -rw-r--r-- 1 root zeek  241 Dec 18 11:06 known_services.log
+  -rw-r--r-- 1 root zeek  36K Dec 18 11:06 loaded_scripts.log
+  -rw-r--r-- 1 root zeek  251 Dec 18 11:06 packet_filter.log
+  -rw-r--r-- 1 root zeek  406 Dec 18 11:06 software.log
+  -rw-r--r-- 1 root zeek  709 Dec 18 11:06 stats.log
+  -rw-r--r-- 1 root zeek   20 Dec 18 11:06 stderr.log
+  -rw-r--r-- 1 root zeek  204 Dec 18 11:06 stdout.log
+  -rw-r--r-- 1 root zeek 1.2K Dec 18 11:06 weird.log
+
+== Unité systemd pour le démarrage automatique ==
+enabled
+
+== Processus Zeek ==
+  54971 /opt/zeek/bin/zeek -i ens33 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek polic
