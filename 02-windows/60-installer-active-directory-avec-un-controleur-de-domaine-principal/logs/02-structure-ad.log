@@ -1,0 +1,107 @@
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:31:27+01:00 · compte ENTREPRISE\Administrateur ====
+-- stderr --
+La ligne de commande est trop longue.
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:31:46+01:00 · compte ENTREPRISE\Administrateur ====
+-- stderr --
+La ligne de commande est trop longue.
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:31:51+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Client DNS du DC et redirecteur ==
+carte Ethernet0 : DNS = 127.0.0.1
+redirecteur : 192.168.99.2, 1.1.1.1
+
+== 2. Corbeille Active Directory ==
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:32:28+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Client DNS du DC et redirecteur ==
+carte Ethernet0 : DNS = 127.0.0.1
+redirecteur : 192.168.99.2, 1.1.1.1
+
+== 2. Corbeille Active Directory ==
+ERREUR: Impossible de trouver un serveur par défaut avec les services Web Active Directory en cours d'exécution.
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:36:01+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Client DNS du DC et redirecteur ==
+carte Ethernet0 : DNS = 192.168.99.21
+redirecteur : 192.168.99.2, 1.1.1.1
+
+== 2. Corbeille Active Directory ==
+Recycle Bin : CN=Partitions,CN=Configuration,DC=entreprise,DC=lab
+
+== 3. Unités d'organisation ==
+ERREUR: Objet de l'annuaire non trouvé
+-- fin · code 1 --
+
+==== lab-win-01 (192.168.99.21) · 02-structure-ad.ps1 · 2026-12-20T00:36:26+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Client DNS du DC et redirecteur ==
+carte Ethernet0 : DNS = 192.168.99.21
+redirecteur : 192.168.99.2, 1.1.1.1
+
+== 2. Corbeille Active Directory ==
+Recycle Bin : CN=Partitions,CN=Configuration,DC=entreprise,DC=lab, CN=NTDS Settings,CN=LAB-WIN-01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=entreprise,DC=lab
+
+== 3. Unités d'organisation ==
+  = OU=Entreprise,DC=entreprise,DC=lab (deja presente)
+  + OU=Direction,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Admins,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Services,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Finance,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Windows,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Linux,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Serveurs,OU=Entreprise,DC=entreprise,DC=lab
+  + OU=Groupes,OU=Entreprise,DC=entreprise,DC=lab
+
+== 4. Groupes de sécurité ==
+  + GG_ADMINS_IT
+  + GG_LINUX_SSH
+  + GG_FINANCE
+  + GG_UTILISATEURS
+
+== 5. Comptes utilisateurs et de service ==
+  + alice.martin (Alice Martin) dans OU=Admins,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+  + chloe.diallo (Chloe Diallo) dans OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+  + bruno.kone (Bruno Kone) dans OU=Finance,OU=Entreprise,DC=entreprise,DC=lab
+  + svc-sauvegarde (Service Sauvegarde) dans OU=Services,OU=Informatique,OU=Entreprise,DC=entreprise,DC=lab
+
+== 6. Politiques de mots de passe ==
+Politique de domaine : 12 caracteres, historique 10, verrouillage 5 essais / 15 min
+PSO-Admins : 16 caracteres, historique 24, precedence 10
+PSO appliquee a : GG_ADMINS_IT
+
+== 7. Zone inverse et enregistrements DNS ==
+  + zone inverse 99.168.192.in-addr.arpa
+  + dc01 A 192.168.99.21
+  = lab-win-01 deja present
+  + lab-linux-01 A 192.168.99.11
+  + lab-linux-02 A 192.168.99.12
+  + lab-linux-03 A 192.168.99.13
+  + lab-linux-04 A 192.168.99.14
+  + lab-win-02 A 192.168.99.22
+
+== 8. Contrôles rapides ==
+
+Name                Type IPAddress    
+----                ---- ---------    
+dc01.entreprise.lab    A 192.168.99.21
+
+
+
+
+Name                        Type IPAddress    
+----                        ---- ---------    
+lab-linux-01.entreprise.lab    A 192.168.99.11
+
+
+
+OU totales    : 12
+Groupes total : 52
+Comptes total : 8
+-- fin · code 0 --
+

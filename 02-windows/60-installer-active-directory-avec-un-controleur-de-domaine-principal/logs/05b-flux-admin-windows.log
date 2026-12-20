@@ -1,0 +1,41 @@
+== Profils rÃ©seau et pare-feu ==
+
+InterfaceAlias     NetworkCategory
+--------------     ---------------
+Ethernet0      DomainAuthenticated
+
+
+
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True        NotConfigured
+Private   False        NotConfigured
+Public    False        NotConfigured
+
+
+
+== RÃ¨gles natives WinRM / RDP avant ==
+
+  + rÃ¨gle crÃ©Ã©e : LAB-WinRM-5985 (TCP 5985, tous profils)
+  + rÃ¨gle crÃ©Ã©e : LAB-RDP-3389 (TCP 3389, tous profils)
+== RÃ¨gles LAB aprÃ¨s ==
+
+DisplayName    Enabled Profile Action Direction
+-----------    ------- ------- ------ ---------
+LAB-WinRM-5985    True     Any  Allow   Inbound
+LAB-RDP-3389      True     Any  Allow   Inbound
+
+
+
+== Services ==
+
+Name         Status StartType
+----         ------ ---------
+TermService Running    Manual
+WinRM       Stopped Automatic
+
+
+
+== Ã%couteurs WinRM ==
+

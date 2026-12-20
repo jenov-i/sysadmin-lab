@@ -741,9 +741,10 @@
       "level": "Intermédiaire",
       "title": "Installer Active Directory avec un contrôleur de domaine principal",
       "deliverable": "Domaine fonctionnel avec DNS intégré",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal",
+      "published_at": "2026-12-20",
+      "updated_at": "2026-12-20"
     },
     {
       "id": "02-61",

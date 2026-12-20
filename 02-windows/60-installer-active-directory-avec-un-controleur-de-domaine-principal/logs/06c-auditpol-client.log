@@ -1,0 +1,21 @@
+==== lab-win-02 (192.168.99.22) · auditpol /get /category:* /r · 2026-12-20T01:48:22+01:00 · compte ENTREPRISE\Administrateur ====
+lignes avec GUID : 59 · sous-catégories actives : 16
+
+LAB-WIN-02,Système,Extension système de sécurité,{0CCE9211-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Intégrité du système,{0CCE9212-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Modification de l'état de la sécurité,{0CCE9210-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Ouvrir la session,{0CCE9215-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Fermer la session,{0CCE9216-69AE-11D9-BED3-505054503030},Réussite,
+LAB-WIN-02,Système,Verrouillage du compte,{0CCE9217-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Ouverture de session spéciale,{0CCE921B-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Création du processus,{0CCE922B-69AE-11D9-BED3-505054503030},Réussite,
+LAB-WIN-02,Système,Modification de la stratégie d'audit,{0CCE922F-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Modification de la stratégie d'authentification,{0CCE9230-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Gestion des groupes de sécurité,{0CCE9237-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Gestion des comptes d'utilisateur,{0CCE9235-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Modification du service d'annuaire,{0CCE923C-69AE-11D9-BED3-505054503030},Réussite,
+LAB-WIN-02,Système,Opérations de ticket du service Kerberos,{0CCE9240-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Service d'authentification Kerberos,{0CCE9242-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Validation des informations d'identification,{0CCE923F-69AE-11D9-BED3-505054503030},Succès et échec,
+
+-- fin · code 0 --

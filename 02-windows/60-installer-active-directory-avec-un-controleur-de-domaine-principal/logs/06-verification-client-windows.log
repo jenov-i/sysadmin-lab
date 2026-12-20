@@ -1,0 +1,125 @@
+==== lab-win-02 (192.168.99.22) · 06-verifier-client-windows.ps1 · 2026-12-20T01:11:05+01:00 · compte ENTREPRISE\Administrateur ====
+== 1. Appartenance au domaine et canal sécurisé ==
+hôte          : LAB-WIN-02
+domaine       : entreprise.lab (PartOfDomain=True)
+identité      : entreprise\administrateur
+DNS client    : 192.168.99.21
+canal sécurisé: Opération « Test-ComputerSecureChannel » en cours sur la cible « lab-win-02 ». True Le canal sécurisé entre l'ordinateur local et le domaine entreprise.lab fonctionne correctement.
+Indicateurs : b0 HAS_IP  HAS_TIMESERV 
+Nom du contrôleur de domaine approuvé \\lab-win-01.entreprise.lab 
+Statut de la connexion du contrôleur de domaine approuvé Status = 0 0x0 NERR_Success
+Vérification de l'approbation Status = 0 0x0 NERR_Success
+La commande a été correctement exécutée
+
+
+== 2. Application des stratégies de groupe ==
+La mise à jour de la stratégie d'ordinateur s'est terminée sans erreur.
+
+La mise à jour de la stratégie utilisateur s'est terminée sans erreur.
+
+
+
+
+
+    Heure de la dernière application de la stratégie de groupe : 20/12/2026 à 01:11:10
+    Stratégie de groupe appliquée depuis :      lab-win-01.entreprise.lab
+    Nom du domaine......................... : ENTREPRISE
+    Type de domaine........................ : Windows 2008 ou supérieur
+    Objets Stratégie de groupe appliqués
+        Default Domain Policy
+        GPO-PKI-AutoEnrollment
+        GPO-Audit-Avance
+        GPO-Durcissement-Windows
+    Les objets stratégie de groupe n'ont pas été appliqués
+
+
+
+
+== 3. Stratégie d'audit reçue par le poste ==
+
+LAB-WIN-02,Système,Ouvrir la session,{0CCE9215-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Fermer la session,{0CCE9216-69AE-11D9-BED3-505054503030},Réussite,
+LAB-WIN-02,Système,Verrouillage du compte,{0CCE9217-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Ouverture de session spéciale,{0CCE921B-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Création du processus,{0CCE922B-69AE-11D9-BED3-505054503030},Réussite,
+LAB-WIN-02,Système,Modification de la stratégie d'authentification,{0CCE9230-69AE-11D9-BED3-505054503030},Succès et 
+échec,
+LAB-WIN-02,Système,Modification de la stratégie d'audit,{0CCE922F-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Gestion des groupes de sécurité,{0CCE9237-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Gestion des comptes d'utilisateur,{0CCE9235-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Opérations de ticket du service Kerberos,{0CCE9240-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Service d'authentification Kerberos,{0CCE9242-69AE-11D9-BED3-505054503030},Succès et échec,
+LAB-WIN-02,Système,Validation des informations d'identification,{0CCE923F-69AE-11D9-BED3-505054503030},Succès et échec,
+
+
+
+
+== 4. Durcissement : registre appliqué ==
+HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging : EnableScriptBlockLogging=1
+HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging : EnableModuleLogging=1
+HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection : DisableRealtimeMonitoring=0, DisableBehaviorMonitoring=0, DisableScriptScanning=0
+HKLM:\Software\Policies\Microsoft\Windows Defender : DisableAntiSpyware=0, PUAProtection=1
+HKLM:\Software\Policies\Microsoft\WindowsFirewall\DomainProfile : EnableFirewall=1, DefaultInboundAction=1, DefaultOutboundAction=0
+HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System : InactivityTimeoutSecs=900
+HKLM:\Software\Policies\Microsoft\Windows NT\DNSClient : EnableMulticast=0
+HKLM:\Software\Policies\Microsoft\Windows NT\Terminal Services : fDenyTSConnections=0, UserAuthentication=1
+HKLM:\Software\Policies\Microsoft\Windows\CertificateServicesClient\AutoEnrollment : Enabled=1, AEPolicy=7
+
+== 5. PKI : racine de confiance et certificat ordinateur ==
+
+
+Subject    : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+Thumbprint : 171EB38F60F40F2369DEEA9B899F297ABEB86922
+NotAfter   : 20/12/2036 00:38:05
+
+
+
+
+CertUtil: -pulse La commande sÆest terminÚe correctement.
+
+
+
+Subject    : CN=lab-win-02.entreprise.lab
+Issuer     : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+NotAfter   : 20/12/2027 00:40:22
+Thumbprint : 3DBE79AA2239DFC63F683F6F158979981ED59AEF
+EKU        : Authentification du client, Authentification du serveur
+
+Subject    : CN=lab-win-02.entreprise.lab
+Issuer     : CN=Entreprise-Lab-Root-CA, DC=entreprise, DC=lab
+NotAfter   : 20/12/2027 00:39:59
+Thumbprint : 216E878B1A0722D010F44186E246435E29D4F599
+EKU        : Authentification du client, Authentification du serveur
+
+
+
+
+
+== 6. Journalisation PowerShell : événements 4104 ==
+Événements ScriptBlock (4104) trouvés : True
+
+TimeCreated           Id Extrait                                                                                   
+-----------           -- -------                                                                                   
+20/12/2026 01:11:35 4104 Création du texte Scriptblock (1 sur 1) : ...                                             
+20/12/2026 01:11:35 4104 Création du texte Scriptblock (1 sur 1) : ...                                             
+20/12/2026 01:11:27 4104 Création du texte Scriptblock (1 sur 1) : ...                                             
+
+
+
+
+== 7. Événements d'ouverture de session audités (4624) ==
+Événements 4624 (session réussie) présents : True
+
+TimeCreated           Id Extrait                                                                                       
+-----------           -- -------                                                                                       
+20/12/2026 01:11:28 4624 L'ouverture de session d'un compte s'est correctement déroulée.  Objet: 	ID de sécurité:		    
+                         S-1-0-0                                                                                       
+20/12/2026 01:11:12 4624 L'ouverture de session d'un compte s'est correctement déroulée.  Objet: 	ID de sécurité:		    
+                         S-1-0-0                                                                                       
+20/12/2026 01:11:12 4624 L'ouverture de session d'un compte s'est correctement déroulée.  Objet: 	ID de sécurité:		    
+                         S-1-5-18                                                                                      
+
+
+
+-- fin · code 0 --
+

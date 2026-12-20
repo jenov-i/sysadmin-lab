@@ -1,0 +1,8 @@
+==== lab-win-02 (192.168.99.22) · authentification WinRM ENTREPRISE\alice.martin · 2026-12-20T01:11:45+01:00 ====
+identite WinRM : entreprise\alice.martin
+hote           : LAB-WIN-02 / domaine entreprise.lab
+admin local    : True
+groupes        : 
+GPO-PKI       : 2 certificat(s) emis par la CA
+
+-- fin · code 0 --

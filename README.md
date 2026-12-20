@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**30 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-18.
+**31 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
 
 ## Comment c'est construit
 
@@ -43,9 +43,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Créer un tableau de bord d'état système en temps réel avec un script et un serveur web léger](01-linux/48-creer-un-tableau-de-bord-d-etat-systeme-en-temps-reel-avec-u)
 - [Configurer rsyslog pour centraliser les logs de plusieurs serveurs Linux](01-linux/50-configurer-rsyslog-pour-centraliser-les-logs-de-plusieurs-serveurs-linux)
 
-### Windows Server & Active Directory · 1
+### Windows Server & Active Directory · 2
 
 - [02-51 — Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
+- [Installer Active Directory avec un contrôleur de domaine principal](02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal)
 
 ### Réseaux (LAN/WAN) · 1
 

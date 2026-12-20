@@ -1,0 +1,27 @@
+==== lab-win-01 (192.168.99.21) · 01-promouvoir-dc.ps1 · 2026-12-20T00:28:04+01:00 · compte Administrateur ====
+== �tat avant promotion ==
+h�te        : LAB-WIN-01
+domaine     : WORKGROUP
+r�le AD DS  : True
+
+== Promotion : nouvelle for�t entreprise.lab (NetBIOS ENTREPRISE, niveau Win2016) ==
+Promotion interrompue par le red�marrage : Cannot bind parameter 'ForestMode'. Cannot convert value "Win2016" to type "Microsoft.DirectoryServices.Deployment.Types.ForestMode". Error: "Unable to match the identifier name Win2016 to a valid enumerator name. Specify one of the following enumerator names and try again:
+Win2008, Win2008R2, Win2012, Win2012R2, WinThreshold, Default"
+-- fin · code 0 --
+
+==== lab-win-01 (192.168.99.21) · 01-promouvoir-dc.ps1 · 2026-12-20T00:28:14+01:00 · compte Administrateur ====
+== État avant promotion ==
+hôte        : LAB-WIN-01
+domaine     : WORKGROUP
+rôle AD DS  : True
+
+== Promotion : nouvelle forêt entreprise.lab (NetBIOS ENTREPRISE, niveau Win2016) ==
+
+Message                                 Context           RebootRequired  Status
+-------                                 -------           --------------  ------
+L'opération s'est déroulée avec succès. DCPromo.General.3          False Success
+Promotion terminée ; redémarrage automatique en cours.
+
+
+-- fin · code 0 --
+

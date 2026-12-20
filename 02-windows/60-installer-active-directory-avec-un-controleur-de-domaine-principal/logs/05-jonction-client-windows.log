@@ -1,0 +1,19 @@
+==== lab-win-02 (192.168.99.22) · 05-joindre-client-windows.ps1 · 2026-12-20T00:45:28+01:00 · compte client1 ====
+ERREUR: Impossible de charger le fichier C:\Windows\Temp\lab-06e7b54479.ps1, car l'exécution de scripts est désactivée sur ce système. Pour plus d'informations, consultez about_Execution_Policies à l'adresse https://go.microsoft.com/fwlink/?LinkID=135170.
+-- fin · code 1 --
+
+==== lab-win-02 (192.168.99.22) · 05-joindre-client-windows.ps1 · 2026-12-20T00:45:38+01:00 · compte client1 ====
+== 1. État avant jonction ==
+hôte          : LAB-WIN-02
+domaine actuel: WORKGROUP (PartOfDomain=False)
+
+== 2. Bascule DNS client vers le contrôleur de domaine ==
+carte Ethernet0 : DNS = 192.168.99.21
+Résolution lab-win-01.entreprise.lab = 192.168.99.21
+Enregistrement SRV _ldap._tcp.dc._msdcs.entreprise.lab -> lab-win-01.entreprise.lab:389
+
+== 3. Jonction au domaine ==
+Jonction demandée dans : OU=Windows,OU=Postes,OU=Entreprise,DC=entreprise,DC=lab
+Un redémarrage est nécessaire pour activer l'appartenance au domaine.
+-- fin · code 0 --
+
