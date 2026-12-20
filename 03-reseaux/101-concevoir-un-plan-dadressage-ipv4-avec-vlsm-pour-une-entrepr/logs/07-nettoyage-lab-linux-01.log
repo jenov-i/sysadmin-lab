@@ -1,0 +1,25 @@
+==== lab-linux-01 (192.168.99.11) · 07-nettoyer-site.sh · 2026-12-20 06:48:26 WAT · code 0 ====
+== Nettoyage VLSM — lab-linux-01 ==
+interface supprimée : vlsm-par-lan
+interface supprimée : vlsm-par-vox
+interface supprimée : vlsm-par-wifi
+interface supprimée : vlsm-par-srv
+interface supprimée : vlsm-par-adm
+interface supprimée : vlsm-par-dmz
+interface supprimée : vlsm-par-w-lyo
+interface supprimée : vlsm-par-w-bod
+interface supprimée : vlsm-par-w-lil
+interface supprimée : vlsm-par-lo
+route supprimée : 10.120.8.0/22
+route supprimée : 10.120.12.0/23
+route supprimée : 10.120.14.0/23
+route supprimée : 10.120.16.2
+route supprimée : 10.120.16.6
+route supprimée : 10.120.16.10
+route supprimée : 10.120.16.17
+route supprimée : 10.120.16.18
+route supprimée : 10.120.16.19
+Bilan : 10 interface(s) et 9 route(s) supprimées
+Contrôle : 0 interface(s) vlsm-* restante(s), 0 route(s) 10.120.* restante(s)
+/tmp/vlsm supprimé
+OK : configuration de validation retirée, état d'origine retrouvé

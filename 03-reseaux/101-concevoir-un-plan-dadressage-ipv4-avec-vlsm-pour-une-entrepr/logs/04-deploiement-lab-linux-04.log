@@ -1,0 +1,31 @@
+==== lab-linux-04 (192.168.99.14) · 04-deployer-site.sh · 2026-12-20 06:42:39 WAT · code 0 ====
+== Déploiement VLSM — lab-linux-04 · LIL (Agence Lille) · 192.168.99.14 via ens33 ==
+
+-- 1. Nettoyage préalable des interfaces vlsm-* et routes 10.120.* --
+
+-- 2. Passerelles de zones (une interface dummy par sous-réseau) --
+  vlsm-lil-lan     10.120.14.1/25     Utilisateurs (10.120.14.0/25)
+  vlsm-lil-vox     10.120.14.129/26   Voix (10.120.14.128/26)
+  vlsm-lil-wifi    10.120.14.193/26   Wi-Fi (10.120.14.192/26)
+  vlsm-lil-adm     10.120.15.1/28     Administration (10.120.15.0/28)
+
+-- 3. Liens WAN /30 (extrémité locale de chaque lien du site) --
+  vlsm-lil-w-par   10.120.16.10/30    PAR-LIL ↔ PAR (10.120.16.9)
+
+-- 4. Loopback /32 (Router-ID) --
+  vlsm-lil-lo      10.120.16.19/32
+
+-- 5. Routes résumées vers les blocs des sites distants --
+  10.120.0.0/21     via 192.168.99.11 (PAR — Siège Paris)
+  10.120.8.0/22     via 192.168.99.12 (LYO — Agence Lyon)
+  10.120.12.0/23    via 192.168.99.13 (BOD — Agence Bordeaux)
+
+-- 6. Routes /32 vers les loopbacks distants --
+  10.120.16.16/32    via 192.168.99.11 (PAR)
+  10.120.16.17/32    via 192.168.99.12 (LYO)
+  10.120.16.18/32    via 192.168.99.13 (BOD)
+
+-- 7. Routes /32 vers les extrémités WAN distantes (au-delà du /30) --
+  10.120.16.9/32     via 192.168.99.11 (PAR-LIL)
+
+Bilan LIL : 4 zones, 1 lien(s) WAN, 1 loopback, 7 routes distantes

@@ -1,0 +1,31 @@
+==== lab-linux-01 (192.168.99.11) · 01-inventaire.sh · 2026-12-20 06:42:17 WAT · code 0 ====
+== Inventaire VLSM — lab-linux-01 ==
+Date          : 2026-12-20T06:42:17+01:00
+Noyau         : 5.15.0-208-generic
+Adresses      : ens33 192.168.99.11/24 ens33 192.168.99.100/24 wg0 10.10.0.1/24 veth-site 10.10.1.1/24 br-1b3c1d14a341 172.18.0.1/16 docker0 172.17.0.1/16 
+ip_forward    : 1
+rp_filter all : 2
+
+-- Interfaces existantes (hors vlsm-*) --
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+ens33            UP             00:0c:29:61:fb:1e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wg0              UNKNOWN        <POINTOPOINT,NOARP,UP,LOWER_UP> 
+veth-site@if5    UP             d2:db:b0:10:83:0f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-1b3c1d14a341  UP             c6:57:a5:f9:be:99 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           8a:81:52:36:a1:9a <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+vethf0f41f6@if2  UP             36:a9:21:5b:e9:95 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethdd65087@if2  UP             46:a6:27:b1:a6:38 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+-- Adresses IPv4 globales existantes --
+lo               UNKNOWN        127.0.0.1/8 
+ens33            UP             192.168.99.11/24 192.168.99.100/24 
+wg0              UNKNOWN        10.10.0.1/24 
+veth-site@if5    UP             10.10.1.1/24 
+br-1b3c1d14a341  UP             172.18.0.1/16 
+docker0          DOWN           172.17.0.1/16 
+
+-- Routes existantes vers 10.120.0.0/16 --
+(aucune)
+
+-- Interfaces vlsm-* déjà présentes --
+0

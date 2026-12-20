@@ -1,0 +1,39 @@
+==== lab-linux-01 (192.168.99.11) · 02-reproduire-plan.sh · 2026-12-20 06:43:16 WAT · code 0 ====
+== Reproduction du plan VLSM — lab-linux-01 (192.168.99.11) ==
+
+-- 1. Autotests de l'outil (calcul, alignement, refus) --
+[OK] dimensionnement des zones (10 cas) — 900→/22 … 70000→/15
+[OK] refus des besoins invalides — 0, -1, texte, vide, booléen
+[OK] arrondi des blocs sites à une puissance de deux — 2016→/21, 864→/22, 464→/23
+[OK] génération d’un plan minimal — 10.0.0.0/24 et 10.0.1.0/26
+[OK] alignement VLSM des zones — ordre décroissant, blocs alignés
+[OK] transit : /30 WAN puis /32 loopbacks — 10.0.16.0/30 · 10.0.16.4/32 · 10.0.16.5/32
+[OK] refus d’une zone sous-dimensionnée
+[OK] refus d’un chevauchement de sous-réseaux
+[OK] refus d’un besoin supérieur à l’espace
+[OK] refus d’une passerelle hors plage
+
+Résultat : 10/10 tests réussis
+
+-- 2. Génération à partir de besoins-vlsm.json --
+Plan VLSM — Groupe Meridian · 4 sites · racine 10.120.0.0/16
+Site Nom               Bloc              Adresses  Besoin  Capacité  Zones
+PAR  Siège Paris       10.120.0.0/21         2048    1560      2004      6
+LYO  Agence Lyon       10.120.8.0/22         1024     690       854      5
+BOD  Agence Bordeaux   10.120.12.0/23         512     402       456      4
+LIL  Agence Lille      10.120.14.0/23         512     210       264      4
+TOTAL                                        4096    2862      3578     19
+Transit 10.120.16.0/24 : 4 liens WAN /30 + 4 loopbacks /32
+Espace libre : 61184 adresses (93.4 % du /16)
+Contrôles : 9/9 OK · 0 chevauchement · capacité 2862/3578 (80.0 %)
+Empreinte plan : 5cef690ef7fa9385a95558e60c2fbf80c5684ac5faf3406fb6f81e3cf383853d
+
+Écrit : /tmp/vlsm/reproduit/plan-adressage.json · /tmp/vlsm/reproduit/plan-adressage.csv · /tmp/vlsm/reproduit/plan-adressage.md
+
+-- 3. Contrôle du plan régénéré --
+Résultat : 9/9 contrôles réussis · empreinte 5cef690ef7fa9385…
+
+-- 4. Comparaison avec le plan de référence --
+référence : 9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d
+régénéré  : 9eb42b2e2d08b5783eaee3318c9ad4e1ad371e56e5fba2a91845d1f52338c82d
+OK : plan identique, empreinte SHA-256 concordante

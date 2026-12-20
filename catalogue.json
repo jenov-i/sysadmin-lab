@@ -1234,9 +1234,9 @@
       "level": "Débutant",
       "title": "Concevoir un plan d’adressage IPv4 avec VLSM pour une entreprise de 4 sites",
       "deliverable": "Tableau d’adressage et schéma",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "03-reseaux/101-concevoir-un-plan-dadressage-ipv4-avec-vlsm-pour-une-entrepr",
+      "published_at": "2026-12-20"
     },
     {
       "id": "03-102",

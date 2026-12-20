@@ -1,0 +1,24 @@
+==== lab-linux-03 (192.168.99.13) · 05-verifier-site.sh · 2026-12-20 06:43:22 WAT · code 0 ====
+== Vérification VLSM — BOD (Agence Bordeaux, lab-linux-03, 192.168.99.13) ==
+
+-- Chemins vers les sites distants (ip route get) --
+vers 10.120.0.0/21     via 192.168.99.11 dev ens33  (PAR) OK
+vers 10.120.8.0/22     via 192.168.99.12 dev ens33  (LYO) OK
+vers 10.120.14.0/23    via 192.168.99.14 dev ens33  (LIL) OK
+
+-- Pings croisés (source zone 10.120.12.1 / loopback 10.120.16.18) --
+Destination   Zones LAN  Loopback  Lien WAN (/30)   Bilan
+PAR           6/6        1/1       PAR-BOD 1/1      OK
+LYO           5/5        1/1       LYO-BOD 1/1      OK
+BOD (local)   4/4        1/1       —                OK
+LIL           4/4        1/1       —                OK
+TOTAL         19/19      4/4       2/2              OK
+Bilan : 25/25 pings réussis (100.0 %)
+
+-- Preuve brute : ping BOD → PAR 10.120.0.1 (Utilisateurs) depuis 10.120.12.1 --
+PING 10.120.0.1 (10.120.0.1) from 10.120.12.1 : 56(84) bytes of data.
+64 bytes from 10.120.0.1: icmp_seq=1 ttl=64 time=0.561 ms
+64 bytes from 10.120.0.1: icmp_seq=2 ttl=64 time=1.13 ms
+--- 10.120.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.561/0.844/1.128/0.283 ms

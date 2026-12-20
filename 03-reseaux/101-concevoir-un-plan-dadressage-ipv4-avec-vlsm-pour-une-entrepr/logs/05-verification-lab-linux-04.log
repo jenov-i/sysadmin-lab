@@ -1,0 +1,24 @@
+==== lab-linux-04 (192.168.99.14) · 05-verifier-site.sh · 2026-12-20 06:43:24 WAT · code 0 ====
+== Vérification VLSM — LIL (Agence Lille, lab-linux-04, 192.168.99.14) ==
+
+-- Chemins vers les sites distants (ip route get) --
+vers 10.120.0.0/21     via 192.168.99.11 dev ens33  (PAR) OK
+vers 10.120.8.0/22     via 192.168.99.12 dev ens33  (LYO) OK
+vers 10.120.12.0/23    via 192.168.99.13 dev ens33  (BOD) OK
+
+-- Pings croisés (source zone 10.120.14.1 / loopback 10.120.16.19) --
+Destination   Zones LAN  Loopback  Lien WAN (/30)   Bilan
+PAR           6/6        1/1       PAR-LIL 1/1      OK
+LYO           5/5        1/1       —                OK
+BOD           4/4        1/1       —                OK
+LIL (local)   4/4        1/1       —                OK
+TOTAL         19/19      4/4       1/1              OK
+Bilan : 24/24 pings réussis (100.0 %)
+
+-- Preuve brute : ping LIL → PAR 10.120.0.1 (Utilisateurs) depuis 10.120.14.1 --
+PING 10.120.0.1 (10.120.0.1) from 10.120.14.1 : 56(84) bytes of data.
+64 bytes from 10.120.0.1: icmp_seq=1 ttl=64 time=0.476 ms
+64 bytes from 10.120.0.1: icmp_seq=2 ttl=64 time=1.41 ms
+--- 10.120.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 0.476/0.942/1.409/0.466 ms

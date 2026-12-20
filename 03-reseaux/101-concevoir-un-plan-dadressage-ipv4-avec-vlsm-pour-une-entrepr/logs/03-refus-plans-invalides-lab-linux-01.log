@@ -1,0 +1,20 @@
+==== lab-linux-01 (192.168.99.11) · 03-refuser-plan-invalide.sh · 2026-12-20 06:42:31 WAT · code 0 ====
+== Refus de plans VLSM invalides — lab-linux-01 ==
+
+-- Plan de référence valide --
+Résultat : 9/9 contrôles réussis · empreinte 5cef690ef7fa9385…
+code retour : 0 (attendu 0)
+
+-- Cas 1 : PAR/Utilisateurs passe à 1200 hôtes pour un /22 (capacité 1022) --
+KO : PAR/Utilisateurs : capacité 1022 < besoin 1200
+code retour : 1 (attendu 1)
+
+-- Cas 2 : la zone Voix de Lyon réutilise le /23 de Utilisateurs --
+KO : zones qui se chevauchent : 10.120.8.0/23 et 10.120.8.0/23
+code retour : 1 (attendu 1)
+
+-- Cas 3 : lien WAN PAR-LYO en /29 au lieu de /30 --
+KO : lien WAN PAR-LYO n'est pas en /30
+code retour : 1 (attendu 1)
+
+OK : plan valide accepté, 3 plans invalides refusés (codes 0/1/1/1)

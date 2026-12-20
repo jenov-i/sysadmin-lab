@@ -1,0 +1,34 @@
+==== lab-linux-02 (192.168.99.12) · 04-deployer-site.sh · 2026-12-20 06:42:37 WAT · code 0 ====
+== Déploiement VLSM — lab-linux-02 · LYO (Agence Lyon) · 192.168.99.12 via ens33 ==
+
+-- 1. Nettoyage préalable des interfaces vlsm-* et routes 10.120.* --
+
+-- 2. Passerelles de zones (une interface dummy par sous-réseau) --
+  vlsm-lyo-lan     10.120.8.1/23      Utilisateurs (10.120.8.0/23)
+  vlsm-lyo-vox     10.120.10.1/25     Voix (10.120.10.0/25)
+  vlsm-lyo-wifi    10.120.10.129/25   Wi-Fi (10.120.10.128/25)
+  vlsm-lyo-srv     10.120.11.1/26     Serveurs locaux (10.120.11.0/26)
+  vlsm-lyo-adm     10.120.11.65/27    Administration (10.120.11.64/27)
+
+-- 3. Liens WAN /30 (extrémité locale de chaque lien du site) --
+  vlsm-lyo-w-par   10.120.16.2/30     PAR-LYO ↔ PAR (10.120.16.1)
+  vlsm-lyo-w-bod   10.120.16.13/30    LYO-BOD ↔ BOD (10.120.16.14)
+
+-- 4. Loopback /32 (Router-ID) --
+  vlsm-lyo-lo      10.120.16.17/32
+
+-- 5. Routes résumées vers les blocs des sites distants --
+  10.120.0.0/21     via 192.168.99.11 (PAR — Siège Paris)
+  10.120.12.0/23    via 192.168.99.13 (BOD — Agence Bordeaux)
+  10.120.14.0/23    via 192.168.99.14 (LIL — Agence Lille)
+
+-- 6. Routes /32 vers les loopbacks distants --
+  10.120.16.16/32    via 192.168.99.11 (PAR)
+  10.120.16.18/32    via 192.168.99.13 (BOD)
+  10.120.16.19/32    via 192.168.99.14 (LIL)
+
+-- 7. Routes /32 vers les extrémités WAN distantes (au-delà du /30) --
+  10.120.16.1/32     via 192.168.99.11 (PAR-LYO)
+  10.120.16.14/32    via 192.168.99.13 (LYO-BOD)
+
+Bilan LYO : 5 zones, 2 lien(s) WAN, 1 loopback, 8 routes distantes
