@@ -45,7 +45,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 
 ### Windows Server & Active Directory · 2
 
-- [02-51 — Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
+- [Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
 - [Installer Active Directory avec un contrôleur de domaine principal](02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal)
 
 ### Réseaux (LAN/WAN) · 1
