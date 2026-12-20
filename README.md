@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**32 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
+**33 projets publiés** dans **11 catégories**, du 2026-11-15 au 2026-12-20.
 
 ## Comment c'est construit
 
@@ -45,7 +45,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 
 ### Windows Server & Active Directory · 2
 
-- [Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
+- [02-51 — Installer Windows Server 2022 et configurer les rôles de base](02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base)
 - [Installer Active Directory avec un contrôleur de domaine principal](02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal)
 
 ### Réseaux (LAN/WAN) · 2
@@ -57,8 +57,9 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 
 - [Déployer un VPN WireGuard multi-sites avec routage](04-pare-feu-vpn/163-deployer-un-vpn-wireguard-multi-sites-avec-routage)
 
-### Supervision & journalisation · 1
+### Supervision & journalisation · 2
 
+- [Installer Zabbix server et superviser un premier hôte Linux](05-supervision/201-installer-zabbix-server-et-superviser-un-premier-hote-linux)
 - [Mettre en place Prometheus et node_exporter sur plusieurs serveurs](05-supervision/215-mettre-en-place-prometheus-et-node-exporter-sur-plusieurs-serveurs)
 
 ### Sauvegarde & plan de reprise · 3

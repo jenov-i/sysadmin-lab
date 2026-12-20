@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#ffffff"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="108" fill="#0f172a"/>
+  <rect x="0" y="0" width="8" height="108" fill="#dc2626"/>
+  <text x="60" y="50" font-size="29" font-weight="700" fill="#ffffff">Supervision Zabbix 7.0 — serveur et premier hôte Linux</text>
+  <text x="60" y="80" font-size="14.5" fill="#cbd5e1">Deux VM Debian 13 sous QEMU/KVM · LAN partagé 192.168.56.0/24 · frontend Zabbix exposé sur 127.0.0.1:8081</text>
+  <rect x="1272" y="34" width="108" height="36" rx="18" fill="#dc2626"/>
+  <text x="1326" y="57" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">05-201</text>
+
+  <!-- Poste hôte : administration et redirections -->
+  <rect x="60" y="132" width="1320" height="104" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="84" y="158" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.6">POSTE HÔTE — ACCÈS D'ADMINISTRATION ET QEMU/KVM</text>
+
+  <rect x="84" y="170" width="560" height="52" rx="10" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="102" y="191" font-size="12.3" font-weight="600" fill="#1e293b">Navigateur agent-browser → http://127.0.0.1:8081</text>
+  <text x="102" y="209" font-size="11" fill="#64748b">SSH clé ed25519 : root@127.0.0.1:2297 (srv-zabbix) / :2298 (hote-zabbix)</text>
+
+  <line x1="654" y1="196" x2="750" y2="196" stroke="#64748b" stroke-width="2"/>
+  <polygon points="758,196 746,190 746,202" fill="#64748b"/>
+  <text x="704" y="186" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">hostfwd</text>
+
+  <rect x="770" y="170" width="586" height="52" rx="10" fill="#ffffff" stroke="#dbe2ea"/>
+  <text x="788" y="191" font-size="12.3" font-weight="600" fill="#1e293b">QEMU/KVM — 2 VM Debian 13</text>
+  <text x="788" y="209" font-size="11" fill="#64748b">srv-zabbix 1,5 Gio · hote-zabbix 1 Gio · redirections 8081→80, 2297/2298→22</text>
+
+  <!-- LAN partagé -->
+  <rect x="60" y="258" width="1320" height="68" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="84" y="285" font-size="12.5" font-weight="700" fill="#1e3a8a">LAN PARTAGÉ — 192.168.56.0/24 · NIC ens4 · socket multicast QEMU 230.0.0.1:12345</text>
+  <text x="84" y="306" font-size="11.5" fill="#334155">① srv-zabbix .10 → hote-zabbix .20:10050 (collecte passive)    ② agent → 192.168.56.10:10051 (contrôles actifs)</text>
+  <rect x="1120" y="274" width="236" height="32" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="1238" y="294" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">ens3 10.0.2.15/24 → Internet</text>
+
+  <!-- Carte srv-zabbix -->
+  <rect x="60" y="348" width="590" height="382" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M76,348 H634 Q650,348 650,364 V402 H60 V364 Q60,348 76,348 Z" fill="#0f172a"/>
+  <text x="84" y="383" font-size="17.5" font-weight="700" fill="#ffffff">srv-zabbix — 192.168.56.10/24</text>
+  <text x="630" y="382" font-size="11.5" fill="#cbd5e1" text-anchor="end">VM QEMU · Debian 13</text>
+  <text x="84" y="424" font-size="11.5" fill="#64748b">ens3 (NIC user) 10.0.2.15/24 — accès Internet et SSH (hostfwd 2297)</text>
+
+  <rect x="84" y="438" width="542" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="114" cy="467" r="17" fill="#fee2e2"/>
+  <text x="114" y="471" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">80</text>
+  <text x="144" y="461" font-size="13.5" font-weight="700" fill="#0f172a">Apache 2.4.72 · PHP 8.4.29 — frontend Zabbix 7.0.22</text>
+  <text x="144" y="479" font-size="11.5" fill="#475569">Vhost /usr/share/zabbix · « Supervision Lab » · conf /etc/zabbix/</text>
+
+  <line x1="114" y1="496" x2="114" y2="504" stroke="#cbd5e1" stroke-width="2"/>
+
+  <rect x="84" y="506" width="542" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="90" y="525" width="48" height="22" rx="8" fill="#fee2e2"/>
+  <text x="114" y="540" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">10051</text>
+  <text x="144" y="529" font-size="13.5" font-weight="700" fill="#0f172a">Zabbix server 7.0.22 — démon &amp; trapper</text>
+  <text x="144" y="547" font-size="11.5" fill="#475569">DBName=zabbix · DBUser=zabbix · pollers &amp; cache · zabbix_server.conf</text>
+
+  <line x1="114" y1="564" x2="114" y2="572" stroke="#cbd5e1" stroke-width="2"/>
+
+  <rect x="84" y="574" width="542" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="90" y="592" width="48" height="22" rx="8" fill="#fee2e2"/>
+  <text x="114" y="607" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">3306</text>
+  <text x="144" y="597" font-size="13.5" font-weight="700" fill="#0f172a">MariaDB 11.8.9 — base zabbix</text>
+  <text x="144" y="615" font-size="11.5" fill="#475569">203 tables · schéma 7000000 · écoute 127.0.0.1:3306</text>
+
+  <rect x="84" y="642" width="542" height="70" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-dasharray="5 4"/>
+  <text x="102" y="663" font-size="12" font-weight="700" fill="#334155">État des services</text>
+  <text x="102" y="681" font-size="11.3" fill="#475569">zabbix-server, apache2, mariadb, zabbix-agent : active — ports 80, 10050, 10051, 3306</text>
+  <text x="102" y="698" font-size="11.3" fill="#475569">API JSON-RPC : jeton Bearer, compte Admin durci (secret local /root non publié)</text>
+
+  <!-- Flèches entre les deux VM -->
+  <line x1="660" y1="474" x2="780" y2="474" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="780,474 768,468 768,480" fill="#0f766e"/>
+  <text x="720" y="458" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">TCP 10050</text>
+  <text x="720" y="492" font-size="11" fill="#64748b" text-anchor="middle">polling</text>
+
+  <line x1="780" y1="566" x2="660" y2="566" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="660,566 672,560 672,572" fill="#64748b"/>
+  <text x="720" y="550" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">TCP 10051</text>
+  <text x="720" y="584" font-size="11" fill="#64748b" text-anchor="middle">actif</text>
+
+  <!-- Carte hote-zabbix -->
+  <rect x="790" y="348" width="590" height="382" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M806,348 H1364 Q1380,348 1380,364 V402 H790 V364 Q790,348 806,348 Z" fill="#115e59"/>
+  <text x="814" y="383" font-size="17.5" font-weight="700" fill="#ffffff">hote-zabbix — 192.168.56.20/24</text>
+  <text x="1360" y="382" font-size="11.5" fill="#ccfbf1" text-anchor="end">VM QEMU · Debian 13</text>
+  <text x="814" y="424" font-size="11.5" fill="#64748b">ens3 (NIC user) 10.0.2.15/24 — accès Internet et SSH (hostfwd 2298)</text>
+
+  <rect x="814" y="438" width="542" height="70" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <rect x="828" y="458" width="64" height="28" rx="8" fill="#ccfbf1"/>
+  <text x="860" y="477" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">10050</text>
+  <text x="908" y="459" font-size="13.5" font-weight="700" fill="#0f172a">zabbix-agent 7.0.22 — mode passif</text>
+  <text x="908" y="477" font-size="11.5" fill="#475569">Server=192.168.56.10 · Hostname=hote-zabbix · service actif</text>
+  <text x="908" y="494" font-size="11.5" fill="#475569">Écoute 0.0.0.0:10050 et [::]:10050 — répond au serveur</text>
+
+  <rect x="814" y="520" width="542" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="826" y="540" width="68" height="28" rx="8" fill="#e2e8f0"/>
+  <text x="860" y="559" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Debian 13</text>
+  <text x="908" y="541" font-size="13.5" font-weight="700" fill="#0f172a">Debian 13 (trixie) — noyau 6.12.57+deb13-amd64</text>
+  <text x="908" y="559" font-size="11.5" fill="#475569">2 vCPU · 967 Mio RAM (761 Mio dispo) · / 5,6 Gio dont 4,6 libres (14 %)</text>
+  <text x="908" y="576" font-size="11.5" fill="#475569">Ping croisé srv ↔ hôte : 0 % de perte</text>
+
+  <rect x="814" y="602" width="542" height="54" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="824" y="618" width="72" height="24" rx="8" fill="#e2e8f0"/>
+  <text x="860" y="635" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Modèle</text>
+  <text x="908" y="622" font-size="13.5" font-weight="700" fill="#0f172a">Linux by Zabbix agent (templateid 10001)</text>
+  <text x="908" y="641" font-size="11.5" fill="#475569">Groupe Lab Linux · tag role=linux-lab · hôte surveillé (status=0)</text>
+
+  <rect x="814" y="670" width="542" height="46" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="832" y="689" font-size="12" font-weight="700" fill="#115e59">Interface agent : disponible=1, sans erreur</text>
+  <text x="832" y="706" font-size="11.3" fill="#475569">105 items actifs côté serveur, dont 101 porteurs d'une dernière valeur en base</text>
+
+  <!-- Résultat prouvé -->
+  <rect x="60" y="756" width="1320" height="188" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="84" y="786" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.6">RÉSULTAT PROUVÉ — HÔTE VISIBLE AVEC MÉTRIQUES EN BASE</text>
+
+  <rect x="84" y="802" width="244" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="104" y="844" font-size="28" font-weight="700" fill="#0f172a">105</text>
+  <text x="104" y="866" font-size="12.5" font-weight="700" fill="#334155">items actifs</text>
+  <text x="104" y="886" font-size="10.8" fill="#64748b">dont 101 valorisés en base</text>
+  <text x="104" y="902" font-size="10.8" fill="#64748b">modèle Linux by Zabbix agent</text>
+
+  <rect x="340" y="802" width="244" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="360" y="844" font-size="28" font-weight="700" fill="#0f172a">9</text>
+  <text x="360" y="866" font-size="12.5" font-weight="700" fill="#334155">métriques clés prouvées</text>
+  <text x="360" y="886" font-size="10.8" fill="#64748b">agent.ping=1 · version 7.0.22</text>
+  <text x="360" y="902" font-size="10.8" fill="#64748b">hostname · uname · uptime · CPU</text>
+
+  <rect x="596" y="802" width="244" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="616" y="844" font-size="28" font-weight="700" fill="#0f172a">1</text>
+  <text x="616" y="866" font-size="12.5" font-weight="700" fill="#334155">interface agent disponible</text>
+  <text x="616" y="886" font-size="10.8" fill="#64748b">192.168.56.20:10050</text>
+  <text x="616" y="902" font-size="10.8" fill="#64748b">type agent passif, sans erreur</text>
+
+  <rect x="852" y="802" width="244" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="872" y="844" font-size="28" font-weight="700" fill="#0f172a">4/4</text>
+  <text x="872" y="866" font-size="12.5" font-weight="700" fill="#334155">services actifs</text>
+  <text x="872" y="886" font-size="10.8" fill="#64748b">Zabbix, Apache, MariaDB, agent</text>
+  <text x="872" y="902" font-size="10.8" fill="#64748b">ports 80, 10050, 10051, 3306</text>
+
+  <rect x="1108" y="802" width="244" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="1128" y="844" font-size="28" font-weight="700" fill="#0f172a">7.0.22</text>
+  <text x="1128" y="866" font-size="12.5" font-weight="700" fill="#334155">version Zabbix</text>
+  <text x="1128" y="886" font-size="10.8" fill="#64748b">serveur, agent et API alignés</text>
+  <text x="1128" y="902" font-size="10.8" fill="#64748b">frontend sous PHP 8.4.29</text>
+
+  <text x="60" y="978" font-size="11.5" fill="#64748b">Projet 05-201 · Sysadmin Lab — preuves : logs/01 à 06, captures 01 à 04, scripts 01 à 06 · 20 décembre 2026</text>
+</svg>
