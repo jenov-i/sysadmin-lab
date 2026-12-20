@@ -217,7 +217,7 @@ retourne `Online status: Online`, DC et GC `lab-win-01.entreprise.lab`.
 
 | Test | Attendu | Observé | Preuve |
 |---|---|---|---|
-| `dcdiag /q` | aucun échec actif | seuls les événements historiques DFSR/DHCP (00:30–00:35) | journal 08, fiche 9 |
+| `dcdiag /q` | aucun échec actif | seuls des événements historiques DFSR/DHCP subsistent | journal 08, fiche 9 |
 | Objets AD | 6 ordinateurs joints, 4 groupes, 4 comptes | ✅ conforme | journal 08, capture 01 |
 | PKI / LDAPS | CA active, 636 valide depuis Linux | ✅ CertSvc Running, `Verify return code: 0 (ok)` | captures 02/04, journaux 03/06/08 |
 | GPO + audit | 16 sous-catégories effectives | ✅ 16/16 sur DC et client | capture 03, journaux 06c/08 |
@@ -233,7 +233,7 @@ retourne `Online status: Online`, DC et GC `lab-win-01.entreprise.lab`.
 |---|---|---|
 | `-ForestMode Win2016` / `-DomainMode Win2016` refusé | L'énumération .NET accepte `WinThreshold`, pas `Win2016` | Passage à `WinThreshold` ; le journal 01 conserve l'échec et le succès |
 | `La ligne de commande est trop longue` | Gros scripts encodés en un seul appel WinRM | Dépôt fragmenté base64 + exécution `-File` dans `exec-win.py` |
-| ADWS « serveur par défaut » introuvable après promotion | SYSVOL/DFSR et ADWS pas encore prêts | Attente/relance ; les événements DFSR 0x423 et DHCP 0x416 de 00:30–00:35 restent dans `dcdiag /q` mais aucun échec actuel |
+| ADWS « serveur par défaut » introuvable après promotion | SYSVOL/DFSR et ADWS pas encore prêts | Attente/relance ; les événements historiques DFSR 0x423 et DHCP 0x416 restent dans `dcdiag /q` mais aucun échec actuel |
 | `Le fichier de certificat est introuvable` (1er passage AD CS) | Service `CertSvc` en démarrage / racine pas encore générée | Relance du script 03, export DER/PEM |
 | Modèle `Computer` introuvable | Nom d'affichage localisé du modèle | Utilisation du nom technique `Machine`, publication et ACE `AutoEnroll` |
 | `audit.csv` ignoré | CSE Audit absent de `gPCMachineExtensionNames`, version GPO inchangée | Ajout du CSE Audit, `versionNumber=7`, `gpt.ini` synchronisé, `gpupdate` |
