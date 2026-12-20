@@ -1,0 +1,6 @@
+== 2026-12-20T07:27:16+01:00 — configuration réseau de srv-zabbix ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.2.15/24 fec0::8c4a:7384:8d73:4402/64 fe80::30d0:956f:badf:894f/64 
+ens4             UP             192.168.56.10/24 fe80::5054:ff:fe12:3457/64 
+Passerelle Internet : 10.0.2.2
+Hôte : srv-zabbix.lab.local

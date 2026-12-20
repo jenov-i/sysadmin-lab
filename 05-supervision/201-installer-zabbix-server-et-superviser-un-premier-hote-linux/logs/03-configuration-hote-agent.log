@@ -1,0 +1,27 @@
+Warning: Permanently added '[127.0.0.1]:2298' (ED25519) to the list of known hosts.
+== 2026-12-20T07:27:51+01:00 — configuration réseau de hote-zabbix ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.2.15/24 fec0::5d6:6804:16bd:aa0f/64 fe80::73d0:8943:afbe:4ebf/64 
+ens4             UP             192.168.56.20/24 fe80::5054:ff:fe12:3457/64 
+Test de jointure vers le serveur :
+PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
+64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.468 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=1.40 ms
+
+--- 192.168.56.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1025ms
+rtt min/avg/max/mdev = 0.468/0.935/1.402/0.467 ms
+== Installation de l'agent Zabbix ==
+  zabbix-agent 1:7.0.22+dfsg-1~deb13u1
+== Configuration de l'agent ==
+Server=192.168.56.10
+ServerActive=192.168.56.10
+Hostname=hote-zabbix
+Synchronizing state of zabbix-agent.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable zabbix-agent
+Service : active
+LISTEN 0      4096         0.0.0.0:10050      0.0.0.0:*   
+LISTEN 0      4096            [::]:10050         [::]:*   
+zabbix_agentd (daemon) (Zabbix) 7.0.22
+Revision 70c23564978 16 December 2025, compilation time: Feb  8 2026 13:49:50
+OS : Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64 — 2 vCPU

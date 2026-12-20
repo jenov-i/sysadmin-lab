@@ -1,0 +1,45 @@
+Warning: Permanently added '[127.0.0.1]:2297' (ED25519) to the list of known hosts.
+== 2026-12-20T17:13:56+01:00 — vérification finale de la supervision ==
+Serveur : srv-zabbix (192.168.56.10)
+== Services ==
+  mariadb        active
+  zabbix-server  active
+  zabbix-agent   active
+  apache2        active
+== Ports en écoute ==
+  State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+  LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*   
+  LISTEN 0      4096         0.0.0.0:10050      0.0.0.0:*   
+  LISTEN 0      80         127.0.0.1:3306       0.0.0.0:*   
+  LISTEN 0      4096            [::]:10051         [::]:*   
+  LISTEN 0      4096            [::]:10050         [::]:*   
+  LISTEN 0      511                *:80               *:*   
+== Interrogation directe de l'agent supervisé (192.168.56.20:10050) ==
+  agent.ping                         1
+  agent.version                      7.0.22
+  system.hostname                    hote-zabbix
+  system.uname                       Linux hote-zabbix 6.12.57+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.57-1 (2025-11-05) x86_64
+  system.uptime                      625
+  system.cpu.load[all,avg1]          0.000977
+  system.cpu.util                    0.033378
+  vm.memory.size[available]          804065280
+  vfs.fs.size[/,free]                4880424960
+== Contrôle API Zabbix ==
+  Version API : 7.0.22
+  Hôte        : hote-zabbix / hote-zabbix (Debian 13)
+  Groupe      : Lab Linux
+  Modèle      : Linux by Zabbix agent
+  Interface   : 192.168.56.20:10050 (agent passif) — disponible=1 erreur=''
+  Items actifs: 105 — avec valeur: 101 — non supportés: 2
+  Métriques choisies (dernière valeur en base) :
+    agent.ping                       = 1  [epoch 1797783184]
+    agent.version                    = 7.0.22  [epoch 1797782945]
+    system.hostname                  = hote-zabbix  [epoch 1797782967]
+    system.uname                     = Linux hote-zabbix 6.12.57+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.57-1 (2025-11-05) x86_64  [epoch 1797782975]
+    system.uptime                    = 605 uptime  [epoch 1797783216]
+    system.cpu.load[all,avg1]        = 0.004883  [epoch 1797783193]
+    system.cpu.util                  = 0.19201900000000194 %  [epoch 1797783199]
+    vm.memory.size[available]        = 804061184 B  [epoch 1797783220]
+    vm.memory.utilization            = 20.709280000000007 %  [epoch 1797783221]
+  Total métriques valorisées retenues : 9
+  Problèmes en cours : 0 — aucun

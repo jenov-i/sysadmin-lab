@@ -1,0 +1,17 @@
+Warning: Permanently added '[127.0.0.1]:2298' (ED25519) to the list of known hosts.
+== 2026-12-20T17:11:38+01:00 — vérification de l'hôte supervisé ==
+Hôte : hote-zabbix.lab.local
+Adresses : ens4 UP 192.168.56.20/24 fe80::5054:ff:fe12:3457/64 
+Agent : active — zabbix_agentd (daemon) (Zabbix) 7.0.22
+Écoute :
+  LISTEN 0      4096         0.0.0.0:10050      0.0.0.0:*   
+  LISTEN 0      4096            [::]:10050         [::]:*   
+Paramètres actifs :
+  Server=192.168.56.10
+  ServerActive=192.168.56.10
+  Hostname=hote-zabbix
+Système : Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64 — 2 vCPU
+Mémoire : 967Mi totale, 761Mi disponible
+Racine : 5.6G dont 4.6G libres (14% utilisé)
+Charge : 0.04 0.01 0.00
+Uptime : up 8 minutes
