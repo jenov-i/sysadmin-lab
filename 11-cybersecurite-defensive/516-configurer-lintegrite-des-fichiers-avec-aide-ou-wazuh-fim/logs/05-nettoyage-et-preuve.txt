@@ -1,0 +1,54 @@
+==== lab-linux-04 (192.168.99.14) · 05-nettoyer-et-verifier.sh · 2027-01-01 12:12:25 WAT · code 0 ====
+== Nettoyage et contre-vérification FIM · 2027-01-01T11:12:24+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- 1. Suppression des artefacts de l'attaque simulée --
+  id: id: ‘soc-backdoor’: no such user
+  removed '/etc/sudoers.d/ops-backdoor'
+  removed '/etc/cron.d/516-persistance'
+
+-- 2. Restauration du contenu d'origine (en place, inode conservé) --
+  contenus restaurés depuis /var/backups/516 (y compris passwd-, group-, shadow-)
+  -- comparaison avec les originaux --
+  identique : /srv/app/config.yml
+  identique : /usr/local/bin/appctl
+  identique : /etc/passwd
+  identique : /etc/group
+  identique : /etc/shadow
+
+-- 3. Contrôle AIDE après restauration --
+  code avant rebase : 4
+      Total number of entries:	164
+      Added entries:		0
+      Removed entries:		0
+      Changed entries:		11
+    d =.... m ..      : /etc/cron.d
+    f =.... m i..     : /etc/group
+    f =.... m ...     : /etc/group-
+    f =.... m i..     : /etc/passwd
+    f =.... m ...     : /etc/passwd-
+    f =.... m i..     : /etc/shadow
+    f =.... m ...     : /etc/shadow-
+    d =.... m ..      : /etc/sudoers.d
+    d =.... mc..      : /srv/app
+    f =.... .ci..     : /srv/app/config.yml
+    f =.... .c...     : /usr/local/bin/appctl
+  rebase de la base sur l'état restauré (aide --update)…
+    code update : 4
+    New AIDE database written to /var/lib/aide/aide-soc.db.new
+    base remplacée : 18734 octets · sha256 1ca51741db4d03d14393120a…
+
+-- 4. Contrôle propre après rebase --
+  code retour aide --check : 0 (0 attendu)
+
+-- 5. Remise à zéro du journal de test et cycle propre du timer --
+  2027-01-01T11:12:24+00:00 OK aucune modification (code 0)
+  timer : active / enabled
+
+-- 6. État final du système --
+  compte soc-backdoor : id: ‘soc-backdoor’: no such user
+  /etc/sudoers.d/ops-backdoor : absent
+  /etc/cron.d/516-persistance : absent
+  sha256 /srv/app/config.yml      : a5d8d269d286a9198310e2f902fc8a55ea6d375376c8eeb177ba0a13d1a1b4c5
+  sha256 /usr/local/bin/appctl    : 492ed9633c0a9f222b54c8c882cb5850626bd823b39060a0fe183962fbdbfe1a
+  base AIDE : 18734 octets · sha256 1ca51741db4d03d14393120a…

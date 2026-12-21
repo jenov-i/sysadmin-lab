@@ -1,0 +1,9 @@
+[Unit]
+Description=Controle d'integrite AIDE (FIM SOC 11-516)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/aide-fim-check.sh
+Nice=10
+IOSchedulingClass=idle
