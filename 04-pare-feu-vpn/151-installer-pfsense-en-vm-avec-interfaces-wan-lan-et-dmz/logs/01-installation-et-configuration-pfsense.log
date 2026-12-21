@@ -1,0 +1,50 @@
+Journal de session — installation de pfSense CE 2.7.2 en VM (QEMU/KVM)
+Horodatage : heures des captures d'écran et sorties réelles de la session.
+
+2026-12-20T17:05:38+01:00 [ISO] Début du téléchargement de pfSense CE 2.7.2
+  Source : https://ftp.fagskolen.gjovik.no/pub/pfSense/pfSense-CE-2.7.2-RELEASE-amd64.iso.gz
+  Taille : 574277009 octets (12 fragments), SHA-256 vérifié côté log 00.
+
+2026-12-20T17:16:40+01:00 [ISO] Assemblage et gzip OK ; ISO 9660 bootable de
+  874672128 octets décompressée dans /home/jenos/Documents/ISO/.
+
+2026-12-20T17:17+01:00 [VM] Création du disque qcow2 de 20 Go et démarrage QEMU/KVM :
+  - 2 vCPU (-enable-kvm -cpu host), 2048 Mio de RAM ;
+  - disque SATA/AHCI (ahci + ide-hd), détecté comme ada0 par l'installeur ;
+  - 3 NICs virtio-net-pci : vtnet0 WAN, vtnet1 LAN, vtnet2 DMZ ;
+  - WAN : netdev user (10.0.2.0/24) ; LAN : netdev user net=10.10.0.0/24 avec
+    hostfwd 127.0.0.1:8443→10.10.0.1:443, 8080→80, 2222→22 ;
+    DMZ : netdev user net=10.20.0.0/24 ;
+  - boot sur l'ISO, console VGA 720×400, moniteur HMP pour le clavier et les captures.
+
+2026-12-20T17:18+01:00 [INSTALL] Écran de bienvenue de l'installeur : choix Install
+  -> capture screenshots/01-installeur-bienvenue.png.
+
+2026-12-20T17:21+01:00 [INSTALL] Sélection du système de fichiers Auto (ZFS) sur ada0,
+  installation terminée -> captures 02-installation-zfs.png et 03-installation-terminee.png.
+
+2026-12-20T17:22+01:00 [INSTALL] Éjection du CD dans le moniteur QEMU (eject -f ide0-cd0)
+  et redémarrage sur le disque.
+
+2026-12-20T17:26+01:00 [CONSOLE] Premier démarrage : menu pfSense. Affectation des interfaces :
+  vtnet0 -> WAN, vtnet1 -> LAN, vtnet2 -> OPT1 (futur DMZ) -> capture 04-affectation-interfaces.png.
+
+2026-12-20T17:28+01:00 [CONSOLE] Option 2 (Set interface(s) IP address) :
+  LAN  vtnet1 : 10.10.0.1 / 24 ; pas de VLAN ;
+  OPT1 vtnet2 : 10.20.0.1 / 24 -> capture 06-configuration-opt1-dmz.png.
+
+2026-12-20T17:29+01:00 [CONSOLE] Menu principal affichant WAN 10.0.2.15/24 (DHCP),
+  LAN 10.10.0.1/24 et DMZ 10.20.0.1/24 -> captures 05-menu-console.png et 07-interfaces-console.png.
+
+2026-12-20T17:35+01:00 [WEBGUI] Page de connexion HTTPS (https://127.0.0.1:8443/) -> capture 08-login-pfsense.png.
+  Assistant de configuration initiale : nom pfsense-lab, domaine lab.lan,
+  DNS 1.1.1.1 et 9.9.9.9, fuseau Europe/Paris, WAN en DHCP, LAN 10.10.0.1/24,
+  remplacement du mot de passe admin, rechargement de la configuration.
+
+2026-12-20T17:42+01:00 [WEBGUI] Tableau de bord opérationnel -> capture 09-tableau-de-bord.png :
+  pfSense 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT, 2 CPU ;
+  WAN 10.0.2.15 (vtnet0), LAN 10.10.0.1 (vtnet1), DMZ 10.20.0.1 (vtnet2).
+
+2026-12-20T17:57+01:00 [WEBGUI] Renommage de la description opt1 en « DMZ » (Interfaces -> OPT1)
+  et captures des pages Interfaces et Règles : 10-affectation-interfaces-web.png,
+  11-statut-interfaces.png, 12-regles-wan.png, 13-regles-lan.png, 14-regles-dmz.png.

@@ -1,0 +1,16 @@
+
+===== 2026-12-21T08:04:45+01:00 — Ports en écoute sur l'hôte (redirections QEMU vers 10.10.0.1) =====
+LISTEN 0      1               127.0.0.1:8080       0.0.0.0:*   
+LISTEN 0      1               127.0.0.1:8443       0.0.0.0:*   
+LISTEN 0      1               127.0.0.1:2222       0.0.0.0:*   
+
+===== 2026-12-21T08:04:45+01:00 — Bannière SSH sur 127.0.0.1:2222 =====
+SSH-2.0-OpenSSH_9.4
+
+===== 2026-12-21T08:04:45+01:00 — WebGUI HTTPS sur 127.0.0.1:8443 =====
+Code HTTP : 200
+Titre de la page : <title>pfSense - Login
+En-tête serveur : server: nginx
+
+===== 2026-12-21T08:04:45+01:00 — Redirection HTTP 127.0.0.1:8080 vers le WebGUI =====
+HTTP 301 → https://127.0.0.1:8080/

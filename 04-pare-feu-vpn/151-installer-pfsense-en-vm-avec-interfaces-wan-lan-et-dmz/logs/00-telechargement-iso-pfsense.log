@@ -1,0 +1,9 @@
+Début 2026-12-20T17:05:38+01:00 — 574277009 octets en 12 fragments de 47856418
+2026-12-20T17:16:40+01:00 — assemblage terminé : 574277009 octets
+gzip OK
+883fb7bc64fe548442ed007911341dd34e178449f8156ad65f7381a02b7cd9e4  pfSense-CE-2.7.2-RELEASE-amd64.iso.gz
+attendu : 883fb7bc64fe548442ed007911341dd34e178449f8156ad65f7381a02b7cd9e4
+2026-12-21T08:06:00+01:00 — contrôle de l'ISO décompressée
+874672128  /home/jenos/Documents/ISO/pfSense-CE-2.7.2-RELEASE-amd64.iso
+ISO 9660 CD-ROM filesystem data (DOS/MBR boot sector) 'PFSENSE' (bootable)
+441005f79ea0c155bc4b830a2b4207f8c0804cf7b075d2a6489c0a136cbc5d51  /home/jenos/Documents/ISO/pfSense-CE-2.7.2-RELEASE-amd64.iso
