@@ -1,0 +1,56 @@
+# Transcript — VM srv-docker
+
+$ bash -c echo "=== Avant redemarrage ==="; echo "boot_id : $(cat /proc/sys/kernel/random/boot_id)"; echo "uptime  : $(uptime -p)"; docker ps --format "table {{.Names}}\t{{.Status}}"
+[2026-12-21 08:28:26 · 0.2s · code 0]
+
+boot_id : c418a2b1-a4bb-4723-b079-a550dadd7a4c
+uptime  : up 7 minutes
+NAMES           STATUS
+outils-alpine   Up 2 minutes
+cache-redis     Up 2 minutes
+web-nginx       Up 2 minutes
+
+$ bash /root/projet/scripts/05-verifier-persistance.sh
+[2026-12-21 08:28:54 · 0.6s · code 0]
+=== Apres redemarrage de la VM ===
+hote        : srv-docker - Debian GNU/Linux 13 (trixie)
+boot_id     : 3bb18a4a-04b6-48ca-b16c-87409c6caf34
+demarre le  : 2026-12-21 08:28:44
+uptime      : up 0 minutes
+docker      : enabled=enabled active=active MainPID=746
+
+=== Conteneurs revenus seuls ===
+NAMES           IMAGE            STATUS         PORTS
+outils-alpine   alpine:3.20      Up 6 seconds   
+cache-redis     redis:7-alpine   Up 6 seconds   127.0.0.1:6379->6379/tcp
+web-nginx       nginx:alpine     Up 6 seconds   127.0.0.1:8080->80/tcp
+
+=== Images toujours presentes ===
+REPOSITORY   TAG        IMAGE ID       SIZE
+nginx        alpine     25a0ee122bb0   103MB
+redis        7-alpine   7f7d30b7fdd0   58.5MB
+alpine       3.20       d9e853e87e55   12.2MB
+
+=== Donnees Redis relues apres redemarrage ===
+  GET lab:projet   -> 14-651
+  GET lab:theme    -> conteneurs
+  DBSIZE            -> 2 cle(s)
+loading:0
+aof_enabled:1
+aof_last_bgrewrite_status:ok
+aof_current_size:547
+
+=== Page nginx relue apres redemarrage ===
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Content-Length: 348
+<title>Lab Docker 14-651</title>
+<h1>nginx tourne dans un conteneur Docker</h1>
+
+=== Journaux du conteneur nginx (requete apres redemarrage) ===
+2026/12/21 07:28:48 [notice] 1#1: start worker process 23
+172.17.0.1 - - [21/Dec/2026:07:28:55 +0000] "GET / HTTP/1.1" 200 348 "-" "curl/8.14.1" "-"
+
+=== Verdict ===
+conteneurs actifs : cache-redis outils-alpine web-nginx 
+

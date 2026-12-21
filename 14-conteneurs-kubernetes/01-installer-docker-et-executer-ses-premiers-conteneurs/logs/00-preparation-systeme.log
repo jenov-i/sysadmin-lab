@@ -1,0 +1,42 @@
+# Transcript — VM srv-docker
+
+$ bash /root/projet/scripts/00-preparer-systeme.sh
+[2026-12-21 08:31:08 · 2.9s · code 0]
+=== Etat initial ===
+hote    : srv-docker
+systeme : Debian GNU/Linux 13 (trixie) - noyau 6.12.57+deb13-amd64
+date    : 2026-12-21T08:31:08+01:00
+cpu     : 2 vCPU
+memoire : 967 Mio
+disque / : 5.6G - 4.2G libres
+
+=== Nom d'hote ===
+hote    : srv-docker
+127.0.1.1 srv-docker
+
+=== Reseau ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.2.15/24 fec0::70ee:fa3b:807b:d7b1/64 fe80::1099:850c:dfcb:9181/64 
+docker0          UP             172.17.0.1/16 fe80::480a:43ff:fe9f:3df5/64 
+veth858e352@if2  UP             fe80::4a7:ff:fefc:d985/64 
+vethab798f5@if2  UP             fe80::1057:ff:fe84:483d/64 
+vethafa73fa@if2  UP             fe80::a04f:c6ff:fee3:dce8/64 
+default via 10.0.2.2 dev ens3 proto dhcp src 10.0.2.15 metric 1002 
+10.0.2.0/24 dev ens3 proto dhcp scope link src 10.0.2.15 metric 1002 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+
+=== Docker deja present ? ===
+/usr/bin/docker
+containerd.io 2.4.3-1~debian.13~trixie
+docker-ce 5:29.10.2-1~debian.13~trixie
+docker.io 
+
+=== Acces au depot Docker ===
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 358
+empreinte cle Docker : 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+
+=== Mise a jour de l'index APT ===
+index APT a jour : 23 entrees dans /var/lib/apt/lists
+

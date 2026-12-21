@@ -1,0 +1,3 @@
+# Depot officiel Docker CE pour Debian 13 (trixie)
+# Cle publique verifiee : empreinte 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88
+deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian trixie stable
