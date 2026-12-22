@@ -1,0 +1,17 @@
+Journal de provenance documentaire — 03-active-directory-multisites-brazzaville-ouesso
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- Aucun rapport source dédié trouvé dans /home/jenos/Documents.
+
+Références complémentaires :
+- /home/jenos/Documents/CV et Lettres/CV_Jenovi_Dandou.pdf
+- portfolio-dandou : assets/js/data.js (projet « ad-multisite »)
+- Rapport dédié non retrouvé dans /home/jenos/Documents au 22 décembre 2026
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.

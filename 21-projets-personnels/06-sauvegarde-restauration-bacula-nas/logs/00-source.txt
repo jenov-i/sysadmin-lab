@@ -1,0 +1,12 @@
+Journal de provenance documentaire — 06-sauvegarde-restauration-bacula-nas
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/bacula-projet-complet.pdf : taille=281302 octets ; sha256=89197164963d3d47e6089787686a2be0015a08957251c6fefa508a52f0389e8c ; pages=40 ; date_document=Tue Apr 28 08:50:56 2026 WAT
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.

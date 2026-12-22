@@ -1,0 +1,15 @@
+Journal de provenance documentaire — 12-api-rest-nodejs-mongodb-documentee
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/MASTER 1/1er SEMESTRE/Architecture SOA et web services/TP AOS et API_NodeJS.pdf : taille=1772087 octets ; sha256=ca7b7f2e50de52ba60dbf283a9ed2fccb34ef5421e04e5c4025b64178cc1c44c ; pages=57 ; date_document=Thu Jul 18 17:51:52 2024 WAT
+
+Références complémentaires :
+- /home/jenos/Documents/MASTER 1/1er SEMESTRE/Architecture SOA et web services/tpSOA
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.

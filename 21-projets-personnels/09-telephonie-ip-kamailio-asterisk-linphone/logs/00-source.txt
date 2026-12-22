@@ -1,0 +1,16 @@
+Journal de provenance documentaire — 09-telephonie-ip-kamailio-asterisk-linphone
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/Rapport T__l__phonie sur IP et Services.pdf : taille=10029488 octets ; sha256=a5cca60b71c3b0455ee0f178e398bf19180a46e5f69c0562f831ba1981a0503b ; pages=107
+- /home/jenos/Documents/guide_voip_sip.pdf : taille=421995 octets ; sha256=a479fcd6decc86d044db6ed18e38417bc9218ba2a4153f4e40a2d827c6b19f14 ; pages=49 ; date_document=Mon May 11 20:52:04 2026 WAT
+
+Références complémentaires :
+- /home/jenos/Documents/Rapport T__l__phonie sur IP et Services.pdf
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.

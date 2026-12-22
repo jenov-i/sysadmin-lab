@@ -1,0 +1,15 @@
+Journal de provenance documentaire — 10-libreoffice-streame-dans-le-navigateur-novnc
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/Projet4_Docker_LibreOffice.pdf : taille=1518735 octets ; sha256=eba798faa9f844f959e8b27a40147cb706ac50233168cf22dadc82830951fc11 ; pages=23 ; date_document=Sat Jul 18 00:44:12 2026 WAT
+
+Références complémentaires :
+- /home/jenos/Documents/Projet4_Guide_LibreOffice_Streaming.pdf
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.

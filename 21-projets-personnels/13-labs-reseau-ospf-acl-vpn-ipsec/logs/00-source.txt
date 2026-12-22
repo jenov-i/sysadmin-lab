@@ -1,0 +1,15 @@
+Journal de provenance documentaire — 13-labs-reseau-ospf-acl-vpn-ipsec
+Date de rédaction : 22 décembre 2026
+
+Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+
+Sources :
+- /home/jenos/Documents/CCNA LAB.pdf : taille=7578297 octets ; sha256=cc2cab91a909a4cab01fe3ed0eb66a6496f66b5d9838a6da705284aed303bb27 ; pages=114 ; date_document=Mon Mar 27 18:48:28 2023 WAT
+
+Références complémentaires :
+- /home/jenos/Documents/Interconnexion de deux sites distants (VPN) s__curis__s avec PfSence.pdf
+
+Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
+contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
+à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
+résultat non documenté n'a été inventé.
