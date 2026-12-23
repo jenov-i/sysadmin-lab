@@ -1,7 +1,8 @@
 # Extrait du document de référence — DNS, anti-spam, antivirus et validation (p. 17–30)
 # Source : rapport de TP « Déploiement d’un Serveur de Messagerie Postfix + Dovecot avec Anti-Spam ».
 # Nature : configuration et résultats ATTENDUS explicités dans le rapport ; aucun journal d’exécution n’est joint.
-# Les identifiants de test et le hash d’authentification ne sont pas reproduits.
+# Les identifiants de test et le hash d’authentification visibles dans les captures
+# des pages 29–30 et dans le PDF source ne sont pas recopiés dans ce fichier texte.
 
 [SpamAssassin — /etc/spamassassin/local.cf]
 required_score 5.0
