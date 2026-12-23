@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#f5f7fb"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="104" fill="#0f172a"/>
+  <rect x="0" y="0" width="8" height="104" fill="#f97316"/>
+  <text x="52" y="45" font-size="27" font-weight="700" fill="#ffffff">LibreOffice streamé dans le navigateur — Docker, X11 et noVNC</text>
+  <text x="52" y="76" font-size="14" fill="#cbd5e1">VMware Workstation Host-Only · Ubuntu Server 22.04 LTS · réseau 192.168.50.0/24 · LibreOffice 7.3</text>
+  <rect x="1286" y="32" width="106" height="36" rx="18" fill="#f97316"/>
+  <text x="1339" y="55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">21-10</text>
+
+  <!-- Chaîne de déploiement -->
+  <rect x="48" y="122" width="1344" height="80" rx="14" fill="#ffffff" stroke="#dbe3ec"/>
+  <text x="68" y="145" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.6">CHAÎNE DE DÉPLOIEMENT — DU RÉSEAU HOST-ONLY AU NAVIGATEUR</text>
+  <rect x="68" y="156" width="204" height="32" rx="8" fill="#eef4ff" stroke="#c7d9f5"/>
+  <text x="170" y="177" font-size="11.2" font-weight="600" fill="#1d4ed8" text-anchor="middle">1. VMnet1 Host-Only · 3 VM</text>
+  <rect x="282" y="156" width="204" height="32" rx="8" fill="#eef4ff" stroke="#c7d9f5"/>
+  <text x="384" y="177" font-size="11.2" font-weight="600" fill="#1d4ed8" text-anchor="middle">2. Ubuntu · Netplan .10</text>
+  <rect x="496" y="156" width="204" height="32" rx="8" fill="#eef4ff" stroke="#c7d9f5"/>
+  <text x="598" y="177" font-size="11.2" font-weight="600" fill="#1d4ed8" text-anchor="middle">3. Docker Engine + Compose</text>
+  <rect x="710" y="156" width="204" height="32" rx="8" fill="#eef4ff" stroke="#c7d9f5"/>
+  <text x="812" y="177" font-size="11.2" font-weight="600" fill="#1d4ed8" text-anchor="middle">4. Image Dockerfile + start.sh</text>
+  <rect x="924" y="156" width="204" height="32" rx="8" fill="#fff4e6" stroke="#f4d2a4"/>
+  <text x="1026" y="177" font-size="11.2" font-weight="600" fill="#9a4a06" text-anchor="middle">5. UFW : 22 / 5900 / 6080</text>
+  <rect x="1138" y="156" width="234" height="32" rx="8" fill="#fff4e6" stroke="#f4d2a4"/>
+  <text x="1255" y="177" font-size="11.2" font-weight="600" fill="#9a4a06" text-anchor="middle">6. Chrome/Edge · variante X11</text>
+
+  <!-- Colonne réseau -->
+  <rect x="48" y="222" width="300" height="556" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <path d="M64,222 H332 Q348,222 348,238 V276 H48 V238 Q48,222 64,222 Z" fill="#1e3a5f"/>
+  <text x="68" y="251" font-size="15" font-weight="700" fill="#ffffff">Réseau Host-Only VMware</text>
+  <text x="68" y="268" font-size="11" fill="#bfd3e6">VMnet1 · 192.168.50.0/24 · DHCP off</text>
+
+  <rect x="68" y="292" width="260" height="118" rx="11" fill="#eef6ff" stroke="#bcd8f2"/>
+  <text x="82" y="314" font-size="12.5" font-weight="700" fill="#0f3f71">Machine 1 — serveur Docker</text>
+  <text x="82" y="333" font-size="11.2" fill="#1d4e78">Ubuntu Server 22.04 LTS · 192.168.50.10</text>
+  <text x="82" y="351" font-size="11.2" fill="#1d4e78">2 Go / 2 vCPU · IP statique /24</text>
+  <text x="82" y="369" font-size="11.2" fill="#1d4e78">Docker Engine · noVNC · XFCE4</text>
+  <text x="82" y="387" font-size="11.2" fill="#1d4e78">LibreOffice 7.3 (l10n fr · help fr)</text>
+
+  <rect x="68" y="422" width="260" height="88" rx="11" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="82" y="444" font-size="12" font-weight="700" fill="#1f3b55">Machine 2 — Client 1</text>
+  <text x="82" y="462" font-size="11.2" fill="#3d5870">Windows 10/11 · 192.168.50.20</text>
+  <text x="82" y="480" font-size="11.2" fill="#3d5870">Chrome / Edge · 2 Go / 2 vCPU</text>
+  <text x="82" y="498" font-size="11.2" fill="#3d5870">Passerelle et DNS : 192.168.50.1</text>
+
+  <rect x="68" y="522" width="260" height="88" rx="11" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="82" y="544" font-size="12" font-weight="700" fill="#1f3b55">Machine 3 — Client 2</text>
+  <text x="82" y="562" font-size="11.2" fill="#3d5870">Windows 10/11 · 192.168.50.30</text>
+  <text x="82" y="580" font-size="11.2" fill="#3d5870">Chrome / Edge · 2 Go / 2 vCPU</text>
+  <text x="82" y="598" font-size="11.2" fill="#3d5870">Passerelle et DNS : 192.168.50.1</text>
+
+  <text x="68" y="636" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.5">PORTS DU SERVEUR ET UFW</text>
+  <line x1="68" y1="646" x2="328" y2="646" stroke="#e2e8f0"/>
+  <text x="68" y="666" font-size="11.2" fill="#264256">22/TCP — SSH administration (.0/24)</text>
+  <text x="68" y="686" font-size="11.2" fill="#264256">6080/TCP — noVNC WebSocket (clients)</text>
+  <text x="68" y="706" font-size="11.2" fill="#264256">5900/TCP — VNC brut (192.168.50.1)</text>
+  <text x="68" y="732" font-size="10.6" fill="#64748b">Hôte VMware : 192.168.50.1 · aucun flux Internet.</text>
+  <text x="68" y="750" font-size="10.6" fill="#64748b">Isolation complète du réseau ministériel.</text>
+
+  <!-- Colonne centrale : flux -->
+  <rect x="390" y="222" width="630" height="556" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <text x="414" y="252" font-size="14.5" font-weight="700" fill="#1e293b">Chaîne de diffusion d’une session LibreOffice</text>
+  <text x="414" y="270" font-size="11" fill="#64748b">Du navigateur de l’agent Windows jusqu’à l’application dans le conteneur Docker</text>
+
+  <rect x="414" y="284" width="582" height="50" rx="10" fill="#eef4ff" stroke="#c9dbf5"/>
+  <text x="430" y="306" font-size="12.5" font-weight="700" fill="#1e3f75">Navigateur Chrome / Edge — poste agent Windows</text>
+  <text x="430" y="323" font-size="11" fill="#46628a">http://192.168.50.10:6080/vnc.html?autoconnect=1&amp;resize=scale</text>
+
+  <line x1="705" y1="334" x2="705" y2="356" stroke="#f97316" stroke-width="2.4"/>
+  <polygon points="705,362 699,351 711,351" fill="#f97316"/>
+
+  <rect x="414" y="362" width="582" height="42" rx="9" fill="#fff4e6" stroke="#f4d2a4"/>
+  <text x="430" y="381" font-size="12" font-weight="700" fill="#8a4a08">UFW — deny incoming · 6080/TCP autorisé depuis 192.168.50.0/24</text>
+  <text x="430" y="397" font-size="10.5" fill="#9a5a18">22/TCP administration depuis .0/24 · 5900/TCP réservé à 192.168.50.1</text>
+
+  <line x1="705" y1="404" x2="705" y2="426" stroke="#f97316" stroke-width="2.4"/>
+  <polygon points="705,432 699,421 711,421" fill="#f97316"/>
+
+  <rect x="414" y="432" width="582" height="266" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="430" y="454" font-size="11.8" font-weight="700" fill="#0f172a">Conteneur Docker « appmetier » — image appmetier-libreoffice:1.0 (ubuntu:22.04)</text>
+  <text x="430" y="471" font-size="10.8" fill="#64748b">shm 512 Mo · volume app_data → /root/Documents · /usr/share/fonts · restart: always (compose)</text>
+
+  <rect x="430" y="482" width="550" height="32" rx="8" fill="#e0f2fe" stroke="#bae6fd"/>
+  <text x="444" y="502" font-size="11.5" font-weight="700" fill="#075985">websockify / noVNC — port 6080 (HTTP/WebSocket)</text>
+  <text x="966" y="502" font-size="10.5" fill="#0c4a6e" text-anchor="end">→ VNC localhost:5900</text>
+
+  <line x1="705" y1="514" x2="705" y2="522" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="705,526 700,517 710,517" fill="#475569"/>
+
+  <rect x="430" y="526" width="550" height="32" rx="8" fill="#ede9fe" stroke="#d6ccf7"/>
+  <text x="444" y="546" font-size="11.5" font-weight="700" fill="#4c1d95">x11vnc — serveur VNC :1 · port 5900 · -nopw -forever -shared</text>
+
+  <line x1="705" y1="558" x2="705" y2="566" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="705,570 700,561 710,561" fill="#475569"/>
+
+  <rect x="430" y="570" width="550" height="32" rx="8" fill="#fef3c7" stroke="#f7df9c"/>
+  <text x="444" y="590" font-size="11.5" font-weight="700" fill="#854d0e">Xvfb :1 — affichage virtuel X11 1280x720x24 (+extension GLX)</text>
+
+  <line x1="705" y1="602" x2="705" y2="610" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="705,614 700,605 710,605" fill="#475569"/>
+
+  <rect x="430" y="614" width="550" height="32" rx="8" fill="#dcfce7" stroke="#b3e4c5"/>
+  <text x="444" y="634" font-size="11.5" font-weight="700" fill="#166534">XFCE4 — bureau graphique français (fr_FR.UTF-8 · TZ Africa/Brazzaville)</text>
+
+  <line x1="705" y1="646" x2="705" y2="654" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="705,658 700,649 710,649" fill="#475569"/>
+
+  <rect x="430" y="658" width="550" height="32" rx="8" fill="#ffe4e6" stroke="#f7c2c9"/>
+  <text x="444" y="678" font-size="11.5" font-weight="700" fill="#9f1239">LibreOffice Writer 7.3 — application métier (l10n-fr, help-fr)</text>
+
+  <rect x="414" y="712" width="582" height="52" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="430" y="732" font-size="11" font-weight="700" fill="#9a3412">Preuves documentées dans le rapport (p. 13 et 19–20)</text>
+  <text x="430" y="750" font-size="10.3" fill="#9a3412">build 1075,4 s · conteneur e9eccdb96881 · LibreOffice 7.3 affiché dans Chrome le 18/07/2026</text>
+
+  <!-- Colonne droite -->
+  <rect x="1044" y="222" width="348" height="556" rx="16" fill="#ffffff" stroke="#d3dce6"/>
+  <path d="M1060,222 H1376 Q1392,222 1392,238 V276 H1044 V238 Q1044,222 1060,222 Z" fill="#7c2d12"/>
+  <text x="1064" y="251" font-size="14.5" font-weight="700" fill="#ffffff">Sécurité, preuves et variante</text>
+  <text x="1064" y="268" font-size="11" fill="#fed7aa">UFW · sorties imprimées · checklist · X11 forwarding</text>
+
+  <text x="1064" y="297" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.5">RÈGLES UFW (p. 16)</text>
+  <rect x="1064" y="304" width="308" height="94" rx="10" fill="#fff7ed" stroke="#f7d6ad"/>
+  <text x="1078" y="324" font-size="10.8" fill="#7c3a10">deny incoming · allow outgoing</text>
+  <text x="1078" y="342" font-size="10.8" fill="#7c3a10">allow 22/tcp from 192.168.50.0/24</text>
+  <text x="1078" y="360" font-size="10.8" fill="#7c3a10">allow 6080/tcp from 192.168.50.0/24</text>
+  <text x="1078" y="378" font-size="10.8" fill="#7c3a10">allow 5900/tcp from 192.168.50.1</text>
+  <text x="1078" y="392" font-size="10.3" fill="#9a5a18">ufw --force enable · ufw status verbose</text>
+
+  <text x="1064" y="419" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.5">PREUVES IMPRIMÉES</text>
+  <rect x="1064" y="426" width="308" height="110" rx="10" fill="#f8fafc" stroke="#dbe4ed"/>
+  <text x="1078" y="445" font-size="10.5" fill="#334155">Docker actif depuis le 29/06/2026 14:56:54 UTC</text>
+  <text x="1078" y="461" font-size="10.5" fill="#334155">(PID 1169, 20 tâches, 898,1 Mo) — p. 8</text>
+  <text x="1078" y="479" font-size="10.5" fill="#334155">Build Compose : 1075,4 s, image 1.0 — p. 13</text>
+  <text x="1078" y="495" font-size="10.5" fill="#b45309">Compose v5.3.1 capturé (texte : v2.x.x) — p. 9</text>
+  <text x="1078" y="513" font-size="10.5" fill="#334155">noVNC puis LibreOffice 7.3 dans Chrome — p. 19–20</text>
+  <text x="1078" y="529" font-size="10.5" fill="#334155">session à 00:35 puis 00:43 le 18/07/2026</text>
+
+  <text x="1064" y="554" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.5">CHECKLIST ET DIAGNOSTIC (p. 21–22)</text>
+  <rect x="1064" y="562" width="308" height="74" rx="10" fill="#eef6ff" stroke="#c9dbf5"/>
+  <text x="1078" y="581" font-size="10.5" fill="#1e3f75">docker ps → conteneur appmetier Up</text>
+  <text x="1078" y="598" font-size="10.5" fill="#1e3f75">ss -tlnp → 0.0.0.0:6080 LISTEN</text>
+  <text x="1078" y="615" font-size="10.5" fill="#1e3f75">curl :6080 → HTML · ps aux → soffice</text>
+  <text x="1078" y="631" font-size="9.8" fill="#46628a">docker logs · stats · compose down / up --build</text>
+
+  <text x="1064" y="654" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.5">VARIANTE X11 FORWARDING (p. 23)</text>
+  <rect x="1064" y="662" width="308" height="98" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="1078" y="681" font-size="10.4" fill="#166534">sshd_config : X11Forwarding yes · X11DisplayOffset 10</text>
+  <text x="1078" y="698" font-size="10.4" fill="#166534">X11UseLocalhost no · restart ssh · paquet xauth</text>
+  <text x="1078" y="715" font-size="10.4" fill="#166534">Clients Windows : MobaXterm, Xming, VcXsrv</text>
+  <text x="1078" y="732" font-size="10.4" fill="#166534">SSH vers 192.168.50.10 puis libreoffice --writer &amp;</text>
+  <text x="1078" y="750" font-size="10.4" fill="#166534">Fenêtre native X11 sur le bureau Windows</text>
+
+  <!-- Bandeau de traçabilité -->
+  <rect x="48" y="796" width="1344" height="168" rx="14" fill="#ffffff" stroke="#d3dce6"/>
+  <text x="68" y="822" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.6">REPÈRES DE TRAÇABILITÉ ET ÉCARTS DOCUMENTÉS DANS LA FICHE</text>
+  <line x1="68" y1="832" x2="1372" y2="832" stroke="#e2e8f0"/>
+
+  <text x="68" y="853" font-size="10.6" fill="#334155">Source : Projet4_Docker_LibreOffice.pdf — 23 pages (18 juillet 2026)</text>
+  <text x="68" y="872" font-size="10.6" fill="#334155">Copies d’écran du rapport : 29/06/2026 (Docker) et 18/07/2026 (build, noVNC)</text>
+  <text x="68" y="891" font-size="10.6" fill="#334155">Build imprimé : 1 075,4 s (11/11) · conteneur e9eccdb96881</text>
+  <text x="68" y="910" font-size="10.6" fill="#334155">Client Windows : Edge + Chrome, horloge 01:24 le 18/07/2026</text>
+
+  <text x="500" y="853" font-size="10.6" fill="#334155">Écart : Docker Compose v5.3.1 capturé vs v2.x.x annoncé (p. 9)</text>
+  <text x="500" y="872" font-size="10.6" fill="#334155">Écart : restart: always (compose) vs note « unless-stopped » (p. 15)</text>
+  <text x="500" y="891" font-size="10.6" fill="#334155">Écart : start.sh imprimé vs copie nano à 5 étapes (p. 11–12)</text>
+  <text x="500" y="910" font-size="10.6" fill="#334155">Écart : clé « version: '3.8' » signalée obsolète au build (p. 13)</text>
+
+  <text x="930" y="853" font-size="10.6" fill="#334155">Écart : healthcheck curl sur 6080, curl absent du Dockerfile p. 10</text>
+  <text x="930" y="872" font-size="10.6" fill="#334155">Sécurité : pas d’authentification noVNC décrite dans le rapport</text>
+  <text x="930" y="891" font-size="10.6" fill="#334155">Limite : une seule VM, pas de haute disponibilité ni de charge validée</text>
+  <text x="930" y="910" font-size="10.6" fill="#334155">Seconde source non retenue : l’ancien guide 17 pages n’est pas cité</text>
+
+  <text x="68" y="944" font-size="10" fill="#94a3b8">Schéma vectoriel rédigé pour la fiche 21-10 à partir du rapport de TP CFI-CIRAS M1 STI 2026 · aucune capture inventée</text>
+</svg>

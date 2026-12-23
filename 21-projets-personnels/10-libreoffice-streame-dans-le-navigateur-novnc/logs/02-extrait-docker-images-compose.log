@@ -1,0 +1,49 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE — DOCKER, IMAGE LIBREOFFICE ET DOCKER COMPOSE
+Projet 21-10 · LibreOffice streamé dans le navigateur (Docker + X11 + noVNC)
+Source : rapport CFI-CIRAS M1 STI 2026, 23 pages (pages 7 à 16).
+NATURE : extrait rédigé à partir du document de référence ; ce n'est PAS un
+journal d'exécution horodaté. Les sorties citées sont celles imprimées dans
+les copies d'écran du rapport.
+================================================================================
+
+[Docker Engine — p. 7–9]
+- Installation depuis le dépôt officiel Docker (et non docker.io).
+- Paquets : docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin,
+  docker-compose-plugin.
+- Activation : systemctl enable docker ; systemctl enable containerd.
+- Copie d'écran p. 8 (docker run hello-world) : image hello-world:latest
+  téléchargée, Digest sha256:c3cbe1cc1aa588a64951ac6286e0df7b27fe2e6324b1001c619bb358770c0178.
+- Copie d'écran p. 8 (systemctl status docker) : service actif (running)
+  depuis le lundi 2026-06-29 14:56:54 UTC (2 semaines et 4 jours au moment
+  de la capture), Main PID 1169 (dockerd), 20 tâches, 898,1 Mo, CPU 7 min 20,730 s.
+- Copie d'écran p. 9 : « docker compose version » -> Docker Compose version v5.3.1.
+  Le texte imprimé annonçait « v2.x.x » : écart relevé dans la fiche.
+
+[Conteneur LibreOffice — p. 10–13]
+- Répertoire de travail : ~/LibreOffice (Dockerfile, start.sh, compose).
+- Image de base ubuntu:22.04 ; paquets xfce4, xfce4-terminal, xfce4-taskmanager,
+  x11vnc, xvfb, novnc, websockify, libreoffice, libreoffice-l10n-fr,
+  libreoffice-help-fr, dbus-x11, locales.
+- Variables : DISPLAY=:1, SCREEN_GEOMETRY=1280x720x24, VNC_PORT=5900,
+  NOVNC_PORT=6080, LANG=fr_FR.UTF-8, TZ=Africa/Brazzaville.
+- start.sh : Xvfb :1, startxfce4, libreoffice --writer, x11vnc, puis websockify
+  sur 6080 vers localhost:5900. La copie d'écran de la page 12 montre une
+  variante à 5 étapes (valeurs par défaut, x11vnc -bg, message [OK]).
+- Copie d'écran p. 13 : « docker compose build --no-cache » termine en
+  1075,4 s (11/11) et produit appmetier-libreoffice:1.0 ; avertissement
+  d'obsolescence de la clé « version » de compose. « docker ps » montre le
+  conteneur e9eccdb96881, image appmetier-libreoffice:1.0, commande /start.sh,
+  ports 5900 et 6080 publiés, statut Up 5 s (health: starting), nom appmetier.
+
+[Docker Compose et UFW — p. 14–16]
+- docker-compose.yml : appmetier, build local, image appmetier-libreoffice:1.0,
+  restart always, stop_grace_period 30s, stdin_open true, ports 6080 et 5900,
+  shm_size 512mb, volume app_data -> /root/Documents, /usr/share/fonts,
+  réseau bridge appnet, healthcheck curl http://localhost:6080 toutes 30 s.
+- La note « disponibilité » parle de restart: unless-stopped alors que le
+  fichier compose et la copie d'écran p. 15 indiquent restart: always.
+- Commandes compose : up -d, down, logs -f, restart appmetier, ps, build --no-cache.
+- UFW : deny incoming, allow outgoing ; autorisations 22/tcp depuis
+  192.168.50.0/24, 6080/tcp depuis 192.168.50.0/24, 5900/tcp depuis
+  192.168.50.1 uniquement ; ufw status verbose.

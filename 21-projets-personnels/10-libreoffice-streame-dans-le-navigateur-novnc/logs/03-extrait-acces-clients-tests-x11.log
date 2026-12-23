@@ -1,0 +1,49 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE — CLIENTS WINDOWS, noVNC, TESTS ET VARIANTE X11
+Projet 21-10 · LibreOffice streamé dans le navigateur (Docker + X11 + noVNC)
+Source : rapport CFI-CIRAS M1 STI 2026, 23 pages (pages 17 à 23).
+NATURE : extrait rédigé à partir du document de référence ; ce n'est PAS un
+journal d'exécution horodaté. Les copies d'écran sont celles du rapport.
+================================================================================
+
+[Clients Windows — p. 17–18]
+- Machine 2 (Client 1) : 192.168.50.20 / 255.255.255.0, passerelle .1,
+  DNS 192.168.50.1 (carte VMware VMnet1).
+- Machine 3 (Client 2) : 192.168.50.30 / 255.255.255.0, passerelle .1,
+  DNS 192.168.50.1.
+- Tests : ping 192.168.50.10 ; PowerShell
+  Test-NetConnection -ComputerName 192.168.50.10 -Port 6080.
+- Copie d'écran p. 18 : bureau Windows 10/11 Client2, Edge et Chrome
+  installés, horloge 01:24 le 18/07/2026.
+
+[Accès navigateur — p. 19–20]
+- URL de connexion : http://192.168.50.10:6080/vnc.html
+- URL recommandée : http://192.168.50.10:6080/vnc.html?autoconnect=1&resize=scale&reconnect=1
+- Copie d'écran p. 19 (haut) : page d'accueil noVNC « Connect » dans Chrome
+  sur Client1, adresse 192.168.50.10:6080/vnc.html.
+- Copie d'écran p. 19 (bas) : session ouverte dans noVNC, bureau XFCE4,
+  LibreOffice Writer 7.3 en français (« Vous exécutez pour la première fois la
+  version 7.3 de LibreOffice »), horloge de la session 00:35 le 18 juil. 2026.
+- Copie d'écran p. 20 : LibreOffice Writer affiché en plein écran dans le
+  navigateur (onglet « 5271ccb28151 - noVNC »), horloge 00:43 le 18 juil. 2026.
+
+[Checklist de validation — p. 21]
+- docker ps -> conteneur appmetier Up.
+- ss -tlnp | grep 6080 -> 0.0.0.0:6080 LISTEN.
+- ping 192.168.50.20 et .30 -> 4 paquets reçus.
+- curl http://localhost:6080 -> HTML retourné.
+- docker logs appmetier -> aucune erreur critique.
+- docker exec appmetier ps aux | grep soffice -> processus visible.
+- Navigateur Client 1 et Client 2 -> bureau XFCE + LibreOffice.
+
+[Dépannage et variante X11 — p. 21–23]
+- Conteneur instable : augmenter --shm-size à 1g ; écran noir : porter le
+  sleep de start.sh de 3 à 5 s puis reconstruire ; tester LibreOffice avec
+  DISPLAY=:1 libreoffice --writer ; clavier : setxkbmap fr.
+- Commandes de diagnostic : docker exec -it appmetier bash ; docker stats ;
+  docker compose down ; docker rmi appmetier-libreoffice:1.0 ;
+  docker compose up -d --build.
+- Variante X11 forwarding (p. 23) : X11Forwarding yes, X11DisplayOffset 10,
+  X11UseLocalhost no dans /etc/ssh/sshd_config, redémarrage ssh, paquet xauth ;
+  clients Windows Xming, MobaXterm (recommandé) ou VcXsrv ; session SSH vers
+  192.168.50.10 puis libreoffice --writer &.
