@@ -1,0 +1,23 @@
+; Extrait du guide VoIP/SIP avancé TP0–TP8 (p. 12)
+; Cible : ~/.config/linphone/linphonerc sur client1 (et client2)
+; Appels SIP directs P2P : aucun proxy, codecs PCMU/PCMA/GSM/Opus.
+
+[sip]
+default_proxy=-1
+use_info_for_dtmf=0
+use_rfc2833_for_dtmf=1
+
+[net]
+download_bw=0
+upload_bw=0
+firewall_policy=0
+
+[sound]
+echocancellation=1
+echotaillenms=60
+
+[codecs]
+mime-type=PCMU/8000/1
+mime-type=PCMA/8000/1
+mime-type=GSM/8000/1
+mime-type=opus/48000/2
