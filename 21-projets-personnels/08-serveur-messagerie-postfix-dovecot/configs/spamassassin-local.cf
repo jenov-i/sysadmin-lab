@@ -1,0 +1,8 @@
+# /etc/spamassassin/local.cf — extrait du document (p. 17)
+# Seuil de score, marquage du sujet et apprentissage bayésien.
+
+required_score 5.0
+rewrite_header Subject [SPAM]
+add_header all Report _REPORT_
+use_bayes 1
+bayes_auto_learn 1

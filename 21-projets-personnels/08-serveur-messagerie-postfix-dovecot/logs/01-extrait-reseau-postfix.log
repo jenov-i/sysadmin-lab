@@ -1,0 +1,62 @@
+# Extrait du document de référence — Réseau, hôtes et Postfix (p. 2–8)
+# Source : rapport de TP « Déploiement d’un Serveur de Messagerie Postfix + Dovecot avec Anti-Spam »
+# Équipe : DANDOU Jenovi, GOMA BIYOT Glade, MAMPOUYA Joslin — Master 1 STN, 2024–2025.
+# Nature : valeurs et commandes documentées dans le rapport, aucun journal d’exécution n’est joint.
+
+[Plan d'adressage — 192.168.20.0/24]
+VM1 — mail            Serveur mail + DNS    192.168.20.10   Ubuntu Server 22.04
+VM2 — client-ubuntu   Client Linux          192.168.20.20   Ubuntu Desktop 22.04
+VM3 — client-windows  Client Windows        192.168.20.30   Windows 10
+
+[Ports réseau documentés]
+25/TCP    SMTP        Relais entre serveurs MTA
+587/TCP   Submission  Envoi authentifié des clients (STARTTLS)
+993/TCP   IMAPS       Accès IMAP chiffré (TLS implicite)
+995/TCP   POP3S       Accès POP3 chiffré (TLS implicite)
+143/TCP   IMAP        Accès IMAP avec STARTTLS
+53/UDP+TCP DNS        Résolution de noms Bind9
+
+[VM1 — Netplan /etc/netplan/net-conf.yaml]
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+        - 192.168.20.10/24
+      nameservers:
+        addresses: [192.168.20.10, 8.8.8.8]
+
+[Nom d'hôte FQDN et /etc/hosts]
+hostnamectl set-hostname mail-srv.lab.local
+192.168.20.10     mail.lab.local mail
+192.168.20.20     client1.lab.local client1
+192.168.20.30     client2.lab.local client2
+
+[Postfix — paramètres clés documentés dans main.cf]
+myhostname = mail.lab.local
+mydomain = lab.local
+mynetworks = 127.0.0.0/8, 192.168.20.0/24
+home_mailbox = Maildir/
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+smtpd_use_tls = yes
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+message_size_limit = 52428800
+mailbox_size_limit = 524288000
+smtpd_banner = $myhostname ESMTP
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+[master.cf — service submission (port 587)]
+submission inet n - y - - smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+Vérifications annoncées : `postfix check` sans erreur ; écoute sur 25 et 587.

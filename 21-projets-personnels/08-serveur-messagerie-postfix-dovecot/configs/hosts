@@ -1,0 +1,8 @@
+# /etc/hosts — extrait du document (p. 4)
+# Résolution locale des trois machines du laboratoire.
+
+127.0.0.1         localhost
+127.0.1.1         mail.lab.local mail
+192.168.20.10     mail.lab.local mail
+192.168.20.20     client1.lab.local client1
+192.168.20.30     client2.lab.local client2

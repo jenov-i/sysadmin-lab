@@ -1,0 +1,79 @@
+# /etc/postfix/main.cf — extrait fidèle du document de référence (p. 5–7 et 17–18)
+# Projet 21-08 — Postfix + Dovecot avec anti-spam et antivirus
+# Aucun secret : les mots de passe ne figurent pas dans ce fichier.
+
+# ── Identification du serveur ───────────────────────────────────────────
+myhostname = mail.lab.local
+mydomain = lab.local
+myorigin = $mydomain
+
+# ── Interfaces réseau ───────────────────────────────────────────────────
+inet_interfaces = all
+inet_protocols = ipv4
+
+# ── Domaines locaux ─────────────────────────────────────────────────────
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+
+# ── Réseaux et relais ───────────────────────────────────────────────────
+# Ne jamais mettre 0.0.0.0/0 (open relay).
+mynetworks = 127.0.0.0/8, 192.168.20.0/24
+relayhost =
+
+# ── Stockage des messages ───────────────────────────────────────────────
+home_mailbox = Maildir/
+
+# ── Alias système ───────────────────────────────────────────────────────
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+
+# ── Authentification SASL via Dovecot ───────────────────────────────────
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+broken_sasl_auth_clients = yes
+
+# ── Restrictions anti-relay ─────────────────────────────────────────────
+smtpd_relay_restrictions =
+    permit_mynetworks,
+    permit_sasl_authenticated,
+    reject_unauth_destination
+
+smtpd_recipient_restrictions =
+    permit_mynetworks,
+    permit_sasl_authenticated,
+    reject_unauth_destination
+
+# ── TLS entrant (smtpd) ─────────────────────────────────────────────────
+smtpd_tls_cert_file = /etc/ssl/certs/mail.crt
+smtpd_tls_key_file = /etc/ssl/private/mail.key
+smtpd_use_tls = yes
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+smtpd_tls_loglevel = 1
+smtpd_tls_received_header = yes
+
+# ── TLS sortant (smtp) ──────────────────────────────────────────────────
+smtp_tls_security_level = may
+smtp_tls_loglevel = 1
+
+# ── Limites de taille ───────────────────────────────────────────────────
+message_size_limit = 52428800    # 50 Mo par message
+mailbox_size_limit = 524288000   # 500 Mo par boîte
+
+# ── Bannière SMTP ───────────────────────────────────────────────────────
+smtpd_banner = $myhostname ESMTP
+
+# ── Remise locale via Dovecot LMTP ──────────────────────────────────────
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+# ── Filtrage SpamAssassin via milter (chapitre 9, p. 17–18) ─────────────
+# Note : le chapitre 4 (p. 7) citait un socket /spamass/spamass.sock ;
+# le chapitre 9 installe spamass-milter et fixe le chemin ci-dessous.
+smtpd_milters = unix:/var/run/spamass-milter/spamass-milter.sock
+non_smtpd_milters = unix:/var/run/spamass-milter/spamass-milter.sock
+milter_default_action = accept
+milter_protocol = 6
+
+compatibility_level = 3.6
