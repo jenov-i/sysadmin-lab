@@ -1,0 +1,44 @@
+==== lab-linux-04 (192.168.99.14) · 02-deployer-fim.sh · 2027-01-01 12:06:48 WAT · code 0 ====
+== Déploiement de la surveillance FIM AIDE · 2027-01-01T11:06:46+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- 1. Fichiers surveillés de démonstration --
+  a5d8d269d286a9198310e2f902fc8a55ea6d375376c8eeb177ba0a13d1a1b4c5  /srv/app/config.yml
+  56161546d24a5e4b809d8d7a50666b57597b980cc467856d49e2f6fba41dece2  /srv/app/healthcheck.sh
+  492ed9633c0a9f222b54c8c882cb5850626bd823b39060a0fe183962fbdbfe1a  /usr/local/bin/appctl
+  -rwxr-xr-x 1 root root  129 janv.  1 11:06 /usr/local/bin/appctl
+  
+  /srv/app:
+  total 8
+  -rw-r--r-- 1 root root 172 janv.  1 11:06 config.yml
+  -rwxr-xr-x 1 root root 164 janv.  1 11:06 healthcheck.sh
+
+-- 2. Configuration AIDE --
+  /etc/aide/aide-soc.conf : 1119 octets, -rw-r----- root:root
+  code config-check : 0
+  portée surveillée (lignes de sélection) :
+    SOCETC = p+i+n+u+g+s+b+m+sha256
+    SOCAPP = p+i+n+u+g+s+b+m+c+sha256
+    /etc/sudoers SOCETC
+    /etc/sudoers.d SOCETC
+    /etc/passwd SOCETC
+    /etc/group SOCETC
+    /etc/shadow SOCETC
+    /etc/ssh/sshd_config SOCETC
+    /etc/cron.d SOCETC
+    /etc/systemd/system SOCETC
+    /usr/local/bin SOCAPP
+    /srv/app SOCAPP
+
+-- 3. Script d'alerte et unités systemd --
+  timer : active / enabled
+  NEXT                        LEFT     LAST                        PASSED UNIT           ACTIVATES
+  Fri 2027-01-01 11:07:41 UTC 55s left Fri 2027-01-01 11:06:39 UTC 6s ago aide-fim.timer aide-fim.service
+  
+  1 timers listed.
+  Pass --all to see loaded but inactive timers, too.
+
+-- 4. Premiers cycles avant initialisation de la base --
+  2027-01-01T11:06:39+00:00 BASE ABSENTE (/var/lib/aide/aide-soc.db)
+  2027-01-01T11:06:41+00:00 BASE ABSENTE (/var/lib/aide/aide-soc.db)
+  2027-01-01T11:06:48+00:00 BASE ABSENTE (/var/lib/aide/aide-soc.db)

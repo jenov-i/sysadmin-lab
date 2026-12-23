@@ -1,0 +1,68 @@
+==== lab-linux-04 (192.168.99.14) · 04-simuler-modifications.sh · 2027-01-01 12:12:20 WAT · code 0 ====
+== Simulation de modifications et détection FIM · 2027-01-01T11:11:23+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- 0. Sauvegarde des originaux avant altération --
+  total 20
+  -rwxr-xr-x 1 root root    129 janv.  1 11:06 appctl.orig
+  -rw-r--r-- 1 root root    172 janv.  1 11:06 config.yml.orig
+  -rw-r--r-- 1 root root    826 janv.  1 11:11 group.orig
+  -rw-r--r-- 1 root root   1883 janv.  1 11:11 passwd.orig
+  -rw-r----- 1 root shadow 1083 janv.  1 11:11 shadow.orig
+
+-- 1. Altérations simulées (5 actions, horodatées) --
+  [11:11:23] a) /srv/app/config.yml modifié (log_level debug + debug_token)
+  [11:11:23] b) /usr/local/bin/appctl remplacé (sha256 678db12de6a0…)
+    /etc/sudoers.d/ops-backdoor: parsed OK
+  [11:11:23] c) /etc/sudoers.d/ops-backdoor créé
+  [11:11:23] d) /etc/cron.d/516-persistance créé
+  [11:11:23] e) compte soc-backdoor créé (uid 1001)
+
+-- 2. Empreintes des fichiers modifiés --
+  2b34991e00551d2437c0fe56dc1ae5a76c44c44a06099037c6589dc2facd1872  /srv/app/config.yml
+  678db12de6a02b36f00a7e740b4d7fa254b1cc17f26d55e972fd6385d7ac8eb3  /usr/local/bin/appctl
+  c81f093f0fc5732a615e55844efa16f1c87f8a4497b581b985e7ffa680c2ccb9  /etc/sudoers.d/ops-backdoor
+  b93d172c1aceb46be113ed6ca1d61f1d433ce6974e22fdb522f6c550c6e2d38d  /etc/cron.d/516-persistance
+  054541af3a8973a0d1b511c4fc43a91010592d6ce713c149c20f24d1496e8d31  /etc/passwd
+  9307e2c7d13b2fedeea63b6f12409381499ff5e5c248015b98c7e5e99879a686  /etc/shadow
+
+-- 3. Contrôle AIDE immédiat (aide --check) --
+  code retour aide : 5 (bitmask 1=ajouts 2=suppressions 4=modifications)
+  Start timestamp: 2027-01-01 11:11:23 +0000 (AIDE 0.17.4)
+  Summary:
+  End timestamp: 2027-01-01 11:11:23 +0000 (run time: 0m 0s)
+    Total number of entries:	166
+    Added entries:		2
+    Removed entries:		0
+    Changed entries:		8
+  -- entrées ajoutées ou modifiées (extrait du rapport) --
+    f+++++++++++++++++: /etc/cron.d/516-persistance
+    f+++++++++++++++++: /etc/sudoers.d/ops-backdoor
+    d =.... m ..      : /etc/cron.d
+    f >.... m i.H     : /etc/group
+    f >.... m i.H     : /etc/passwd
+    f >.... m i.H     : /etc/shadow
+    d =.... m ..      : /etc/sudoers.d
+    d =.... mc..      : /srv/app
+    f >.... mci.H     : /srv/app/config.yml
+    f >.... mc..H     : /usr/local/bin/appctl
+
+-- 4. Attente du cycle automatique du timer (60 s) --
+  alertes avant les modifications : 0
+  alerte automatique détectée par le timer après ~56 s
+  -- journal /var/log/aide-fim.log (dernières lignes) --
+    2:2027-01-01T11:12:19+00:00 ALERTE FIM : modifications detectees (code 5) rapport=/var/log/aide-fim-20270101T111219.txt
+  2027-01-01T11:12:19+00:00 ALERTE FIM : modifications detectees (code 5) rapport=/var/log/aide-fim-20270101T111219.txt
+  rapport complet : /var/log/aide-fim-20270101T111219.txt (4095 octets)
+  -- résumé du rapport du timer --
+      Total number of entries:	166
+      Added entries:		2
+      Removed entries:		0
+      Changed entries:		8
+
+-- 5. État du timer et dernier cycle --
+  timer : active / enabled
+    f >.... mc..H     : /usr/local/bin/appctl
+                 /nD7i7Tgipc=                     | wg8k0UlujTE=
+                 /hg5Yvvb/ho=                     | cv1jhdesjrM=
+    /var/lib/aide/aide-soc.db

@@ -6216,9 +6216,9 @@
       "level": "Intermédiaire",
       "title": "Configurer l’intégrité des fichiers avec AIDE ou Wazuh FIM",
       "deliverable": "Modification détectée en temps réel",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/516-configurer-lintegrite-des-fichiers-avec-aide-ou-wazuh-fim",
+      "published_at": "2027-01-01"
     },
     {
       "id": "11-517",
