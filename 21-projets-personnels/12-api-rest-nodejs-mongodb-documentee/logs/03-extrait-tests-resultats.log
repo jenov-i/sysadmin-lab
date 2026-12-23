@@ -1,0 +1,85 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 03 — Tests Swagger UI, curl, preuves et limites
+Projet 21-12 · API REST Node.js / MongoDB documentée avec Swagger
+Source : Rapport_detaille_TP3_DANDOU_Jenovi_M1.pdf, 13 pages (pages 9 à 13).
+NATURE : extrait rédigé à partir du rapport ; les figures sont des captures
+Swagger UI intégrées au PDF. Ce n'est PAS un journal d'exécution horodaté
+séparé ; les horodatages cités sont ceux visibles dans les en-têtes HTTP.
+================================================================================
+
+[1] Endpoints testés (p. 9, G.1)
+- POST /client : créer un nouveau client — corps nom, prenom, code, numcompte,
+  solde.
+- GET /get_clients : lister tous les clients — aucun corps.
+- PUT /client/:id : mettre à jour le solde d'un client — corps solde.
+- DELETE /client/:id : supprimer un client — aucun corps.
+- PUT /client/versement/:numcompte : créditer un compte existant — corps
+  solde (montant à ajouter).
+
+[2] Scénario de test exécuté (p. 9, G.2, étapes numérotées 15 à 20)
+- 15. GET /get_clients pour vérifier la liste initiale.
+- 16. POST /client avec un nouveau client, contrôle du code 200 et de l'_id.
+- 17. Nouveau GET /get_clients pour confirmer la présence du client créé.
+- 18. PUT /client/:id pour vérifier la mise à jour du solde.
+- 19. PUT /client/versement/:numcompte pour vérifier le calcul et le message.
+- 20. DELETE /client/:id pour vérifier la suppression.
+- La numérotation commence à 15 sans étapes 1 à 14 dans le rapport.
+
+[3] Vérification curl (p. 9, G.3)
+- curl http://localhost:3500/get_clients.
+- POST http://localhost:3500/client avec en-têtes accept et Content-Type
+  application/json, corps Dandou / Jenovi / code "12345" / numcompte "1002" /
+  solde "105000".
+- Résultat imprimé : deux documents, l'un avec _id 6a6d1fe00c8acf30bd65ab63,
+  N Philippe, numcompte 1001, solde 1000000, code 12345 ; l'autre avec _id
+  6a6d9acda0b96cbe5ff82786, Dandou Jenovi, code 12345, numcompte 1002,
+  solde 105000, __v 0.
+
+[4] Figures Swagger UI intégrées (p. 10 à 13)
+- Figure 1 (p. 10) : Swagger « API Banque 1.0.0 OAS 2.0 », base URL
+  http://192.168.50.20:3500/, POST /client en cours de saisie avec Legos /
+  Aicha / code 12345 / numcompte 1004 / solde 700350. C'est le formulaire,
+  pas la réponse.
+- Figure 2 (p. 11) : réponse HTTP 200 de POST /client avec le document créé :
+  _id 6a6d9e4438934447b6290214, numcompte 1004, solde 700350, __v 0 ;
+  en-tête Date : Sat, 01 Aug 2026 07:20:36 GMT ; réponse de 120 octets.
+  La section GET /get_clients est visible plus bas.
+- Figure 4 (p. 12) : PUT /client/6a6d9acda0b96cbe5ff82786 avec solde 300460 ;
+  réponse HTTP 200 affichant le document mis à jour (Dandou Jenovi, code
+  12345, numcompte 1002, solde 300460, __v 0) ; en-tête Date : Sat, 01 Aug
+  2026 07:22:28 GMT ; réponse de 122 octets. La section DELETE est visible
+  plus bas, sans réponse affichée.
+- Figure 5 (p. 13) : PUT /client/versement/1003 avec solde 5000 ; réponse
+  HTTP 200 { "message": "Versement sur le compte 1003 effectué avec succès" } ;
+  en-tête Date : Sat, 01 Aug 2026 07:23:37 GMT ; réponse de 65 octets.
+- Les figures 1, 2, 4 et 5 sont publiées en pages entières (captures 10 à 13)
+  et en extraits agrandis (captures 14 à 17).
+
+[5] Niveau de preuve
+- Les captures Swagger UI prouvent réellement : une création de client
+  (Legos Aicha, 1004), une mise à jour de solde par _id (Dandou, 300460) et
+  un versement de 5000 sur le compte 1003, tous en HTTP 200, avec les
+  horodatages des 1er août 2026 07:20:36, 07:22:28 et 07:23:37 GMT.
+- La réponse du DELETE n'est montrée dans aucune figure : l'affirmation de la
+  conclusion « tous les endpoints répondant correctement » n'est donc pas
+  illustrée pour DELETE.
+- Aucune capture de GET /get_clients autre que les en-têtes de requête
+  (Figure 2) ni de réponse du POST curl n'est intégrée.
+- Il manque une Figure 3 : la numérotation passe de 2 à 4.
+
+[6] Limites et écarts
+- CORS : le texte annonce l'ajout de cors et une version finale avec CORS,
+  mais ni package.json (p. 5) ni server_mongo.js (p. 8) ne montrent cors.
+- Sécurité : API en HTTP clair sur le port 3500, sans authentification ni
+  validation des entrées ; MongoDB écoute sur localhost:27017 sans
+  authentification décrite ; les erreurs 500 renvoient l'objet error complet
+  et le serveur est lancé avec sudo dans le rapport.
+- Intégrité : findOne sur numcompte sans contrainte d'unicité ;
+  findByIdAndUpdate/findByIdAndDelete renvoient null avec HTTP 200 si l'id
+  est inconnu ; pas de réponse 404 explicite.
+- Documentation : host Swagger figé sur 192.168.50.20:3500 ; le rapport ne
+  donne ni durée totale, ni procédure d'installation de Node.js, ni schéma de
+  test automatisé.
+- Conclusion du rapport : le TP a permis de mettre en place l'API de bout en
+  bout et de corriger trois incidents (syntaxe JSON, dépréciation d'API liée
+  aux versions récentes, restriction CORS côté navigateur).

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1440" height="1000" fill="#f6f4fb"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="104" fill="#1e1b4b"/>
+  <rect x="0" y="0" width="8" height="104" fill="#f59e0b"/>
+  <text x="52" y="44" font-size="25" font-weight="700" fill="#ffffff">API REST Banque — Node.js, Express, MongoDB et Mongoose</text>
+  <text x="52" y="75" font-size="13.5" fill="#d8d4ef">TP3 · CFI-CIRAS · DANDOU Jenovi · rapport de 13 pages (1er août 2026) · Ubuntu 22.04 · 192.168.50.20</text>
+  <rect x="1286" y="31" width="106" height="38" rx="19" fill="#f59e0b"/>
+  <text x="1339" y="55" font-size="13" font-weight="700" fill="#3b2503" text-anchor="middle">21-12</text>
+
+  <!-- Parcours du rapport -->
+  <rect x="48" y="122" width="1344" height="80" rx="14" fill="#ffffff" stroke="#ded8f2"/>
+  <text x="68" y="145" font-size="11" font-weight="700" fill="#6b6490" letter-spacing="0.7">PARCOURS DU RAPPORT — DE LA VM UBUNTU À LA VALIDATION SWAGGER UI</text>
+  <g font-size="10.4" font-weight="700" text-anchor="middle">
+    <rect x="66" y="157" width="172" height="32" rx="8" fill="#ede9fe" stroke="#d8cffb"/><text x="152" y="177" fill="#4c1d95">A · VM Ubuntu 22.04</text>
+    <rect x="252" y="157" width="172" height="32" rx="8" fill="#ede9fe" stroke="#d8cffb"/><text x="338" y="177" fill="#4c1d95">B · MongoDB 7.0</text>
+    <rect x="438" y="157" width="172" height="32" rx="8" fill="#ede9fe" stroke="#d8cffb"/><text x="524" y="177" fill="#4c1d95">C · Prise en main mongosh</text>
+    <rect x="624" y="157" width="172" height="32" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="710" y="177" fill="#075985">D · Projet Node.js</text>
+    <rect x="810" y="157" width="172" height="32" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="896" y="177" fill="#075985">E · API CRUD Mongoose</text>
+    <rect x="996" y="157" width="172" height="32" rx="8" fill="#dcfce7" stroke="#bbf7d0"/><text x="1082" y="177" fill="#166534">F · Swagger /doc</text>
+    <rect x="1182" y="157" width="192" height="32" rx="8" fill="#fef3c7" stroke="#fde68a"/><text x="1278" y="177" fill="#854d0e">G · Tests Swagger + curl</text>
+  </g>
+
+  <!-- Colonne gauche : infrastructure et données -->
+  <rect x="48" y="218" width="304" height="570" rx="16" fill="#ffffff" stroke="#d9d4e8"/>
+  <path d="M64,218 H336 Q352,218 352,234 V272 H48 V234 Q48,218 64,218 Z" fill="#312e81"/>
+  <text x="68" y="247" font-size="14" font-weight="700" fill="#ffffff">Infrastructure et données</text>
+  <text x="68" y="264" font-size="10.6" fill="#c7d2fe">VM Ubuntu Server 22.04 · MongoDB 7.0</text>
+
+  <rect x="66" y="286" width="268" height="92" rx="11" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="80" y="306" font-size="12" font-weight="700" fill="#312e81">VM VMware — 192.168.50.20</text>
+  <text x="80" y="323" font-size="10.3" fill="#3730a3">Ubuntu Server 22.04 LTS · 2 vCPU / 4 Go / 20 Go</text>
+  <text x="80" y="340" font-size="10.3" fill="#3730a3">Node.js v20.20.2 · npm · réseau NAT/Bridged</text>
+  <text x="80" y="357" font-size="10.3" fill="#3730a3">API exposée sur le port 3500 · OpenSSH server</text>
+  <text x="80" y="373" font-size="10.1" fill="#4f46e5">Aucune configuration Netplan dans le rapport</text>
+
+  <rect x="66" y="392" width="268" height="96" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="80" y="412" font-size="12" font-weight="700" fill="#065f46">MongoDB 7.0 — service mongod</text>
+  <text x="80" y="429" font-size="10.3" fill="#047857">Dépôt officiel jammy/mongodb-org/7.0</text>
+  <text x="80" y="446" font-size="10.3" fill="#047857">mongodb://localhost:27017/banque</text>
+  <text x="80" y="463" font-size="10.3" fill="#047857">Base banque · collection clients (BSON)</text>
+  <text x="80" y="480" font-size="10.1" fill="#059669">mongosh : insertOne, find, findOneAndUpdate</text>
+
+  <rect x="66" y="502" width="268" height="104" rx="11" fill="#ffffff" stroke="#d9d4e8"/>
+  <text x="80" y="522" font-size="11.4" font-weight="700" fill="#3b3566">Document d'exemple (p. 4, partie C)</text>
+  <text x="80" y="539" font-size="10.1" fill="#4b456e">nom "N" · prenom "Philippe" · code "12345"</text>
+  <text x="80" y="555" font-size="10.1" fill="#4b456e">numcompte "1001" · solde 1000000</text>
+  <text x="80" y="572" font-size="10.1" fill="#4b456e">Mise à jour : $inc solde de 2 000 000</text>
+  <text x="80" y="590" font-size="9.8" fill="#6b6490">Sorties mongosh non imprimées dans le rapport</text>
+
+  <text x="68" y="632" font-size="10.3" font-weight="700" fill="#6b6490" letter-spacing="0.6">VERSIONS ANNONCÉES (P. 2)</text>
+  <line x1="68" y1="641" x2="332" y2="641" stroke="#e4dff3"/>
+  <text x="68" y="659" font-size="10.4" fill="#3730a3">node v20.20.2 · express ^5.2.1 · mongoose ^9.9.1</text>
+  <text x="68" y="676" font-size="10.4" fill="#3730a3">body-parser ^2.3.0 · swagger-autogen ^2.23.7</text>
+  <text x="68" y="693" font-size="10.4" fill="#3730a3">swagger-ui-express ^5.0.1 · cors annoncé en D.2</text>
+  <text x="68" y="715" font-size="9.9" fill="#6b6490">Installeur Node.js non documenté dans le rapport</text>
+  <text x="68" y="742" font-size="10.4" fill="#4b456e">Port 3500 : API + Swagger UI · 27017 : MongoDB</text>
+  <text x="68" y="760" font-size="10.4" fill="#4b456e">Port 22 : SSH (machine hôte → VM)</text>
+
+  <!-- Colonne centrale : application -->
+  <rect x="374" y="218" width="660" height="570" rx="16" fill="#ffffff" stroke="#d9d4e8"/>
+  <text x="398" y="246" font-size="14" font-weight="700" fill="#1f1b3a">Chaîne applicative Express / Mongoose</text>
+  <text x="398" y="264" font-size="10.6" fill="#6b6490">Séparation db.js · client.js · routes.js · server_mongo.js · swagger.js</text>
+
+  <rect x="398" y="280" width="612" height="64" rx="10" fill="#f8fafc" stroke="#dbe3ee"/>
+  <text x="414" y="301" font-size="12" font-weight="700" fill="#1e293b">Clients HTTP — Swagger UI, navigateur ou curl</text>
+  <text x="414" y="319" font-size="10.3" fill="#475569">Swagger UI : http://192.168.50.20:3500/doc · API Banque 1.0.0 · OAS 2.0 · schéma HTTP</text>
+  <text x="414" y="335" font-size="10.1" fill="#64748b">swagger.js génère ./swagger_output.json (host fixé à 192.168.50.20:3500, endpoints ./server_mongo.js)</text>
+
+  <line x1="530" y1="344" x2="530" y2="371" stroke="#6366f1" stroke-width="2.2"/>
+  <polygon points="530,377 524,366 536,366" fill="#6366f1"/>
+  <line x1="878" y1="344" x2="878" y2="371" stroke="#6366f1" stroke-width="2.2"/>
+  <polygon points="878,377 872,366 884,366" fill="#6366f1"/>
+
+  <rect x="398" y="381" width="612" height="88" rx="11" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="414" y="402" font-size="12" font-weight="700" fill="#312e81">server_mongo.js — Express sur le port 3500</text>
+  <text x="414" y="420" font-size="10.3" fill="#3730a3">app.use(bodyParser.json()) · app.use('/', routes) · app.use('/doc', swaggerUi.serve, swaggerUi.setup(...))</text>
+  <text x="414" y="437" font-size="10.3" fill="#3730a3">Démarrage : node swagger.js puis node server_mongo.js (sudo dans le rapport)</text>
+  <text x="414" y="455" font-size="10.1" fill="#4f46e5">Sortie terminal : « Server started on port 3500 » + « Database connected successfully »</text>
+
+  <line x1="704" y1="469" x2="704" y2="493" stroke="#0ea5a4" stroke-width="2.2"/>
+  <polygon points="704,499 698,488 710,488" fill="#0ea5a4"/>
+
+  <rect x="398" y="503" width="612" height="166" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="414" y="524" font-size="12" font-weight="700" fill="#115e59">routes.js — routeur Express (5 endpoints)</text>
+  <text x="414" y="544" font-size="10.4" fill="#0f766e" font-weight="700">POST /client</text>
+  <text x="560" y="544" font-size="10.2" fill="#134e4a">new Client({ nom, prenom, code, numcompte, solde }).save() → 200 document créé</text>
+  <text x="414" y="563" font-size="10.4" fill="#0f766e" font-weight="700">GET /get_clients</text>
+  <text x="560" y="563" font-size="10.2" fill="#134e4a">Client.find({}) → tableau des clients (correction : « clients » et non « client »)</text>
+  <text x="414" y="582" font-size="10.4" fill="#0f766e" font-weight="700">PUT /client/:id</text>
+  <text x="560" y="582" font-size="10.2" fill="#134e4a">findByIdAndUpdate(id, { solde }, { new: true }) → document mis à jour</text>
+  <text x="414" y="601" font-size="10.4" fill="#0f766e" font-weight="700">DELETE /client/:id</text>
+  <text x="560" y="601" font-size="10.2" fill="#134e4a">findByIdAndDelete(id) → document supprimé (ou null)</text>
+  <text x="414" y="620" font-size="10.2" fill="#0f766e" font-weight="700">PUT /client/versement/:numcompte</text>
+  <text x="640" y="620" font-size="10.1" fill="#134e4a">parseInt(solde) + parseInt(client.solde) → message de succès</text>
+  <text x="414" y="641" font-size="10.1" fill="#0f766e">Erreurs : console.error + res.status(500).send(error) sur les cinq routes</text>
+  <text x="414" y="658" font-size="10.1" fill="#0f766e">Pas de validation de champs, de contrôle d'unicité ni de réponse 404 documentée</text>
+
+  <line x1="704" y1="669" x2="704" y2="692" stroke="#10b981" stroke-width="2.2"/>
+  <polygon points="704,698 698,687 710,687" fill="#10b981"/>
+
+  <rect x="398" y="702" width="288" height="70" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="412" y="721" font-size="11.2" font-weight="700" fill="#065f46">client.js — schéma Mongoose</text>
+  <text x="412" y="738" font-size="10.1" fill="#047857">nom · prenom : String · code : Number</text>
+  <text x="412" y="754" font-size="10.1" fill="#047857">numcompte : String · solde : Number</text>
+  <text x="412" y="767" font-size="9.8" fill="#059669">mongoose.model('clients', clientSchema)</text>
+
+  <rect x="702" y="702" width="308" height="70" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="716" y="721" font-size="11.2" font-weight="700" fill="#1d4ed8">db.js — connexion Mongoose</text>
+  <text x="716" y="738" font-size="10.1" fill="#1e40af">mongoose.connect('mongodb://localhost:</text>
+  <text x="716" y="752" font-size="10.1" fill="#1e40af">27017/banque') — sans useNewUrlParser</text>
+  <text x="716" y="767" font-size="9.8" fill="#2563eb">error → console · open → « Database connected »</text>
+
+  <!-- Colonne droite : preuves et limites -->
+  <rect x="1056" y="218" width="336" height="570" rx="16" fill="#ffffff" stroke="#d9d4e8"/>
+  <path d="M1072,218 H1376 Q1392,218 1392,234 V272 H1056 V234 Q1056,218 1072,218 Z" fill="#78350f"/>
+  <text x="1076" y="247" font-size="14" font-weight="700" fill="#ffffff">Preuves, sécurité et écarts</text>
+  <text x="1076" y="264" font-size="10.6" fill="#fde68a">Captures Swagger UI · 1er août 2026 (GMT)</text>
+
+  <text x="1076" y="293" font-size="10.2" font-weight="700" fill="#6b6490" letter-spacing="0.6">PREUVES SWAGGER UI</text>
+  <rect x="1076" y="301" width="296" height="162" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="1090" y="320" font-size="10.3" font-weight="700" fill="#166534">Figure 2 · POST /client → HTTP 200</text>
+  <text x="1090" y="336" font-size="10.1" fill="#166534">Legos Aicha · compte 1004 · solde 700350</text>
+  <text x="1090" y="351" font-size="9.9" fill="#15803d">_id 6a6d9e4438934447b6290214 · 07:20:36</text>
+  <text x="1090" y="372" font-size="10.3" font-weight="700" fill="#166534">Figure 4 · PUT /client/:_id → HTTP 200</text>
+  <text x="1090" y="388" font-size="10.1" fill="#166534">Dandou Jenovi · compte 1002 · solde 300460</text>
+  <text x="1090" y="403" font-size="9.9" fill="#15803d">_id 6a6d9acda0b96cbe5ff82786 · 07:22:28</text>
+  <text x="1090" y="424" font-size="10.3" font-weight="700" fill="#166534">Figure 5 · PUT /client/versement/1003</text>
+  <text x="1090" y="440" font-size="10.1" fill="#166534">+5000 → « Versement sur le compte 1003</text>
+  <text x="1090" y="453" font-size="10.1" fill="#166534">effectué avec succès » · 07:23:37 GMT</text>
+
+  <text x="1076" y="478" font-size="10.2" font-weight="700" fill="#6b6490" letter-spacing="0.6">SÉCURITÉ ET ROBUSTESSE</text>
+  <rect x="1076" y="486" width="296" height="94" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="1090" y="505" font-size="10.1" fill="#991b1b">HTTP en clair · aucune authentification</text>
+  <text x="1090" y="521" font-size="10.1" fill="#991b1b">MongoDB local sans auth décrite</text>
+  <text x="1090" y="537" font-size="10.1" fill="#991b1b">Erreurs 500 : objet error renvoyé au client</text>
+  <text x="1090" y="553" font-size="10.1" fill="#991b1b">Pas de validation · pas d'unicité numcompte</text>
+  <text x="1090" y="569" font-size="10.1" fill="#991b1b">Serveur lancé avec sudo dans le rapport</text>
+
+  <text x="1076" y="603" font-size="10.2" font-weight="700" fill="#6b6490" letter-spacing="0.6">ÉCARTS RELEVÉS</text>
+  <rect x="1076" y="611" width="296" height="112" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="1090" y="629" font-size="10.1" fill="#9a3412">CORS annoncé (D.2, E.4) mais absent des</text>
+  <text x="1090" y="643" font-size="10.1" fill="#9a3412">captures package.json et server_mongo.js</text>
+  <text x="1090" y="660" font-size="10.1" fill="#9a3412">Figure 3 absente (numérotation 1, 2, 4, 5)</text>
+  <text x="1090" y="677" font-size="10.1" fill="#9a3412">DELETE 200 non illustré dans les figures</text>
+  <text x="1090" y="694" font-size="10.1" fill="#9a3412">host Swagger figé · Node.js non documenté</text>
+  <text x="1090" y="711" font-size="10.1" fill="#9a3412">Étapes du scénario numérotées 15 à 20</text>
+
+  <rect x="1076" y="735" width="296" height="40" rx="9" fill="#f8fafc" stroke="#dbe3ee"/>
+  <text x="1090" y="751" font-size="9.9" fill="#475569">Source : Rapport_detaille_TP3_DANDOU_Jenovi_M1.pdf</text>
+  <text x="1090" y="766" font-size="9.9" fill="#475569">13 pages · 1 147 550 octets · SHA-256 680bf77a…be1e</text>
+
+  <!-- Bandeau bas : livrables -->
+  <rect x="48" y="806" width="1344" height="146" rx="14" fill="#ffffff" stroke="#d9d4e8"/>
+  <text x="68" y="831" font-size="11" font-weight="700" fill="#6b6490" letter-spacing="0.7">LIVRABLES DE LA FICHE ET NIVEAU DE PREUVE</text>
+
+  <rect x="66" y="844" width="310" height="88" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="80" y="864" font-size="11.4" font-weight="700" fill="#312e81">1. Source et captures</text>
+  <text x="80" y="881" font-size="10.2" fill="#3730a3">PDF 13 pages dans document/ · 13 rendus</text>
+  <text x="80" y="897" font-size="10.2" fill="#3730a3">de pages à 120 dpi (993 × 1404 px) et 4</text>
+  <text x="80" y="913" font-size="10.2" fill="#3730a3">extraits agrandis des figures Swagger UI</text>
+  <text x="80" y="926" font-size="9.9" fill="#4f46e5">Aucune Figure 3 dans le rapport source</text>
+
+  <rect x="396" y="844" width="310" height="88" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="410" y="864" font-size="11.4" font-weight="700" fill="#115e59">2. Code et scripts</text>
+  <text x="410" y="881" font-size="10.2" fill="#0f766e">7 fichiers dans configs/ : package.json,</text>
+  <text x="410" y="897" font-size="10.2" fill="#0f766e">db.js, client.js, routes.js, server_mongo.js,</text>
+  <text x="410" y="913" font-size="10.2" fill="#0f766e">swagger.js, dépôt mongodb-org-7.0.list</text>
+  <text x="410" y="926" font-size="9.9" fill="#059669">6 scripts bash · 3 extraits de synthèse</text>
+
+  <rect x="726" y="844" width="310" height="88" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="740" y="864" font-size="11.4" font-weight="700" fill="#9a3412">3. Validation et publication</text>
+  <text x="740" y="881" font-size="10.2" fill="#9a3412">README 7 sections · audit en 10 fiches</text>
+  <text x="740" y="897" font-size="10.2" fill="#9a3412">Schéma vectoriel + PNG 1440 × 1000</text>
+  <text x="740" y="913" font-size="10.2" fill="#9a3412">Scripts vérifiés par bash -n · dépôt privé</text>
+  <text x="740" y="926" font-size="9.9" fill="#c2410c">Aucun secret : données de test uniquement</text>
+
+  <rect x="1056" y="844" width="316" height="88" rx="10" fill="#fefce8" stroke="#fde68a"/>
+  <text x="1070" y="864" font-size="11.4" font-weight="700" fill="#854d0e">Niveau de preuve</text>
+  <text x="1070" y="881" font-size="10.2" fill="#854d0e">Captures Swagger UI réelles : POST, PUT,</text>
+  <text x="1070" y="897" font-size="10.2" fill="#854d0e">versement en HTTP 200 avec horodatages.</text>
+  <text x="1070" y="913" font-size="10.2" fill="#854d0e">DELETE et GET complets non illustrés ;</text>
+  <text x="1070" y="929" font-size="10.2" fill="#854d0e">pas de journal d'exécution séparé joint.</text>
+
+  <text x="48" y="984" font-size="10.3" fill="#6b6490">Projet 21-12 · API REST Node.js / MongoDB documentée avec Swagger · fiche refondue le 24 décembre 2026 à partir du rapport détaillé TP3 de 13 pages.</text>
+</svg>

@@ -1,0 +1,81 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 02 — Code de l'API Express/Mongoose et documentation Swagger
+Projet 21-12 · API REST Node.js / MongoDB documentée avec Swagger
+Source : Rapport_detaille_TP3_DANDOU_Jenovi_M1.pdf, 13 pages (pages 5 à 9).
+NATURE : extrait rédigé à partir des captures nano du rapport ; ce n'est PAS
+un journal d'exécution horodaté. Les fichiers correspondants sont publiés
+dans configs/.
+================================================================================
+
+[1] Organisation du projet (p. 5, D.4)
+- db.js : connexion Mongoose à la base MongoDB.
+- client.js : schéma et modèle Mongoose.
+- routes.js : routeur Express et endpoints CRUD.
+- swagger.js : génération de la documentation Swagger.
+- server_mongo.js : point d'entrée de l'application.
+
+[2] db.js — connexion MongoDB (p. 5, E.1)
+- Version corrigée : retrait de useNewUrlParser, obsolète avec les drivers
+  MongoDB récents.
+- Contenu : require('mongoose') ; mongoose.connect(
+  'mongodb://localhost:27017/banque') ; écoute des événements error et open ;
+  message « Database connected successfully » à l'ouverture.
+
+[3] client.js — schéma Mongoose (p. 6, E.2)
+- clientSchema : nom String, prenom String, code Number, numcompte String,
+  solde Number.
+- Modèle : mongoose.model('clients', clientSchema), exporté sous le nom Client.
+- La collection MongoDB sous-jacente est donc « clients ».
+
+[4] routes.js — cinq endpoints (p. 6–7, E.3.1 à E.3.5)
+- Initialisation : express, Client, express.Router(), export module.exports.
+- POST /client : lit nom, prenom, code, numcompte, solde dans req.body,
+  crée new Client(...), await client.save(), renvoie le document ; erreur
+  journalisée et renvoyée en HTTP 500.
+- GET /get_clients : Client.find({}) puis envoi du tableau « clients »
+  (commentaire de la capture : « Corrigé : 'clients' au lieu de 'client' »).
+- PUT /client/:id : lit solde dans req.body, Client.findByIdAndUpdate(id,
+  { solde }, { new: true }) et renvoie le document mis à jour.
+- DELETE /client/:id : Client.findByIdAndDelete(id) et renvoie le document.
+- PUT /client/versement/:numcompte : Client.findOne({ numcompte }) ; si
+  trouvé, amount_to_update = parseInt(client.solde) + parseInt(solde),
+  findOneAndUpdate({ numcompte }, { solde: amount_to_update }), réponse
+  { message: 'Versement sur le compte <numcompte> effectué avec succès' } ;
+  sinon { message: "Ce client n'existe pas" }.
+- Les erreurs des cinq routes sont traitées de la même façon : console.error
+  puis res.status(500).send(error).
+
+[5] server_mongo.js — point d'entrée (p. 8, E.4)
+- Le rapport titre E.4 « version finale avec CORS » et annonce « Version
+  corrigée intégrant le middleware cors() ».
+- Capture p. 8 : require d'express, body-parser, ./db, ./routes,
+  swagger-ui-express et ./swagger_output.json ; const app = express() ;
+  app.use(bodyParser.json()) ; app.use('/', routes) ;
+  app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerFile)) ;
+  app.listen(3500, callback affichant « Server started on port 3500 »).
+- Écart : ni require('cors') ni app.use(cors()) n'apparaissent dans la capture.
+
+[6] swagger.js — génération OpenAPI (p. 8, F.1)
+- const swaggerAutogen = require('swagger-autogen')().
+- doc : info.title « API Banque », info.description « API REST clients avec
+  MongoDB/Mongoose », host '192.168.50.20:3500', schemes ['http'].
+- outputFile './swagger_output.json' ; endpointsFiles ['./server_mongo.js'].
+- Appel swaggerAutogen(outputFile, endpointsFiles, doc).
+- Le host est fixé sur l'IP de la VM pour que Swagger UI vise la bonne
+  origine réseau depuis la machine hôte.
+
+[7] Génération et lancement (p. 8, F.2)
+- Commandes : node swagger.js ; sudo node server_mongo.js.
+- Sortie imprimée dans la capture terminal :
+  « Server started on port 3500 » puis « Database connected successfully ».
+- Documentation interactive annoncée : http://192.168.50.20:3500/doc.
+- Le fichier swagger_output.json est généré à l'exécution et n'est pas publié
+  dans configs/.
+
+[8] Écarts de forme relevés dans le code
+- La ligne du message de succès du versement est coupée à droite sur la
+  capture p. 7 ; le message complet est confirmé par la réponse de la
+  Figure 5 : « Versement sur le compte 1003 effectué avec succès ».
+- Le modèle Mongoose n'impose ni champ requis, ni numcompte unique, ni
+  validation de type/format au-delà des types déclarés.
+- Les réponses d'erreur 500 renvoient l'objet error complet au client.
