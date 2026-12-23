@@ -101,11 +101,10 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [PostgreSQL : première base avec des tables liées](16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees)
 - [Mettre en place une procédure de migration de schéma de base de données sans interruption](16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base)
 
-### Projets personnels & académiques · 14
+### Projets personnels & académiques · 13
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
 - [Architecture réseau sécurisée pour une PME : segmentation, supervision et détection d’intrusion](21-projets-personnels/02-architecture-reseau-securisee-pme)
-- [Active Directory multi-sites — Brazzaville / Ouesso](21-projets-personnels/03-active-directory-multisites-brazzaville-ouesso)
 - [Supervision Zabbix multi-sites](21-projets-personnels/04-supervision-zabbix-multisites)
 - [Authentification centralisée LDAP / RADIUS & Wi-Fi 802.1X](21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x)
 - [Sauvegarde et restauration centralisées avec Bacula et NAS OpenMediaVault](21-projets-personnels/06-sauvegarde-restauration-bacula-nas)
