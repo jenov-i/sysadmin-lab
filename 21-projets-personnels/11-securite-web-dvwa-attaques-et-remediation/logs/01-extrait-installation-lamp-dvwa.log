@@ -1,0 +1,97 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 01 — Installation de la pile LAMP et de DVWA sous Ubuntu
+Projet 21-11 · Sécurité web : attaques et remédiation avec DVWA et OWASP ZAP
+Source : Guide_DVWA_Installation_5_Attaques.pdf (11 pages, 204 745 octets,
+SHA-256 71a6c2e6f7f12523252dcb199445fdbba0ec3300390eabe16852c748b979b1e5,
+créé et modifié le 11 juillet 2026 08:29:27 WAT avec ONLYOFFICE 9.3.1.8).
+NATURE : extrait de synthèse rédigé pour la fiche ; ce n'est pas un journal
+d'exécution horodaté. Le guide ne contient ni capture ni journal original.
+Le PDF n'est pas copié dans le dépôt (identifiant et mot de passe de
+laboratoire en clair) ; les rendus de pages publiés les masquent.
+================================================================================
+
+[1] Cadre du guide (page 1)
+- Titre : « Guide pratique — Sécurité des protocoles web — Installation de DVWA
+  et Tests Pratiques de 5 Attaques Web ».
+- Environnement annoncé : Ubuntu Server + Apache2 + MySQL + PHP.
+- Cible : DVWA (github.com/digininja/DVWA) — application web volontairement
+  vulnérable, écrite en PHP avec une base MySQL.
+- Outils complémentaires : OWASP ZAP, navigateur web.
+- Attaques couvertes : SQL Injection, CSRF, CSP Bypass (5 scénarios).
+- Niveau indiqué : M1 — Systèmes et Réseaux.
+- Métadonnées PDF : 11 pages, PDF 1.7, A4 (595,3 × 841,9 pt), auteur
+  « Un-named », producteur ONLYOFFICE/9.3.1.8, aucune image embarquée.
+
+[2] Introduction à DVWA (page 3)
+- DVWA est un terrain d'entraînement légal pour apprendre à identifier et
+  exploiter les failles web courantes et à appliquer les bonnes pratiques.
+- Chaque module (SQL Injection, XSS, CSRF, Command Injection, File Upload,
+  etc.) propose quatre niveaux de difficulté : Low, Medium, High, Impossible.
+- Familles de failles citées : injection SQL, XSS, CSRF, failles de gestion de
+  session, failles d'upload de fichiers, erreurs de configuration.
+- Avertissement du guide : installer DVWA uniquement dans un environnement
+  isolé (VM, réseau local fermé), ne jamais l'exposer sur Internet et ne
+  tester ces attaques que sur un système autorisé.
+
+[3] Prérequis (page 3)
+- VM Ubuntu Server 20.04/22.04 avec accès root/sudo.
+- Connectivité réseau entre la VM et le poste client (Host-Only ou NAT).
+- Un navigateur web sur le poste client.
+- OWASP ZAP installé sur le poste client (utilisé par l'attaque 2).
+- Connaissances de base en ligne de commande Linux et en SQL.
+
+[4] Pile LAMP (page 3, § 3.1)
+- Mise à jour : « apt update && sudo apt upgrade » (invite root du laboratoire).
+- Installation : « apt -y install apache2 mysql-server php php-mysqli php-gd
+  libapache2-mod-php ».
+- Rôle des paquets : serveur web Apache2, SGBD MySQL, interpréteur PHP,
+  extension mysqli pour la connexion à la base, extension gd pour les images
+  CAPTCHA de DVWA.
+
+[5] Base de données MySQL (page 4, § 3.2)
+- « sudo mysql_secure_installation » : définir un mot de passe root MySQL,
+  supprimer les comptes anonymes et la base de test par défaut.
+- Connexion : « mysql -u root -p ».
+- Ordres SQL du guide : CREATE DATABASE dvwa ; CREATE USER '<utilisateur>'@
+  'localhost' IDENTIFIED BY '<mot_de_passe>' ; GRANT ALL PRIVILEGES ON dvwa.*
+  TO '<utilisateur>'@'localhost' ; FLUSH PRIVILEGES ; EXIT.
+- Les valeurs réelles (identifiant et mot de passe de laboratoire) sont
+  remplacées par <DB_USER> et <DB_PASSWORD> dans configs/mysql-creation-dvwa.sql
+  et dans le script 02-preparer-base-mysql.sh.
+
+[6] Code source et configuration DVWA (page 4, § 3.3 et 3.4)
+- Clonage : « sudo git clone https://github.com/digininja/DVWA.git » dans
+  /var/www/html (le guide installe git au préalable).
+- Permissions : le guide exécute « sudo chown -R www-data:www-data
+  /var/www/html/* » ; le script 03 cible uniquement /var/www/html/DVWA.
+- Configuration : copie de config/config.inc.php.dist vers
+  config/config.inc.php, puis édition pour renseigner db_user, db_password et
+  db_database (§ 3.2). Extrait publié : configs/config.inc.php (placeholders).
+
+[7] Paramètres PHP, premier accès et tables (pages 4 et 5, § 3.5 et 3.6)
+- Éditer /etc/php/7.4/apache2/php.ini en remplaçant « allow_url_include = Off »
+  par « allow_url_include = On », puis « sudo systemctl restart apache2 ».
+- Remarque : le guide vise Ubuntu 20.04 (PHP 7.4) ; sur Ubuntu 22.04 le
+  chemin par défaut est /etc/php/8.1/apache2/php.ini (script 04 dynamique).
+- Accès navigateur : http://<IP_DE_LA_VM>/DVWA/.
+- Identifiants par défaut indiqués par DVWA : admin / password.
+- Cliquer sur « Create / Reset Database » pour générer les tables guestbook
+  et users ; vérification : mysql> USE dvwa; mysql> SHOW TABLES;
+- Extrait de php.ini publié : configs/php-allow-url-include.ini.
+
+[8] Niveaux de sécurité (page 5, § 4)
+- Low : aucune protection, code vulnérable « manuel scolaire ».
+- Medium : protections partielles, souvent contournables.
+- High : protections robustes, contournement difficile.
+- Impossible : code sécurisé selon les bonnes pratiques (requêtes préparées,
+  jetons CSRF, etc.).
+- Les cinq attaques du guide utilisent principalement les niveaux Low et Medium.
+
+[9] Scripts et configurations publiés pour cette partie
+- scripts/01-installer-lamp.sh, 02-preparer-base-mysql.sh,
+  03-installer-dvwa.sh, 04-configurer-php.sh, 05-verifier-acces-et-tables.sh.
+- configs/config.inc.php, configs/php-allow-url-include.ini,
+  configs/mysql-creation-dvwa.sql.
+- Rendus de pages : captures 01 à 05 (couverture, sommaire, introduction et
+  installation).
+================================================================================

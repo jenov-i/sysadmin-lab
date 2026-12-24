@@ -1,0 +1,73 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 03 — Limites de preuve, écarts et précautions
+Projet 21-11 · Sécurité web : attaques et remédiation avec DVWA et OWASP ZAP
+Source : Guide_DVWA_Installation_5_Attaques.pdf (11 pages, juillet 2026).
+NATURE : extrait de synthèse rédigé pour la fiche ; relever les limites du
+document source et les choix de traitement, sans inventer de résultat.
+================================================================================
+
+[1] Niveau de preuve
+- Le guide est un support pédagogique : il décrit commandes, étapes, résultats
+  attendus et causes racines, mais ne contient aucune capture d'écran, aucun
+  journal d'exécution horodaté et aucune sortie réelle (0 image embarquée dans
+  le PDF).
+- Les « résultats attendus » ne sont donc pas présentés comme des mesures
+  réelles. Le portfolio annonçait que les scénarios ont été reproduits ; cette
+  affirmation n'est pas tracée par une capture dans ce dépôt.
+- Les 11 rendus de pages publiés dans screenshots/ restituent fidèlement le
+  guide ; ils ne constituent pas une preuve d'exécution du laboratoire.
+- Aucune durée d'exécution n'est indiquée dans le guide : la fiche n'en avance
+  aucune.
+
+[2] Données sensibles du PDF et traitements
+- Le guide imprime en clair un identifiant de connexion (invite root du
+  laboratoire et compte MySQL associé) et un mot de passe MySQL d'exemple.
+- Décision : le PDF source n'est pas copié dans le dépôt (contrairement aux
+  refontes qui joignent le PDF quand il est publiable) ; les rendus de pages
+  sont publiés après masquage de ces occurrences (remplacées par « lab » et
+  « <MDP> ») ; tous les fichiers texte, configurations et scripts utilisent
+  <DB_USER>, <DB_PASSWORD> ou des variables d'environnement.
+- Identifiants par défaut de DVWA (admin / password) : publics et documentés
+  par l'application ; rappelés comme identifiants de connexion du labo, pas
+  comme secret.
+
+[3] Écarts et points à vérifier
+- Chemin PHP : le guide édite /etc/php/7.4/apache2/php.ini (Ubuntu 20.04)
+  alors que les prérequis citent Ubuntu 20.04/22.04 ; sur Ubuntu 22.04, PHP
+  par défaut est 8.1 et le chemin diffère. Le script 04 détecte le php.ini
+  Apache installé.
+- Attaque 4 (CSRF Medium) : le guide décrit un jeton anti-CSRF en Medium.
+  Selon les versions de DVWA, le niveau Medium vérifie plutôt le Referer et le
+  jeton apparaît au niveau High (ou Impossible). Le scénario doit être
+  confronté au code de la version clonée.
+- Attaque 5 (CSP Medium) : le nonce exemple imprimé dans le guide est une
+  chaîne constante, ce qui illustre justement une faiblesse ; un nonce sûr
+  doit être aléatoire et à usage unique. La façon dont DVWA expose le nonce
+  dépend de la version.
+- Numérotation des étapes : les listes d'étapes du guide commencent à 11 (ou
+  17, 23, 28, 33, 37) car la numérotation est continue d'un chapitre à
+  l'autre ; la fiche rétablit une présentation par étape.
+- Commande de permissions : « sudo chown -R www-data:www-data /var/www/html/* »
+  touche tout le contenu web ; le script 03 la restreint à
+  /var/www/html/DVWA.
+- Variables réseau : le guide utilise <IP_DE_LA_VM> et <IP_VM> sans adresse
+  réelle ; aucun plan d'adressage, hyperviseur ou dimensionnement de VM n'est
+  précisé. Les configs conservent ces placeholders.
+- Prérequis hors guide : la version exacte de DVWA, de PHP et de MySQL n'est
+  pas fixée ; l'installation de ZAP (openjdk-11-jdk + archive) n'est pas
+  détaillée par une commande.
+- Portée : cinq scénarios seulement (SQLi Low/Medium, CSRF Low/Medium, CSP
+  Low/Medium) ; pas de XSS, upload, command injection ni contournement High
+  ou Impossible.
+- Sécurité : DVWA est volontairement vulnérable, le guide est en HTTP, et
+  allow_url_include est activé. Tout cela reste strictement réservé à une VM
+  isolée et à des tests autorisés ; ne jamais exposer DVWA sur Internet.
+
+[4] Traçabilité de la source
+- Fichier source : /home/jenos/Documents/Guide_DVWA_Installation_5_Attaques.pdf
+- Taille : 204 745 octets ; SHA-256 :
+  71a6c2e6f7f12523252dcb199445fdbba0ec3300390eabe16852c748b979b1e5
+- 11 pages, PDF 1.7, A4 ; auteur « Un-named » ; producteur
+  ONLYOFFICE/9.3.1.8 ; créé et modifié le 11 juillet 2026 08:29:27 WAT.
+- Le PDF n'est pas joint au dépôt ; il reste hors du versionnement.
+================================================================================

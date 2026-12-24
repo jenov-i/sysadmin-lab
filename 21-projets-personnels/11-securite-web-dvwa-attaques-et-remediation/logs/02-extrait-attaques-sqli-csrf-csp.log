@@ -1,0 +1,140 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 02 — Les cinq attaques : SQLi, CSRF et contournement CSP
+Projet 21-11 · Sécurité web : attaques et remédiation avec DVWA et OWASP ZAP
+Source : Guide_DVWA_Installation_5_Attaques.pdf (pages 6 à 11, § 5 à 10).
+NATURE : extrait de synthèse, pas un journal d'exécution. Le guide décrit des
+étapes et des « résultats attendus » ; aucune capture écran ni sortie de
+terminal n'y prouve une exécution réelle. Les rendus de pages (captures 06 à 11)
+sont les seules images publiées.
+================================================================================
+
+[1] Attaque 1 — Injection SQL, niveau Low (page 6)
+- Principe : insérer du code SQL dans un champ de saisie pour modifier la
+  requête exécutée côté serveur (contourner une authentification, extraire des
+  données ou cartographier la base).
+- Étape 0 : se connecter à DVWA (admin / password) et régler la sécurité sur
+  Low dans « DVWA Security », puis ouvrir le module « SQL Injection ».
+- Observer d'abord une valeur normale (User ID = 1), puis injecter :
+  %' or '1'='1'
+  Le guide explique que « % » ne correspond à rien et que '1'='1' est toujours
+  vrai : la clause WHERE est neutralisée et toutes les lignes sont renvoyées.
+- Identifier la version du SGBD avec une UNION :
+  %' or 0=0 union select null, version() #
+- Lister les tables via le schéma d'information :
+  %' and 1=0 union select null, table_name from information_schema.tables #
+- Résultat attendu : liste des utilisateurs, version exacte du serveur de
+  base de données et cartographie des tables, sans aucun identifiant valide.
+- Cause racine : le code Low concatène directement l'entrée utilisateur dans
+  la requête SQL, sans requête préparée ni échappement des caractères spéciaux.
+- Configurations publiées : aucune ; charges reprises dans
+  scripts/06-rejouer-sqli-session.sh.
+
+[2] Attaque 2 — Injection SQL avancée via OWASP ZAP, niveau Medium (page 7)
+- Principe : en Medium, le champ de saisie devient une liste déroulante
+  (select) qui interdit la saisie libre côté navigateur ; il faut intercepter
+  la requête HTTP avant le serveur avec OWASP ZAP comme proxy.
+- Prérequis : « sudo apt install openjdk-11-jdk » puis installer OWASP ZAP
+  depuis le site officiel ; configurer le navigateur pour utiliser ZAP comme
+  proxy local sur 127.0.0.1:8080.
+- Régler DVWA sur Medium, ouvrir SQL Injection, activer l'interception
+  (« Break ») dans ZAP, soumettre le formulaire DVWA.
+- Dans la requête interceptée, remplacer la valeur du paramètre id par une
+  charge d'injection, par exemple : id=%' or '1'='1
+- Transmettre la requête modifiée (« Continue ») et observer la réponse.
+- Résultat attendu : l'injection fonctionne comme en Low, ce qui démontre
+  qu'une protection uniquement côté interface (HTML) n'a aucune valeur de
+  sécurité.
+- Cause racine : la validation Medium se limite à restreindre les choix dans
+  l'interface web ; le traitement serveur reste vulnérable à une injection
+  classique.
+- Remarque : les étapes ZAP ne sont décrites que textuellement (pas de capture
+  d'interception dans le guide).
+
+[3] Attaque 3 — Cross-Site Request Forgery (CSRF), niveau Low (page 8)
+- Principe : le navigateur envoie automatiquement les cookies de session d'un
+  utilisateur authentifié, même pour une requête déclenchée par un site tiers
+  ou un lien piégé ; sans vérification d'origine ni jeton anti-CSRF, une action
+  sensible (changement de mot de passe) peut être exécutée à l'insu de la
+  victime.
+- Régler DVWA sur Low et ouvrir le module CSRF.
+- Changer volontairement le mot de passe pour observer l'URL générée par le
+  formulaire, qui contient les paramètres en clair et aucun jeton :
+  http://<IP_VM>/DVWA/vulnerabilities/csrf/?password_new=123&password_conf=123&Change=Change#
+- Construire une page HTML piégée avec un lien vers l'URL (déguisé en
+  « Télécharger le fichier » / « Cliquer ici »). Le guide utilise ici
+  password_new=12345&password_conf=12345. Fichier publié :
+  configs/page-piegee-csrf.html ; URL : configs/url-csrf-low.example.
+- Faire ouvrir la page par la victime connectée à DVWA (session active) et
+  cliquer sur le lien.
+- Résultat attendu : le mot de passe du compte est modifié sans que la
+  victime ait rempli de formulaire DVWA ; l'attaquant se connecte ensuite
+  avec le compte admin et le nouveau mot de passe.
+- Cause racine : aucune protection CSRF en Low (ni jeton, ni vérification du
+  referer, ni confirmation de l'ancien mot de passe).
+- Script de génération de la page : scripts/07-generer-page-piegee-csrf.sh.
+
+[4] Attaque 4 — CSRF avec contournement du jeton, niveau Medium (page 9)
+- Principe : le guide indique qu'en Medium, DVWA ajoute un jeton unique dans
+  chaque requête légitime et rejette une requête sans jeton ; il faut donc
+  adapter le scénario pour récupérer ou injecter ce jeton dynamiquement.
+- Régler DVWA sur Medium et rouvrir le module CSRF.
+- Rejouer l'URL piégée précédente : la requête est refusée (jeton absent).
+- Utiliser un proxy d'interception (ZAP) pour observer la requête légitime du
+  formulaire et identifier le nom du paramètre du jeton et sa valeur.
+- Construire un scénario qui récupère dynamiquement le jeton courant (requête
+  préalable ou script exécuté dans le contexte de la victime), puis l'inclut
+  dans la requête de changement de mot de passe.
+- Valider que le changement de mot de passe n'aboutit que si le jeton valide
+  est présent.
+- Résultat attendu : le niveau Medium bloque une attaque CSRF « statique »
+  (lien fixe), mais reste contournable si l'attaquant peut observer ou
+  extraire le jeton en cours de validité (par exemple via une faille XSS
+  associée ou une interception réseau).
+- Cause racine : le jeton est vérifié, mais son obtention n'est pas protégée
+  contre l'observation ou l'extraction.
+- Réserve technique : le mécanisme exact dépend de la version de DVWA clonée
+  (voir extrait 03, écarts).
+
+[5] Attaque 5 — Contournement de la Content Security Policy (page 10)
+- Principe : la CSP est un en-tête HTTP qui restreint les sources autorisées à
+  charger du contenu actif (scripts, images, styles) ; une politique mal
+  configurée peut être contournée via une source autorisée par erreur ou
+  l'absence de restriction sur les scripts en ligne.
+- Niveau Low : créer un fichier de script sur le serveur, par exemple app.js
+  dans /var/www/html/DVWA, contenant une démonstration (alerte avec
+  document.domain) ; régler DVWA sur Low, ouvrir le module CSP Bypass, saisir
+  http://<IP_VM>/DVWA/app.js et soumettre ; vérifier dans l'onglet Réseau du
+  navigateur que le script est chargé et exécuté malgré la CSP en place.
+- Niveau Medium : la politique tente d'utiliser un nonce (jeton à usage unique)
+  pour n'autoriser que les scripts approuvés. Examiner le code source de la
+  page pour lire le nonce généré par le serveur, par exemple :
+  <script nonce="TmV2ZXIgZ29pbmcgdG8gZ2l2ZSB5b3UgdXA=" src="/DVWA/app.js"></script>
+  Réutiliser ce nonce dans une balise script pointant vers app.js pour tester
+  si la protection est contournable lorsque le nonce est prévisible ou exposé.
+- Résultat attendu : en Low, le script externe s'exécute sans restriction ; en
+  Medium, l'exécution n'est possible que si l'attaquant obtient un nonce
+  valide — d'où l'intérêt d'un nonce aléatoire à usage unique, non prévisible
+  et non exposé.
+- Cause racine : Low ne restreint pas les sources de script ; Medium introduit
+  un nonce qui doit rester imprévisible et généré côté serveur à chaque
+  chargement pour être efficace.
+- Fichiers publiés : configs/app.js, configs/csp-bypass-exemple.html ; script :
+  scripts/08-generer-script-csp.sh.
+
+[6] Tableau récapitulatif et bonnes pratiques (page 11)
+- Attaque 1 (SQLi Low) : extraction de données et de structure via une requête
+  non préparée.
+- Attaque 2 (SQLi Medium, ZAP) : contournement d'une restriction côté interface
+  par interception de la requête HTTP.
+- Attaque 3 (CSRF Low) : changement de mot de passe à distance via un lien
+  piégé, sans jeton anti-CSRF.
+- Attaque 4 (CSRF Medium) : contournement du jeton CSRF lorsqu'il peut être
+  observé ou extrait.
+- Attaque 5 (CSP Bypass Low/Medium) : exécution d'un script externe non autorisé
+  ou contournement si le nonce est prévisible.
+- Bonnes pratiques du guide : requêtes préparées (PDO, mysqli) ; jeton CSRF
+  unique, aléatoire et à usage unique par formulaire sensible ; vérification
+  de l'ancien mot de passe avant changement ; CSP stricte avec nonces
+  aléatoires par requête et sans 'unsafe-inline' ; ne jamais faire confiance à
+  une validation réalisée uniquement côté client.
+================================================================================
