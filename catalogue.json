@@ -12183,6 +12183,18 @@
       "status": "done",
       "slug": "21-projets-personnels/14-assistant-ia-local-ollama",
       "published_at": "2026-12-22"
+    },
+    {
+      "id": "21-15",
+      "category": "21",
+      "category_name": "Projets personnels & académiques",
+      "number": 15,
+      "level": "Intermédiaire",
+      "title": "Supervision centralisée des logs — Graylog, OpenSearch et rsyslog",
+      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
+      "status": "done",
+      "slug": "21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog",
+      "published_at": "2026-12-24"
     }
   ]
 }

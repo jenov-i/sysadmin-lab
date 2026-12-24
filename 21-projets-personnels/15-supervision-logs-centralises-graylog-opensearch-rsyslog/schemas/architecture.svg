@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#e1ebee" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="1000" fill="#f4f8f9"/>
+  <rect width="1440" height="1000" fill="url(#grid)" opacity="0.65"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1440" height="112" fill="#0b2530"/>
+  <rect x="0" y="0" width="10" height="112" fill="#14b8a6"/>
+  <text x="54" y="46" font-size="25" font-weight="700" fill="#ffffff">Supervision centralisée des logs — Graylog 6.1, OpenSearch 2.x et rsyslog</text>
+  <text x="54" y="77" font-size="13.5" fill="#b9dde2">VMware Workstation · NAT Vmnet4 192.168.20.0/24 · Ubuntu Server 22.04 LTS · 2 VM (2 vCPU, 8 Go, 100 Go)</text>
+  <text x="54" y="96" font-size="11.2" fill="#7fb8c0">D’après un mémoire ESGAE · LP-ARS 2024-2025 (juillet 2025) · 28 captures et scripts publiés, PDF source non diffusé</text>
+  <rect x="1274" y="33" width="118" height="40" rx="20" fill="#14b8a6"/>
+  <text x="1333" y="59" font-size="14" font-weight="700" fill="#042f2e" text-anchor="middle">21-15</text>
+
+  <!-- Bandeau parcours -->
+  <rect x="42" y="126" width="1356" height="76" rx="14" fill="#ffffff" stroke="#d5e3e7"/>
+  <text x="62" y="148" font-size="10.6" font-weight="700" fill="#52707a" letter-spacing="0.8">PARCOURS DU MÉMOIRE — DE L’INSTALLATION DES VM À LA RECHERCHE DE JOURNAUX</text>
+  <g font-size="10.6" font-weight="700" text-anchor="middle">
+    <rect x="60" y="160" width="168" height="30" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="144" y="179" fill="#075985">A · 2 VM Ubuntu 22.04</text>
+    <rect x="238" y="160" width="168" height="30" rx="8" fill="#e0f2fe" stroke="#bae6fd"/><text x="322" y="179" fill="#075985">B · Java 17 + MongoDB 6.0</text>
+    <rect x="416" y="160" width="176" height="30" rx="8" fill="#ccfbf1" stroke="#99f6e4"/><text x="504" y="179" fill="#115e59">C · OpenSearch 2.x · heap 4g</text>
+    <rect x="602" y="160" width="168" height="30" rx="8" fill="#ccfbf1" stroke="#99f6e4"/><text x="686" y="179" fill="#115e59">D · Graylog 6.1 (:9000)</text>
+    <rect x="780" y="160" width="176" height="30" rx="8" fill="#fef3c7" stroke="#fde68a"/><text x="868" y="179" fill="#92400e">E · Input · Index · Stream</text>
+    <rect x="966" y="160" width="168" height="30" rx="8" fill="#ffe4e6" stroke="#fecdd3"/><text x="1050" y="179" fill="#9f1239">F · Client rsyslog UDP 514</text>
+    <rect x="1144" y="160" width="236" height="30" rx="8" fill="#ede9fe" stroke="#ddd6fe"/><text x="1262" y="179" fill="#5b21b6">G · Recherches SSH / IP prouvées</text>
+  </g>
+
+  <!-- Réseau VMware -->
+  <rect x="42" y="218" width="1356" height="552" rx="18" fill="#eaf3f5" stroke="#b9d3da" stroke-width="1.4"/>
+  <text x="64" y="244" font-size="13" font-weight="700" fill="#123b47">VMware Workstation 17.5 — réseau NAT « Vmnet4 » · 192.168.20.0/24 · passerelle 192.168.20.2</text>
+  <text x="1378" y="244" font-size="10.5" fill="#52707a" text-anchor="end">schéma redessiné · aucune donnée d’un tiers</text>
+
+  <!-- VM srv-test -->
+  <rect x="64" y="264" width="338" height="482" rx="14" fill="#ffffff" stroke="#e2b8c2" stroke-width="1.4"/>
+  <path d="M78,264 H388 Q402,264 402,278 V306 H64 V278 Q64,264 78,264 Z" fill="#9f1239"/>
+  <text x="80" y="290" font-size="13" font-weight="700" fill="#ffffff">srv-test — 192.168.20.20</text>
+  <text x="80" y="323" font-size="10.7" font-weight="700" fill="#9f1239">VM cliente Ubuntu Server 22.04</text>
+  <text x="80" y="340" font-size="10.2" fill="#5b4a4f">2 vCPU · 8 Go · 100 Go · Netplan ens33/24</text>
+
+  <rect x="80" y="356" width="306" height="92" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="94" y="376" font-size="11.6" font-weight="700" fill="#9f1239">rsyslog (service actif)</text>
+  <text x="94" y="393" font-size="10" fill="#7f1d1d">/etc/rsyslog.d/10-graylog.conf</text>
+  <text x="94" y="410" font-size="9.6" font-family="DejaVu Sans Mono, monospace" fill="#7f1d1d">*.* @192.168.20.10:514;</text>
+  <text x="94" y="425" font-size="9.6" font-family="DejaVu Sans Mono, monospace" fill="#7f1d1d">RSYSLOG_SyslogProtocol23Format</text>
+  <text x="94" y="440" font-size="9.4" fill="#9f1239">@ = UDP (Syslog 23) · journal local → réseau</text>
+
+  <rect x="80" y="462" width="306" height="76" rx="10" fill="#f8fafc" stroke="#dbe3ee"/>
+  <text x="94" y="482" font-size="11.2" font-weight="700" fill="#334155">Sources de journaux</text>
+  <text x="94" y="499" font-size="10" fill="#475569">auth.log, sshd (échecs de mot de passe),</text>
+  <text x="94" y="515" font-size="10" fill="#475569">sessions sudo et événements système</text>
+  <text x="94" y="531" font-size="9.6" fill="#64748b">Test SSH : ssh test@192.168.20.20</text>
+
+  <rect x="80" y="552" width="306" height="78" rx="10" fill="#ffe4e6" stroke="#fecdd3"/>
+  <text x="94" y="572" font-size="11.2" font-weight="700" fill="#9f1239">Ce qui n’est PAS configuré</text>
+  <text x="94" y="589" font-size="10" fill="#7f1d1d">Pare-feu, routeur, switch et dashboards</text>
+  <text x="94" y="605" font-size="10" fill="#7f1d1d">sont annoncés sans capture ni commande :</text>
+  <text x="94" y="621" font-size="10" fill="#7f1d1d">hors du périmètre prouvé de cette fiche.</text>
+
+  <text x="80" y="660" font-size="9.8" fill="#6b7280">Service rsyslog prouvé actif (4 juil. 2025 14:27:42 UTC).</text>
+  <text x="80" y="678" font-size="9.8" fill="#6b7280">La réception côté Graylog prouve l’envoi UDP 514.</text>
+  <text x="80" y="696" font-size="9.8" fill="#6b7280">Aucun test Wireshark ni capture de tcpdump.</text>
+  <text x="80" y="724" font-size="9.4" fill="#9ca3af" font-style="italic">Schéma vectoriel : schemas/architecture.svg · rendu PNG 1440 × 1000.</text>
+
+  <!-- Flèche srv-test -> graylog -->
+  <line x1="402" y1="404" x2="476" y2="404" stroke="#0d9488" stroke-width="3"/>
+  <polygon points="482,404 470,397 470,411" fill="#0d9488"/>
+  <rect x="407" y="355" width="68" height="40" rx="7" fill="#0b2530"/>
+  <text x="441" y="371" font-size="9.2" font-weight="700" fill="#99f6e4" text-anchor="middle">Syslog</text>
+  <text x="441" y="383" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle">UDP 514</text>
+  <text x="441" y="393" font-size="7.8" fill="#7fb8c0" text-anchor="middle">port 514</text>
+
+  <!-- VM graylog -->
+  <rect x="478" y="264" width="656" height="482" rx="14" fill="#ffffff" stroke="#8fc8d2" stroke-width="1.8"/>
+  <path d="M492,264 H1120 Q1134,264 1134,278 V306 H478 V278 Q478,264 492,264 Z" fill="#0e7490"/>
+  <text x="496" y="290" font-size="13" font-weight="700" fill="#ffffff">graylog-srv — 192.168.20.10</text>
+  <text x="1088" y="290" font-size="10" fill="#cffafe" text-anchor="end">VM Ubuntu Server 22.04 · 2 vCPU · 8 Go · 100 Go</text>
+
+  <!-- Graylog server -->
+  <rect x="498" y="324" width="616" height="136" rx="12" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.4"/>
+  <text x="514" y="346" font-size="12.4" font-weight="700" fill="#155e75">Graylog Server 6.1 — service graylog-server (PID 1112, 1,2 Go)</text>
+  <text x="514" y="363" font-size="10" fill="#0e7490">Interface web HTTP http://192.168.20.10:9000 (admin) · Java 17 · http_bind_address 0.0.0.0:9000</text>
+
+  <rect x="514" y="378" width="184" height="66" rx="9" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="606" y="397" font-size="10.6" font-weight="700" fill="#155e75" text-anchor="middle">Input Syslog UDP</text>
+  <text x="606" y="412" font-size="9.8" fill="#0e7490" text-anchor="middle">Rsyslog_Linux · port 514</text>
+  <text x="606" y="427" font-size="9.2" fill="#0891b2" text-anchor="middle">store_full_message = true</text>
+
+  <line x1="698" y1="411" x2="742" y2="411" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="748,411 738,405 738,417" fill="#0d9488"/>
+
+  <rect x="752" y="378" width="166" height="66" rx="9" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="835" y="397" font-size="10.6" font-weight="700" fill="#155e75" text-anchor="middle">Stream Linux Stream</text>
+  <text x="835" y="412" font-size="9.8" fill="#0e7490" text-anchor="middle">règle match input</text>
+  <text x="835" y="427" font-size="9.2" fill="#0891b2" text-anchor="middle">gl_source_input = Rsyslog_Linux</text>
+
+  <line x1="918" y1="411" x2="948" y2="411" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="954,411 944,405 944,417" fill="#0d9488"/>
+
+  <rect x="958" y="378" width="140" height="66" rx="9" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="1028" y="397" font-size="10.6" font-weight="700" fill="#155e75" text-anchor="middle">Index Set</text>
+  <text x="1028" y="412" font-size="9.8" fill="#0e7490" text-anchor="middle">Linux Index</text>
+  <text x="1028" y="427" font-size="9.2" fill="#0891b2" text-anchor="middle">préfixe linux_index</text>
+
+  <!-- OpenSearch -->
+  <rect x="498" y="476" width="298" height="126" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="514" y="498" font-size="12" font-weight="700" fill="#115e59">OpenSearch 2.x — nœud unique</text>
+  <text x="514" y="515" font-size="9.9" fill="#0f766e">127.0.0.1 · cluster.name graylog · JVM -Xms4g / -Xmx4g</text>
+  <text x="514" y="532" font-size="9.9" fill="#0f766e">discovery.type single-node · security disabled</text>
+  <text x="514" y="549" font-size="9.9" fill="#0f766e">action.auto_create_index false · plugin sécurité désactivé</text>
+  <text x="514" y="568" font-size="9.8" fill="#134e4a">Indexe et stocke les messages du flux Linux.</text>
+  <text x="514" y="585" font-size="9.4" fill="#0f766e">Actif depuis le 4 juil. 2025 13:29:18 UTC · PID 1013 · 4,6 Go</text>
+
+  <!-- MongoDB -->
+  <rect x="816" y="476" width="298" height="126" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <text x="832" y="498" font-size="12" font-weight="700" fill="#166534">MongoDB 6.0 — service mongod</text>
+  <text x="832" y="515" font-size="9.9" fill="#15803d">127.0.0.1:27017 · paquet mongodb-org</text>
+  <text x="832" y="532" font-size="9.9" fill="#15803d">Stocke la configuration Graylog : utilisateurs,</text>
+  <text x="832" y="549" font-size="9.9" fill="#15803d">streams, règles, index sets, réglages.</text>
+  <text x="832" y="568" font-size="9.8" fill="#14532d">Ce n’est pas la base des journaux eux-mêmes.</text>
+  <text x="832" y="585" font-size="9.4" fill="#15803d">Actif depuis le 26 juin 2025 13:44:59 UTC · PID 20106</text>
+
+  <!-- Liaisons internes -->
+  <line x1="646" y1="460" x2="646" y2="474" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="646,480 640,470 652,470" fill="#0d9488"/>
+  <line x1="984" y1="460" x2="984" y2="474" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="984,480 978,470 990,470" fill="#0d9488"/>
+
+  <!-- Bloc note graylog -->
+  <rect x="498" y="618" width="616" height="64" rx="11" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="514" y="638" font-size="10.9" font-weight="700" fill="#92400e">Configuration : /etc/graylog/server/server.conf</text>
+  <text x="514" y="655" font-size="9.9" fill="#78350f">root_username = admin · http_bind_address = 0.0.0.0:9000 · http_publish_uri = http://192.168.20.10:9000/</text>
+  <text x="514" y="671" font-size="9.6" fill="#92400e">password_secret et root_password_sha2 : placeholders uniquement dans cette fiche (figures 16–17 du mémoire non publiées).</text>
+
+  <text x="498" y="706" font-size="9.8" fill="#52707a">Journalisation par défaut en clair (HTTP) et OpenSearch sans authentification : usage laboratoire isolé uniquement.</text>
+  <text x="498" y="724" font-size="9.8" fill="#52707a">La pile complète est prouvée par les services actifs et les recherches horodatées du 5 juillet 2025.</text>
+
+  <!-- Poste d'administration -->
+  <rect x="1154" y="264" width="228" height="318" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <path d="M1168,264 H1370 Q1382,264 1382,278 V306 H1154 V278 Q1154,264 1168,264 Z" fill="#5b21b6"/>
+  <text x="1170" y="290" font-size="12.2" font-weight="700" fill="#ffffff">Poste d’administration</text>
+
+  <rect x="1170" y="322" width="196" height="78" rx="9" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="1182" y="341" font-size="10.6" font-weight="700" fill="#5b21b6">Navigateur — HTTP :9000</text>
+  <text x="1182" y="357" font-size="9.5" fill="#4c1d95">192.168.20.10:9000</text>
+  <text x="1182" y="372" font-size="9.2" fill="#6d28d9">Connexion admin, Inputs, Streams,</text>
+  <text x="1182" y="387" font-size="9.2" fill="#6d28d9">Search (fenêtre 2 h, stream Linux)</text>
+
+  <line x1="1154" y1="352" x2="1130" y2="352" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="1124,352 1134,346 1134,358" fill="#7c3aed"/>
+
+  <rect x="1170" y="414" width="196" height="74" rx="9" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="1182" y="433" font-size="10.6" font-weight="700" fill="#5b21b6">Test SSH volontaire</text>
+  <text x="1182" y="449" font-size="9.4" fill="#4c1d95">ssh test@192.168.20.20</text>
+  <text x="1182" y="464" font-size="9.2" fill="#6d28d9">mauvais mot de passe →</text>
+  <text x="1182" y="478" font-size="9.2" fill="#6d28d9">« Failed password » journalisé</text>
+
+  <line x1="1154" y1="450" x2="1134" y2="450" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="1128,450 1138,444 1138,456" fill="#e11d48"/>
+
+  <text x="1170" y="516" font-size="10" font-weight="700" fill="#5b21b6">Preuves côté Graylog</text>
+  <text x="1170" y="534" font-size="9.3" fill="#6b21a8">• 28 captures publiées</text>
+  <text x="1170" y="550" font-size="9.3" fill="#6b21a8">• 8 scripts bash rejouables</text>
+  <text x="1170" y="566" font-size="9.3" fill="#6b21a8">• 8 fichiers de configuration</text>
+
+  <!-- Bandeau bas : preuves -->
+  <rect x="1154" y="600" width="228" height="146" rx="12" fill="#f8fafc" stroke="#dbe3ee"/>
+  <text x="1168" y="621" font-size="10.6" font-weight="700" fill="#334155">Limites de la source</text>
+  <text x="1168" y="639" font-size="9.2" fill="#475569">Aucune durée globale, pas de journal</text>
+  <text x="1168" y="654" font-size="9.2" fill="#475569">brut, pas de dashboards ni alertes</text>
+  <text x="1168" y="669" font-size="9.2" fill="#475569">capturés. Compteur de la figure 37</text>
+  <text x="1168" y="684" font-size="9.2" fill="#475569">tronqué ; ligne « Accepted » dans</text>
+  <text x="1168" y="699" font-size="9.2" fill="#475569">le filtre « Failed » (figure 38) :</text>
+  <text x="1168" y="714" font-size="9.2" fill="#475569">à rejouer avant de conclure.</text>
+  <text x="1168" y="735" font-size="9.2" fill="#9f1239">PDF source non publié (noms de tiers).</text>
+
+  <!-- Cartes preuves horodatées -->
+  <rect x="42" y="784" width="1356" height="188" rx="16" fill="#ffffff" stroke="#d5e3e7"/>
+  <text x="64" y="808" font-size="11.6" font-weight="700" fill="#123b47">PREUVES HORODATÉES DANS L’INTERFACE GRAYLOG — 5 JUILLET 2025</text>
+  <text x="1378" y="808" font-size="10" fill="#52707a" text-anchor="end">fenêtre de recherche « 2 hours ago » sauf mention contraire</text>
+
+  <rect x="64" y="822" width="306" height="130" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="80" y="843" font-size="10.6" font-weight="700" fill="#115e59">12:46:31 · 11 ms · 5 résultats</text>
+  <text x="80" y="864" font-size="10.3" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">source:srv\-test</text>
+  <text x="80" y="884" font-size="9.5" fill="#134e4a">Stream Linux Stream, 5 min. Lignes de session :</text>
+  <text x="80" y="899" font-size="9.5" fill="#134e4a">« Removed session 3 », « session-3.scope:</text>
+  <text x="80" y="914" font-size="9.5" fill="#134e4a">Deactivated successfully », « Session 3 logged</text>
+  <text x="80" y="929" font-size="9.5" fill="#134e4a">out » — source srv-test.</text>
+
+  <rect x="386" y="822" width="306" height="130" rx="11" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="402" y="843" font-size="10.6" font-weight="700" fill="#9f1239">12:59:05 · 18 ms · compteur tronqué</text>
+  <text x="402" y="864" font-size="10.3" font-family="DejaVu Sans Mono, monospace" fill="#9f1239">message:Failed password …</text>
+  <text x="402" y="884" font-size="9.5" fill="#7f1d1d">Échec SSH visible : 12:58:18.450</text>
+  <text x="402" y="899" font-size="9.5" fill="#7f1d1d">« Failed password for test from</text>
+  <text x="402" y="914" font-size="9.5" fill="#7f1d1d">192.168.20.1 port 50294 ssh2 » ;</text>
+  <text x="402" y="929" font-size="9.5" fill="#7f1d1d">pam_unix(sshd:auth) failure à 12:58:16.278.</text>
+
+  <rect x="708" y="822" width="326" height="130" rx="11" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="724" y="843" font-size="10.6" font-weight="700" fill="#3730a3">13:01:53 · 130 ms · 2 résultats</text>
+  <text x="724" y="864" font-size="10" font-family="DejaVu Sans Mono, monospace" fill="#4338ca">Failed password AND application_name:sshd</text>
+  <text x="724" y="879" font-size="10" font-family="DejaVu Sans Mono, monospace" fill="#4338ca">AND source:srv\-test</text>
+  <text x="724" y="897" font-size="9.5" fill="#312e81">Retourne la ligne « Failed password » (12:58:18)</text>
+  <text x="724" y="912" font-size="9.5" fill="#312e81">ET une ligne « Accepted password » (12:06:46) :</text>
+  <text x="724" y="927" font-size="9.5" fill="#9f1239">anomalie à rejouer, filtre non strict sur la capture.</text>
+
+  <rect x="1050" y="822" width="326" height="130" rx="11" fill="#fefce8" stroke="#fde68a"/>
+  <text x="1066" y="843" font-size="10.6" font-weight="700" fill="#92400e">13:10:12 · 17 ms · 5 résultats</text>
+  <text x="1066" y="864" font-size="10.3" font-family="DejaVu Sans Mono, monospace" fill="#92400e">message:"192.168.20.1"</text>
+  <text x="1066" y="884" font-size="9.5" fill="#78350f">Retourne Failed password, pam_unix failure,</text>
+  <text x="1066" y="899" font-size="9.5" fill="#78350f">« Disconnected from user test 192.168.20.1</text>
+  <text x="1066" y="914" font-size="9.5" fill="#78350f">port 49982 », « Received disconnect » et</text>
+  <text x="1066" y="929" font-size="9.5" fill="#78350f">« Accepted password » — 5 lignes horodatées.</text>
+</svg>

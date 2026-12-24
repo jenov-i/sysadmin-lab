@@ -1,0 +1,4 @@
+# Extrait de /etc/opensearch/jvm.options — valeurs ajoutées en fin de fichier
+# (le texte du mémoire répète « -Xms4g » deux fois ; la capture montre -Xms4g / -Xmx4g)
+-Xms4g
+-Xmx4g
