@@ -1,0 +1,49 @@
+# C:\winlogbeat\winlogbeat.yml — Site B, winserv25 (mémoire, page 53, figure 22 et capture 18)
+# Le texte de la page 53 liste Security, System, Application et Windows PowerShell.
+# La capture 18 montre le détail des journaux (noms exacts, event_id, level,
+# ignore_older) et les réglages généraux (name, tags, fields).
+# La sortie n'est pas visible dans la capture : hosts et logging reprennent le
+# modèle Filebeat du Site A et le port Beats Input de Graylog.
+winlogbeat.event_logs:
+  # Journal Sécurité (connexions, authentifications)
+  - name: Security
+    event_id: "4624,4625,4634,4648,4720,4726,4740"
+    # 4624=connexion OK, 4625=échec connexion, 4720=création compte
+    ignore_older: 72h
+
+  - name: System
+    level: critical, error, warning
+    ignore_older: 72h
+
+  - name: Application
+    level: error, warning
+    ignore_older: 72h
+
+  - name: Microsoft-Windows-PowerShell/Operational
+    event_id: "4103,4104"
+    ignore_older: 72h
+
+  - name: Microsoft-Windows-Sysmon/Operational
+    level: information
+    ignore_older: 72h
+
+# GENERAL SETTINGS (visibles en bas de la capture 18)
+name: winserv25
+tags: ["windows", "site-b"]
+
+fields:
+  site: site-b
+  os: windows-server
+  beat_type: winlogbeat
+fields_under_root: true
+
+output.logstash:
+  # IP VPN du serveur Graylog
+  hosts: ["10.10.10.1:5044"]
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: C:\ProgramData\winlogbeat\logs
+  name: winlogbeat
+  keepfiles: 7

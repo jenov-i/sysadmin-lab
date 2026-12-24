@@ -1,0 +1,72 @@
+================================================================================
+EXTRAIT DE SYNTHÈSE 02 — Tunnel WireGuard multi-sites (serveur, Site A, Site B)
+Projet 21-16 · Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard
+Source : mémoire ESGAE 2025-2026 (81 pages), pages 39 à 46 (figures 11 à 14).
+NATURE : extrait de synthèse ; ce n'est PAS un journal d'exécution brut.
+Toutes les clés privées et publiques réelles sont absentes : la capture 09 et
+le fichier configs/wireguard-wg0-serveur.conf utilisent des placeholders, les
+captures 10 à 12 masquent les clés publiques et privées.
+================================================================================
+
+[1] Plan d'adressage du VPN
+- Réseau privé WireGuard : 10.10.10.0/24.
+- graylog-srv (site central) : 10.10.10.1/24, ListenPort 51820/UDP.
+- client-srv (Site A, Ubuntu) : 10.10.10.2/24.
+- winserv25 (Site B, Windows Server 2025) : 10.10.10.3/24.
+- Le texte mentionne le port 51820/UDP et l'ouverture UFW correspondante ;
+  la capture 10 montre listening port 51820.
+
+[2] Serveur central graylog-srv (pages 39 à 42, figures 11 et 12 = captures 09 et 10)
+- Installation : sudo apt update && sudo apt upgrade -y ; sudo apt install wireguard -y.
+- Génération : cd /etc/wireguard ; wg genkey | sudo tee server_private.key ;
+  sudo cat server_private.key | wg pubkey | sudo tee server_public.key ;
+  sudo chmod 600 server_private.key.
+- /etc/wireguard/wg0.conf :
+  [Interface] Address = 10.10.10.1/24 ; ListenPort = 51820 ; PrivateKey masquée ;
+  PostUp = echo 1 > /proc/sys/net/ipv4/ip_forward ;
+  PostDown = echo 0 > /proc/sys/net/ipv4/ip_forward.
+  [Peer] Site A : PublicKey masquée ; AllowedIPs = 10.10.10.2/32.
+  [Peer] Site B : PublicKey masquée ; AllowedIPs = 10.10.10.3/32.
+- Activation : sudo wg-quick up wg0 ; sudo systemctl enable wg-quick@wg0 ;
+  sudo wg show ; sudo ufw allow 51820/udp ; sudo ufw reload.
+- Preuve capture 10 (1er juin, 17:59) : interface wg0, clé publique serveur
+  masquée, clé privée « (hidden) », listening port 51820. Peer Site A :
+  endpoint 192.168.20.1:64908, allowed ips 10.10.10.2/32, latest handshake
+  « 21 seconds ago », transfer 554.22 KiB received / 14.48 KiB sent. Peer Site B :
+  endpoint 192.168.20.1:64980, allowed ips 10.10.10.3/32, latest handshake
+  « 1 minute, 58 seconds ago », transfer 260.82 KiB received / 17.11 KiB sent.
+  Les clés publiques de deux peers sont masquées dans la capture publiée.
+
+[3] Site A client-srv Ubuntu (pages 42 à 43, figure 13 = capture 11)
+- Installation de wireguard, génération de siteA_private.key / siteA_public.key,
+  chmod 600 sur la clé privée.
+- wg0.conf : [Interface] Address = 10.10.10.2/24 ; PrivateKey masquée ;
+  [Peer] PublicKey serveur masquée ; Endpoint = 192.168.20.X:51820 (texte) ;
+  AllowedIPs = 10.10.10.0/24 ; PersistentKeepalive = 25.
+- Activation : wg-quick up wg0 ; systemctl enable wg-quick@wg0 ; ping 10.10.10.1.
+- Preuve capture 11 (1er juin, 18:06) : wg0, clé publique Site A masquée, clé
+  privée « (hidden) », listening port 41309, peer serveur affiché avec endpoint
+  192.168.20.4:51820, allowed ips 10.10.10.0/24, latest handshake « 1 minute,
+  20 seconds ago », transfer 8.00 KiB received / 501.55 KiB sent, keepalive 25 s.
+- Écart d'adresse : le texte écrit 192.168.20.X:51820 et 192.168.20.10 pour le
+  serveur ; les captures 08, 11 et 12 montrent 192.168.20.4.
+
+[4] Site B winserv25 Windows (pages 44 à 46, figure 14 = capture 12)
+- Client WireGuard pour Windows téléchargé depuis le site officiel, puis
+  génération des clés en PowerShell dans « C:\Program Files\WireGuard » vers
+  C:\wireguard\siteB_private.key et siteB_public.key.
+- Configuration dans l'application graphique : Add Tunnel > Add empty tunnel,
+  tunnel nommé « graylog » sur la capture 12.
+- [Interface] Address = 10.10.10.3/24 ; PrivateKey masquée ;
+  [Peer] PublicKey serveur masquée ; Endpoint = 192.168.20.4:51820 sur la
+  capture (texte : 192.168.20.X:51820) ; AllowedIPs = 10.10.10.0/24 ;
+  PersistentKeepalive = 25. État affiché : Activée.
+- Vérification annoncée par le texte : ping 10.10.10.1 et ping 10.10.10.2 ;
+  aucune capture de ping n'est publiée. Les captures 10 et 11 montrent les
+  handshakes actifs des deux peers côté serveur et Site A.
+
+[5] Limite de preuve
+- Aucun test négatif (tunnel arrêté, clé refusée, perte de paquets) ni mesure
+  de débit n'est documenté. Les captures montrent un état établi, pas une
+  campagne de tests WireGuard complète.
+================================================================================

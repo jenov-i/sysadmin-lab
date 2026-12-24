@@ -1,0 +1,7 @@
+# /etc/opensearch/opensearch.yml — extrait utile (mémoire, pages 32-33, figure 5)
+cluster.name: graylog
+node.name: ${HOSTNAME}
+network.host: 127.0.0.1
+discovery.type: single-node
+action.auto_create_index: false
+plugins.security.disabled: true

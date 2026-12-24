@@ -1,0 +1,38 @@
+# /etc/filebeat/filebeat.yml — Site A, client-srv (mémoire, page 48-49, figure 17)
+# La capture 13 montre type: filestream et parsers/multiline ; le texte de la page 48
+# décrit type: log et multiline.*. La forme filestream est retenue, avec un id explicite.
+filebeat.inputs:
+  - id: site-a-logs
+    type: filestream
+    enabled: true
+    paths:
+      - /var/log/syslog
+      - /var/log/auth.log
+      - /var/log/kern.log
+      - /var/log/*.log
+    fields:
+      site: site-A
+      os: ubuntu
+      beat_type: filebeat
+    fields_under_root: true
+    parsers:
+      - multiline:
+          pattern: '^[[:space:]]'
+          negate: false
+          match: after
+
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+# Graylog expose un Beats Input sur le port 5044 derrière le VPN WireGuard.
+output.logstash:
+  hosts: ["10.10.10.1:5044"]
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
