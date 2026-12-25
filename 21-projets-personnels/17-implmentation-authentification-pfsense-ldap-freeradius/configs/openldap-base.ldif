@@ -1,0 +1,7 @@
+# Structure de base de l'annuaire OpenLDAP — dc=test,dc=local
+# Import : ldapadd -x -D "cn=admin,dc=test,dc=local" -W -f openldap-base.ldif
+# Le mot de passe admin LDAP est saisi interactivement (-W) et n'est pas stocké ici.
+
+dn: ou=users,dc=test,dc=local
+objectClass: organizationalUnit
+ou: users

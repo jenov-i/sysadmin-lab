@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D141B"/>
+      <stop offset="55%" stop-color="#121C26"/>
+      <stop offset="100%" stop-color="#0B1117"/>
+    </linearGradient>
+    <linearGradient id="redbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D94A3D"/>
+      <stop offset="100%" stop-color="#9E2F27"/>
+    </linearGradient>
+    <linearGradient id="bluebar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E7CB1"/>
+      <stop offset="100%" stop-color="#27547A"/>
+    </linearGradient>
+    <linearGradient id="goldbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8B04A"/>
+      <stop offset="100%" stop-color="#A97A24"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#263544"/>
+    </pattern>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4C93CC"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E4675B"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8B04A"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="1000" fill="url(#bg)"/>
+  <rect width="1440" height="1000" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Bandeau supérieur -->
+  <rect x="0" y="0" width="1440" height="128" fill="#0A1016" opacity="0.88"/>
+  <rect x="0" y="0" width="1440" height="5" fill="url(#redbar)"/>
+  <text x="56" y="39" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8FA3B5">LABORATOIRE VIRTUALISÉ · LP-ASR 2024-2025</text>
+  <text x="56" y="82" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#F4F7FA">Authentification Wi-Fi centralisée</text>
+  <text x="56" y="109" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#9FB0BF">pfSense 2.7.2 · FreeRADIUS 3.0 · OpenLDAP — VMware Workstation</text>
+
+  <g font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="700">
+    <rect x="1036" y="45" width="142" height="34" rx="17" fill="#1B2834" stroke="#3E7CB1"/>
+    <text x="1107" y="67" text-anchor="middle" fill="#8CC0EB">RADIUS 1812/1813</text>
+    <rect x="1190" y="45" width="100" height="34" rx="17" fill="#1B2834" stroke="#3E7CB1"/>
+    <text x="1240" y="67" text-anchor="middle" fill="#8CC0EB">LDAP 389</text>
+    <rect x="1302" y="45" width="90" height="34" rx="17" fill="#1B2834" stroke="#D94A3D"/>
+    <text x="1347" y="67" text-anchor="middle" fill="#F08A80">HTTPS</text>
+  </g>
+
+  <!-- Poste employé -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="180" width="280" height="196" rx="16" fill="#16212C" stroke="#3E7CB1" stroke-width="1.5"/>
+    <rect x="48" y="180" width="6" height="196" rx="3" fill="url(#bluebar)"/>
+  </g>
+  <text x="74" y="216" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#F4F7FA">Poste employé</text>
+  <text x="74" y="239" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#9FB0BF">Wi-Fi · navigateur</text>
+  <rect x="74" y="255" width="196" height="30" rx="8" fill="#1E3142" stroke="#3E7CB1"/>
+  <text x="172" y="275" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#8CC0EB">WIFI_EMPLOYES</text>
+  <text x="74" y="311" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#CFD9E2">Open System → portail captif</text>
+  <text x="74" y="335" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9FB0BF">192.168.10.100 – .200</text>
+  <text x="74" y="357" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#7F93A5">Authentification RADIUS / LDAP</text>
+
+  <!-- Poste invité -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="452" width="280" height="192" rx="16" fill="#16212C" stroke="#E8B04A" stroke-width="1.5"/>
+    <rect x="48" y="452" width="6" height="192" rx="3" fill="url(#goldbar)"/>
+  </g>
+  <text x="74" y="488" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#F4F7FA">Poste invité</text>
+  <text x="74" y="511" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#9FB0BF">Wi-Fi · smartphone / PC</text>
+  <rect x="74" y="527" width="196" height="30" rx="8" fill="#332B1B" stroke="#E8B04A"/>
+  <text x="172" y="547" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#F0C36E">WIFI_INVITES</text>
+  <text x="74" y="583" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#CFD9E2">WPA2-PSK → accès direct</text>
+  <text x="74" y="607" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9FB0BF">192.168.20.100 – .200</text>
+  <text x="74" y="629" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#7F93A5">Sans portail captif</text>
+
+  <!-- pfSense -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="232" width="340" height="534" rx="18" fill="#17212B" stroke="#D94A3D" stroke-width="1.6"/>
+    <rect x="380" y="232" width="340" height="8" rx="4" fill="url(#redbar)"/>
+  </g>
+  <text x="408" y="278" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#F4F7FA">pfSense 2.7.2-RELEASE</text>
+  <text x="408" y="301" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#9FB0BF">Pare-feu · DHCP · portail captif · NAT</text>
+
+  <g font-family="DejaVu Sans Mono, monospace" font-size="12">
+    <circle cx="414" cy="337" r="5" fill="#E4675B"/>
+    <text x="430" y="341" fill="#F4F7FA">em0  WAN          DHCP</text>
+    <circle cx="414" cy="371" r="5" fill="#4C93CC"/>
+    <text x="430" y="375" fill="#F4F7FA">em1  LAN_EMPLOYES 192.168.10.1/24</text>
+    <circle cx="414" cy="405" r="5" fill="#E8B04A"/>
+    <text x="430" y="409" fill="#F4F7FA">em2  LAN_INVITES  192.168.20.1/24</text>
+  </g>
+
+  <line x1="404" y1="430" x2="696" y2="430" stroke="#2B3A49" stroke-width="1"/>
+
+  <text x="408" y="458" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#E4675B">CAPTIVE PORTAL</text>
+  <g font-family="DejaVu Sans, sans-serif" font-size="13" fill="#CFD9E2">
+    <text x="408" y="482">Zone <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#F4F7FA">WIFI_EMPLOYES</tspan></text>
+    <text x="408" y="505">Interface <tspan font-family="DejaVu Sans Mono, monospace" fill="#8CC0EB">LAN_EMPLOYES</tspan></text>
+    <text x="408" y="528">Backend <tspan font-family="DejaVu Sans Mono, monospace" fill="#8CC0EB">FreeRADIUS-LDAP</tspan></text>
+    <text x="408" y="551">Protocole <tspan font-family="DejaVu Sans Mono, monospace" fill="#F0C36E">PAP</tspan> · ports 1812 / 1813</text>
+  </g>
+
+  <line x1="404" y1="572" x2="696" y2="572" stroke="#2B3A49" stroke-width="1"/>
+
+  <text x="408" y="600" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#E4675B">DHCP</text>
+  <g font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#CFD9E2">
+    <text x="408" y="624">LAN_EMPLOYES : .10.100 – .10.200</text>
+    <text x="408" y="647">LAN_INVITES  : .20.100 – .20.200</text>
+  </g>
+
+  <rect x="408" y="668" width="284" height="72" rx="10" fill="#101820" stroke="#2B3A49"/>
+  <text x="422" y="692" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#9FB0BF">SÉCURITÉ DE LABORATOIRE</text>
+  <text x="422" y="712" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#7F93A5">Secrets masqués · TLS désactivé</text>
+  <text x="422" y="729" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#7F93A5">start_tls = no · tls_require_cert = never</text>
+
+  <!-- FreeRADIUS -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="160" width="300" height="256" rx="16" fill="#17212B" stroke="#D94A3D" stroke-width="1.6"/>
+    <rect x="880" y="160" width="300" height="6" rx="3" fill="url(#redbar)"/>
+  </g>
+  <text x="906" y="198" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#F4F7FA">FreeRADIUS 3.0</text>
+  <text x="906" y="219" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9FB0BF">192.168.10.20 · UDP 1812/1813</text>
+  <line x1="906" y1="233" x2="1154" y2="233" stroke="#2B3A49" stroke-width="1"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#CFD9E2">
+    <text x="906" y="256">Module <tspan font-family="DejaVu Sans Mono, monospace" fill="#8CC0EB">ldap</tspan> activé</text>
+    <text x="906" y="279">Client <tspan font-family="DejaVu Sans Mono, monospace" fill="#F0C36E">pfSense</tspan> 192.168.10.1/24</text>
+    <text x="906" y="302">Secret partagé : <tspan font-family="DejaVu Sans Mono, monospace" fill="#E4675B">[masqué]</tspan></text>
+    <text x="906" y="325">Base : <tspan font-family="DejaVu Sans Mono, monospace" fill="#8CC0EB">dc=test,dc=local</tspan></text>
+    <text x="906" y="348">Filtre : <tspan font-family="DejaVu Sans Mono, monospace" fill="#8CC0EB">(uid=…)</tspan></text>
+    <text x="906" y="371">Auth-Type <tspan font-family="DejaVu Sans Mono, monospace" fill="#F0C36E">LDAP</tspan> → réponse</text>
+    <text x="906" y="391" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#7F93A5">Access-Accept / Access-Reject</text>
+  </g>
+
+  <!-- OpenLDAP -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="482" width="300" height="268" rx="16" fill="#16212C" stroke="#3E7CB1" stroke-width="1.6"/>
+    <rect x="880" y="482" width="300" height="6" rx="3" fill="url(#bluebar)"/>
+  </g>
+  <text x="906" y="520" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#F4F7FA">OpenLDAP — slapd</text>
+  <text x="906" y="541" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9FB0BF">192.168.10.10 · TCP 389</text>
+  <line x1="906" y1="555" x2="1154" y2="555" stroke="#2B3A49" stroke-width="1"/>
+  <g font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#CFD9E2">
+    <text x="906" y="579">dc=test,dc=local</text>
+    <text x="906" y="600" fill="#8CC0EB">  ou=users</text>
+    <text x="906" y="621">    cn=admins → admin1</text>
+    <text x="906" y="641">    cn=employes → employe1, employe2</text>
+    <text x="906" y="666" fill="#9FB0BF">inetOrgPerson · posixAccount</text>
+    <text x="906" y="686" fill="#9FB0BF">shadowAccount · {SSHA}</text>
+    <text x="906" y="712" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#7F93A5">Mots de passe hachés, jamais publiés</text>
+  </g>
+
+  <!-- Internet -->
+  <g filter="url(#shadow)">
+    <path d="M1224 241 c-14 -38 27 -63 52 -43 c20 -34 75 -28 86 12 c36 2 48 35 25 55 c-5 24 -35 34 -58 34 h-78 c-32 0 -45 -35 -27 -58 z" fill="#18242F" stroke="#4C93CC" stroke-width="1.6"/>
+  </g>
+  <text x="1284" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#F4F7FA">Internet / WAN</text>
+  <text x="1284" y="276" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#9FB0BF">em0 · DHCP · NAT</text>
+
+  <!-- Flèches -->
+  <path d="M330 292 C356 292 362 330 380 350" fill="none" stroke="#4C93CC" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+  <path d="M330 548 C354 548 358 548 380 548" fill="none" stroke="#E8B04A" stroke-width="3" marker-end="url(#arrow-gold)"/>
+
+  <path d="M720 352 C780 352 812 314 880 300" fill="none" stroke="#E4675B" stroke-width="3.2" marker-end="url(#arrow-red)"/>
+  <text x="801" y="352" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#F08A80">RADIUS</text>
+  <text x="801" y="368" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#F08A80">UDP 1812/1813</text>
+
+  <path d="M1030 416 L1030 482" fill="none" stroke="#4C93CC" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="1042" y="454" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#8CC0EB">LDAP 389</text>
+
+  <path d="M550 766 L550 852 L1284 852 L1284 318" fill="none" stroke="#E8B04A" stroke-width="2.6" stroke-dasharray="2 0" marker-end="url(#arrow-gold)"/>
+  <rect x="760" y="808" width="234" height="30" rx="8" fill="#0F1821" stroke="#2B3A49"/>
+  <text x="877" y="828" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#F0C36E">NAT sortant · accès après validation</text>
+
+  <!-- Légende -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#9FB0BF">
+    <line x1="48" y1="840" x2="88" y2="840" stroke="#E4675B" stroke-width="3"/>
+    <text x="96" y="844">Requête RADIUS</text>
+    <line x1="214" y1="840" x2="254" y2="840" stroke="#4C93CC" stroke-width="3"/>
+    <text x="262" y="844">LDAP / portail</text>
+    <line x1="374" y1="840" x2="414" y2="840" stroke="#E8B04A" stroke-width="3"/>
+    <text x="422" y="844">Accès invité / WAN</text>
+  </g>
+
+  <!-- Bandeau des étapes -->
+  <rect x="48" y="882" width="1344" height="96" rx="16" fill="#101922" stroke="#243342"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <g>
+      <circle cx="120" cy="912" r="15" fill="#D94A3D"/>
+      <text x="120" y="917" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+      <text x="146" y="908" font-size="13.5" font-weight="700" fill="#F4F7FA">Connexion Wi-Fi</text>
+      <text x="146" y="926" font-size="11.5" fill="#8FA3B5">SSID employé ou invité</text>
+    </g>
+    <g>
+      <circle cx="380" cy="912" r="15" fill="#3E7CB1"/>
+      <text x="380" y="917" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+      <text x="406" y="908" font-size="13.5" font-weight="700" fill="#F4F7FA">Portail captif pfSense</text>
+      <text x="406" y="926" font-size="11.5" fill="#8FA3B5">redirection HTTP/HTTPS</text>
+    </g>
+    <g>
+      <circle cx="650" cy="912" r="15" fill="#D94A3D"/>
+      <text x="650" y="917" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="676" y="908" font-size="13.5" font-weight="700" fill="#F4F7FA">FreeRADIUS → OpenLDAP</text>
+      <text x="676" y="926" font-size="11.5" fill="#8FA3B5">bind + filtre uid + mot de passe</text>
+    </g>
+    <g>
+      <circle cx="940" cy="912" r="15" fill="#3E7CB1"/>
+      <text x="940" y="917" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+      <text x="966" y="908" font-size="13.5" font-weight="700" fill="#F4F7FA">Access-Accept</text>
+      <text x="966" y="926" font-size="11.5" fill="#8FA3B5">ou Access-Reject</text>
+    </g>
+    <g>
+      <circle cx="1150" cy="912" r="15" fill="#E8B04A"/>
+      <text x="1150" y="917" text-anchor="middle" font-size="14" font-weight="700" fill="#101820">5</text>
+      <text x="1176" y="908" font-size="13.5" font-weight="700" fill="#F4F7FA">Accès appliqué</text>
+      <text x="1176" y="926" font-size="11.5" fill="#8FA3B5">Internet + règles LAN</text>
+    </g>
+  </g>
+  <text x="1364" y="966" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#5F7284">Schéma original — fiche 21-17 · valeurs sensibles masquées</text>
+</svg>

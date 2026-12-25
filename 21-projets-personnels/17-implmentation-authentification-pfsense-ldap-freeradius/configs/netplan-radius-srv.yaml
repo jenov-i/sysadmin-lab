@@ -1,0 +1,19 @@
+# /etc/netplan/config-static.yaml — serveur FreeRADIUS (radius-srv)
+# Même modèle que ldap-srv, avec l'adresse 192.168.10.20/24 du mémoire.
+# Le mémoire ne montre que la configuration de ldap-srv (figure 6) ; ce fichier
+# applique le même schéma à radius-srv, sur le même sous-réseau LAN_EMPLOYES.
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    eth0:
+      dhcp4: false
+      addresses:
+        - 192.168.10.20/24
+      routes:
+        - to: default
+          via: 192.168.10.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
