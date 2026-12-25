@@ -210,29 +210,29 @@ source n'est pas diffusé.
 
 **Captures publiées (21) :**
 
-| Capture | Figure source | Ce qu'elle montre |
+| Capture (fichier) | Figure source | Ce qu'elle montre |
 |---|---|---|
-| ![Organigramme du cadre institutionnel](screenshots/01-organigramme-cadre-institutionnel.png) | Figure 1 | Organigramme générique de la structure d'accueil (sans nom de personne) |
-| ![Architecture de la solution](screenshots/02-architecture-solution-authentification.png) | Figure 3 | Schéma du mémoire : postes, points d'accès, pfSense, RADIUS `192.168.10.20`, LDAP `192.168.10.10` |
-| ![Configuration Netplan du serveur LDAP](screenshots/03-configuration-netplan-openldap.png) | Figure 6 | Netplan `config-static.yaml` du serveur LDAP : `192.168.10.10/24` |
-| ![Installation d'OpenLDAP](screenshots/04-installation-openldap-apt.png) | Figure 7 | Terminal `sudo apt update && sudo apt install slapd ldap-utils -y` |
-| ![Installation de FreeRADIUS](screenshots/05-installation-freeradius-ldap-apt.png) | Figure 8 | Terminal `sudo apt install freeradius freeradius-ldap -y` et liste des paquets |
-| ![Services slapd et freeradius actifs](screenshots/06-services-systemd-slapd-freeradius.png) | Figures 9 + 10 (composite) | `systemctl status slapd` et `systemctl status freeradius` : services actifs |
-| ![VM pfSense sous VMware Workstation](screenshots/07-vmware-pfsense-vm.png) | Figure 11 | Détails de la VM pfSense (RAM, CPU, disque, 3 cartes réseau) ; nom d'utilisateur du chemin masqué |
-| ![Écran d'installation de pfSense](screenshots/08-installation-pfsense-ecran-accueil.png) | Figure 12 | Écran d'accueil de l'installateur pfSense |
-| ![Vérification LDAP par ldapsearch](screenshots/09-ldapsearch-annuaire-openldap.png) | Figure 15 | `ldapsearch` : base `dc=test,dc=local`, `ou=users`, groupes et structure |
-| ![Configuration du module LDAP de FreeRADIUS](screenshots/10-module-ldap-freeradius.png) | Figure 16 | `/etc/freeradius/3.0/mods-available/ldap` ; mot de passe remplacé par `[masqué]` |
-| ![Client pfSense dans clients.conf](screenshots/11-clients-freeradius-pfsense.png) | Figure 17 | `client pfSense { ipaddr = 192.168.10.1/24; secret = [secret masqué] }` |
-| ![Test radtest Access-Accept](screenshots/12-test-radtest-accept.png) | Figure 18 | `radtest` : `Received Access-Accept` pour `employe1` ; mot de passe et secret masqués |
-| ![Connexion à l'interface pfSense](screenshots/13-pfsense-page-connexion.png) | Figure 19 | Page de connexion web pfSense sur `192.168.10.1` |
-| ![Tableau de bord pfSense](screenshots/14-pfsense-tableau-de-bord.png) | Figure 20 | Tableau de bord pfSense 2.7.2 et interfaces WAN / LAN_EMPLOYES / LAN_INVITES |
-| ![Règles de pare-feu LAN_EMPLOYES](screenshots/15-pfsense-regles-lan-employes.png) | Figure 21 | Règles UDP 1812–1813 vers `192.168.10.20`, IPv6 et règle par défaut |
-| ![Serveurs d'authentification pfSense](screenshots/16-pfsense-serveurs-authentification.png) | Figure 22 | `FreeRADIUS-LDAP` (`192.168.10.20`) et `Local Database` |
-| ![Zones du portail captif](screenshots/17-pfsense-zones-portail-captif.png) | Figure 23 | Zone `WIFI_EMPLOYES` sur `LAN_EMPLOYES` |
-| ![Configuration du portail captif WIFI_EMPLOYES](screenshots/18-pfsense-portail-captif-config.png) | Figure 24 | Configuration de la zone : portail activé, interface `LAN_EMPLOYES` |
-| ![Méthode d'authentification du portail captif](screenshots/19-pfsense-methode-authentification.png) | Figure 25 | Backend d'authentification et serveur `FreeRADIUS-LDAP` sélectionné |
-| ![Planification MS Project](screenshots/20-planning-projet-ms-project.png) | Figure 26 | Planification des tâches sous Microsoft Project (14/10/2024 – 23/06/2025) |
-| ![Diagramme de Gantt](screenshots/21-diagramme-gantt-planning.png) | Figure 27 | Diagramme de Gantt du projet |
+| ![Organigramme du cadre institutionnel](screenshots/01-organigramme-cadre-institutionnel.png)<br>`01-organigramme-cadre-institutionnel.png` | Figure 1 | Organigramme générique de la structure d'accueil (sans nom de personne) |
+| ![Architecture de la solution](screenshots/02-architecture-solution-authentification.png)<br>`02-architecture-solution-authentification.png` | Figure 3 | Schéma du mémoire : postes, points d'accès, pfSense, RADIUS `192.168.10.20`, LDAP `192.168.10.10` |
+| ![Configuration Netplan du serveur LDAP](screenshots/03-configuration-netplan-openldap.png)<br>`03-configuration-netplan-openldap.png` | Figure 6 | Netplan `config-static.yaml` du serveur LDAP : `192.168.10.10/24` |
+| ![Installation d'OpenLDAP](screenshots/04-installation-openldap-apt.png)<br>`04-installation-openldap-apt.png` | Figure 7 | Terminal `sudo apt update && sudo apt install slapd ldap-utils -y` |
+| ![Installation de FreeRADIUS](screenshots/05-installation-freeradius-ldap-apt.png)<br>`05-installation-freeradius-ldap-apt.png` | Figure 8 | Terminal `sudo apt install freeradius freeradius-ldap -y` et liste des paquets |
+| ![Services slapd et freeradius actifs](screenshots/06-services-systemd-slapd-freeradius.png)<br>`06-services-systemd-slapd-freeradius.png` | Figures 9 + 10 (composite) | `systemctl status slapd` et `systemctl status freeradius` : services actifs |
+| ![VM pfSense sous VMware Workstation](screenshots/07-vmware-pfsense-vm.png)<br>`07-vmware-pfsense-vm.png` | Figure 11 | Détails de la VM pfSense (RAM, CPU, disque, 3 cartes réseau) ; nom d'utilisateur du chemin masqué |
+| ![Écran d'installation de pfSense](screenshots/08-installation-pfsense-ecran-accueil.png)<br>`08-installation-pfsense-ecran-accueil.png` | Figure 12 | Écran d'accueil de l'installateur pfSense |
+| ![Vérification LDAP par ldapsearch](screenshots/09-ldapsearch-annuaire-openldap.png)<br>`09-ldapsearch-annuaire-openldap.png` | Figure 15 | `ldapsearch` : base `dc=test,dc=local`, `ou=users`, groupes et structure |
+| ![Configuration du module LDAP de FreeRADIUS](screenshots/10-module-ldap-freeradius.png)<br>`10-module-ldap-freeradius.png` | Figure 16 | `/etc/freeradius/3.0/mods-available/ldap` ; mot de passe remplacé par `[masqué]` |
+| ![Client pfSense dans clients.conf](screenshots/11-clients-freeradius-pfsense.png)<br>`11-clients-freeradius-pfsense.png` | Figure 17 | `client pfSense { ipaddr = 192.168.10.1/24; secret = [secret masqué] }` |
+| ![Test radtest Access-Accept](screenshots/12-test-radtest-accept.png)<br>`12-test-radtest-accept.png` | Figure 18 | `radtest` : `Received Access-Accept` pour `employe1` ; mot de passe et secret masqués |
+| ![Connexion à l'interface pfSense](screenshots/13-pfsense-page-connexion.png)<br>`13-pfsense-page-connexion.png` | Figure 19 | Page de connexion web pfSense sur `192.168.10.1` |
+| ![Tableau de bord pfSense](screenshots/14-pfsense-tableau-de-bord.png)<br>`14-pfsense-tableau-de-bord.png` | Figure 20 | Tableau de bord pfSense 2.7.2 et interfaces WAN / LAN_EMPLOYES / LAN_INVITES |
+| ![Règles de pare-feu LAN_EMPLOYES](screenshots/15-pfsense-regles-lan-employes.png)<br>`15-pfsense-regles-lan-employes.png` | Figure 21 | Règles UDP 1812–1813 vers `192.168.10.20`, IPv6 et règle par défaut |
+| ![Serveurs d'authentification pfSense](screenshots/16-pfsense-serveurs-authentification.png)<br>`16-pfsense-serveurs-authentification.png` | Figure 22 | `FreeRADIUS-LDAP` (`192.168.10.20`) et `Local Database` |
+| ![Zones du portail captif](screenshots/17-pfsense-zones-portail-captif.png)<br>`17-pfsense-zones-portail-captif.png` | Figure 23 | Zone `WIFI_EMPLOYES` sur `LAN_EMPLOYES` |
+| ![Configuration du portail captif WIFI_EMPLOYES](screenshots/18-pfsense-portail-captif-config.png)<br>`18-pfsense-portail-captif-config.png` | Figure 24 | Configuration de la zone : portail activé, interface `LAN_EMPLOYES` |
+| ![Méthode d'authentification du portail captif](screenshots/19-pfsense-methode-authentification.png)<br>`19-pfsense-methode-authentification.png` | Figure 25 | Backend d'authentification et serveur `FreeRADIUS-LDAP` sélectionné |
+| ![Planification MS Project](screenshots/20-planning-projet-ms-project.png)<br>`20-planning-projet-ms-project.png` | Figure 26 | Planification des tâches sous Microsoft Project (14/10/2024 – 23/06/2025) |
+| ![Diagramme de Gantt](screenshots/21-diagramme-gantt-planning.png)<br>`21-diagramme-gantt-planning.png` | Figure 27 | Diagramme de Gantt du projet |
 
 **Éléments écartés de la publication :**
 
