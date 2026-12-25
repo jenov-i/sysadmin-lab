@@ -12041,42 +12041,6 @@
       "published_at": "2026-12-22"
     },
     {
-      "id": "21-02",
-      "category": "21",
-      "category_name": "Projets personnels & académiques",
-      "number": 2,
-      "level": "Avancé",
-      "title": "Architecture réseau sécurisée pour PME",
-      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
-      "status": "done",
-      "slug": "21-projets-personnels/02-architecture-reseau-securisee-pme",
-      "published_at": "2026-12-22"
-    },
-    {
-      "id": "21-04",
-      "category": "21",
-      "category_name": "Projets personnels & académiques",
-      "number": 4,
-      "level": "Avancé",
-      "title": "Supervision Zabbix multi-sites",
-      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
-      "status": "done",
-      "slug": "21-projets-personnels/04-supervision-zabbix-multisites",
-      "published_at": "2026-12-22"
-    },
-    {
-      "id": "21-05",
-      "category": "21",
-      "category_name": "Projets personnels & académiques",
-      "number": 5,
-      "level": "Avancé",
-      "title": "Authentification centralisée LDAP / RADIUS & Wi-Fi 802.1X",
-      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
-      "status": "done",
-      "slug": "21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x",
-      "published_at": "2026-12-22"
-    },
-    {
       "id": "21-06",
       "category": "21",
       "category_name": "Projets personnels & académiques",
@@ -12158,30 +12122,6 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/12-api-rest-nodejs-mongodb-documentee",
-      "published_at": "2026-12-22"
-    },
-    {
-      "id": "21-13",
-      "category": "21",
-      "category_name": "Projets personnels & académiques",
-      "number": 13,
-      "level": "Intermédiaire",
-      "title": "Labs réseau — OSPF, ACL & VPN IPSec",
-      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
-      "status": "done",
-      "slug": "21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec",
-      "published_at": "2026-12-22"
-    },
-    {
-      "id": "21-14",
-      "category": "21",
-      "category_name": "Projets personnels & académiques",
-      "number": 14,
-      "level": "Avancé",
-      "title": "Assistant IA local avec Ollama",
-      "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
-      "status": "done",
-      "slug": "21-projets-personnels/14-assistant-ia-local-ollama",
       "published_at": "2026-12-22"
     },
     {
