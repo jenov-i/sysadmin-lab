@@ -19,9 +19,9 @@ octets, SHA-256
 source **n'est pas publié** : il contient les noms des auteurs en pied de page,
 des noms de tiers (intervenants) ainsi que des secrets de laboratoire (mot de
 passe LDAP, secret partagé RADIUS, mot de passe de test `radtest`). Seules
-**21 captures assainies**, **12 configurations**, **12 scripts**, **3 extraits de
+**16 captures assainies**, **12 configurations**, **12 scripts**, **3 extraits de
 synthèse** et un schéma original sont publiés. Les figures **2, 4, 5, 13 et 14**
-du mémoire sont exclues de la publication conformément à la demande.
+du mémoire et les captures **02, 04, 05, 13 et 14** sont exclues de la publication conformément à la demande.
 
 ## Environnement
 
@@ -30,7 +30,7 @@ du mémoire sont exclues de la publication conformément à la demande.
 | Source | Mémoire LP-ASR 2024-2025, 60 pages, 2 440 603 octets, SHA-256 `01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5`. PDF non copié dans le dépôt |
 | Cadre | Mémoire de licence professionnelle sur l'authentification centralisée via pfSense ; auteurs et tiers non reproduits |
 | Hyperviseur | VMware Workstation 17.5 (capture 07) ; 3 VM : `ldap-srv`, `radius-srv`, `pfSense` |
-| pfSense | 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT (capture 14) ; `em0` WAN bridgé/DHCP, `em1` LAN_EMPLOYES, `em2` LAN_INVITES |
+| pfSense | 2.7.2-RELEASE (amd64), FreeBSD 14.0-CURRENT ; `em0` WAN bridgé/DHCP, `em1` LAN_EMPLOYES, `em2` LAN_INVITES |
 | LAN_EMPLOYES | `192.168.10.0/24`, passerelle `192.168.10.1/24`, DHCP `192.168.10.100`–`192.168.10.200` |
 | LAN_INVITES | `192.168.20.0/24`, passerelle `192.168.20.1/24`, DHCP `192.168.20.100`–`192.168.20.200`. Le tableau 5 (p. 29) indique `.20.2` : écart documenté |
 | OpenLDAP | Ubuntu Server 22.04 LTS, `slapd` + `ldap-utils`, `192.168.10.10/24`, domaine `test.local`, base `dc=test,dc=local` |
@@ -38,7 +38,7 @@ du mémoire sont exclues de la publication conformément à la demande.
 | Annuaire | `ou=users,dc=test,dc=local` ; groupes `cn=admins` et `cn=employes` ; comptes de démonstration `admin1`, `employe1`, `employe2` (mots de passe `{SSHA}` non publiés) |
 | Points d'accès | 2 × D-Link DWL-2600AP ; `WIFI_EMPLOYES` (Open System, portail captif) sur `LAN_EMPLOYES`, `WIFI_INVITES` (WPA2-PSK) sur `LAN_INVITES` |
 | Secrets | Mot de passe admin LDAP, secret partagé pfSense/FreeRADIUS et mot de passe `radtest` : **masqués dans les captures 10, 11 et 12**, placeholders dans `configs/`, variables d'environnement dans `scripts/` |
-| Livrables publiés | `README.md`, `rapport/audit.md` (10 fiches), 21 captures dans `screenshots/`, 12 fichiers dans `configs/`, 12 scripts dans `scripts/`, 3 extraits de synthèse dans `logs/`, schéma `schemas/architecture.svg` + PNG 1440 × 1000 |
+| Livrables publiés | `README.md`, `rapport/audit.md` (10 fiches), 16 captures dans `screenshots/`, 12 fichiers dans `configs/`, 12 scripts dans `scripts/`, 3 extraits de synthèse dans `logs/`, schéma `schemas/architecture.svg` + PNG 1440 × 1000 |
 | Hors périmètre prouvé | Page finale du portail captif, test `Diagnostics > Authentication` sur pfSense, tests de rejet d'identifiants, captures de l'interface web D-Link, journaux d'accounting |
 
 ## Architecture
@@ -103,7 +103,7 @@ SSID WIFI_EMPLOYES (Open)                    SSID WIFI_INVITES (WPA2-PSK)
 3. **Installation d'OpenLDAP** — sur `ldap-srv` :
    `sudo apt update && sudo apt install slapd ldap-utils -y`, puis
    `sudo systemctl status slapd` (actif depuis le 27 mai 2025 07:53:11 UTC).
-   Captures 04 et 06 ; scripts
+   Capture 06 ; scripts
    [`scripts/01-preparer-serveur-ldap.sh`](scripts/01-preparer-serveur-ldap.sh) et
    [`scripts/11-verifier-services-radius-ldap.sh`](scripts/11-verifier-services-radius-ldap.sh).
 4. **Initialisation de l'annuaire** — `sudo dpkg-reconfigure slapd` avec le
@@ -121,7 +121,7 @@ SSID WIFI_EMPLOYES (Open)                    SSID WIFI_INVITES (WPA2-PSK)
    [`scripts/05-importer-ldif.sh`](scripts/05-importer-ldif.sh).
 5. **Installation de FreeRADIUS** — sur `radius-srv` :
    `sudo apt update && sudo apt install freeradius freeradius-ldap -y` ; service
-   actif depuis le 26 mai 2025 13:06:16 UTC. Captures 05 et 06 ; script
+   actif depuis le 26 mai 2025 13:06:16 UTC. Capture 06 ; script
    [`scripts/06-installer-freeradius.sh`](scripts/06-installer-freeradius.sh).
 6. **Module LDAP de FreeRADIUS** — dans
    `/etc/freeradius/3.0/mods-available/ldap` : `server = 'ldap://192.168.10.10'`,
@@ -144,8 +144,8 @@ SSID WIFI_EMPLOYES (Open)                    SSID WIFI_INVITES (WPA2-PSK)
 8. **Installation et interface de pfSense** — installation depuis l'ISO
    `netgate-installer-amd64.iso`, attribution `em0` WAN, `em1` LAN_EMPLOYES,
    `em2` LAN_INVITES, adresses `192.168.10.1/24` et `192.168.20.1/24`, plages
-   DHCP `.100`–`.200`. Accès à l'interface web `https://192.168.10.1` (captures
-   13 et 14). Fichier
+   DHCP `.100`–`.200`. Accès à l'interface web `https://192.168.10.1`.
+   Fichier
    [`configs/pfsense-interfaces-dhcp.md`](configs/pfsense-interfaces-dhcp.md).
 9. **Règles de pare-feu** — sur `LAN_EMPLOYES`, règles UDP/TCP vers
    `192.168.10.20` ports 1812–1813 pour FreeRADIUS et règle par défaut LAN ;
@@ -174,8 +174,9 @@ SSID WIFI_EMPLOYES (Open)                    SSID WIFI_INVITES (WPA2-PSK)
 
 ## Résultat prouvé
 
-Le mémoire contient 27 figures ; après exclusion des figures 2, 4, 5, 13 et 14
-et assemblage des figures 9 et 10, **21 captures réelles sont publiées** dans
+Le mémoire contient 27 figures ; après exclusion des figures 2, 4, 5, 13 et 14,
+retrait des captures 02, 04, 05, 13 et 14 (figures 3, 7, 8, 19 et 20) et
+assemblage des figures 9 et 10, **16 captures réelles sont publiées** dans
 `screenshots/`, toutes ≥ 800 × 400 px. Les secrets visibles sur les figures 16,
 17 et 18 (captures 10, 11, 12) et le nom d'utilisateur du chemin VMware (figure
 11, capture 07) ont été masqués sur fond opaque et vérifiés visuellement. Le PDF
@@ -185,8 +186,8 @@ source n'est pas diffusé.
 
 | Élément | Capture | Constat visible |
 |---|---|---|
-| `slapd` | 04, 06 | Installation `slapd ldap-utils` ; `systemctl status slapd` actif depuis le 27 mai 2025 07:53:11 UTC |
-| `freeradius` | 05, 06 | Installation `freeradius freeradius-ldap` ; `systemctl status freeradius` actif depuis le 26 mai 2025 13:06:16 UTC |
+| `slapd` | 06 | `systemctl status slapd` actif depuis le 27 mai 2025 07:53:11 UTC |
+| `freeradius` | 06 | `systemctl status freeradius` actif depuis le 26 mai 2025 13:06:16 UTC |
 | Netplan | 03 | `config-static.yaml` : `addresses: [192.168.10.10/24]`, route par défaut `192.168.10.1`, DNS `8.8.8.8` / `8.8.4.4` |
 | Annuaire | 09 | `ldapsearch` : `dn: dc=test,dc=local`, `o: MFPTSS`, `ou=users`, groupes et comptes (mots de passe non affichés) |
 | Module LDAP | 10 | `/etc/freeradius/3.0/mods-available/ldap` : serveur `ldap://192.168.10.10`, `identity`, `base_dn`, filtre `uid` ; mot de passe remplacé par `[masqué]` |
@@ -199,8 +200,6 @@ source n'est pas diffusé.
 |---|---|
 | 07 | VM pfSense sous VMware Workstation : 2,4 Go de RAM, 1 processeur, disque 10 Go, 3 cartes réseau bridgées ; chemin utilisateur masqué |
 | 08 | Écran d'accueil de l'installateur pfSense : `Install`, `Install pfSense`, `Rescue Shell`, `Launch a shell for rescue operations` |
-| 13 | Page de connexion pfSense (`https://192.168.10.1`), utilisateur `admin`, mot de passe en points |
-| 14 | Tableau de bord pfSense 2.7.2-RELEASE : interfaces `em0` WAN DHCP, `em1` LAN_EMPLOYES `192.168.10.1/24`, `em2` LAN_INVITES `192.168.20.1/24` |
 | 15 | Règles `LAN_EMPLOYES` : UDP 1812–1813 vers `192.168.10.20` (FreeRADIUS), IPv6 bloqué/refusé, règle par défaut |
 | 16 | Serveurs d'authentification : `FreeRADIUS-LDAP` (RADIUS, `192.168.10.20`) et `Local Database` |
 | 17 | Zones du portail captif : `WIFI_EMPLOYES` sur `LAN_EMPLOYES` |
@@ -208,15 +207,12 @@ source n'est pas diffusé.
 | 19 | Méthode d'authentification : « Use an authentication backend », serveur `FreeRADIUS-LDAP` |
 | 20, 21 | Planification MS Project et diagramme de Gantt du projet : du 14/10/2024 au 23/06/2025 (182,29 jours) |
 
-**Captures publiées (21) :**
+**Captures publiées (16) :**
 
 | Capture | Figure source | Ce qu'elle montre |
 |---|---|---|
 | ![Organigramme du cadre institutionnel](screenshots/01-organigramme-cadre-institutionnel.png) | Figure 1 | Organigramme générique de la structure d'accueil (sans nom de personne) |
-| ![Architecture de la solution](screenshots/02-architecture-solution-authentification.png) | Figure 3 | Schéma du mémoire : postes, points d'accès, pfSense, RADIUS `192.168.10.20`, LDAP `192.168.10.10` |
 | ![Configuration Netplan du serveur LDAP](screenshots/03-configuration-netplan-openldap.png) | Figure 6 | Netplan `config-static.yaml` du serveur LDAP : `192.168.10.10/24` |
-| ![Installation d'OpenLDAP](screenshots/04-installation-openldap-apt.png) | Figure 7 | Terminal `sudo apt update && sudo apt install slapd ldap-utils -y` |
-| ![Installation de FreeRADIUS](screenshots/05-installation-freeradius-ldap-apt.png) | Figure 8 | Terminal `sudo apt install freeradius freeradius-ldap -y` et liste des paquets |
 | ![Services slapd et freeradius actifs](screenshots/06-services-systemd-slapd-freeradius.png) | Figures 9 + 10 (composite) | `systemctl status slapd` et `systemctl status freeradius` : services actifs |
 | ![VM pfSense sous VMware Workstation](screenshots/07-vmware-pfsense-vm.png) | Figure 11 | Détails de la VM pfSense (RAM, CPU, disque, 3 cartes réseau) ; nom d'utilisateur du chemin masqué |
 | ![Écran d'installation de pfSense](screenshots/08-installation-pfsense-ecran-accueil.png) | Figure 12 | Écran d'accueil de l'installateur pfSense |
@@ -224,8 +220,6 @@ source n'est pas diffusé.
 | ![Configuration du module LDAP de FreeRADIUS](screenshots/10-module-ldap-freeradius.png) | Figure 16 | `/etc/freeradius/3.0/mods-available/ldap` ; mot de passe remplacé par `[masqué]` |
 | ![Client pfSense dans clients.conf](screenshots/11-clients-freeradius-pfsense.png) | Figure 17 | `client pfSense { ipaddr = 192.168.10.1/24; secret = [secret masqué] }` |
 | ![Test radtest Access-Accept](screenshots/12-test-radtest-accept.png) | Figure 18 | `radtest` : `Received Access-Accept` pour `employe1` ; mot de passe et secret masqués |
-| ![Connexion à l'interface pfSense](screenshots/13-pfsense-page-connexion.png) | Figure 19 | Page de connexion web pfSense sur `192.168.10.1` |
-| ![Tableau de bord pfSense](screenshots/14-pfsense-tableau-de-bord.png) | Figure 20 | Tableau de bord pfSense 2.7.2 et interfaces WAN / LAN_EMPLOYES / LAN_INVITES |
 | ![Règles de pare-feu LAN_EMPLOYES](screenshots/15-pfsense-regles-lan-employes.png) | Figure 21 | Règles UDP 1812–1813 vers `192.168.10.20`, IPv6 et règle par défaut |
 | ![Serveurs d'authentification pfSense](screenshots/16-pfsense-serveurs-authentification.png) | Figure 22 | `FreeRADIUS-LDAP` (`192.168.10.20`) et `Local Database` |
 | ![Zones du portail captif](screenshots/17-pfsense-zones-portail-captif.png) | Figure 23 | Zone `WIFI_EMPLOYES` sur `LAN_EMPLOYES` |
@@ -239,6 +233,9 @@ source n'est pas diffusé.
 - **Figures 2** (architecture générique), **4 et 5** (installation d'Ubuntu
   Server), **13** (assignation des interfaces en console) et **14** (utilisateurs
   créés) : exclues sur demande explicite.
+- **Captures 02, 04, 05, 13 et 14** (figures 3, 7, 8, 19 et 20) : retirées de
+  `screenshots/` et de la documentation sur demande explicite ; les fichiers
+  publiés restants conservent leur numéro d'origine.
 - Les pieds de page du PDF (noms d'auteurs) et le tableau des intervenants
   (p. 47) ne sont jamais recopiés dans les captures recadrées ni dans les
   textes.
@@ -287,11 +284,11 @@ Extraits de synthèse (rédigés, sans secret ni nom de tiers) :
   tâches jusqu'à la clôture.
 - **Chronologie des preuves** : `freeradius` actif depuis le **26 mai 2025
   13:06:16 UTC** (capture 06) ; `slapd` actif depuis le **27 mai 2025
-  07:53:11 UTC** (capture 06) ; tableau de bord pfSense daté du **27 mai 2025**
-  (capture 14) ; test `radtest` `Access-Accept` pour `employe1` (capture 12).
+  07:53:11 UTC** (capture 06) ; test `radtest` `Access-Accept` pour `employe1`
+  (capture 12).
 - **Publication** : fiche `21-17` publiée le **25 décembre 2026** dans
   `sysadmin-lab`, catégorie *Projets personnels & académiques*
-  (`21-projets-personnels`). 21 captures, 12 configurations, 12 scripts,
+  (`21-projets-personnels`). 16 captures, 12 configurations, 12 scripts,
   3 extraits de synthèse et un schéma SVG + PNG sont publiés ; le PDF source ne
   l'est pas.
 - **Suite possible** : activer StartTLS ou ldaps entre FreeRADIUS et OpenLDAP,
