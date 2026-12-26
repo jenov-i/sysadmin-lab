@@ -1,0 +1,30 @@
+### 512-01-echec-authentification-ssh.yml — Échec d'authentification SSH par mot de passe
+"Failed password for"
+
+### 512-02-connexion-ssh-root.yml — Tentative de connexion SSH en tant que root
+"Failed password for root" OR "Invalid user root"
+
+### 512-03-creation-compte-local.yml — Création d'un compte utilisateur local
+"new user: name="
+
+### 512-04-ajout-groupe-sudo.yml — Ajout d'un utilisateur à un groupe privilégié avec usermod
+Image="*/usermod" (CommandLine IN ("*sudo*", "*wheel*", "*admin*"))
+
+### 512-05-lecture-shadow-sudo.yml — Lecture du fichier shadow via sudo
+message="*COMMAND=*" message="*/etc/shadow*"
+
+### 512-06-modification-sudoers.yml — Modification des fichiers sudoers
+TargetFilename IN ("/etc/sudoers", "/etc/sudoers.d/*")
+
+### 512-07-creation-tache-cron.yml — Création ou modification d'une tâche planifiée cron
+TargetFilename IN ("/etc/cron.d/*", "/var/spool/cron/*")
+
+### 512-08-modification-authorized-keys.yml — Modification d'un fichier authorized_keys SSH
+TargetFilename="*/.ssh/authorized_keys"
+
+### 512-09-reverse-shell-dev-tcp.yml — Reverse shell via les pseudo-fichiers /dev/tcp ou /dev/udp
+(Image IN ("*/bash", "*/sh")) (CommandLine IN ("*/dev/tcp/*", "*/dev/udp/*"))
+
+### 512-10-modification-regles-audit.yml — Modification des règles d'audit Linux
+TargetFilename IN ("/etc/audit/rules.d/*", "/etc/audit/audit.rules")
+

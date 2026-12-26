@@ -1,0 +1,31 @@
+==== lab-linux-04 (192.168.99.14) · 04-convertir-evenements.sh · 2027-01-01 12:43:34 WAT · code 0 ====
+== Conversion des journaux réels en événements JSONL · 2027-01-01T11:43:34+00:00 ==
+  source : /var/tmp/512/preuves
+
+  événements JSONL produits :
+    scenario · builtin= 36  process= 50  file= 6
+    controle · builtin= 11  process= 18  file= 0
+
+  détail des événements fichiers (scénario) :
+    2027-01-01T11:42:59+00:00  soc_sudoers  create   /etc/sudoers.d/90-soc-512
+    2027-01-01T11:42:59+00:00  soc_sudoers  normal   /etc/sudoers.d/90-soc-512
+    2027-01-01T11:42:59+00:00  soc_cron     create   /etc/cron.d/512-soc-test
+    2027-01-01T11:42:59+00:00  soc_cron     normal   /etc/cron.d/512-soc-test
+    2027-01-01T11:42:59+00:00  soc_sshkeys  normal   /home/test/.ssh/authorized_keys
+    2027-01-01T11:42:59+00:00  soc_audit    create   /etc/audit/rules.d/99-test-512.rules
+
+  exemples de processus capturés (scénario, extrait) :
+    Image=/usr/sbin/useradd · User=root · CommandLine=useradd -m -s /bin/bash soc-analyste
+    Image=/usr/sbin/usermod · User=root · CommandLine=usermod -aG sudo soc-analyste
+    Image=/usr/bin/bash · User=root · CommandLine=bash -c echo > /dev/tcp/127.0.0.1/9
+
+  fichiers produits dans /var/tmp/512/preuves/events :
+    total 44
+    -rw-r--r-- 1 root root  2903 janv.  1 11:43 builtin-controle.jsonl
+    -rw-r--r-- 1 root root 10387 janv.  1 11:43 builtin-scenario.jsonl
+    -rw-r--r-- 1 root root     0 janv.  1 11:43 file-controle.jsonl
+    -rw-r--r-- 1 root root  1744 janv.  1 11:43 file-scenario.jsonl
+    -rw-r--r-- 1 root root  5079 janv.  1 11:43 process-controle.jsonl
+    -rw-r--r-- 1 root root 15609 janv.  1 11:43 process-scenario.jsonl
+
+== Fin de la conversion · 2027-01-01T11:43:34+00:00 ==

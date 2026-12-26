@@ -1,0 +1,21 @@
+title: Modification d'un fichier authorized_keys SSH
+id: b9664770-556d-4168-9856-794312b551e3
+status: test
+description: Détecte l'ajout ou la modification de clés SSH autorisées, technique de persistance permettant un accès durable au compte.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.lateral-movement
+    - attack.t1098.004
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '/.ssh/authorized_keys'
+    condition: selection
+falsepositives:
+    - Ajout légitime de clé par un administrateur ou un outil de gestion
+level: high

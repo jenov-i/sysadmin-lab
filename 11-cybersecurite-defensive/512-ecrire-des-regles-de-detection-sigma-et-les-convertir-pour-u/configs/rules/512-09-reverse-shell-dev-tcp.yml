@@ -1,0 +1,26 @@
+title: Reverse shell via les pseudo-fichiers /dev/tcp ou /dev/udp
+id: b7496168-f382-45b6-aada-e1fff5af0080
+status: test
+description: Détecte l'exécution d'un shell bash ou sh dont la ligne de commande utilise /dev/tcp ou /dev/udp, technique classique de reverse shell.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.execution
+    - attack.command-and-control
+    - attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_image:
+        Image|endswith:
+            - '/bash'
+            - '/sh'
+    selection_cmd:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    condition: all of selection_*
+falsepositives:
+    - Script d'administration utilisant rarement /dev/tcp pour tester une connexion
+level: high

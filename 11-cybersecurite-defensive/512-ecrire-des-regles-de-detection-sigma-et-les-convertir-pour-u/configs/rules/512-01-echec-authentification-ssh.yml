@@ -1,0 +1,19 @@
+title: Échec d'authentification SSH par mot de passe
+id: 710108d6-eb1f-452b-9f47-8fb9c1f46700
+status: test
+description: Détecte les échecs de mot de passe SSH dans le journal d'authentification Linux (auth.log), signal typique d'une tentative de force brute ou d'un mauvais mot de passe.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: linux
+    definition: '/var/log/auth.log (sshd), ligne complète normalisée dans le champ message'
+detection:
+    keywords:
+        - 'Failed password for'
+    condition: keywords
+falsepositives:
+    - Erreur de mot de passe d'un utilisateur légitime
+level: medium
