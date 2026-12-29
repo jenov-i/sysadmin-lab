@@ -1,0 +1,31 @@
+Jan  1 11:42:40 lab-linux-04 soc512: MARQUEUR-DEBUT-512
+Jan  1 11:42:41 lab-linux-04 sshd[6112]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=test
+Jan  1 11:42:43 lab-linux-04 sshd[6112]: Failed password for test from 127.0.0.1 port 39716 ssh2
+Jan  1 11:42:44 lab-linux-04 sshd[6112]: Connection closed by authenticating user test 127.0.0.1 port 39716 [preauth]
+Jan  1 11:42:44 lab-linux-04 sshd[6116]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=test
+Jan  1 11:42:47 lab-linux-04 sshd[6116]: Failed password for test from 127.0.0.1 port 48300 ssh2
+Jan  1 11:42:47 lab-linux-04 sshd[6116]: Connection closed by authenticating user test 127.0.0.1 port 48300 [preauth]
+Jan  1 11:42:47 lab-linux-04 sshd[6120]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=test
+Jan  1 11:42:50 lab-linux-04 sshd[6120]: Failed password for test from 127.0.0.1 port 48304 ssh2
+Jan  1 11:42:50 lab-linux-04 sshd[6120]: Connection closed by authenticating user test 127.0.0.1 port 48304 [preauth]
+Jan  1 11:42:50 lab-linux-04 sshd[6125]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=root
+Jan  1 11:42:52 lab-linux-04 sshd[6125]: Failed password for root from 127.0.0.1 port 48314 ssh2
+Jan  1 11:42:52 lab-linux-04 sshd[6125]: Connection closed by authenticating user root 127.0.0.1 port 48314 [preauth]
+Jan  1 11:42:52 lab-linux-04 sshd[6130]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=root
+Jan  1 11:42:54 lab-linux-04 sshd[6130]: Failed password for root from 127.0.0.1 port 50258 ssh2
+Jan  1 11:42:56 lab-linux-04 sshd[6130]: Connection closed by authenticating user root 127.0.0.1 port 50258 [preauth]
+Jan  1 11:42:56 lab-linux-04 sshd[6135]: Invalid user inconnu512 from 127.0.0.1 port 50266
+Jan  1 11:42:56 lab-linux-04 sshd[6135]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 11:42:56 lab-linux-04 sshd[6135]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1 
+Jan  1 11:42:58 lab-linux-04 sshd[6135]: Failed password for invalid user inconnu512 from 127.0.0.1 port 50266 ssh2
+Jan  1 11:42:59 lab-linux-04 sshd[6135]: Connection closed by invalid user inconnu512 127.0.0.1 port 50266 [preauth]
+Jan  1 11:42:59 lab-linux-04 useradd[6138]: new group: name=soc-analyste, GID=1001
+Jan  1 11:42:59 lab-linux-04 useradd[6138]: new user: name=soc-analyste, UID=1001, GID=1001, home=/home/soc-analyste, shell=/bin/bash, from=none
+Jan  1 11:42:59 lab-linux-04 usermod[6148]: add 'soc-analyste' to group 'sudo'
+Jan  1 11:42:59 lab-linux-04 usermod[6148]: add 'soc-analyste' to shadow group 'sudo'
+Jan  1 11:42:59 lab-linux-04 runuser: pam_unix(runuser:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 11:42:59 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Jan  1 11:42:59 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 11:42:59 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 11:42:59 lab-linux-04 runuser: pam_unix(runuser:session): session closed for user test
+Jan  1 11:43:00 lab-linux-04 soc512: MARQUEUR-FIN-512

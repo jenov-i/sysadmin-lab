@@ -1,0 +1,22 @@
+title: Création ou modification d'une tâche planifiée cron
+id: d220cee9-a480-468d-aa41-056dfcd2a73c
+status: test
+description: Détecte l'écriture d'un fichier dans /etc/cron.d ou /var/spool/cron, mécanisme de persistance courant sur les serveurs Linux.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.003
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith:
+            - '/etc/cron.d/'
+            - '/var/spool/cron/'
+    condition: selection
+falsepositives:
+    - Déploiement planifié d'une tâche par un administrateur ou un paquet
+level: medium

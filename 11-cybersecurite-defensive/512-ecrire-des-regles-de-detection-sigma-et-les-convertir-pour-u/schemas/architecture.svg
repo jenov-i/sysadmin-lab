@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="rouge" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+    <marker id="vert" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="gris" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5c677d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" fill="#f7f8fa"/>
+  <text x="40" y="46" font-size="23" font-weight="bold" fill="#1b2a41">Écrire des règles de détection Sigma et les convertir pour un SIEM (11-512)</text>
+  <text x="40" y="74" font-size="15" fill="#5c677d">lab-linux-04 (192.168.99.14) · Ubuntu 22.04.5 · sigma-cli 4.2.0 · scénario réel du 1er janvier 2027</text>
+
+  <!-- Télémétrie réelle -->
+  <rect x="40" y="110" width="252" height="430" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="58" y="140" font-size="16" font-weight="bold" fill="#1b2a41">Télémétrie réelle</text>
+  <text x="58" y="162" font-size="12.5" fill="#5c677d">scénario 11:42:40 → 11:43:03 UTC</text>
+  <text x="58" y="179" font-size="12.5" fill="#5c677d">puis phase contrôle bénigne</text>
+
+  <rect x="56" y="196" width="220" height="58" rx="7" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="68" y="216" font-size="12" font-weight="bold" fill="#a4161a">1 · auth.log SSH</text>
+  <text x="68" y="232" font-size="11" fill="#33415c">3 échecs test + 2 root + 1 inconnu</text>
+  <text x="68" y="247" font-size="11" fill="#33415c">Failed password · Invalid user</text>
+
+  <rect x="56" y="264" width="220" height="58" rx="7" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="68" y="284" font-size="12" font-weight="bold" fill="#a4161a">2 · auth.log comptes et sudo</text>
+  <text x="68" y="300" font-size="11" fill="#33415c">useradd soc-analyste · usermod sudo</text>
+  <text x="68" y="315" font-size="11" fill="#33415c">sudo cat /etc/shadow</text>
+
+  <rect x="56" y="332" width="220" height="58" rx="7" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="68" y="352" font-size="12" font-weight="bold" fill="#1b2a41">3 · auditd watches</text>
+  <text x="68" y="368" font-size="11" fill="#33415c">soc_sudoers · soc_cron · soc_sshkeys</text>
+  <text x="68" y="383" font-size="11" fill="#33415c">soc_audit · 6 PATH observés</text>
+
+  <rect x="56" y="400" width="220" height="58" rx="7" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="68" y="420" font-size="12" font-weight="bold" fill="#1b2a41">4 · auditd execve</text>
+  <text x="68" y="436" font-size="11" fill="#33415c">50 événements process (b64)</text>
+  <text x="68" y="451" font-size="11" fill="#33415c">usermod · bash /dev/tcp</text>
+
+  <rect x="56" y="468" width="220" height="58" rx="7" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="68" y="488" font-size="12" font-weight="bold" fill="#1b2a41">5 · contrôle bénin</text>
+  <text x="68" y="504" font-size="11" fill="#33415c">id · uname · df · ls /etc</text>
+  <text x="68" y="519" font-size="11" fill="#33415c">cat /etc/hosts · sudo whoami</text>
+
+  <line x1="292" y1="300" x2="332" y2="300" stroke="#a4161a" stroke-width="2" marker-end="url(#rouge)"/>
+
+  <!-- Collecte et normalisation -->
+  <rect x="334" y="110" width="436" height="112" rx="10" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="352" y="139" font-size="15" font-weight="bold" fill="#1b2a41">Collecte et normalisation</text>
+  <text x="352" y="159" font-size="12" fill="#33415c">scripts 03–04 · fenêtres délimitées par marqueurs (soc512)</text>
+  <text x="352" y="177" font-size="12" fill="#33415c">auth.log 31 l · audit.log 498 l · control 9 l + 141 l</text>
+  <text x="352" y="195" font-size="12" fill="#33415c">JSONL : 36 builtin + 50 process + 6 file · contrôle 11 + 18</text>
+  <text x="352" y="212" font-size="11.5" fill="#5c677d">auditd PROCTITLE/EXECVE → Image, CommandLine, TargetFilename</text>
+
+  <line x1="552" y1="222" x2="552" y2="250" stroke="#5c677d" stroke-width="2" marker-end="url(#gris)"/>
+
+  <!-- Règles Sigma -->
+  <rect x="334" y="252" width="436" height="176" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="352" y="281" font-size="16" font-weight="bold" fill="#1b2a41">10 règles Sigma (configs/rules/)</text>
+  <text x="352" y="301" font-size="12" fill="#33415c">4 syslog/auth (keywords) · 2 process_creation · 4 file_event</text>
+
+  <rect x="352" y="313" width="400" height="44" rx="6" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="364" y="331" font-size="11.5" font-weight="bold" fill="#a4161a">512-01 échec SSH · 512-02 root · 512-03 compte</text>
+  <text x="364" y="347" font-size="11.5" fill="#33415c">512-04 groupe sudo · 512-05 /etc/shadow · 512-09 /dev/tcp</text>
+
+  <rect x="352" y="365" width="400" height="50" rx="6" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="364" y="383" font-size="11.5" font-weight="bold" fill="#1b2a41">512-06 sudoers · 512-07 cron · 512-08 authorized_keys</text>
+  <text x="364" y="399" font-size="11.5" fill="#33415c">512-10 règles audit · logsource product linux / catégories</text>
+  <text x="364" y="411" font-size="10.5" fill="#5c677d">tags ATT&amp;CK· IDs UUID · statut test</text>
+
+  <line x1="552" y1="428" x2="552" y2="456" stroke="#5c677d" stroke-width="2" marker-end="url(#gris)"/>
+
+  <!-- Conversion SIEM -->
+  <rect x="334" y="458" width="436" height="82" rx="10" fill="#eef7f1" stroke="#b7d7c2"/>
+  <text x="352" y="485" font-size="15" font-weight="bold" fill="#2d6a4f">Conversion SIEM · sigma convert --without-pipeline</text>
+  <text x="352" y="505" font-size="12" fill="#33415c">Splunk SPL : 10 requêtes · 1 387 octets</text>
+  <text x="352" y="523" font-size="12" fill="#33415c">Elasticsearch Lucene : 10 requêtes · 1 405 octets</text>
+
+  <!-- Flèche vers validation -->
+  <line x1="772" y1="380" x2="808" y2="380" stroke="#2d6a4f" stroke-width="2" marker-end="url(#vert)"/>
+
+  <!-- Validation -->
+  <rect x="810" y="110" width="350" height="430" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="828" y="140" font-size="16" font-weight="bold" fill="#1b2a41">Validation et preuves</text>
+
+  <rect x="828" y="156" width="314" height="120" rx="8" fill="#eef7f1" stroke="#b7d7c2"/>
+  <text x="840" y="177" font-size="12.5" font-weight="bold" fill="#2d6a4f">sigma match · scénario</text>
+  <text x="840" y="195" font-size="11.5" fill="#33415c">36 builtin · 50 process · 6 file</text>
+  <text x="840" y="212" font-size="11.5" fill="#33415c">18 correspondances sur 10 règles</text>
+  <text x="840" y="229" font-size="11.5" fill="#33415c">10 / 10 règles déclenchées</text>
+  <text x="840" y="246" font-size="11.5" fill="#33415c">ex. sudoers 2 · cron 2 · root 2</text>
+  <text x="840" y="263" font-size="11.5" fill="#33415c">512-01 6 · 512-04 1 · 512-09 1</text>
+
+  <rect x="828" y="288" width="314" height="104" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="840" y="309" font-size="12.5" font-weight="bold" fill="#1b2a41">sigma match · contrôle bénin</text>
+  <text x="840" y="327" font-size="11.5" fill="#33415c">11 événements syslog/auth</text>
+  <text x="840" y="344" font-size="11.5" fill="#33415c">18 événements process_creation</text>
+  <text x="840" y="361" font-size="11.5" fill="#33415c">0 événement file_event</text>
+  <text x="840" y="378" font-size="12.5" font-weight="bold" fill="#2d6a4f">0 correspondance · 0 / 10 règle</text>
+
+  <rect x="828" y="404" width="314" height="118" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="840" y="425" font-size="12.5" font-weight="bold" fill="#1b2a41">Nettoyage et contre-vérification</text>
+  <text x="840" y="443" font-size="11.5" fill="#33415c">soc-analyste supprimé · 3 fichiers retirés</text>
+  <text x="840" y="460" font-size="11.5" fill="#33415c">authorized_keys restauré (1 clé, 600)</text>
+  <text x="840" y="477" font-size="11.5" fill="#33415c">visudo -cf OK · auditd actif · 6 règles</text>
+  <text x="840" y="494" font-size="11.5" fill="#33415c">10 règles Sigma conservées dans /opt</text>
+  <text x="840" y="511" font-size="11.5" fill="#33415c">VM restaurée sur base-propre-2026-11-15</text>
+
+  <!-- Bandeau bas -->
+  <rect x="40" y="562" width="1120" height="66" rx="10" fill="#1b2a41"/>
+  <text x="60" y="589" font-size="13" font-weight="bold" fill="#ffffff">Chaîne prouvée : actions réelles → JSONL → 10 règles Sigma → sigma match 10/10 (18) · contrôle 0 → SPL + Lucene → nettoyage</text>
+  <text x="60" y="612" font-size="12" fill="#c9d1e0">Python 3.12 via uv (sigma-cli 4.x) · pipeline Linux absent → --without-pipeline · EQL refusé sur les recherches plein texte</text>
+</svg>

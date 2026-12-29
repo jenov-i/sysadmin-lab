@@ -1,0 +1,49 @@
+==== lab-linux-04 (192.168.99.14) · 02-deployer-collecte.sh · 2027-01-01 12:42:36 WAT · code 0 ====
+== Déploiement des règles Sigma et de la télémétrie auditd · 2027-01-01T11:42:33+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- 1. Règles Sigma (10 fichiers) --
+  512-01-echec-authentification-ssh.yml
+  512-02-connexion-ssh-root.yml
+  512-03-creation-compte-local.yml
+  512-04-ajout-groupe-sudo.yml
+  512-05-lecture-shadow-sudo.yml
+  512-06-modification-sudoers.yml
+  512-07-creation-tache-cron.yml
+  512-08-modification-authorized-keys.yml
+  512-09-reverse-shell-dev-tcp.yml
+  512-10-modification-regles-audit.yml
+  total : 10 règles YAML
+  contrôle de lecture par sigma-cli :
+  code conversion Splunk : 0 · 10 requêtes produites
+    Parsing Sigma rules
+
+-- 2. Règles auditd de collecte --
+  /etc/audit/rules.d/99-soc-512.rules : 497 octets, -rw-r----- root:root
+    # journalise les exécutions de processus (execve) pour le mapping process_creation.
+    -w /etc/sudoers -p wa -k soc_sudoers
+    -w /etc/sudoers.d -p wa -k soc_sudoers
+    -w /etc/cron.d -p wa -k soc_cron
+    -w /home/test/.ssh/authorized_keys -p wa -k soc_sshkeys
+
+-- 3. Rechargement propre d'auditd --
+No rules
+  lost 0
+  backlog 0
+  backlog_wait_time 60000
+  backlog_wait_time_actual 0
+  auditd : active
+  règles chargées :
+    -w /etc/sudoers -p wa -k soc_sudoers
+    -w /etc/sudoers.d -p wa -k soc_sudoers
+    -w /etc/cron.d -p wa -k soc_cron
+    -w /home/test/.ssh/authorized_keys -p wa -k soc_sshkeys
+    -w /etc/audit/rules.d -p wa -k soc_audit
+    -a always,exit -F arch=b64 -S execve -F key=soc_exec
+
+-- 4. Préparation du dossier de preuves --
+  /var/tmp/512/preuves prêt
+  version sigma : 4.2.0 (online pypi.org: 4.2.0)
+  versions : auditd=1:3.0.7-1ubuntu0.1 · python 3.12.16
+
+== Fin du déploiement · 2027-01-01T11:42:36+00:00 ==

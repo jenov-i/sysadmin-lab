@@ -1,0 +1,21 @@
+title: Tentative de connexion SSH en tant que root
+id: 8459e6c8-6c7c-410c-895b-b95fd70c58c1
+status: test
+description: Détecte les tentatives d'authentification SSH visant le compte root, qu'elles échouent sur un mot de passe ou sur un utilisateur invalide.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+    - attack.t1078
+logsource:
+    product: linux
+    definition: '/var/log/auth.log (sshd), ligne complète normalisée dans le champ message'
+detection:
+    keywords:
+        - 'Failed password for root'
+        - 'Invalid user root'
+    condition: keywords
+falsepositives:
+    - Administration légitime autorisant root par mot de passe
+level: high

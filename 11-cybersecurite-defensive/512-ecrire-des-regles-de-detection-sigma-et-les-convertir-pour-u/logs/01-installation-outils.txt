@@ -1,0 +1,53 @@
+==== lab-linux-04 (192.168.99.14) · 01-installer-outils.sh · 2027-01-01 12:40:45 WAT · code 0 ====
+== Installation des outils Sigma et collecte de logs · 2027-01-01T11:40:40+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic · Ubuntu 22.04.5 LTS
+
+-- 1. État avant installation --
+  auditd     : install ok installed 1:3.0.7-1ubuntu0.1
+  sigma      : absent
+  sshpass    : install ok installed 1.09-1
+  python3    : install ok installed 3.10.6-1~22.04.1
+  python système : Python 3.10.12 (sigma-cli 4.x exige >= 3.11)
+  sigma : 4.2.0 (online pypi.org: 4.2.0)
+
+-- 2. Installation des paquets système --
+  code apt : 0
+  auditd       : 1:3.0.7-1ubuntu0.1
+  sshpass      : 1.09-1
+  python3-pip  : 22.0.2+dfsg-1ubuntu0.7
+  python3-venv : 3.10.6-1~22.04.1
+
+-- 3. Python 3.12 + environnement Sigma 4.x --
+  uv présent : uv 0.14.0 (x86_64-unknown-linux-gnu)
+  4.2.0 (online pypi.org: 4.2.0)
+  Python du venv : Python 3.12.16
+  paquets Python :
+    pysigma==2.6.0
+    pysigma-backend-elasticsearch==2.3.0
+    pysigma-backend-splunk==3.3.0
+    sigma-cli==4.2.0
+  cibles de conversion disponibles :
+    +-------------+----------------------------------------+------------------------------+---------------+
+    | Identifier  | Target Query Language                  | Processing Pipeline Required | Plugin        |
+    +-------------+----------------------------------------+------------------------------+---------------+
+    | lucene      | Elasticsearch Lucene                   | Yes                          | elasticsearch |
+    | eql         | Elasticsearch EQL                      | Yes                          | elasticsearch |
+    | esql        | ES|QL backend                          | Yes                          | elasticsearch |
+    | elastalert  | Elasticsearch Elastalert               | Yes                          | elasticsearch |
+    | splunk      | Splunk SPL & tstats data model queries | Yes                          | splunk        |
+    | splunk_spl2 | Splunk SPL2 queries                    | Yes                          | splunk        |
+    +-------------+----------------------------------------+------------------------------+---------------+
+
+-- 4. État auditd et préparation des journaux --
+  auditd actif : active
+  /etc/audit/rules.d:
+  total 4
+  -rw-r----- 1 root root 244 juil. 14 17:13 audit.rules
+  
+  /var/log/audit:
+  total 1340
+  -rw-r----- 1 root adm 1366848 janv.  1 11:40 audit.log
+  sshd actif : active
+  rsyslog actif : active
+
+== Fin de l'installation · 2027-01-01T11:40:45+00:00 ==

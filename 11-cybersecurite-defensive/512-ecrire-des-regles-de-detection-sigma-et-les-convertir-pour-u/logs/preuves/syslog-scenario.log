@@ -1,0 +1,5 @@
+Jan  1 11:42:40 lab-linux-04 soc512: MARQUEUR-DEBUT-512
+Jan  1 11:42:52 lab-linux-04 systemd[1]: Starting Cleanup of Temporary Directories...
+Jan  1 11:42:52 lab-linux-04 systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+Jan  1 11:42:52 lab-linux-04 systemd[1]: Finished Cleanup of Temporary Directories.
+Jan  1 11:43:00 lab-linux-04 soc512: MARQUEUR-FIN-512

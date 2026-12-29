@@ -1,0 +1,81 @@
+==== lab-linux-04 (192.168.99.14) · 03-generer-logs.sh · 2027-01-01 12:43:04 WAT · code 0 ====
+== Génération de journaux réels : scénario et contrôle · 2027-01-01T11:42:40+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic · 2027-01-01 11:42:40 UTC
+
+-- 0. Marqueur de début de scénario --
+[11:42:41] marqueur début posé
+-- 1. Trois échecs de mot de passe SSH (compte test) --
+[11:42:50] 3 tentatives SSH mot de passe erroné exécutées
+-- 2. Deux tentatives SSH sur le compte root --
+[11:42:56] 2 tentatives SSH root exécutées
+-- 3. Tentative avec un utilisateur inexistant --
+[11:42:59] tentative utilisateur inconnu exécutée
+-- 4. Création du compte local soc-analyste --
+[11:42:59] compte soc-analyste créé : uid=1001(soc-analyste) gid=1001(soc-analyste) groups=1001(soc-analyste)
+-- 5. Ajout de soc-analyste au groupe sudo --
+[11:42:59] groupe sudo : soc-analyste sudo
+-- 6. Lecture de /etc/shadow via sudo (compte test) --
+[11:42:59] lecture /etc/shadow via sudo test terminée
+-- 7. Règle sudoers NOPASSWD pour soc-analyste --
+  /etc/sudoers.d/90-soc-512: parsed OK
+[11:42:59] fichier /etc/sudoers.d/90-soc-512 créé et validé
+-- 8. Tâche cron de persistance --
+[11:42:59] fichier /etc/cron.d/512-soc-test créé
+-- 9. Modification de authorized_keys --
+[11:42:59] ligne de commentaire ajoutée à authorized_keys
+-- 10. Tentative de reverse shell via /dev/tcp --
+[11:42:59] commande bash /dev/tcp exécutée (connexion refusée attendue)
+-- 11. Modification du dossier de règles audit --
+[11:42:59] fichier /etc/audit/rules.d/99-test-512.rules créé
+[11:43:00] marqueur fin de scénario posé
+
+-- 12. Phase contrôle : commandes bénignes réelles --
+uid=0(root) gid=0(root) groups=0(root)
+5.15.0-203-generic
+/dev/mapper/ubuntu--vg-ubuntu--lv  9,8G  3,9G  5,4G  43% /
+[11:43:02] commandes bénignes exécutées (dont sudo whoami)
+[11:43:03] marqueur fin de contrôle posé
+
+-- 13. Extraction des fenêtres réelles dans /var/tmp/512/preuves --
+  auth-scenario.log      :    31 lignes,    3393 octets
+  auth-controle.log      :     9 lignes,     821 octets
+  syslog-scenario.log    :     5 lignes,     379 octets
+  syslog-controle.log    :     2 lignes,     124 octets
+  audit-scenario.log     :   498 lignes,  109359 octets
+  audit-controle.log     :   141 lignes,   28603 octets
+
+-- 14. Contrôles de présence dans auth.log (scénario) --
+  Failed password for        : 6
+  échecs root                : 2
+  nouveaux comptes           : 1
+  sudo lecture shadow        : 1
+  utilisateur inconnu        : 1
+
+-- 15. Contrôles de présence dans audit.log (scénario) --
+  soc_sudoers    :    2 enregistrements
+  soc_cron       :    2 enregistrements
+  soc_sshkeys    :    1 enregistrements
+  soc_audit      :    1 enregistrements
+  soc_exec       :   84 enregistrements
+
+-- 16. Extraits réels (tronqués à 150 caractères) --
+  [auth]
+    Jan  1 11:42:43 lab-linux-04 sshd[6112]: Failed password for test from 127.0.0.1 port 39716 ssh2
+    Jan  1 11:42:47 lab-linux-04 sshd[6116]: Failed password for test from 127.0.0.1 port 48300 ssh2
+    Jan  1 11:42:50 lab-linux-04 sshd[6120]: Failed password for test from 127.0.0.1 port 48304 ssh2
+    Jan  1 11:42:52 lab-linux-04 sshd[6125]: Failed password for root from 127.0.0.1 port 48314 ssh2
+    Jan  1 11:42:54 lab-linux-04 sshd[6130]: Failed password for root from 127.0.0.1 port 50258 ssh2
+    Jan  1 11:42:58 lab-linux-04 sshd[6135]: Failed password for invalid user inconnu512 from 127.0.0.1 port 50266 ssh2
+    Jan  1 11:42:59 lab-linux-04 useradd[6138]: new user: name=soc-analyste, UID=1001, GID=1001, home=/home/soc-analyste, shell=/bin/bash, from=none
+    Jan  1 11:42:59 lab-linux-04 usermod[6148]: add 'soc-analyste' to group 'sudo'
+  [audit fichier]
+    type=PATH msg=audit(1798803779.469:1782): item=1 name="/etc/sudoers.d/90-soc-512" inode=524897 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametyp
+    type=PATH msg=audit(1798803779.473:1784): item=0 name="/etc/sudoers.d/90-soc-512" inode=524897 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametyp
+    type=PATH msg=audit(1798803779.477:1788): item=1 name="/etc/cron.d/512-soc-test" inode=524917 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype
+    type=PATH msg=audit(1798803779.477:1790): item=0 name="/etc/cron.d/512-soc-test" inode=524917 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype
+    type=PATH msg=audit(1798803779.481:1792): item=1 name="/home/test/.ssh/authorized_keys" inode=313468 dev=fd:00 mode=0100600 ouid=1000 ogid=1000 rdev=0
+    type=PATH msg=audit(1798803779.485:1797): item=1 name="/etc/audit/rules.d/99-test-512.rules" inode=525962 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00
+  [audit processus /dev/tcp]
+    type=PROCTITLE msg=audit(1798803779.481:1794): proctitle=62617368002D63006563686F203E202F6465762F7463702F3132372E302E302E312F39
+
+== Fin de la génération · 2027-01-01T11:43:04+00:00 ==
