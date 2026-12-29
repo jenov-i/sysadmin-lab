@@ -1,0 +1,49 @@
+Journal de provenance documentaire — 21-17 Projet de Licence (pfSense, OpenLDAP, FreeRADIUS)
+Date de rédaction : 29 décembre 2026 (fiche initiale du 25 décembre 2026)
+
+Source :
+- /home/jenos/Documents/Memoire Implementation d'une solution d'authentification via pfSense.pdf
+  taille=2440603 octets ;
+  sha256=01596f3b0ad6721e0617f6914fc71c06291eae3128a2e9cb204de7ac850523b5 ;
+  pages=60 ; auteur métadonnée d'origine « Hadlaire Dandou » retiré lors de
+  l'anonymisation ; créé le 2026-03-09 (ONLYOFFICE).
+  Ce PDF source n'est PAS publié (noms des auteurs en pied de page, dédicaces
+  et remerciements nominatifs, tableau des intervenants nominatif, secrets de
+  laboratoire en clair dans le texte et les figures).
+- Le mot « Licence » n'apparaît pas dans le PDF source (seulement « LP-ASR
+  2024-2025 »). La version publiée l'ajoute explicitement.
+
+Version publiée :
+- document/memoire-licence-authentification-pfsense-ldap-freeradius-anonymise.pdf
+  60 pages, 2496112 octets,
+  sha256=76bce938fe38e6d9eca07b7928f6debb6754586827f4a9f54620d0c269013eee.
+- Anonymisation par PyMuPDF :
+  * pieds de page des 60 pages remplacés par « Mémoire de Licence
+    Professionnelle — LP-ASR 2024-2025 » ;
+  * page 1 réécrite : titre « MÉMOIRE DE LICENCE PROFESSIONNELLE », sous-titre
+    « LP-ASR 2024-2025 · Édition anonymisée » et dédicace générique sans nom ;
+  * page 2 réécrite : remerciements génériques sans aucun nom ni mention de
+    tiers ;
+  * tableau des intervenants (page 54 du PDF, page imprimée 47) remplacé par
+    des rôles neutres : Encadrant, Encadrant, Auteur 1, Auteur 2 ;
+  * secrets du texte remplacés par [masqué] / [masquée] aux pages 44, 45, 46,
+    47, 48 et 51 ;
+  * images XObject assainies et remplacées dans le PDF (pas d'image originale
+    résiduelle) aux pages 31 et 35 (chemin VMware /home/[user]/...), 40
+    (empreinte {SSHA}[empreinte masquée]), 45 (password = admin), 46
+    (secret = pfsensesecret) et 47 (radtest, User-Password,
+    Cleartext-Password) ;
+  * métadonnées : auteur vidé, XMP supprimé, titre/sujet/mots-clés contenant
+    « Licence Professionnelle ».
+- Contrôles : extraction textuelle (pdftotext) sans aucune occurrence des noms
+  d'auteurs, de tiers ou des secrets ; 60 occurrences de « Mémoire de Licence
+  Professionnelle » (une par page) ; recherche visuelle des pages clés
+  (1, 2, 31, 35, 40, 44-48, 51, 54) ; le PDF source n'est pas copié.
+
+Méthode : extraction du texte et des images avec PyMuPDF ; contrôle visuel
+des 27 figures du mémoire ; rédaction des 3 extraits de synthèse, des
+configurations (placeholders pour tous les secrets), des scripts et du schéma
+d'architecture. Les captures publiées dans screenshots/ sont issues des
+figures 1, 3, 6 à 12 et 15 à 27 (figures 2, 4, 5, 13 et 14 exclues sur demande) ;
+elles sont assainies et retravaillées pour atteindre au moins 800 × 400 px.
+Aucune capture ni aucun résultat non documenté n'a été inventé.

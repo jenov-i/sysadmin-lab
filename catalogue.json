@@ -12154,7 +12154,7 @@
       "category_name": "Projets personnels & académiques",
       "number": 17,
       "level": "Avancé",
-      "title": "Authentification centralisée avec pfSense, OpenLDAP et FreeRADIUS",
+      "title": "Projet de Licence — Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS",
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius",
