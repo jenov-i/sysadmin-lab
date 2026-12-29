@@ -1,0 +1,72 @@
+===============================================================================
+Extrait de synthèse — Configuration Bacula, montage NAS et tests
+Source : mémoire LP-ASR 2025-2026 (73 pages, 2 570 231 octets, SHA-256
+039a5a3987e00217061c0910e2ae650290ce1079aec75a214199bd64c26cd211)
+Version publiée : document/rapport-bacula-nas-anonymise.pdf
+Synthèse rédigée ; les secrets réels sont remplacés par des variables.
+===============================================================================
+
+[Composants Bacula sur bacula-srv]
+bacula-dir ............: Director, port 9101, écoute 192.168.20.10
+nas-storage ...........: Storage Daemon, port 9103, écoute 192.168.20.10
+bacula-server-fd ......: File Daemon local, port 9102, 192.168.20.10
+client-server-fd ......: File Daemon distant, port 9102, 192.168.20.30
+Catalogue MyCatalog ...: MariaDB locale, base bacula, utilisateur bacula
+Secrets ...............: mots de passe Director / Storage / File / console
+                         et mot de passe base de données : variables ${...} dans
+                         configs/, masqués dans les captures 15 à 18 et 20.
+
+[FileSets]
+FS-ClientData : Include /srv/data, /etc, /home ; Options Signature=MD5,
+Compression=GZIP, OneFS=yes ; Exclude /tmp, /proc, /sys, /run, /dev, /mnt.
+FS-Catalog    : Include /var/lib/bacula (sauvegarde du catalogue).
+
+[Planification et rétention]
+Schedule WeeklyCycle : Full le dimanche à 02:00 ; Incremental lundi-samedi 02:00.
+Schedule WeeklyCycleAfterBackup : Full dimanche 02:10 (catalogue).
+Pool Full        : Recycle/AutoPrune, rétention 30 jours, volume max 5G,
+                   maximum 10 volumes, préfixe Full-.
+Pool Incremental : Recycle/AutoPrune, rétention 14 jours, volume max 2G,
+                   maximum 20 volumes, préfixe Incr-.
+Pool Scratch     : Pool Type = Scratch.
+Rétention clients: File Retention 60 days, Job Retention 6 months.
+
+[Jobs]
+Backup-client-server : Type=Backup, Level=Incremental, Client=client-server-fd,
+  FileSet=FS-ClientData, Schedule=WeeklyCycle, Storage=nas-storage,
+  Pool=Incremental, Full Backup Pool=Full, Priority=10.
+RestoreFiles         : Type=Restore, Client=client-server-fd,
+  FileSet=FS-ClientData, Storage=nas-storage, Pool=Full,
+  Where=/tmp/bacula-restores par défaut.
+Backup-bacula-server : Type=Backup, Level=Incremental, Client=bacula-server-fd,
+  FileSet=FS-Catalog, Schedule=WeeklyCycleAfterBackup, Priority=11.
+
+[Montage NFS permanent — /etc/fstab]
+Capture 19 (figures 20 et 21) : df -h affiche
+  192.168.20.20:/export/backups ... /mnt/nas-backups (98G, 183M utilisés)
+et /etc/fstab contient :
+  192.168.20.20:/export/backups /mnt/nas-backups nfs
+    rw,sync,hard,intr,timeo=14,_netdev 0 0
+Le texte (p. 33 et 48) utilise le chemin interne OMV
+/srv/dev-disk-by-label-bacula-data/backups : écart d'écriture documenté, même
+partage bacula-backup. UUID des disques locaux masqués sur la capture.
+Contrôles : sudo mount -a ; mount | grep nas-backups ; df -h /mnt/nas-backups.
+
+[Client client-srv]
+apt install -y bacula-client ; /etc/bacula/bacula-fd.conf :
+Name=client-server-fd, FDAddress=192.168.20.30, Director bacula-dir et
+bacula-mon (mot de passe [masqué]) ; systemctl restart/enable bacula-fd.
+UFW : sudo ufw allow from 192.168.20.10 to any port 9102 proto tcp.
+
+[Tests réalisés]
+1. bconsole > status client=client-server-fd : Director -> Client OK (capture 21).
+2. status dir, status storage=nas-storage : services joignables (captures 22, 23).
+3. run job=Backup-client-server level=Full : sauvegarde Full réussie,
+   « Backup OK » (captures 24, 25).
+4. list jobs : job Backup-client-server terminé (capture 26).
+5. Restauration sélective de /srv/data/documents/rapport-1.txt :
+   restore, job le plus récent, client-server-fd, cd srv/data/documents,
+   mark rapport-1.txt, done, yes -> « Restore OK » (captures 27 à 30).
+6. Procédures documentées : restauration d'un dossier (markdir photos, Where
+   modifiable vers /tmp/restore-photos) et restauration complète (mark *,
+   Where=/, Replace=Always en production ou dossier temporaire).
