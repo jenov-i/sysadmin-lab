@@ -49,4 +49,4 @@ ls -la /mnt/test-nas/
 sudo umount /mnt/test-nas
 ```
 
-Montage permanent : voir `configs/fstab-montage-nfs.txt`.
+Montage permanent : voir `configs/fstab-montage-nfs.fstab`.

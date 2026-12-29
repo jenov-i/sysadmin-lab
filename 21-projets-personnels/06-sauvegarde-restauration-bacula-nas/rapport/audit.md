@@ -104,7 +104,7 @@ du mémoire est publiée avec les captures assainies.
   création de `test-access.txt`, contrôle `ls -la`, démontage ; puis montage
   permanent `/mnt/nas-backups` via `/etc/fstab` avec
   `rw,sync,hard,intr,timeo=14,_netdev`. Fichier
-  `configs/fstab-montage-nfs.txt` ; script `scripts/03-monter-nas-nfs.sh`.
+  `configs/fstab-montage-nfs.fstab` ; script `scripts/03-monter-nas-nfs.sh`.
 - **Écart de chemin NFS** : le texte cite
   `192.168.20.20:/srv/dev-disk-by-label-bacula-data/backups`, tandis que la
   capture 19 (`df -h`, `/etc/fstab`) montre `192.168.20.20:/export/backups`.
@@ -252,7 +252,7 @@ du mémoire est publiée avec les captures assainies.
 - **Configurations (9 fichiers dans `configs/`)** :
   `netplan-bacula-server.yaml`, `bacula-dir.conf`, `bacula-sd.conf`,
   `bacula-fd-serveur.conf`, `bacula-fd-client.conf`, `bconsole.conf`,
-  `fstab-montage-nfs.txt`, `openmediavault-nas.md`, `ports-pare-feu.md`.
+  `fstab-montage-nfs.fstab`, `openmediavault-nas.md`, `ports-pare-feu.md`.
   Aucun secret réel.
 - **Scripts (4 fichiers dans `scripts/`)** : `01-preparer-bacula-server.sh` à
   `04-verifier-services-bacula.sh`, tous vérifiés par `bash -n` (OK).
