@@ -1,12 +1,27 @@
 Journal de provenance documentaire — 06-sauvegarde-restauration-bacula-nas
-Date de rédaction : 22 décembre 2026
-
-Aucun journal d'exécution original joint ; ce fichier trace la provenance documentaire.
+Date de rédaction : 29 décembre 2026 (fiche initiale du 22 décembre 2026 refondue)
 
 Sources :
-- /home/jenos/Documents/bacula-projet-complet.pdf : taille=281302 octets ; sha256=89197164963d3d47e6089787686a2be0015a08957251c6fefa508a52f0389e8c ; pages=40 ; date_document=Tue Apr 28 08:50:56 2026 WAT
+- /home/jenos/Documents/PROGET_BACULA.pdf : taille=2570231 octets ;
+  sha256=039a5a3987e00217061c0910e2ae650290ce1079aec75a214199bd64c26cd211 ;
+  pages=73 ; date_document=2026-07-10 ; auteur métadonnée d'origine retiré
+  lors de l'anonymisation. Ce PDF source n'est PAS publié (noms des auteurs
+  en pied de page, dédicaces et remerciements nominatifs, tableau des
+  intervenants nominatif, mots de passe Bacula et MariaDB en clair).
+- Version publiée : document/rapport-bacula-nas-anonymise.pdf — 73 pages,
+  2834566 octets, sha256=5bb2b6078eaf5f87351378df89102a141c5d8e75ad0e4853bcfb246fbc40b5bd.
+  Anonymisation par PyMuPDF : noms retirés (pieds de page, dédicaces,
+  remerciements, tableau des intervenants), secrets retirés du texte et des
+  figures 16, 17, 18, 19 et 22, UUID de la figure 21 masqués, métadonnées
+  auteur vidées.
+- Ancienne fiche : /home/jenos/Documents/bacula-projet-complet.pdf (40 pages,
+  281302 octets, sha256=89197164963d3d47e6089787686a2be0015a08957251c6fefa508a52f0389e8c)
+  remplacée par le mémoire de 73 pages.
 
-Méthode : extraction du texte des PDF/DOCX avec pdftotext / lecture XML DOCX ;
-contrôle des métadonnées avec pdfinfo et sha256sum ; rédaction manuelle de la fiche
-à partir du portfolio « Hors lab » et des sources ci-dessus. Aucune capture ni aucun
-résultat non documenté n'a été inventé.
+Méthode : extraction du texte et des images avec PyMuPDF ; contrôle visuel
+des 34 figures du mémoire ; rédaction des 3 extraits de synthèse, des
+configurations (placeholders pour tous les secrets), des scripts et du schéma
+d'architecture. Les captures publiées dans screenshots/ sont issues des
+figures du mémoire (figures 1 à 5, 7 à 32 ; figure 6 trop petite écartée),
+retravaillées pour atteindre au moins 800 × 400 px et assainies. Aucune
+capture ni aucun résultat non documenté n'a été inventé.

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#101c2e"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .t { font-family: 'DejaVu Sans', sans-serif; fill: #e2e8f0; }
+      .h1 { font-size: 34px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 18px; fill: #94a3b8; }
+      .card-title { font-size: 22px; font-weight: 700; }
+      .card-sub { font-size: 15px; fill: #94a3b8; }
+      .line { font-size: 15px; fill: #cbd5e1; }
+      .mono { font-family: 'DejaVu Sans Mono', monospace; font-size: 14px; fill: #e2e8f0; }
+      .label { font-size: 15px; font-weight: 700; fill: #7dd3fc; }
+      .label-g { font-size: 15px; font-weight: 700; fill: #34d399; }
+      .box { rx: 18; filter: url(#shadow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1000" fill="url(#bg)"/>
+  <text x="60" y="72" class="t h1">Sauvegarde et restauration Bacula + NAS OpenMediaVault</text>
+  <text x="60" y="108" class="t sub">Laboratoire VMware · réseau NAT 192.168.20.0/24 · mémoire LP-ASR 2025-2026 · fiche 21-06</text>
+
+  <!-- bacula-srv -->
+  <rect class="box" x="60" y="170" width="470" height="330" fill="#13233a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="212" class="t card-title">bacula-srv</text>
+  <text x="90" y="242" class="t mono">192.168.20.10 · Ubuntu Server 22.04</text>
+  <line x1="90" y1="260" x2="500" y2="260" stroke="#1e3a5f" stroke-width="2"/>
+  <circle cx="106" cy="292" r="6" fill="#38bdf8"/>
+  <text x="124" y="298" class="t line">Director (bacula-dir)</text>
+  <text x="410" y="298" class="t label">TCP 9101</text>
+  <circle cx="106" cy="332" r="6" fill="#38bdf8"/>
+  <text x="124" y="338" class="t line">Storage Daemon (nas-storage)</text>
+  <text x="410" y="338" class="t label">TCP 9103</text>
+  <circle cx="106" cy="372" r="6" fill="#38bdf8"/>
+  <text x="124" y="378" class="t line">File Daemon local (bacula-server-fd)</text>
+  <circle cx="106" cy="412" r="6" fill="#fbbf24"/>
+  <text x="124" y="418" class="t line">Catalogue MariaDB · bacula (localhost:3306)</text>
+  <circle cx="106" cy="452" r="6" fill="#a78bfa"/>
+  <text x="124" y="458" class="t line">bconsole · bacula-dir, bacula-sd, bacula-fd</text>
+
+  <!-- nas-srv -->
+  <rect class="box" x="910" y="170" width="470" height="300" fill="#0f2a24" stroke="#34d399" stroke-width="2"/>
+  <text x="940" y="212" class="t card-title">nas-srv</text>
+  <text x="940" y="242" class="t mono">192.168.20.20 · OpenMediaVault</text>
+  <line x1="940" y1="260" x2="1350" y2="260" stroke="#1f5144" stroke-width="2"/>
+  <text x="940" y="296" class="t line">Disque /dev/sdb (100 Go) · ext4 · label bacula-data</text>
+  <text x="940" y="330" class="t line">Partage NFS bacula-backup</text>
+  <text x="940" y="360" class="t mono">/srv/dev-disk-by-label-bacula-data/backups</text>
+  <text x="940" y="394" class="t mono">Export monté : /export/backups → /mnt/nas-backups</text>
+  <text x="940" y="428" class="t line">Client NFS autorisé : 192.168.20.10 uniquement</text>
+
+  <!-- client-srv -->
+  <rect class="box" x="60" y="580" width="470" height="250" fill="#1b2233" stroke="#a78bfa" stroke-width="2"/>
+  <text x="90" y="622" class="t card-title">client-srv</text>
+  <text x="90" y="652" class="t mono">192.168.20.30 · Ubuntu Server 22.04</text>
+  <line x1="90" y1="670" x2="500" y2="670" stroke="#3b3557" stroke-width="2"/>
+  <circle cx="106" cy="704" r="6" fill="#a78bfa"/>
+  <text x="124" y="710" class="t line">File Daemon (client-server-fd)</text>
+  <text x="410" y="710" class="t label">TCP 9102</text>
+  <text x="90" y="750" class="t line">FileSet FS-ClientData : /srv/data, /etc, /home</text>
+  <text x="90" y="782" class="t line">Signature MD5 · compression GZIP</text>
+  <text x="90" y="812" class="t line">UFW : 9102/tcp autorisé depuis 192.168.20.10</text>
+
+  <!-- Jobs / policy card -->
+  <rect class="box" x="600" y="555" width="780" height="300" fill="#141d2e" stroke="#334155" stroke-width="2"/>
+  <text x="632" y="598" class="t card-title">Politique de sauvegarde et de restauration</text>
+  <line x1="632" y1="614" x2="1348" y2="614" stroke="#243247" stroke-width="2"/>
+  <text x="632" y="652" class="t line">WeeklyCycle : Full dimanche 02:00 · Incremental lundi-samedi 02:00</text>
+  <text x="632" y="686" class="t line">Pool Full : rétention 30 jours · 5 Go/volume · 10 volumes max</text>
+  <text x="632" y="720" class="t line">Pool Incremental : rétention 14 jours · 2 Go/volume · 20 volumes max</text>
+  <text x="632" y="754" class="t line">RestoreFiles : Where /tmp/bacula-restores par défaut</text>
+  <text x="632" y="788" class="t line">Rétention client : fichiers 60 jours · jobs 6 mois · AutoPrune</text>
+  <text x="632" y="824" class="t mono">bconsole : status dir · run job=Backup-client-server level=Full</text>
+
+  <!-- NFS arrow between bacula-srv and nas-srv -->
+  <line x1="530" y1="320" x2="908" y2="320" stroke="#34d399" stroke-width="3" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <rect x="612" y="286" width="218" height="32" rx="10" fill="#0f2a24" stroke="#34d399"/>
+  <text x="632" y="308" class="t label-g">NFS · rw,sync · TCP 2049</text>
+
+  <!-- Director -> Client 9102 -->
+  <line x1="295" y1="500" x2="295" y2="578" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="312" y="516" width="190" height="32" rx="10" fill="#13233a" stroke="#38bdf8"/>
+  <text x="328" y="538" class="t label">TCP 9102 · sauvegarde</text>
+
+  <!-- footer -->
+  <text x="60" y="948" class="t sub">Schéma original de la fiche 21-06 — aucun nom de personne, aucun secret. Les identifiants des disques locaux ne sont pas reproduits.</text>
+</svg>
