@@ -1,0 +1,33 @@
+==== lab-linux-03 (192.168.99.13) · 04-configurer-agent.sh · 2026-12-31 10:21:54 WAT · code 0 ====
+== Configuration agent Wazuh (collecte + FIM) sur lab-linux-03 (2026-12-31T09:21:38+00:00) ==
+  blocs localfile/syscheck insérés dans ossec.conf
+
+== Test syntaxique de la configuration agent ==
+
+== Redémarrage de wazuh-agent ==
+  service : active / enabled
+
+== Blocs actifs (extrait) ==
+  215:  <!-- SOC-DEMO-11-538 : collecte auth.log + FIM /opt/soc-demo -->
+  216-  <localfile>
+  217-    <log_format>syslog</log_format>
+  218:    <location>/var/log/auth.log</location>
+  219-  </localfile>
+  220-  <syscheck>
+  221:    <directories check_all="yes" report_changes="yes" realtime="yes">/opt/soc-demo</directories>
+  222-  </syscheck>
+  223-</ossec_config>
+
+== Journal agent après redémarrage ==
+  2026/12/31 09:21:47 wazuh-modulesd:control: INFO: Starting control thread.
+  2026/12/31 09:21:47 wazuh-modulesd:osquery: INFO: Module disabled. Exiting...
+  2026/12/31 09:21:47 sca: INFO: Module started.
+  2026/12/31 09:21:47 sca: INFO: Loaded policy '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+  2026/12/31 09:21:47 sca: INFO: Starting Security Configuration Assessment scan.
+  2026/12/31 09:21:47 wazuh-modulesd:syscollector: INFO: Module started.
+  2026/12/31 09:21:47 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+  2026/12/31 09:21:47 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+  2026/12/31 09:21:47 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+  2026/12/31 09:21:48 wazuh-logcollector: INFO: (9203): Monitoring journal entries.
+  2026/12/31 09:21:50 wazuh-agentd: INFO: Requesting a key from server: 192.168.99.12
+  2026/12/31 09:21:50 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.99.12]:1515'

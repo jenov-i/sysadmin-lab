@@ -1,0 +1,124 @@
+[
+  {
+    "timestamp": "2026-12-31T16:10:36.808+0100",
+    "rule": {
+      "level": 12,
+      "description": "SOC demo: fichier suspect depose dans /opt/soc-demo",
+      "id": "100210",
+      "firedtimes": 1,
+      "mail": true,
+      "groups": [
+        "soc_demo",
+        "syscheck",
+        "soc_demo",
+        "fim"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "lab-linux-03",
+      "ip": "192.168.99.13"
+    },
+    "manager": {
+      "name": "lab-linux-02"
+    },
+    "id": "1798729836.2054440",
+    "full_log": "File '/opt/soc-demo/incident-fim-1798729836.txt' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/opt/soc-demo/incident-fim-1798729836.txt",
+      "mode": "realtime",
+      "size_after": "51",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "bd8dd5d667d64e79abe0bc27e0b1b53f",
+      "sha1_after": "f590f6ca5fb464ad69a51063f34d687c50f10cef",
+      "sha256_after": "82ad18a6fc27e3683934fedfd4afb4000300000f4fe61ad4a42fb2dbc714a728",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-31T16:10:36",
+      "inode_after": 393281,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-31T16:11:08.961+0100",
+    "rule": {
+      "level": 10,
+      "description": "sshd: brute force trying to get access to the system. Non existent user.",
+      "id": "5712",
+      "mitre": {
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ],
+        "technique": [
+          "Brute Force"
+        ]
+      },
+      "frequency": 8,
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failures"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "SI.4",
+        "AU.14",
+        "AC.7"
+      ],
+      "pci_dss": [
+        "11.4",
+        "10.2.4",
+        "10.2.5"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "lab-linux-03",
+      "ip": "192.168.99.13"
+    },
+    "manager": {
+      "name": "lab-linux-02"
+    },
+    "id": "1798729868.2079111",
+    "previous_output": "Dec 31 15:11:07 lab-linux-03 sshd[12239]: Invalid user intrus4 from 192.168.99.50 port 47935\nDec 31 15:11:06 lab-linux-03 sshd[12237]: Invalid user intrus3 from 192.168.99.50 port 56125\nDec 31 15:11:05 lab-linux-03 sshd[12235]: Invalid user intrus2 from 192.168.99.50 port 37325\nDec 31 15:11:06 lab-linux-03 sshd[12237]: Invalid user intrus3 from 192.168.99.50 port 56125\nDec 31 15:11:05 lab-linux-03 sshd[12235]: Invalid user intrus2 from 192.168.99.50 port 37325\nDec 31 15:11:03 lab-linux-03 sshd[12233]: Invalid user intrus1 from 192.168.99.50 port 32861\nDec 31 15:11:03 lab-linux-03 sshd[12233]: Invalid user intrus1 from 192.168.99.50 port 32861",
+    "full_log": "Dec 31 15:11:08 lab-linux-03 sshd[12241]: Invalid user intrus5 from 192.168.99.50 port 38789",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "Dec 31 15:11:08",
+      "hostname": "lab-linux-03"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.99.50",
+      "srcport": "38789",
+      "srcuser": "intrus5"
+    },
+    "location": "/var/log/auth.log"
+  }
+]

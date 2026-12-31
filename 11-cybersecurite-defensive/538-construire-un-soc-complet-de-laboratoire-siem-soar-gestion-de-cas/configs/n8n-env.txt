@@ -1,0 +1,12 @@
+# Extrait assaini de l'environnement du conteneur n8n (SOAR)
+# Le jeton IRIS est injecté à l'exécution depuis /root/iris-admin-api-key.txt
+# côté VM et n'apparaît pas dans le dépôt.
+TZ=Europe/Paris
+GENERIC_TIMEZONE=Europe/Paris
+N8N_SECURE_COOKIE=false
+N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+N8N_DIAGNOSTICS_ENABLED=false
+N8N_VERSION_NOTIFICATIONS_ENABLED=false
+N8N_PORT=5678
+# Variable d'exécution utilisée par le workflow : IRIS_API_KEY=<jeton>
+# IRIS_BASE_URL=https://192.168.99.12:9443

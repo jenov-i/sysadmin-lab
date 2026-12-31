@@ -1,0 +1,180 @@
+{
+  "id": "socWazuhIris001",
+  "name": "SOC 11-538 — Wazuh vers DFIR-IRIS",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "soc-alert",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "6d0d7e41-2b2e-4c1e-9d7a-538000000001",
+      "name": "Webhook Wazuh",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b6a1c9e2-5c0e-4c5e-9d5f-538000000001"
+    },
+    {
+      "parameters": {
+        "jsCode": "const first = $input.first().json;\nconst body = first.body ?? first;\nconst rule = body.rule ?? {};\nconst agent = body.agent ?? {};\nconst data = body.data ?? {};\nconst level = Number(rule.level ?? 0);\nconst ruleId = rule.id ?? 'inconnue';\nconst srcip = data.srcip ?? data.src_ip ?? null;\nconst titre = `[Wazuh ${ruleId}] ${rule.description ?? 'Alerte'} - ${agent.name ?? 'inconnu'}`;\nconst description = [\n  `Regle Wazuh ${ruleId} (niveau ${level}) : ${rule.description ?? ''}`,\n  `Agent : ${agent.name ?? 'inconnu'} (${agent.ip ?? 'n/a'})`,\n  `Source : ${srcip ?? 'n/a'}`,\n  `Fichier : ${data.file ?? data.path ?? 'n/a'}`,\n  `Journal : ${body.full_log ?? ''}`,\n].join('\\n');\nconst severity = level >= 12 ? 6 : level >= 10 ? 5 : 3;\nconst groups = Array.isArray(rule.groups) ? rule.groups : [];\nconst payload = {\n  alert_title: titre.slice(0, 200),\n  alert_description: description,\n  alert_severity_id: severity,\n  alert_status_id: 2,\n  alert_customer_id: 1,\n  alert_source: 'Wazuh 4.14.12',\n  alert_source_ref: `wazuh-${ruleId}-${body.id ?? Date.now()}`,\n  alert_source_link: 'https://192.168.99.12:8443',\n  alert_tags: ['wazuh', 'soc_11_538', ...groups].join(',').slice(0, 250),\n  alert_context: {\n    rule_id: ruleId,\n    rule_level: level,\n    agent_name: agent.name ?? null,\n    agent_ip: agent.ip ?? null,\n    srcip,\n  },\n  alert_source_content: body,\n};\nreturn [{ json: {\n  level,\n  escalade: level >= 12,\n  case_title: `Cas auto ${ruleId} - ${agent.name ?? 'inconnu'}`,\n  case_note: description,\n  iris_payload: payload,\n} }];"
+      },
+      "id": "6d0d7e41-2b2e-4c1e-9d7a-538000000002",
+      "name": "Normaliser alerte",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.IRIS_BASE_URL }}/api/v2/alerts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.IRIS_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.iris_payload) }}",
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "timeout": 15000
+        }
+      },
+      "id": "6d0d7e41-2b2e-4c1e-9d7a-538000000003",
+      "name": "Creer alerte IRIS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-niveau-12",
+              "leftValue": "={{ $('Normaliser alerte').item.json.level }}",
+              "rightValue": 12,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6d0d7e41-2b2e-4c1e-9d7a-538000000004",
+      "name": "Escalade niveau >= 12 ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.IRIS_BASE_URL }}/api/v2/alerts/escalate/{{ $('Creer alerte IRIS').item.json.alert_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.IRIS_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ case_title: $('Normaliser alerte').item.json.case_title, note: $('Normaliser alerte').item.json.case_note, case_tags: 'wazuh,soc_11_538,auto' }) }}",
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "timeout": 15000
+        }
+      },
+      "id": "6d0d7e41-2b2e-4c1e-9d7a-538000000005",
+      "name": "Escalader en cas IRIS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Wazuh": {
+      "main": [
+        [
+          {
+            "node": "Normaliser alerte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser alerte": {
+      "main": [
+        [
+          {
+            "node": "Creer alerte IRIS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creer alerte IRIS": {
+      "main": [
+        [
+          {
+            "node": "Escalade niveau >= 12 ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalade niveau >= 12 ?": {
+      "main": [
+        [
+          {
+            "node": "Escalader en cas IRIS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

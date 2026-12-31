@@ -1,0 +1,48 @@
+==== preuves scénario incident SOC 11-538 · relevé du 2026-12-31 19:49:31 CET ====
+=== Récapitule Wazuh (alerts.json) ===
+regle 100210 | 2026-12-31T16:10:36.808+0100 | niveau 12 | agent lab-linux-03 (192.168.99.13)
+  description : SOC demo: fichier suspect depose dans /opt/soc-demo
+  cible/source : /opt/soc-demo/incident-fim-1798729836.txt
+  groupes : soc_demo,syscheck,soc_demo,fim
+regle 5712 | 2026-12-31T16:11:08.961+0100 | niveau 10 | agent lab-linux-03 (192.168.99.13)
+  description : sshd: brute force trying to get access to the system. Non existent user.
+  cible/source : 192.168.99.50
+  groupes : syslog,sshd,authentication_failures
+
+=== Intégration Wazuh -> n8n (soc-integration.log) ===
+custom-soc: rule=100210 level=12 agent=lab-linux-03 http=200
+custom-soc: rule=5712 level=10 agent=lab-linux-03 http=200
+
+=== Intégration active dans ossec.log ===
+2026/12/31 10:40:22 wazuh-integratord: ERROR: Unable to enable integration for: 'custom-soc'. File not found inside 'integrations'.
+2026/12/31 10:50:31 wazuh-integratord: ERROR: Unable to enable integration for: 'custom-soc'. File not found inside 'integrations'.
+2026/12/31 16:10:11 wazuh-integratord: INFO: Enabling integration for: 'custom-soc'.
+2026/12/31 19:41:41 wazuh-integratord: INFO: Enabling integration for: 'custom-soc'.
+
+=== Alertes DFIR-IRIS (API v2) ===
+total alertes : 2
+  #3 | Critical | Escalated | cas [3] | [Wazuh 100210] SOC demo: fichier suspect depose dans /opt/soc-demo - lab-linux-03
+  #4 | High     | New       | cas [] | [Wazuh 5712] sshd: brute force trying to get access to the system. Non existent user. - la
+
+=== Cas DFIR-IRIS (API v2) ===
+total cas : 2
+  #1 | #1 - Initial Demo | soc_id soc_id_demo | statut None
+  #3 | #3 -  Cas auto 100210 - lab-linux-03 | soc_id 3 | statut None
+
+=== Exécutions n8n (base SQLite du conteneur) ===
+  workflow actif : socWazuhIris001
+  (sqlite3 non disponible dans le conteneur)
+
+=== Conteneurs et services (lab-linux-02) ===
+  wazuh-indexer    active
+  wazuh-manager    active
+  wazuh-dashboard  active
+  filebeat         active
+  docker           active
+iris_app  Up 8 minutes (healthy)
+iris_db  Up 8 minutes (healthy)
+iris_frontend  Up 8 minutes (healthy)
+iris_nginx  Up 8 minutes (healthy)
+iris_rabbitmq  Up 8 minutes (healthy)
+iris_worker  Up 8 minutes (healthy)
+n8n  Up 8 minutes

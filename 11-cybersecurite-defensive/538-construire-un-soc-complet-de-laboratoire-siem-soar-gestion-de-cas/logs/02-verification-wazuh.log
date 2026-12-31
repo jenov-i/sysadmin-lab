@@ -1,0 +1,71 @@
+==== vérification Wazuh 4.14.12 · 2026-12-31 10:40:12 WAT ====
+==== lab-linux-02 (192.168.99.12) · vérification Wazuh · 2026-12-31T10:40:12+01:00 ====
+service wazuh-indexer    active / enabled
+service wazuh-manager    active / enabled
+service wazuh-dashboard  active / enabled
+service filebeat         active / enabled
+
+== versions ==
+wazuh-manager 4.14.12-1
+wazuh-indexer 4.14.12-1
+wazuh-dashboard 4.14.12-1
+filebeat 7.10.2-2
+
+== ports en écoute ==
+  0.0.0.0:1514  users:(("wazuh-remoted",pid=194473,fd=4))
+  0.0.0.0:1515  users:(("wazuh-authd",pid=194341,fd=6))
+  0.0.0.0:55000  users:(("python3",pid=194297,fd=46))
+  0.0.0.0:8443  users:(("node",pid=196204,fd=21))
+  [::]:55000  users:(("python3",pid=194297,fd=48))
+  [::ffff:127.0.0.1]:9200  users:(("java",pid=140953,fd=619))
+
+== agents (agent_control -l) ==
+  
+  Wazuh agent_control. List of available agents:
+     ID: 000, Name: lab-linux-02 (server), IP: 127.0.0.1, Active/Local
+     ID: 001, Name: lab-linux-03, IP: any, Active
+  
+  List of agentless devices:
+  
+
+== configuration vulnérabilités (désactivée pour tenir sur 28 Go) ==
+  112:  <vulnerability-detection>
+  113-    <enabled>no</enabled>
+  114-    <index-status>yes</index-status>
+
+== API REST (utilisateur wazuh, jeton non affiché) ==
+  authentification API : OK (jeton 398 caractères)
+  {
+      "data": {
+          "affected_items": [
+              {
+                  "name": "lab-linux-02",
+                  "id": "000",
+                  "version": "Wazuh v4.14.12",
+                  "ip": "127.0.0.1",
+                  "status": "active"
+              },
+              {
+                  "name": "lab-linux-03",
+                  "id": "001",
+                  "version": "Wazuh v4.14.12",
+                  "ip": "192.168.99.13",
+                  "status": "active"
+              }
+          ],
+          "total_affected_items": 2,
+          "total_failed_items": 0,
+          "failed_items": []
+      },
+      "message": "All selected agents information was returned",
+      "error": 0
+  }
+
+== interface web (HTTPS 8443) ==
+  GET / -> HTTP 302
+
+== ressources ==
+                 total        used        free      shared  buff/cache   available
+  Mem:            5885        2329         246           4        3310        3244
+  /dev/mapper/ubuntu--vg-ubuntu--lv   28G   16G   11G  60% /
+  queue indexer : 318M	/var/ossec/queue/indexer
