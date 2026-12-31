@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+    <marker id="fleche-verte" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" fill="#f7f8fa"/>
+  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1b2a41">Élévation de privilèges sur lab-linux-04 : 4 chemins de stagiaire à root</text>
+  <text x="40" y="74" font-size="15" fill="#5c677d">VM volontairement vulnérable (Ubuntu 22.04.5, noyau 5.15.0-204) · compte non privilégié stagiaire (uid 1001) · 31 décembre 2026</text>
+
+  <!-- Attaquant / compte bas privilège -->
+  <rect x="40" y="125" width="215" height="200" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="60" y="158" font-size="17" font-weight="bold" fill="#1b2a41">Compte stagiaire</text>
+  <text x="60" y="182" font-size="13" fill="#5c677d">uid=1001 · gid=1001</text>
+  <text x="60" y="202" font-size="13" fill="#5c677d">aucun groupe privilégié</text>
+  <text x="60" y="222" font-size="13" fill="#5c677d">SSH par clé publique</text>
+  <rect x="58" y="242" width="180" height="62" rx="8" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="72" y="263" font-size="12" font-weight="bold" fill="#a4161a">Accès direct refusé</text>
+  <text x="72" y="281" font-size="12" fill="#33415c">cat /root/flag-soc.txt</text>
+  <text x="72" y="297" font-size="12" fill="#33415c">→ Permission denied</text>
+
+  <!-- Les 4 vulnérabilités -->
+  <rect x="335" y="118" width="455" height="62" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="352" y="142" font-size="14" font-weight="bold" fill="#1b2a41">1 · SUID root sur /usr/bin/find</text>
+  <text x="352" y="162" font-size="12" fill="#33415c">find -exec /bin/sh -p → euid=0, écrit dans /root et lit le drapeau</text>
+
+  <rect x="335" y="194" width="455" height="62" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="352" y="218" font-size="14" font-weight="bold" fill="#1b2a41">2 · sudo NOPASSWD sur /usr/bin/awk</text>
+  <text x="352" y="238" font-size="12" fill="#33415c">awk 'BEGIN { system("id; cat /root/flag-soc.txt") }' → uid=0</text>
+
+  <rect x="335" y="270" width="455" height="62" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="352" y="294" font-size="14" font-weight="bold" fill="#1b2a41">3 · capacité cap_dac_read_search sur tar</text>
+  <text x="352" y="314" font-size="12" fill="#33415c">tar -cf archive /root/flag-soc.txt puis extraction → 0600 contourné</text>
+
+  <rect x="335" y="346" width="455" height="62" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="352" y="370" font-size="14" font-weight="bold" fill="#1b2a41">4 · script cron root modifiable</text>
+  <text x="352" y="390" font-size="12" fill="#33415c">/opt/soc-tools/backup.sh (stagiaire, 775) → exécuté par root toutes les 60 s</text>
+
+  <!-- Cible root -->
+  <rect x="880" y="190" width="280" height="190" rx="10" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="900" y="221" font-size="17" font-weight="bold" fill="#1b2a41">root (uid 0)</text>
+  <text x="900" y="245" font-size="13" fill="#33415c">/root en 700</text>
+  <text x="900" y="266" font-size="13" fill="#33415c">flag-soc.txt en 600</text>
+  <rect x="900" y="284" width="240" height="56" rx="8" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="914" y="307" font-size="12" fill="#5c677d">drapeau lu par les 4 voies</text>
+  <text x="914" y="326" font-size="11.5" font-weight="bold" fill="#a4161a">SOC{562-escalade-root-prouvee}</text>
+  <text x="900" y="362" font-size="12" fill="#33415c">preuves : fichiers dans /root</text>
+
+  <!-- Flèches -->
+  <line x1="255" y1="165" x2="330" y2="149" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="255" y1="210" x2="330" y2="225" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="255" y1="260" x2="330" y2="301" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="255" y1="300" x2="330" y2="377" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="790" y1="149" x2="875" y2="245" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="790" y1="225" x2="875" y2="265" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="790" y1="301" x2="875" y2="290" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="790" y1="377" x2="875" y2="320" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+
+  <!-- Bandeau méthode / correction -->
+  <rect x="40" y="445" width="1120" height="172" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="60" y="474" font-size="15" font-weight="bold" fill="#1b2a41">Méthode prouvée (journaux horodatés)</text>
+  <text x="60" y="498" font-size="12.5" fill="#33415c">1. Préparation de la cible (compte stagiaire, drapeau root-only, 4 mauvaises configurations) → 2. Énumération depuis stagiaire</text>
+  <text x="60" y="518" font-size="12.5" fill="#33415c">3. Exploitation des 4 voies une par une (id, euid, lecture du drapeau, fichier créé par root) → 4. Correctifs puis rejeu : 4 échecs</text>
+  <line x1="60" y1="535" x2="1140" y2="535" stroke="#e2e8f0"/>
+  <text x="60" y="560" font-size="14" font-weight="bold" fill="#2d6a4f">Correction vérifiée</text>
+  <text x="60" y="582" font-size="12.5" fill="#33415c">chmod u-s /usr/bin/find · suppression de /etc/sudoers.d/90-soc-awk · setcap -r /usr/bin/tar</text>
+  <text x="60" y="601" font-size="12.5" fill="#33415c">suppression de /etc/cron.d/soc-backup · /opt/soc-tools/backup.sh remis en root:root 755</text>
+</svg>

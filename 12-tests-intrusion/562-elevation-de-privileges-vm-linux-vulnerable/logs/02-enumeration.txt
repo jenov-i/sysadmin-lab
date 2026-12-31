@@ -1,0 +1,62 @@
+==== lab-linux-04 (192.168.99.14) · 02-enumeration.sh · 2026-12-31 20:04:24 WAT · code 0 ====
+== Énumération locale · 2026-12-31T19:04:21+00:00 ==
+  utilisateur : uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+  hôte        : lab-linux-04 · Linux 5.15.0-204-generic
+  répertoire  : /home/stagiaire
+  accès /root = cat: /root/flag-soc.txt: Permission denied
+
+== 1. Droits sudo délégués ==
+  Matching Defaults entries for stagiaire on lab-linux-04:
+      env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+  
+  User stagiaire may run the following commands on lab-linux-04:
+      (ALL) NOPASSWD: /usr/bin/awk
+
+== 2. Fichiers SUID root (extrait) ==
+  4755 root:root /usr/bin/chfn
+  4755 root:root /usr/bin/chsh
+  4755 root:root /usr/bin/find
+  4755 root:root /usr/bin/fusermount3
+  4755 root:root /usr/bin/gpasswd
+  4755 root:root /usr/bin/ksu
+  4755 root:root /usr/bin/mount
+  4755 root:root /usr/bin/newgrp
+  4755 root:root /usr/bin/passwd
+  4755 root:root /usr/bin/pkexec
+  4755 root:root /usr/bin/su
+  4755 root:root /usr/bin/sudo
+  4755 root:root /usr/bin/umount
+  4754 root:messagebus /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+  4755 root:root /usr/libexec/polkit-agent-helper-1
+  4755 root:root /usr/lib/openssh/ssh-keysign
+
+== 3. Capacités de fichiers (getcap) ==
+  /snap/core20/2318/usr/bin/ping cap_net_raw=ep
+  /usr/lib/snapd/snap-confine cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_setgid,cap_setuid,cap_sys_chroot,cap_sys_ptrace,cap_sys_admin,cap_sys_resource=p
+  /usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-ptp-helper cap_net_bind_service,cap_net_admin=ep
+  /usr/bin/tar cap_dac_read_search=ep
+  /usr/bin/mtr-packet cap_net_raw=ep
+  /usr/bin/ping cap_net_raw=ep
+
+== 4. Tâches planifiées et répertoires associés ==
+  cron : * * * * * root /opt/soc-tools/backup.sh
+  dossier : drwxr-xr-x 2 stagiaire stagiaire 4096 déc.  31 19:04 /opt/soc-tools
+  script  : -rwxrwxr-x 1 stagiaire stagiaire 150 déc.  31 19:04 /opt/soc-tools/backup.sh
+  contenu : total 12
+  contenu : drwxr-xr-x 2 stagiaire stagiaire 4096 déc.  31 19:04 .
+  contenu : drwxr-xr-x 3 root      root      4096 déc.  31 19:04 ..
+  contenu : -rwxrwxr-x 1 stagiaire stagiaire  150 déc.  31 19:04 backup.sh
+
+== 5. Versions et noyau ==
+  Ubuntu 22.04.5 LTS
+  Linux lab-linux-04 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+  Sudo version 1.9.9
+  find (GNU findutils) 4.8.0
+  tar (GNU tar) 1.34
+
+== Synthèse : 4 chemins candidats ==
+  1. /usr/bin/find porte le bit SUID root
+  2. stagiaire peut lancer sudo /usr/bin/awk sans mot de passe
+  3. /usr/bin/tar porte cap_dac_read_search
+  4. /opt/soc-tools/backup.sh appartient à stagiaire et root l'exécute par cron
+

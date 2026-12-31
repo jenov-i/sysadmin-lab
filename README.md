@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**47 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-31.
+**48 projets publiés** dans **13 catégories**, du 2026-11-15 au 2026-12-31.
 
 ## Comment c'est construit
 
@@ -88,10 +88,11 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Mettre en place Zeek pour analyser le trafic réseau](11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau)
 - [Construire un SOC complet de laboratoire (SIEM, SOAR, gestion de cas)](11-cybersecurite-defensive/538-construire-un-soc-complet-de-laboratoire-siem-soar-gestion-de-cas)
 
-### Tests d'intrusion (lab) · 2
+### Tests d'intrusion (lab) · 3
 
 - [Réaliser une attaque CSRF sur une application de test et la corriger](12-tests-intrusion/554-attaque-csrf-sur-application-de-test-et-correction)
 - [Réaliser un test d’intrusion complet sur une application volontairement vulnérable (Juice Shop)](12-tests-intrusion/561-test-dintrusion-sur-juice-shop)
+- [Réaliser une élévation de privilèges sur une VM Linux volontairement vulnérable](12-tests-intrusion/562-elevation-de-privileges-vm-linux-vulnerable)
 
 ### 14-conteneurs-kubernetes · 1
 
