@@ -153,8 +153,8 @@ configurations vulnérables et la matrice de durcissement sont dans
 
 ## Durée et publication
 
-- Durée : environ 25 minutes de travail effectif le 31 décembre 2026
-  (20:00–20:25 heure de Paris) : préparation de la VM, énumération, quatre
+- Durée : environ 15 minutes de travail effectif le 31 décembre 2026
+  (20:00–20:15 heure de Paris) : préparation de la VM, énumération, quatre
   élévations et leurs journaux, captures, correction, rédaction.
 - La VM `lab-linux-04` a été remise sur l'instantané
   `base-propre-2026-11-15` puis arrêtée ; aucune VM laissée allumée.
