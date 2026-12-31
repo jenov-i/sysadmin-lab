@@ -1,0 +1,58 @@
+==== configuration SIEM Wazuh (règles locales + intégration n8n + Active Response) · 2026-12-31 16:10:04 WAT ====
+== Configuration du SIEM Wazuh sur lab-linux-02 (2026-12-31T16:10:04+01:00) ==
+
+== Règle locale 100210 : FIM /opt/soc-demo ==
+  règles locales : 1
+
+== Script d'intégration custom-soc.py (webhook n8n) ==
+
+== Blocs integration + active-response dans ossec.conf ==
+  blocs mis à jour (idempotent)
+
+== Validation de la configuration manager ==
+  2026/12/31 16:10:05 wazuh-analysisd: INFO: Rule tree threshold 'analysisd.rule_tree_memory_warning' set to 48216192 nodes: 25% of 5885 MiB of physical memory, 32 bytes per node.
+
+== Redémarrage du manager ==
+  wazuh-manager : active / enabled
+
+== Intégration et réponse active vues par le manager ==
+  346:    <name>custom-soc</name>
+  347-    <hook_url>http://192.168.99.12:5678/webhook/soc-alert</hook_url>
+  348-    <level>10</level>
+  349-    <alert_format>json</alert_format>
+  350-  </integration>
+  351-
+  352-  <command>
+
+  243:  <active-response>
+  244-    active-response options here
+  245-  </active-response>
+  246-  -->
+  247-
+  248-  <!-- Log analysis -->
+  249-  <localfile>
+  250-    <log_format>full_command</log_format>
+  251-    <command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+  --
+  358:  <active-response>
+  359-    <command>firewall-drop</command>
+  360-    <location>defined-agent</location>
+  361-    <agent_id>001</agent_id>
+  362-    <rules_id>5712</rules_id>
+  363-    <timeout>300</timeout>
+  364-  </active-response>
+  365-
+  366-</ossec_config>
+
+  wazuh-clusterd not running...
+  wazuh-modulesd is running...
+  wazuh-monitord is running...
+  wazuh-logcollector is running...
+  wazuh-remoted is running...
+  wazuh-syscheckd is running...
+  wazuh-analysisd is running...
+  wazuh-maild not running...
+  wazuh-execd is running...
+  wazuh-db is running...
+  wazuh-authd is running...
+  wazuh-agentlessd not running...
