@@ -6480,9 +6480,9 @@
       "level": "Avancé",
       "title": "Construire un SOC complet de laboratoire (SIEM, SOAR, gestion de cas)",
       "deliverable": "Architecture et incident de démonstration",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/538-construire-un-soc-complet-de-laboratoire-siem-soar-gestion-de-cas",
+      "published_at": "2026-12-31"
     },
     {
       "id": "11-539",
