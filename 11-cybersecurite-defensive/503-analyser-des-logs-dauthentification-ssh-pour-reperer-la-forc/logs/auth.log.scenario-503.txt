@@ -1,0 +1,1210 @@
+Jan  1 10:40:40 lab-linux-04 ssh-503: MARQUEUR-DEBUT-503 2027-01-01T10:40:40+00:00
+Jan  1 10:40:41 lab-linux-04 useradd[1633]: new group: name=victime, GID=1001
+Jan  1 10:40:41 lab-linux-04 useradd[1633]: new user: name=victime, UID=1001, GID=1001, home=/home/victime, shell=/bin/bash, from=none
+Jan  1 10:40:41 lab-linux-04 chpasswd[1642]: pam_unix(chpasswd:chauthtok): password changed for victime
+Jan  1 10:40:41 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:40:41 lab-linux-04 sshd[1589]: Received disconnect from 192.168.99.1 port 42624:11: disconnected by user
+Jan  1 10:40:41 lab-linux-04 sshd[1589]: Disconnected from user test 192.168.99.1 port 42624
+Jan  1 10:40:41 lab-linux-04 sshd[1539]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:40:41 lab-linux-04 systemd-logind[879]: Session 10 logged out. Waiting for processes to exit.
+Jan  1 10:40:41 lab-linux-04 systemd-logind[879]: Removed session 10.
+Jan  1 10:40:47 lab-linux-04 sshd[1651]: Accepted publickey for test from 192.168.99.1 port 36130 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:40:47 lab-linux-04 sshd[1651]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:40:47 lab-linux-04 systemd-logind[879]: New session 11 of user test.
+Jan  1 10:40:47 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /root/.503-mot-de-passe
+Jan  1 10:40:47 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:40:47 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:40:47 lab-linux-04 sshd[1701]: Received disconnect from 192.168.99.1 port 36130:11: disconnected by user
+Jan  1 10:40:47 lab-linux-04 sshd[1701]: Disconnected from user test 192.168.99.1 port 36130
+Jan  1 10:40:47 lab-linux-04 sshd[1651]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:40:47 lab-linux-04 systemd-logind[879]: Session 11 logged out. Waiting for processes to exit.
+Jan  1 10:40:47 lab-linux-04 systemd-logind[879]: Removed session 11.
+Jan  1 10:41:06 lab-linux-04 sshd[1707]: Invalid user postgres from 192.168.99.11 port 37898
+Jan  1 10:41:06 lab-linux-04 sshd[1710]: Invalid user ubuntu from 192.168.99.11 port 37924
+Jan  1 10:41:06 lab-linux-04 sshd[1709]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:06 lab-linux-04 sshd[1707]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1707]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1716]: Invalid user admin from 192.168.99.11 port 37984
+Jan  1 10:41:06 lab-linux-04 sshd[1710]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1710]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1716]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1716]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1708]: Invalid user stagiaire from 192.168.99.11 port 37908
+Jan  1 10:41:06 lab-linux-04 sshd[1715]: Invalid user oracle from 192.168.99.11 port 37968
+Jan  1 10:41:06 lab-linux-04 sshd[1708]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1708]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1712]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:06 lab-linux-04 sshd[1713]: Invalid user deploy from 192.168.99.11 port 37950
+Jan  1 10:41:06 lab-linux-04 sshd[1714]: Invalid user support from 192.168.99.11 port 37964
+Jan  1 10:41:06 lab-linux-04 sshd[1715]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1715]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1713]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1713]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1714]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:06 lab-linux-04 sshd[1714]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:06 lab-linux-04 sshd[1711]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:08 lab-linux-04 sshd[1709]: Failed password for root from 192.168.99.11 port 37916 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1707]: Failed password for invalid user postgres from 192.168.99.11 port 37898 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1710]: Failed password for invalid user ubuntu from 192.168.99.11 port 37924 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1716]: Failed password for invalid user admin from 192.168.99.11 port 37984 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1708]: Failed password for invalid user stagiaire from 192.168.99.11 port 37908 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1712]: Failed password for test from 192.168.99.11 port 37948 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1715]: Failed password for invalid user oracle from 192.168.99.11 port 37968 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1713]: Failed password for invalid user deploy from 192.168.99.11 port 37950 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1714]: Failed password for invalid user support from 192.168.99.11 port 37964 ssh2
+Jan  1 10:41:08 lab-linux-04 sshd[1711]: Failed password for victime from 192.168.99.11 port 37936 ssh2
+Jan  1 10:41:09 lab-linux-04 sshd[1712]: Connection closed by authenticating user test 192.168.99.11 port 37948 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1727]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:09 lab-linux-04 sshd[1716]: Connection closed by invalid user admin 192.168.99.11 port 37984 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1713]: Connection closed by invalid user deploy 192.168.99.11 port 37950 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1711]: Connection closed by authenticating user victime 192.168.99.11 port 37936 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1729]: Invalid user admin from 192.168.99.11 port 38010
+Jan  1 10:41:09 lab-linux-04 sshd[1729]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:09 lab-linux-04 sshd[1729]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:09 lab-linux-04 sshd[1731]: Invalid user deploy from 192.168.99.11 port 38012
+Jan  1 10:41:09 lab-linux-04 sshd[1731]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:09 lab-linux-04 sshd[1731]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:09 lab-linux-04 sshd[1715]: Connection closed by invalid user oracle 192.168.99.11 port 37968 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1733]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:09 lab-linux-04 sshd[1714]: Connection closed by invalid user support 192.168.99.11 port 37964 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1735]: Invalid user oracle from 192.168.99.11 port 38026
+Jan  1 10:41:09 lab-linux-04 sshd[1735]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:09 lab-linux-04 sshd[1735]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:09 lab-linux-04 sshd[1737]: Invalid user support from 192.168.99.11 port 38028
+Jan  1 10:41:09 lab-linux-04 sshd[1737]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:09 lab-linux-04 sshd[1737]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:09 lab-linux-04 sshd[1708]: Connection closed by invalid user stagiaire 192.168.99.11 port 37908 [preauth]
+Jan  1 10:41:09 lab-linux-04 sshd[1739]: Invalid user stagiaire from 192.168.99.11 port 38038
+Jan  1 10:41:09 lab-linux-04 sshd[1739]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:09 lab-linux-04 sshd[1739]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:10 lab-linux-04 sshd[1709]: Connection closed by authenticating user root 192.168.99.11 port 37916 [preauth]
+Jan  1 10:41:10 lab-linux-04 sshd[1741]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:10 lab-linux-04 sshd[1707]: Connection closed by invalid user postgres 192.168.99.11 port 37898 [preauth]
+Jan  1 10:41:10 lab-linux-04 sshd[1743]: Invalid user postgres from 192.168.99.11 port 38054
+Jan  1 10:41:10 lab-linux-04 sshd[1710]: Connection closed by invalid user ubuntu 192.168.99.11 port 37924 [preauth]
+Jan  1 10:41:10 lab-linux-04 sshd[1743]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:10 lab-linux-04 sshd[1743]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:10 lab-linux-04 sshd[1745]: Invalid user ubuntu from 192.168.99.11 port 38066
+Jan  1 10:41:10 lab-linux-04 sshd[1745]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:10 lab-linux-04 sshd[1745]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:11 lab-linux-04 sshd[1727]: Failed password for test from 192.168.99.11 port 38000 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1729]: Failed password for invalid user admin from 192.168.99.11 port 38010 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1731]: Failed password for invalid user deploy from 192.168.99.11 port 38012 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1733]: Failed password for victime from 192.168.99.11 port 38014 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1735]: Failed password for invalid user oracle from 192.168.99.11 port 38026 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1737]: Failed password for invalid user support from 192.168.99.11 port 38028 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1739]: Failed password for invalid user stagiaire from 192.168.99.11 port 38038 ssh2
+Jan  1 10:41:11 lab-linux-04 sshd[1727]: Connection closed by authenticating user test 192.168.99.11 port 38000 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1747]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:12 lab-linux-04 sshd[1741]: Failed password for root from 192.168.99.11 port 38040 ssh2
+Jan  1 10:41:12 lab-linux-04 sshd[1741]: Connection closed by authenticating user root 192.168.99.11 port 38040 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1749]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:12 lab-linux-04 sshd[1729]: Connection closed by invalid user admin 192.168.99.11 port 38010 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1743]: Failed password for invalid user postgres from 192.168.99.11 port 38054 ssh2
+Jan  1 10:41:12 lab-linux-04 sshd[1731]: Connection closed by invalid user deploy 192.168.99.11 port 38012 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1751]: Invalid user admin from 192.168.99.11 port 38098
+Jan  1 10:41:12 lab-linux-04 sshd[1751]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:12 lab-linux-04 sshd[1751]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:12 lab-linux-04 sshd[1733]: Connection closed by authenticating user victime 192.168.99.11 port 38014 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1745]: Failed password for invalid user ubuntu from 192.168.99.11 port 38066 ssh2
+Jan  1 10:41:12 lab-linux-04 sshd[1753]: Invalid user deploy from 192.168.99.11 port 38108
+Jan  1 10:41:12 lab-linux-04 sshd[1753]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:12 lab-linux-04 sshd[1753]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:12 lab-linux-04 sshd[1755]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:12 lab-linux-04 sshd[1735]: Connection closed by invalid user oracle 192.168.99.11 port 38026 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1743]: Connection closed by invalid user postgres 192.168.99.11 port 38054 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1737]: Connection closed by invalid user support 192.168.99.11 port 38028 [preauth]
+Jan  1 10:41:12 lab-linux-04 sshd[1757]: Invalid user oracle from 192.168.99.11 port 38128
+Jan  1 10:41:12 lab-linux-04 sshd[1758]: Invalid user postgres from 192.168.99.11 port 38134
+Jan  1 10:41:12 lab-linux-04 sshd[1757]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:12 lab-linux-04 sshd[1757]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:12 lab-linux-04 sshd[1758]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:12 lab-linux-04 sshd[1758]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:12 lab-linux-04 sshd[1760]: Invalid user support from 192.168.99.11 port 38150
+Jan  1 10:41:12 lab-linux-04 sshd[1760]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:12 lab-linux-04 sshd[1760]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:12 lab-linux-04 sshd[1745]: Connection closed by invalid user ubuntu 192.168.99.11 port 38066 [preauth]
+Jan  1 10:41:13 lab-linux-04 sshd[1739]: Connection closed by invalid user stagiaire 192.168.99.11 port 38038 [preauth]
+Jan  1 10:41:13 lab-linux-04 sshd[1763]: Invalid user ubuntu from 192.168.99.11 port 38154
+Jan  1 10:41:13 lab-linux-04 sshd[1763]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:13 lab-linux-04 sshd[1763]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:13 lab-linux-04 sshd[1765]: Invalid user stagiaire from 192.168.99.11 port 38156
+Jan  1 10:41:13 lab-linux-04 sshd[1765]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:13 lab-linux-04 sshd[1765]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:13 lab-linux-04 sshd[1747]: Failed password for test from 192.168.99.11 port 38072 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1749]: Failed password for root from 192.168.99.11 port 38082 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1749]: Connection closed by authenticating user root 192.168.99.11 port 38082 [preauth]
+Jan  1 10:41:14 lab-linux-04 sshd[1751]: Failed password for invalid user admin from 192.168.99.11 port 38098 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1767]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:14 lab-linux-04 sshd[1753]: Failed password for invalid user deploy from 192.168.99.11 port 38108 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1755]: Failed password for victime from 192.168.99.11 port 38112 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1757]: Failed password for invalid user oracle from 192.168.99.11 port 38128 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1758]: Failed password for invalid user postgres from 192.168.99.11 port 38134 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1760]: Failed password for invalid user support from 192.168.99.11 port 38150 ssh2
+Jan  1 10:41:14 lab-linux-04 sshd[1747]: Connection closed by authenticating user test 192.168.99.11 port 38072 [preauth]
+Jan  1 10:41:15 lab-linux-04 sshd[1769]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:15 lab-linux-04 sshd[1758]: Connection closed by invalid user postgres 192.168.99.11 port 38134 [preauth]
+Jan  1 10:41:15 lab-linux-04 sshd[1771]: Invalid user postgres from 192.168.99.11 port 38198
+Jan  1 10:41:15 lab-linux-04 sshd[1771]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:15 lab-linux-04 sshd[1771]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:15 lab-linux-04 sshd[1763]: Failed password for invalid user ubuntu from 192.168.99.11 port 38154 ssh2
+Jan  1 10:41:15 lab-linux-04 sshd[1765]: Failed password for invalid user stagiaire from 192.168.99.11 port 38156 ssh2
+Jan  1 10:41:15 lab-linux-04 sshd[1751]: Connection closed by invalid user admin 192.168.99.11 port 38098 [preauth]
+Jan  1 10:41:15 lab-linux-04 sshd[1773]: Invalid user admin from 192.168.99.11 port 38206
+Jan  1 10:41:15 lab-linux-04 sshd[1773]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:15 lab-linux-04 sshd[1773]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:15 lab-linux-04 sshd[1753]: Connection closed by invalid user deploy 192.168.99.11 port 38108 [preauth]
+Jan  1 10:41:15 lab-linux-04 sshd[1755]: Connection closed by authenticating user victime 192.168.99.11 port 38112 [preauth]
+Jan  1 10:41:15 lab-linux-04 sshd[1775]: Invalid user deploy from 192.168.99.11 port 38210
+Jan  1 10:41:15 lab-linux-04 sshd[1775]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:15 lab-linux-04 sshd[1775]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:15 lab-linux-04 sshd[1777]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:16 lab-linux-04 sshd[1767]: Failed password for root from 192.168.99.11 port 38168 ssh2
+Jan  1 10:41:16 lab-linux-04 sshd[1757]: Connection closed by invalid user oracle 192.168.99.11 port 38128 [preauth]
+Jan  1 10:41:16 lab-linux-04 sshd[1760]: Connection closed by invalid user support 192.168.99.11 port 38150 [preauth]
+Jan  1 10:41:16 lab-linux-04 sshd[1779]: Invalid user oracle from 192.168.99.11 port 38544
+Jan  1 10:41:16 lab-linux-04 sshd[1779]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:16 lab-linux-04 sshd[1779]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:16 lab-linux-04 sshd[1781]: Invalid user support from 192.168.99.11 port 38552
+Jan  1 10:41:16 lab-linux-04 sshd[1781]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:16 lab-linux-04 sshd[1781]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:16 lab-linux-04 sshd[1767]: Connection closed by authenticating user root 192.168.99.11 port 38168 [preauth]
+Jan  1 10:41:16 lab-linux-04 sshd[1783]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:16 lab-linux-04 sshd[1765]: Connection closed by invalid user stagiaire 192.168.99.11 port 38156 [preauth]
+Jan  1 10:41:16 lab-linux-04 sshd[1769]: Failed password for test from 192.168.99.11 port 38182 ssh2
+Jan  1 10:41:16 lab-linux-04 sshd[1785]: Invalid user stagiaire from 192.168.99.11 port 38560
+Jan  1 10:41:16 lab-linux-04 sshd[1785]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:16 lab-linux-04 sshd[1785]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:16 lab-linux-04 sshd[1771]: Failed password for invalid user postgres from 192.168.99.11 port 38198 ssh2
+Jan  1 10:41:17 lab-linux-04 sshd[1773]: Failed password for invalid user admin from 192.168.99.11 port 38206 ssh2
+Jan  1 10:41:17 lab-linux-04 sshd[1775]: Failed password for invalid user deploy from 192.168.99.11 port 38210 ssh2
+Jan  1 10:41:17 lab-linux-04 sshd[1775]: Connection closed by invalid user deploy 192.168.99.11 port 38210 [preauth]
+Jan  1 10:41:17 lab-linux-04 sshd[1771]: Connection closed by invalid user postgres 192.168.99.11 port 38198 [preauth]
+Jan  1 10:41:17 lab-linux-04 sshd[1787]: Invalid user deploy from 192.168.99.11 port 38562
+Jan  1 10:41:17 lab-linux-04 sshd[1788]: Invalid user postgres from 192.168.99.11 port 38566
+Jan  1 10:41:17 lab-linux-04 sshd[1777]: Failed password for victime from 192.168.99.11 port 38528 ssh2
+Jan  1 10:41:17 lab-linux-04 sshd[1787]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:17 lab-linux-04 sshd[1787]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:17 lab-linux-04 sshd[1777]: Connection closed by authenticating user victime 192.168.99.11 port 38528 [preauth]
+Jan  1 10:41:17 lab-linux-04 sshd[1788]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:17 lab-linux-04 sshd[1788]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:17 lab-linux-04 sshd[1763]: Connection closed by invalid user ubuntu 192.168.99.11 port 38154 [preauth]
+Jan  1 10:41:17 lab-linux-04 sshd[1791]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:17 lab-linux-04 sshd[1793]: Invalid user ubuntu from 192.168.99.11 port 38574
+Jan  1 10:41:17 lab-linux-04 sshd[1793]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:17 lab-linux-04 sshd[1793]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:17 lab-linux-04 sshd[1769]: Connection closed by authenticating user test 192.168.99.11 port 38182 [preauth]
+Jan  1 10:41:17 lab-linux-04 sshd[1795]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:18 lab-linux-04 sshd[1779]: Failed password for invalid user oracle from 192.168.99.11 port 38544 ssh2
+Jan  1 10:41:18 lab-linux-04 sshd[1781]: Failed password for invalid user support from 192.168.99.11 port 38552 ssh2
+Jan  1 10:41:18 lab-linux-04 sshd[1783]: Failed password for root from 192.168.99.11 port 38556 ssh2
+Jan  1 10:41:18 lab-linux-04 sshd[1785]: Failed password for invalid user stagiaire from 192.168.99.11 port 38560 ssh2
+Jan  1 10:41:18 lab-linux-04 sshd[1773]: Connection closed by invalid user admin 192.168.99.11 port 38206 [preauth]
+Jan  1 10:41:18 lab-linux-04 sshd[1797]: Invalid user admin from 192.168.99.11 port 38598
+Jan  1 10:41:18 lab-linux-04 sshd[1797]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:18 lab-linux-04 sshd[1797]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:19 lab-linux-04 sshd[1787]: Failed password for invalid user deploy from 192.168.99.11 port 38562 ssh2
+Jan  1 10:41:19 lab-linux-04 sshd[1788]: Failed password for invalid user postgres from 192.168.99.11 port 38566 ssh2
+Jan  1 10:41:19 lab-linux-04 sshd[1791]: Failed password for victime from 192.168.99.11 port 38568 ssh2
+Jan  1 10:41:19 lab-linux-04 sshd[1793]: Failed password for invalid user ubuntu from 192.168.99.11 port 38574 ssh2
+Jan  1 10:41:19 lab-linux-04 sshd[1779]: Connection closed by invalid user oracle 192.168.99.11 port 38544 [preauth]
+Jan  1 10:41:19 lab-linux-04 sshd[1781]: Connection closed by invalid user support 192.168.99.11 port 38552 [preauth]
+Jan  1 10:41:19 lab-linux-04 sshd[1799]: Invalid user oracle from 192.168.99.11 port 38610
+Jan  1 10:41:19 lab-linux-04 sshd[1799]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:19 lab-linux-04 sshd[1799]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:19 lab-linux-04 sshd[1801]: Invalid user support from 192.168.99.11 port 38618
+Jan  1 10:41:19 lab-linux-04 sshd[1788]: Connection closed by invalid user postgres 192.168.99.11 port 38566 [preauth]
+Jan  1 10:41:19 lab-linux-04 sshd[1801]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:19 lab-linux-04 sshd[1801]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:19 lab-linux-04 sshd[1803]: Invalid user postgres from 192.168.99.11 port 38634
+Jan  1 10:41:19 lab-linux-04 sshd[1803]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:19 lab-linux-04 sshd[1803]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:19 lab-linux-04 sshd[1795]: Failed password for test from 192.168.99.11 port 38584 ssh2
+Jan  1 10:41:19 lab-linux-04 sshd[1793]: Connection closed by invalid user ubuntu 192.168.99.11 port 38574 [preauth]
+Jan  1 10:41:19 lab-linux-04 sshd[1805]: Invalid user ubuntu from 192.168.99.11 port 38646
+Jan  1 10:41:19 lab-linux-04 sshd[1805]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:19 lab-linux-04 sshd[1805]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:19 lab-linux-04 sshd[1785]: Connection closed by invalid user stagiaire 192.168.99.11 port 38560 [preauth]
+Jan  1 10:41:20 lab-linux-04 sshd[1807]: Invalid user stagiaire from 192.168.99.11 port 38656
+Jan  1 10:41:20 lab-linux-04 sshd[1807]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:20 lab-linux-04 sshd[1807]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:20 lab-linux-04 sshd[1783]: Connection closed by authenticating user root 192.168.99.11 port 38556 [preauth]
+Jan  1 10:41:20 lab-linux-04 sshd[1809]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:20 lab-linux-04 sshd[1787]: Connection closed by invalid user deploy 192.168.99.11 port 38562 [preauth]
+Jan  1 10:41:20 lab-linux-04 sshd[1811]: Invalid user deploy from 192.168.99.11 port 38684
+Jan  1 10:41:20 lab-linux-04 sshd[1811]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:20 lab-linux-04 sshd[1811]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:20 lab-linux-04 sshd[1791]: Connection closed by authenticating user victime 192.168.99.11 port 38568 [preauth]
+Jan  1 10:41:20 lab-linux-04 sshd[1795]: Connection closed by authenticating user test 192.168.99.11 port 38584 [preauth]
+Jan  1 10:41:20 lab-linux-04 sshd[1813]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:20 lab-linux-04 sshd[1815]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:21 lab-linux-04 sshd[1797]: Failed password for invalid user admin from 192.168.99.11 port 38598 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1807]: Failed password for invalid user stagiaire from 192.168.99.11 port 38656 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1799]: Failed password for invalid user oracle from 192.168.99.11 port 38610 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1801]: Failed password for invalid user support from 192.168.99.11 port 38618 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1807]: Connection closed by invalid user stagiaire 192.168.99.11 port 38656 [preauth]
+Jan  1 10:41:21 lab-linux-04 sshd[1803]: Failed password for invalid user postgres from 192.168.99.11 port 38634 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1817]: Invalid user stagiaire from 192.168.99.11 port 38694
+Jan  1 10:41:21 lab-linux-04 sshd[1817]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:21 lab-linux-04 sshd[1817]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:21 lab-linux-04 sshd[1803]: Connection closed by invalid user postgres 192.168.99.11 port 38634 [preauth]
+Jan  1 10:41:21 lab-linux-04 sshd[1797]: Connection closed by invalid user admin 192.168.99.11 port 38598 [preauth]
+Jan  1 10:41:21 lab-linux-04 sshd[1819]: Invalid user postgres from 192.168.99.11 port 38704
+Jan  1 10:41:21 lab-linux-04 sshd[1819]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:21 lab-linux-04 sshd[1819]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:21 lab-linux-04 sshd[1805]: Failed password for invalid user ubuntu from 192.168.99.11 port 38646 ssh2
+Jan  1 10:41:21 lab-linux-04 sshd[1821]: Invalid user admin from 192.168.99.11 port 38716
+Jan  1 10:41:21 lab-linux-04 sshd[1821]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:21 lab-linux-04 sshd[1821]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:21 lab-linux-04 sshd[1809]: Failed password for root from 192.168.99.11 port 38668 ssh2
+Jan  1 10:41:22 lab-linux-04 sshd[1805]: Connection closed by invalid user ubuntu 192.168.99.11 port 38646 [preauth]
+Jan  1 10:41:22 lab-linux-04 sshd[1811]: Failed password for invalid user deploy from 192.168.99.11 port 38684 ssh2
+Jan  1 10:41:22 lab-linux-04 sshd[1823]: Invalid user ubuntu from 192.168.99.11 port 38726
+Jan  1 10:41:22 lab-linux-04 sshd[1823]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:22 lab-linux-04 sshd[1823]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:22 lab-linux-04 sshd[1813]: Failed password for victime from 192.168.99.11 port 38688 ssh2
+Jan  1 10:41:22 lab-linux-04 sshd[1815]: Failed password for test from 192.168.99.11 port 38692 ssh2
+Jan  1 10:41:22 lab-linux-04 sshd[1809]: Connection closed by authenticating user root 192.168.99.11 port 38668 [preauth]
+Jan  1 10:41:22 lab-linux-04 sshd[1825]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:22 lab-linux-04 sshd[1799]: Connection closed by invalid user oracle 192.168.99.11 port 38610 [preauth]
+Jan  1 10:41:22 lab-linux-04 sshd[1801]: Connection closed by invalid user support 192.168.99.11 port 38618 [preauth]
+Jan  1 10:41:22 lab-linux-04 sshd[1827]: Invalid user oracle from 192.168.99.11 port 38740
+Jan  1 10:41:22 lab-linux-04 sshd[1827]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:22 lab-linux-04 sshd[1827]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:22 lab-linux-04 sshd[1829]: Invalid user support from 192.168.99.11 port 38752
+Jan  1 10:41:22 lab-linux-04 sshd[1829]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:22 lab-linux-04 sshd[1829]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:23 lab-linux-04 sshd[1815]: Connection closed by authenticating user test 192.168.99.11 port 38692 [preauth]
+Jan  1 10:41:23 lab-linux-04 sshd[1811]: Connection closed by invalid user deploy 192.168.99.11 port 38684 [preauth]
+Jan  1 10:41:23 lab-linux-04 sshd[1831]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:23 lab-linux-04 sshd[1833]: Invalid user deploy from 192.168.99.11 port 38776
+Jan  1 10:41:23 lab-linux-04 sshd[1833]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:23 lab-linux-04 sshd[1833]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:23 lab-linux-04 sshd[1817]: Failed password for invalid user stagiaire from 192.168.99.11 port 38694 ssh2
+Jan  1 10:41:23 lab-linux-04 sshd[1813]: Connection closed by authenticating user victime 192.168.99.11 port 38688 [preauth]
+Jan  1 10:41:23 lab-linux-04 sshd[1819]: Failed password for invalid user postgres from 192.168.99.11 port 38704 ssh2
+Jan  1 10:41:23 lab-linux-04 sshd[1835]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:23 lab-linux-04 sshd[1821]: Failed password for invalid user admin from 192.168.99.11 port 38716 ssh2
+Jan  1 10:41:23 lab-linux-04 sshd[1823]: Failed password for invalid user ubuntu from 192.168.99.11 port 38726 ssh2
+Jan  1 10:41:24 lab-linux-04 sshd[1819]: Connection closed by invalid user postgres 192.168.99.11 port 38704 [preauth]
+Jan  1 10:41:24 lab-linux-04 sshd[1837]: Invalid user postgres from 192.168.99.11 port 38794
+Jan  1 10:41:24 lab-linux-04 sshd[1837]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:24 lab-linux-04 sshd[1837]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:24 lab-linux-04 sshd[1825]: Failed password for root from 192.168.99.11 port 38738 ssh2
+Jan  1 10:41:24 lab-linux-04 sshd[1823]: Connection closed by invalid user ubuntu 192.168.99.11 port 38726 [preauth]
+Jan  1 10:41:24 lab-linux-04 sshd[1825]: Connection closed by authenticating user root 192.168.99.11 port 38738 [preauth]
+Jan  1 10:41:24 lab-linux-04 sshd[1839]: Invalid user ubuntu from 192.168.99.11 port 38810
+Jan  1 10:41:24 lab-linux-04 sshd[1839]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:24 lab-linux-04 sshd[1839]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:24 lab-linux-04 sshd[1841]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:24 lab-linux-04 sshd[1827]: Failed password for invalid user oracle from 192.168.99.11 port 38740 ssh2
+Jan  1 10:41:24 lab-linux-04 sshd[1829]: Failed password for invalid user support from 192.168.99.11 port 38752 ssh2
+Jan  1 10:41:25 lab-linux-04 sshd[1821]: Connection closed by invalid user admin 192.168.99.11 port 38716 [preauth]
+Jan  1 10:41:25 lab-linux-04 sshd[1843]: Invalid user admin from 192.168.99.11 port 38826
+Jan  1 10:41:25 lab-linux-04 sshd[1843]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:25 lab-linux-04 sshd[1843]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:25 lab-linux-04 sshd[1817]: Connection closed by invalid user stagiaire 192.168.99.11 port 38694 [preauth]
+Jan  1 10:41:25 lab-linux-04 sshd[1845]: Invalid user stagiaire from 192.168.99.11 port 38840
+Jan  1 10:41:25 lab-linux-04 sshd[1845]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:25 lab-linux-04 sshd[1845]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:25 lab-linux-04 sshd[1831]: Failed password for test from 192.168.99.11 port 38768 ssh2
+Jan  1 10:41:25 lab-linux-04 sshd[1833]: Failed password for invalid user deploy from 192.168.99.11 port 38776 ssh2
+Jan  1 10:41:25 lab-linux-04 sshd[1835]: Failed password for victime from 192.168.99.11 port 38786 ssh2
+Jan  1 10:41:25 lab-linux-04 sshd[1837]: Failed password for invalid user postgres from 192.168.99.11 port 38794 ssh2
+Jan  1 10:41:26 lab-linux-04 sshd[1827]: Connection closed by invalid user oracle 192.168.99.11 port 38740 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1829]: Connection closed by invalid user support 192.168.99.11 port 38752 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1847]: Invalid user oracle from 192.168.99.11 port 47486
+Jan  1 10:41:26 lab-linux-04 sshd[1847]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:26 lab-linux-04 sshd[1847]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:26 lab-linux-04 sshd[1839]: Failed password for invalid user ubuntu from 192.168.99.11 port 38810 ssh2
+Jan  1 10:41:26 lab-linux-04 sshd[1849]: Invalid user support from 192.168.99.11 port 47494
+Jan  1 10:41:26 lab-linux-04 sshd[1849]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:26 lab-linux-04 sshd[1849]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:26 lab-linux-04 sshd[1841]: Failed password for root from 192.168.99.11 port 38820 ssh2
+Jan  1 10:41:26 lab-linux-04 sshd[1837]: Connection closed by invalid user postgres 192.168.99.11 port 38794 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1851]: Invalid user postgres from 192.168.99.11 port 47496
+Jan  1 10:41:26 lab-linux-04 sshd[1851]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:26 lab-linux-04 sshd[1851]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:26 lab-linux-04 sshd[1841]: Connection closed by authenticating user root 192.168.99.11 port 38820 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1831]: Connection closed by authenticating user test 192.168.99.11 port 38768 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1853]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=root
+Jan  1 10:41:26 lab-linux-04 sshd[1854]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:26 lab-linux-04 sshd[1839]: Connection closed by invalid user ubuntu 192.168.99.11 port 38810 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1857]: Invalid user ubuntu from 192.168.99.11 port 47514
+Jan  1 10:41:26 lab-linux-04 sshd[1857]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:26 lab-linux-04 sshd[1857]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:26 lab-linux-04 sshd[1833]: Connection closed by invalid user deploy 192.168.99.11 port 38776 [preauth]
+Jan  1 10:41:26 lab-linux-04 sshd[1859]: Invalid user deploy from 192.168.99.11 port 47516
+Jan  1 10:41:26 lab-linux-04 sshd[1859]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:26 lab-linux-04 sshd[1859]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:27 lab-linux-04 sshd[1835]: Connection closed by authenticating user victime 192.168.99.11 port 38786 [preauth]
+Jan  1 10:41:27 lab-linux-04 sshd[1861]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=victime
+Jan  1 10:41:27 lab-linux-04 sshd[1843]: Failed password for invalid user admin from 192.168.99.11 port 38826 ssh2
+Jan  1 10:41:27 lab-linux-04 sshd[1845]: Failed password for invalid user stagiaire from 192.168.99.11 port 38840 ssh2
+Jan  1 10:41:27 lab-linux-04 sshd[1847]: Failed password for invalid user oracle from 192.168.99.11 port 47486 ssh2
+Jan  1 10:41:27 lab-linux-04 sshd[1849]: Failed password for invalid user support from 192.168.99.11 port 47494 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1851]: Failed password for invalid user postgres from 192.168.99.11 port 47496 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1843]: Connection closed by invalid user admin 192.168.99.11 port 38826 [preauth]
+Jan  1 10:41:28 lab-linux-04 sshd[1863]: Invalid user admin from 192.168.99.11 port 47540
+Jan  1 10:41:28 lab-linux-04 sshd[1863]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:28 lab-linux-04 sshd[1863]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:28 lab-linux-04 sshd[1853]: Failed password for root from 192.168.99.11 port 47504 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1854]: Failed password for test from 192.168.99.11 port 47506 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1857]: Failed password for invalid user ubuntu from 192.168.99.11 port 47514 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1853]: Connection closed by authenticating user root 192.168.99.11 port 47504 [preauth]
+Jan  1 10:41:28 lab-linux-04 sshd[1845]: Connection closed by invalid user stagiaire 192.168.99.11 port 38840 [preauth]
+Jan  1 10:41:28 lab-linux-04 sshd[1851]: Connection closed by invalid user postgres 192.168.99.11 port 47496 [preauth]
+Jan  1 10:41:28 lab-linux-04 sshd[1859]: Failed password for invalid user deploy from 192.168.99.11 port 47516 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1865]: Invalid user stagiaire from 192.168.99.11 port 47542
+Jan  1 10:41:28 lab-linux-04 sshd[1865]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:28 lab-linux-04 sshd[1865]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:28 lab-linux-04 sshd[1861]: Failed password for victime from 192.168.99.11 port 47524 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1861]: Connection closed by authenticating user victime 192.168.99.11 port 47524 [preauth]
+Jan  1 10:41:28 lab-linux-04 sshd[1867]: Accepted password for victime from 192.168.99.11 port 47546 ssh2
+Jan  1 10:41:28 lab-linux-04 sshd[1867]: pam_unix(sshd:session): session opened for user victime(uid=1001) by (uid=0)
+Jan  1 10:41:28 lab-linux-04 systemd-logind[879]: New session 12 of user victime.
+Jan  1 10:41:28 lab-linux-04 systemd: pam_unix(systemd-user:session): session opened for user victime(uid=1001) by (uid=0)
+Jan  1 10:41:28 lab-linux-04 sshd[1857]: Connection closed by invalid user ubuntu 192.168.99.11 port 47514 [preauth]
+Jan  1 10:41:29 lab-linux-04 sshd[1925]: Received disconnect from 192.168.99.11 port 47546:11: disconnected by user
+Jan  1 10:41:29 lab-linux-04 sshd[1925]: Disconnected from user victime 192.168.99.11 port 47546
+Jan  1 10:41:29 lab-linux-04 sshd[1867]: pam_unix(sshd:session): session closed for user victime
+Jan  1 10:41:29 lab-linux-04 systemd-logind[879]: Session 12 logged out. Waiting for processes to exit.
+Jan  1 10:41:29 lab-linux-04 systemd-logind[879]: Removed session 12.
+Jan  1 10:41:29 lab-linux-04 sshd[1926]: Invalid user ubuntu from 192.168.99.11 port 47552
+Jan  1 10:41:29 lab-linux-04 sshd[1926]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:29 lab-linux-04 sshd[1926]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:29 lab-linux-04 sshd[1847]: Connection closed by invalid user oracle 192.168.99.11 port 47486 [preauth]
+Jan  1 10:41:29 lab-linux-04 sshd[1854]: Connection closed by authenticating user test 192.168.99.11 port 47506 [preauth]
+Jan  1 10:41:29 lab-linux-04 sshd[1849]: Connection closed by invalid user support 192.168.99.11 port 47494 [preauth]
+Jan  1 10:41:29 lab-linux-04 sshd[1929]: Invalid user oracle from 192.168.99.11 port 47568
+Jan  1 10:41:29 lab-linux-04 sshd[1929]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:29 lab-linux-04 sshd[1929]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:29 lab-linux-04 sshd[1931]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11  user=test
+Jan  1 10:41:29 lab-linux-04 sshd[1933]: Invalid user support from 192.168.99.11 port 47592
+Jan  1 10:41:29 lab-linux-04 sshd[1933]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:29 lab-linux-04 sshd[1933]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:29 lab-linux-04 sshd[1863]: Failed password for invalid user admin from 192.168.99.11 port 47540 ssh2
+Jan  1 10:41:29 lab-linux-04 sshd[1859]: Connection closed by invalid user deploy 192.168.99.11 port 47516 [preauth]
+Jan  1 10:41:30 lab-linux-04 sshd[1935]: Invalid user deploy from 192.168.99.11 port 47602
+Jan  1 10:41:30 lab-linux-04 sshd[1935]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:30 lab-linux-04 sshd[1935]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:30 lab-linux-04 sshd[1865]: Failed password for invalid user stagiaire from 192.168.99.11 port 47542 ssh2
+Jan  1 10:41:30 lab-linux-04 sshd[1865]: Connection closed by invalid user stagiaire 192.168.99.11 port 47542 [preauth]
+Jan  1 10:41:30 lab-linux-04 sshd[1937]: Invalid user stagiaire from 192.168.99.11 port 47616
+Jan  1 10:41:30 lab-linux-04 sshd[1937]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:30 lab-linux-04 sshd[1937]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:31 lab-linux-04 sshd[1926]: Failed password for invalid user ubuntu from 192.168.99.11 port 47552 ssh2
+Jan  1 10:41:31 lab-linux-04 sshd[1926]: Connection closed by invalid user ubuntu 192.168.99.11 port 47552 [preauth]
+Jan  1 10:41:31 lab-linux-04 sshd[1863]: Connection closed by invalid user admin 192.168.99.11 port 47540 [preauth]
+Jan  1 10:41:31 lab-linux-04 sshd[1939]: Invalid user admin from 192.168.99.11 port 47618
+Jan  1 10:41:31 lab-linux-04 sshd[1939]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:31 lab-linux-04 sshd[1939]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:31 lab-linux-04 sshd[1929]: Failed password for invalid user oracle from 192.168.99.11 port 47568 ssh2
+Jan  1 10:41:31 lab-linux-04 sshd[1931]: Failed password for test from 192.168.99.11 port 47580 ssh2
+Jan  1 10:41:31 lab-linux-04 sshd[1933]: Failed password for invalid user support from 192.168.99.11 port 47592 ssh2
+Jan  1 10:41:32 lab-linux-04 sshd[1931]: Connection closed by authenticating user test 192.168.99.11 port 47580 [preauth]
+Jan  1 10:41:32 lab-linux-04 sshd[1935]: Failed password for invalid user deploy from 192.168.99.11 port 47602 ssh2
+Jan  1 10:41:32 lab-linux-04 sshd[1937]: Failed password for invalid user stagiaire from 192.168.99.11 port 47616 ssh2
+Jan  1 10:41:32 lab-linux-04 sshd[1929]: Connection closed by invalid user oracle 192.168.99.11 port 47568 [preauth]
+Jan  1 10:41:32 lab-linux-04 sshd[1933]: Connection closed by invalid user support 192.168.99.11 port 47592 [preauth]
+Jan  1 10:41:32 lab-linux-04 sshd[1941]: Invalid user oracle from 192.168.99.11 port 47622
+Jan  1 10:41:32 lab-linux-04 sshd[1941]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:32 lab-linux-04 sshd[1941]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:32 lab-linux-04 sshd[1943]: Invalid user support from 192.168.99.11 port 47624
+Jan  1 10:41:32 lab-linux-04 sshd[1943]: pam_unix(sshd:auth): check pass; user unknown
+Jan  1 10:41:32 lab-linux-04 sshd[1943]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.99.11 
+Jan  1 10:41:33 lab-linux-04 sshd[1935]: Connection closed by invalid user deploy 192.168.99.11 port 47602 [preauth]
+Jan  1 10:41:33 lab-linux-04 sshd[1939]: Failed password for invalid user admin from 192.168.99.11 port 47618 ssh2
+Jan  1 10:41:33 lab-linux-04 sshd[1937]: Connection closed by invalid user stagiaire 192.168.99.11 port 47616 [preauth]
+Jan  1 10:41:34 lab-linux-04 sshd[1939]: Connection closed by invalid user admin 192.168.99.11 port 47618 [preauth]
+Jan  1 10:41:34 lab-linux-04 sshd[1941]: Failed password for invalid user oracle from 192.168.99.11 port 47622 ssh2
+Jan  1 10:41:34 lab-linux-04 sshd[1943]: Failed password for invalid user support from 192.168.99.11 port 47624 ssh2
+Jan  1 10:41:36 lab-linux-04 sshd[1941]: Connection closed by invalid user oracle 192.168.99.11 port 47622 [preauth]
+Jan  1 10:41:36 lab-linux-04 sshd[1943]: Connection closed by invalid user support 192.168.99.11 port 47624 [preauth]
+Jan  1 10:41:36 lab-linux-04 sshd[1945]: Accepted password for victime from 192.168.99.11 port 44118 ssh2
+Jan  1 10:41:36 lab-linux-04 sshd[1945]: pam_unix(sshd:session): session opened for user victime(uid=1001) by (uid=0)
+Jan  1 10:41:36 lab-linux-04 systemd-logind[879]: New session 14 of user victime.
+Jan  1 10:41:36 lab-linux-04 sshd[1995]: Received disconnect from 192.168.99.11 port 44118:11: disconnected by user
+Jan  1 10:41:36 lab-linux-04 sshd[1995]: Disconnected from user victime 192.168.99.11 port 44118
+Jan  1 10:41:36 lab-linux-04 sshd[1945]: pam_unix(sshd:session): session closed for user victime
+Jan  1 10:41:36 lab-linux-04 systemd-logind[879]: Session 14 logged out. Waiting for processes to exit.
+Jan  1 10:41:36 lab-linux-04 systemd-logind[879]: Removed session 14.
+Jan  1 10:41:44 lab-linux-04 sshd[1999]: Accepted publickey for test from 192.168.99.1 port 40224 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:44 lab-linux-04 sshd[1999]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:44 lab-linux-04 systemd-logind[879]: New session 15 of user test.
+Jan  1 10:41:44 lab-linux-04 systemd: pam_unix(systemd-user:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:45 lab-linux-04 sshd[2067]: Received disconnect from 192.168.99.1 port 40224:11: disconnected by user
+Jan  1 10:41:45 lab-linux-04 sshd[2067]: Disconnected from user test 192.168.99.1 port 40224
+Jan  1 10:41:45 lab-linux-04 sshd[1999]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Session 15 logged out. Waiting for processes to exit.
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Removed session 15.
+Jan  1 10:41:45 lab-linux-04 sshd[2069]: Accepted publickey for test from 192.168.99.1 port 40234 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:45 lab-linux-04 sshd[2069]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: New session 17 of user test.
+Jan  1 10:41:45 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/03-analyser-authlog.sh /var/log/auth.log --json /tmp/11-503-analyse.json
+Jan  1 10:41:45 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:41:45 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:41:45 lab-linux-04 sshd[2119]: Received disconnect from 192.168.99.1 port 40234:11: disconnected by user
+Jan  1 10:41:45 lab-linux-04 sshd[2119]: Disconnected from user test 192.168.99.1 port 40234
+Jan  1 10:41:45 lab-linux-04 sshd[2069]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Session 17 logged out. Waiting for processes to exit.
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Removed session 17.
+Jan  1 10:41:45 lab-linux-04 sshd[2125]: Accepted publickey for test from 192.168.99.1 port 40250 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:45 lab-linux-04 sshd[2125]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: New session 18 of user test.
+Jan  1 10:41:45 lab-linux-04 sshd[2175]: Received disconnect from 192.168.99.1 port 40250:11: disconnected by user
+Jan  1 10:41:45 lab-linux-04 sshd[2175]: Disconnected from user test 192.168.99.1 port 40250
+Jan  1 10:41:45 lab-linux-04 sshd[2125]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Session 18 logged out. Waiting for processes to exit.
+Jan  1 10:41:45 lab-linux-04 systemd-logind[879]: Removed session 18.
+Jan  1 10:41:54 lab-linux-04 sshd[2178]: Accepted publickey for test from 192.168.99.1 port 59722 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:54 lab-linux-04 sshd[2178]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:54 lab-linux-04 systemd-logind[879]: New session 19 of user test.
+Jan  1 10:41:54 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c '#012echo "-- compteurs --"#012echo "  Failed password (invalid user) : $(grep -c "Failed password for invalid user" /var/log/auth.log)"#012echo "  Failed password (compte existant) : $(grep -cE "Failed password for [^i]" /var/log/auth.log)"#012echo "  Accepted password : $(grep -c "Accepted password" /var/log/auth.log)"#012echo "  Accepted publickey : $(grep -c "Accepted publickey" /var/log/auth.log)"#012echo#012echo "-- premières lignes de la rafale --"#012grep -E "MARQUEUR|Failed password" /var/log/auth.log | head -12#012echo "  ..."#012echo "-- dernières lignes (succès et commande post-exploitation) --"#012grep -E "Failed password|Accepted password" /var/log/auth.log | tail -10#012'
+Jan  1 10:41:54 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:41:54 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:41:54 lab-linux-04 sshd[2228]: Received disconnect from 192.168.99.1 port 59722:11: disconnected by user
+Jan  1 10:41:54 lab-linux-04 sshd[2228]: Disconnected from user test 192.168.99.1 port 59722
+Jan  1 10:41:54 lab-linux-04 sshd[2178]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:54 lab-linux-04 systemd-logind[879]: Session 19 logged out. Waiting for processes to exit.
+Jan  1 10:41:54 lab-linux-04 systemd-logind[879]: Removed session 19.
+Jan  1 10:41:55 lab-linux-04 sshd[2241]: Accepted publickey for test from 192.168.99.1 port 59728 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:55 lab-linux-04 sshd[2241]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:55 lab-linux-04 systemd-logind[879]: New session 20 of user test.
+Jan  1 10:41:55 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/03-analyser-authlog.sh /var/log/auth.log.avant-503
+Jan  1 10:41:55 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:41:55 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:41:55 lab-linux-04 sshd[2291]: Received disconnect from 192.168.99.1 port 59728:11: disconnected by user
+Jan  1 10:41:55 lab-linux-04 sshd[2291]: Disconnected from user test 192.168.99.1 port 59728
+Jan  1 10:41:55 lab-linux-04 sshd[2241]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:55 lab-linux-04 systemd-logind[879]: Session 20 logged out. Waiting for processes to exit.
+Jan  1 10:41:55 lab-linux-04 systemd-logind[879]: Removed session 20.
+Jan  1 10:41:59 lab-linux-04 sshd[2297]: Accepted publickey for test from 192.168.99.1 port 59734 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:41:59 lab-linux-04 sshd[2297]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:41:59 lab-linux-04 systemd-logind[879]: New session 21 of user test.
+Jan  1 10:41:59 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/sbin/iptables -S INPUT
+Jan  1 10:41:59 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:41:59 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:41:59 lab-linux-04 sshd[2347]: Received disconnect from 192.168.99.1 port 59734:11: disconnected by user
+Jan  1 10:41:59 lab-linux-04 sshd[2347]: Disconnected from user test 192.168.99.1 port 59734
+Jan  1 10:41:59 lab-linux-04 sshd[2297]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:41:59 lab-linux-04 systemd-logind[879]: Session 21 logged out. Waiting for processes to exit.
+Jan  1 10:41:59 lab-linux-04 systemd-logind[879]: Removed session 21.
+Jan  1 10:42:03 lab-linux-04 sshd[2355]: Accepted publickey for test from 192.168.99.1 port 52368 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:03 lab-linux-04 sshd[2355]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: New session 22 of user test.
+Jan  1 10:42:03 lab-linux-04 sshd[2405]: Received disconnect from 192.168.99.1 port 52368:11: disconnected by user
+Jan  1 10:42:03 lab-linux-04 sshd[2405]: Disconnected from user test 192.168.99.1 port 52368
+Jan  1 10:42:03 lab-linux-04 sshd[2355]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: Session 22 logged out. Waiting for processes to exit.
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: Removed session 22.
+Jan  1 10:42:03 lab-linux-04 sshd[2407]: Accepted publickey for test from 192.168.99.1 port 52382 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:03 lab-linux-04 sshd[2407]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: New session 23 of user test.
+Jan  1 10:42:03 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/vmexec-lab-linux-04.sh
+Jan  1 10:42:03 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:03 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:03 lab-linux-04 sshd[2457]: Received disconnect from 192.168.99.1 port 52382:11: disconnected by user
+Jan  1 10:42:03 lab-linux-04 sshd[2457]: Disconnected from user test 192.168.99.1 port 52382
+Jan  1 10:42:03 lab-linux-04 sshd[2407]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: Session 23 logged out. Waiting for processes to exit.
+Jan  1 10:42:03 lab-linux-04 systemd-logind[879]: Removed session 23.
+Jan  1 10:42:08 lab-linux-04 sshd[2483]: Accepted publickey for test from 192.168.99.1 port 52390 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:08 lab-linux-04 sshd[2483]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: New session 24 of user test.
+Jan  1 10:42:08 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/sbin/iptables -D INPUT -s 192.168.99.11 -j DROP
+Jan  1 10:42:08 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:08 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:08 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/sbin/iptables -S INPUT
+Jan  1 10:42:08 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:08 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:08 lab-linux-04 sshd[2533]: Received disconnect from 192.168.99.1 port 52390:11: disconnected by user
+Jan  1 10:42:08 lab-linux-04 sshd[2533]: Disconnected from user test 192.168.99.1 port 52390
+Jan  1 10:42:08 lab-linux-04 sshd[2483]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: Session 24 logged out. Waiting for processes to exit.
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: Removed session 24.
+Jan  1 10:42:08 lab-linux-04 sshd[2541]: Accepted publickey for test from 192.168.99.1 port 52402 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:08 lab-linux-04 sshd[2541]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: New session 25 of user test.
+Jan  1 10:42:08 lab-linux-04 sshd[2591]: Received disconnect from 192.168.99.1 port 52402:11: disconnected by user
+Jan  1 10:42:08 lab-linux-04 sshd[2591]: Disconnected from user test 192.168.99.1 port 52402
+Jan  1 10:42:08 lab-linux-04 sshd[2541]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: Session 25 logged out. Waiting for processes to exit.
+Jan  1 10:42:08 lab-linux-04 systemd-logind[879]: Removed session 25.
+Jan  1 10:42:09 lab-linux-04 sshd[2593]: Accepted publickey for test from 192.168.99.1 port 52412 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:09 lab-linux-04 sshd[2593]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:09 lab-linux-04 systemd-logind[879]: New session 26 of user test.
+Jan  1 10:42:09 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/vmexec-lab-linux-04.sh
+Jan  1 10:42:09 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:09 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:09 lab-linux-04 sshd[2643]: Received disconnect from 192.168.99.1 port 52412:11: disconnected by user
+Jan  1 10:42:09 lab-linux-04 sshd[2643]: Disconnected from user test 192.168.99.1 port 52412
+Jan  1 10:42:09 lab-linux-04 sshd[2593]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:09 lab-linux-04 systemd-logind[879]: Session 26 logged out. Waiting for processes to exit.
+Jan  1 10:42:09 lab-linux-04 systemd-logind[879]: Removed session 26.
+Jan  1 10:42:26 lab-linux-04 sshd[2670]: Accepted publickey for test from 192.168.99.1 port 51502 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:26 lab-linux-04 sshd[2670]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: New session 27 of user test.
+Jan  1 10:42:26 lab-linux-04 systemd: pam_unix(systemd-user:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:26 lab-linux-04 sshd[2728]: Received disconnect from 192.168.99.1 port 51502:11: disconnected by user
+Jan  1 10:42:26 lab-linux-04 sshd[2728]: Disconnected from user test 192.168.99.1 port 51502
+Jan  1 10:42:26 lab-linux-04 sshd[2670]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: Session 27 logged out. Waiting for processes to exit.
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: Removed session 27.
+Jan  1 10:42:26 lab-linux-04 sshd[2730]: Accepted publickey for test from 192.168.99.1 port 51508 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:26 lab-linux-04 sshd[2730]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: New session 29 of user test.
+Jan  1 10:42:26 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/vmexec-lab-linux-04.sh
+Jan  1 10:42:26 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:26 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:26 lab-linux-04 sshd[2780]: Received disconnect from 192.168.99.1 port 51508:11: disconnected by user
+Jan  1 10:42:26 lab-linux-04 sshd[2780]: Disconnected from user test 192.168.99.1 port 51508
+Jan  1 10:42:26 lab-linux-04 sshd[2730]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: Session 29 logged out. Waiting for processes to exit.
+Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: Removed session 29.
+Jan  1 10:42:32 lab-linux-04 sshd[2805]: Accepted publickey for test from 192.168.99.1 port 51512 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:42:32 lab-linux-04 sshd[2805]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:42:32 lab-linux-04 systemd-logind[879]: New session 30 of user test.
+Jan  1 10:42:32 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'echo "fenetre de blocage : 10:42:09 -> 10:42:26 UTC (pose et levee de la regle iptables)"; echo "lignes auth.log totales dans la fenetre : $(awk "\\$3 >= \\"10:42:09\\" && \\$3 <= \\"10:42:26\\"" /var/log/auth.log | wc -l)"; echo "lignes auth.log provenant de 192.168.99.11 dans la fenetre : $(awk "\\$3 >= \\"10:42:09\\" && \\$3 <= \\"10:42:26\\"" /var/log/auth.log | grep -c 192.168.99.11)"; echo "lignes sshd dans la fenetre : $(awk "\\$3 >= \\"10:42:09\\" && \\$3 <= \\"10:42:26\\"" /var/log/auth.log | grep -c sshd)"; echo "origine des lignes de la fenetre (compte) :"; awk "\\$3 >= \\"10:42:09\\" && \\$3 <= \\"10:42:26\\"" /var/log/auth.log | grep -oE "(from|rhost=)[0-9.]+|sudo:|systemd-logind|CRON" | sort | uniq -c | sed "s/^/  /"'
+Jan  1 10:42:32 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:42:32 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:42:32 lab-linux-04 sshd[2855]: Received disconnect from 192.168.99.1 port 51512:11: disconnected by user
+Jan  1 10:42:32 lab-linux-04 sshd[2855]: Disconnected from user test 192.168.99.1 port 51512
+Jan  1 10:42:32 lab-linux-04 sshd[2805]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:42:32 lab-linux-04 systemd-logind[879]: Session 30 logged out. Waiting for processes to exit.
+Jan  1 10:42:32 lab-linux-04 systemd-logind[879]: Removed session 30.
+Jan  1 10:43:05 lab-linux-04 sshd[2876]: Accepted publickey for test from 192.168.99.1 port 41466 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:05 lab-linux-04 sshd[2876]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:05 lab-linux-04 systemd-logind[879]: New session 31 of user test.
+Jan  1 10:43:05 lab-linux-04 systemd: pam_unix(systemd-user:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:05 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/mkdir -p /tmp/503-logs
+Jan  1 10:43:05 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:05 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:05 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/chown test:test /tmp/503-logs
+Jan  1 10:43:05 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:05 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:05 lab-linux-04 sshd[2944]: Received disconnect from 192.168.99.1 port 41466:11: disconnected by user
+Jan  1 10:43:05 lab-linux-04 sshd[2944]: Disconnected from user test 192.168.99.1 port 41466
+Jan  1 10:43:05 lab-linux-04 sshd[2876]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:05 lab-linux-04 systemd-logind[879]: Session 31 logged out. Waiting for processes to exit.
+Jan  1 10:43:05 lab-linux-04 systemd-logind[879]: Removed session 31.
+Jan  1 10:43:05 lab-linux-04 sshd[2952]: Accepted publickey for test from 192.168.99.1 port 41472 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:05 lab-linux-04 sshd[2952]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:05 lab-linux-04 systemd-logind[879]: New session 33 of user test.
+Jan  1 10:43:06 lab-linux-04 sshd[3002]: Received disconnect from 192.168.99.1 port 41472:11: disconnected by user
+Jan  1 10:43:06 lab-linux-04 sshd[3002]: Disconnected from user test 192.168.99.1 port 41472
+Jan  1 10:43:06 lab-linux-04 sshd[2952]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:06 lab-linux-04 systemd-logind[879]: Session 33 logged out. Waiting for processes to exit.
+Jan  1 10:43:06 lab-linux-04 systemd-logind[879]: Removed session 33.
+Jan  1 10:43:06 lab-linux-04 sshd[3004]: Accepted publickey for test from 192.168.99.1 port 41476 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:06 lab-linux-04 sshd[3004]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:06 lab-linux-04 systemd-logind[879]: New session 34 of user test.
+Jan  1 10:43:06 lab-linux-04 sshd[3054]: Received disconnect from 192.168.99.1 port 41476:11: disconnected by user
+Jan  1 10:43:06 lab-linux-04 sshd[3054]: Disconnected from user test 192.168.99.1 port 41476
+Jan  1 10:43:06 lab-linux-04 sshd[3004]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:06 lab-linux-04 systemd-logind[879]: Session 34 logged out. Waiting for processes to exit.
+Jan  1 10:43:06 lab-linux-04 systemd-logind[879]: Removed session 34.
+Jan  1 10:43:10 lab-linux-04 sshd[3056]: Accepted publickey for test from 192.168.99.1 port 41478 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:10 lab-linux-04 sshd[3056]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:10 lab-linux-04 systemd-logind[879]: New session 35 of user test.
+Jan  1 10:43:10 lab-linux-04 sshd[3106]: Received disconnect from 192.168.99.1 port 41478:11: disconnected by user
+Jan  1 10:43:10 lab-linux-04 sshd[3106]: Disconnected from user test 192.168.99.1 port 41478
+Jan  1 10:43:10 lab-linux-04 sshd[3056]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:10 lab-linux-04 systemd-logind[879]: Session 35 logged out. Waiting for processes to exit.
+Jan  1 10:43:10 lab-linux-04 systemd-logind[879]: Removed session 35.
+Jan  1 10:43:10 lab-linux-04 sshd[3108]: Accepted publickey for test from 192.168.99.1 port 41486 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:10 lab-linux-04 sshd[3108]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:10 lab-linux-04 systemd-logind[879]: New session 36 of user test.
+Jan  1 10:43:11 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:43:11 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:12 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:12 lab-linux-04 sshd[3158]: Received disconnect from 192.168.99.1 port 41486:11: disconnected by user
+Jan  1 10:43:12 lab-linux-04 sshd[3158]: Disconnected from user test 192.168.99.1 port 41486
+Jan  1 10:43:12 lab-linux-04 sshd[3108]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:12 lab-linux-04 systemd-logind[879]: Session 36 logged out. Waiting for processes to exit.
+Jan  1 10:43:12 lab-linux-04 systemd-logind[879]: Removed session 36.
+Jan  1 10:43:12 lab-linux-04 sshd[3167]: Accepted publickey for test from 192.168.99.1 port 41496 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:12 lab-linux-04 sshd[3167]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:12 lab-linux-04 systemd-logind[879]: New session 37 of user test.
+Jan  1 10:43:12 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:43:12 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:16 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:16 lab-linux-04 sshd[3217]: Received disconnect from 192.168.99.1 port 41496:11: disconnected by user
+Jan  1 10:43:16 lab-linux-04 sshd[3217]: Disconnected from user test 192.168.99.1 port 41496
+Jan  1 10:43:16 lab-linux-04 sshd[3167]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:16 lab-linux-04 systemd-logind[879]: Session 37 logged out. Waiting for processes to exit.
+Jan  1 10:43:21 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:43:21 lab-linux-04 sshd[3244]: Accepted publickey for test from 192.168.99.1 port 36262 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:22 lab-linux-04 sshd[3244]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:22 lab-linux-04 systemd-logind[879]: New session 38 of user test.
+Jan  1 10:43:22 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:43:22 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:22 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:22 lab-linux-04 sshd[3294]: Received disconnect from 192.168.99.1 port 36262:11: disconnected by user
+Jan  1 10:43:22 lab-linux-04 sshd[3294]: Disconnected from user test 192.168.99.1 port 36262
+Jan  1 10:43:22 lab-linux-04 sshd[3244]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:22 lab-linux-04 systemd-logind[879]: Session 38 logged out. Waiting for processes to exit.
+Jan  1 10:43:22 lab-linux-04 systemd-logind[879]: Removed session 38.
+Jan  1 10:43:22 lab-linux-04 sshd[3299]: Accepted publickey for test from 192.168.99.1 port 36274 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:22 lab-linux-04 sshd[3299]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:22 lab-linux-04 systemd-logind[879]: New session 39 of user test.
+Jan  1 10:43:22 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=3224; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:43:22 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:23 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:23 lab-linux-04 sshd[3349]: Received disconnect from 192.168.99.1 port 36274:11: disconnected by user
+Jan  1 10:43:23 lab-linux-04 sshd[3349]: Disconnected from user test 192.168.99.1 port 36274
+Jan  1 10:43:23 lab-linux-04 sshd[3299]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:23 lab-linux-04 systemd-logind[879]: Session 39 logged out. Waiting for processes to exit.
+Jan  1 10:43:23 lab-linux-04 systemd-logind[879]: Removed session 39.
+Jan  1 10:43:36 lab-linux-04 sshd[3358]: Accepted publickey for test from 192.168.99.1 port 36914 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:36 lab-linux-04 sshd[3358]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:36 lab-linux-04 systemd-logind[879]: New session 40 of user test.
+Jan  1 10:43:36 lab-linux-04 sshd[3408]: Received disconnect from 192.168.99.1 port 36914:11: disconnected by user
+Jan  1 10:43:36 lab-linux-04 sshd[3408]: Disconnected from user test 192.168.99.1 port 36914
+Jan  1 10:43:36 lab-linux-04 sshd[3358]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:36 lab-linux-04 systemd-logind[879]: Session 40 logged out. Waiting for processes to exit.
+Jan  1 10:43:36 lab-linux-04 systemd-logind[879]: Removed session 40.
+Jan  1 10:43:37 lab-linux-04 sshd[3410]: Accepted publickey for test from 192.168.99.1 port 36924 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:37 lab-linux-04 sshd[3410]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:37 lab-linux-04 systemd-logind[879]: New session 41 of user test.
+Jan  1 10:43:37 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:43:37 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:38 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:38 lab-linux-04 sshd[3460]: Received disconnect from 192.168.99.1 port 36924:11: disconnected by user
+Jan  1 10:43:38 lab-linux-04 sshd[3460]: Disconnected from user test 192.168.99.1 port 36924
+Jan  1 10:43:38 lab-linux-04 sshd[3410]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:38 lab-linux-04 systemd-logind[879]: Session 41 logged out. Waiting for processes to exit.
+Jan  1 10:43:38 lab-linux-04 systemd-logind[879]: Removed session 41.
+Jan  1 10:43:38 lab-linux-04 sshd[3469]: Accepted publickey for test from 192.168.99.1 port 36928 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:38 lab-linux-04 sshd[3469]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:38 lab-linux-04 systemd-logind[879]: New session 42 of user test.
+Jan  1 10:43:38 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:43:38 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:42 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:42 lab-linux-04 sshd[3519]: Received disconnect from 192.168.99.1 port 36928:11: disconnected by user
+Jan  1 10:43:42 lab-linux-04 sshd[3519]: Disconnected from user test 192.168.99.1 port 36928
+Jan  1 10:43:42 lab-linux-04 sshd[3469]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:42 lab-linux-04 systemd-logind[879]: Session 42 logged out. Waiting for processes to exit.
+Jan  1 10:43:47 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:43:48 lab-linux-04 sshd[3544]: Accepted publickey for test from 192.168.99.1 port 35186 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:48 lab-linux-04 sshd[3544]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:48 lab-linux-04 systemd-logind[879]: New session 43 of user test.
+Jan  1 10:43:48 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:43:48 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:48 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:48 lab-linux-04 sshd[3594]: Received disconnect from 192.168.99.1 port 35186:11: disconnected by user
+Jan  1 10:43:48 lab-linux-04 sshd[3594]: Disconnected from user test 192.168.99.1 port 35186
+Jan  1 10:43:48 lab-linux-04 sshd[3544]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:48 lab-linux-04 systemd-logind[879]: Session 43 logged out. Waiting for processes to exit.
+Jan  1 10:43:48 lab-linux-04 systemd-logind[879]: Removed session 43.
+Jan  1 10:43:48 lab-linux-04 sshd[3599]: Accepted publickey for test from 192.168.99.1 port 35190 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:48 lab-linux-04 sshd[3599]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:48 lab-linux-04 systemd-logind[879]: New session 44 of user test.
+Jan  1 10:43:48 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=3526; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:43:48 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:49 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:49 lab-linux-04 sshd[3649]: Received disconnect from 192.168.99.1 port 35190:11: disconnected by user
+Jan  1 10:43:49 lab-linux-04 sshd[3649]: Disconnected from user test 192.168.99.1 port 35190
+Jan  1 10:43:49 lab-linux-04 sshd[3599]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:49 lab-linux-04 systemd-logind[879]: Session 44 logged out. Waiting for processes to exit.
+Jan  1 10:43:49 lab-linux-04 systemd-logind[879]: Removed session 44.
+Jan  1 10:43:49 lab-linux-04 sshd[3658]: Accepted publickey for test from 192.168.99.1 port 35196 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:49 lab-linux-04 sshd[3658]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:49 lab-linux-04 systemd-logind[879]: New session 45 of user test.
+Jan  1 10:43:49 lab-linux-04 sshd[3708]: Received disconnect from 192.168.99.1 port 35196:11: disconnected by user
+Jan  1 10:43:49 lab-linux-04 sshd[3708]: Disconnected from user test 192.168.99.1 port 35196
+Jan  1 10:43:49 lab-linux-04 sshd[3658]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:49 lab-linux-04 systemd-logind[879]: Session 45 logged out. Waiting for processes to exit.
+Jan  1 10:43:49 lab-linux-04 systemd-logind[879]: Removed session 45.
+Jan  1 10:43:50 lab-linux-04 sshd[3710]: Accepted publickey for test from 192.168.99.1 port 35206 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:50 lab-linux-04 sshd[3710]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:50 lab-linux-04 systemd-logind[879]: New session 46 of user test.
+Jan  1 10:43:50 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:43:50 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:51 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:51 lab-linux-04 sshd[3760]: Received disconnect from 192.168.99.1 port 35206:11: disconnected by user
+Jan  1 10:43:51 lab-linux-04 sshd[3760]: Disconnected from user test 192.168.99.1 port 35206
+Jan  1 10:43:51 lab-linux-04 sshd[3710]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:51 lab-linux-04 systemd-logind[879]: Session 46 logged out. Waiting for processes to exit.
+Jan  1 10:43:51 lab-linux-04 systemd-logind[879]: Removed session 46.
+Jan  1 10:43:51 lab-linux-04 sshd[3769]: Accepted publickey for test from 192.168.99.1 port 35210 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:43:51 lab-linux-04 sshd[3769]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:43:51 lab-linux-04 systemd-logind[879]: New session 47 of user test.
+Jan  1 10:43:51 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:43:51 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:43:55 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:43:55 lab-linux-04 sshd[3819]: Received disconnect from 192.168.99.1 port 35210:11: disconnected by user
+Jan  1 10:43:55 lab-linux-04 sshd[3819]: Disconnected from user test 192.168.99.1 port 35210
+Jan  1 10:43:55 lab-linux-04 sshd[3769]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:43:55 lab-linux-04 systemd-logind[879]: Session 47 logged out. Waiting for processes to exit.
+Jan  1 10:44:00 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:44:00 lab-linux-04 sshd[3833]: Accepted publickey for test from 192.168.99.1 port 50200 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:01 lab-linux-04 sshd[3833]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:01 lab-linux-04 systemd-logind[879]: New session 48 of user test.
+Jan  1 10:44:01 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:44:01 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:01 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:01 lab-linux-04 sshd[3883]: Received disconnect from 192.168.99.1 port 50200:11: disconnected by user
+Jan  1 10:44:01 lab-linux-04 sshd[3883]: Disconnected from user test 192.168.99.1 port 50200
+Jan  1 10:44:01 lab-linux-04 sshd[3833]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:01 lab-linux-04 systemd-logind[879]: Session 48 logged out. Waiting for processes to exit.
+Jan  1 10:44:01 lab-linux-04 systemd-logind[879]: Removed session 48.
+Jan  1 10:44:01 lab-linux-04 sshd[3888]: Accepted publickey for test from 192.168.99.1 port 50206 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:01 lab-linux-04 sshd[3888]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:01 lab-linux-04 systemd-logind[879]: New session 49 of user test.
+Jan  1 10:44:01 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=3826; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:01 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:02 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:02 lab-linux-04 sshd[3938]: Received disconnect from 192.168.99.1 port 50206:11: disconnected by user
+Jan  1 10:44:02 lab-linux-04 sshd[3938]: Disconnected from user test 192.168.99.1 port 50206
+Jan  1 10:44:02 lab-linux-04 sshd[3888]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: Session 49 logged out. Waiting for processes to exit.
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: Removed session 49.
+Jan  1 10:44:02 lab-linux-04 sshd[3947]: Accepted publickey for test from 192.168.99.1 port 50220 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:02 lab-linux-04 sshd[3947]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: New session 50 of user test.
+Jan  1 10:44:02 lab-linux-04 sshd[3997]: Received disconnect from 192.168.99.1 port 50220:11: disconnected by user
+Jan  1 10:44:02 lab-linux-04 sshd[3997]: Disconnected from user test 192.168.99.1 port 50220
+Jan  1 10:44:02 lab-linux-04 sshd[3947]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: Session 50 logged out. Waiting for processes to exit.
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: Removed session 50.
+Jan  1 10:44:02 lab-linux-04 sshd[3999]: Accepted publickey for test from 192.168.99.1 port 34316 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:02 lab-linux-04 sshd[3999]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:02 lab-linux-04 systemd-logind[879]: New session 51 of user test.
+Jan  1 10:44:02 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:02 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:03 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:03 lab-linux-04 sshd[4049]: Received disconnect from 192.168.99.1 port 34316:11: disconnected by user
+Jan  1 10:44:03 lab-linux-04 sshd[4049]: Disconnected from user test 192.168.99.1 port 34316
+Jan  1 10:44:03 lab-linux-04 sshd[3999]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:03 lab-linux-04 systemd-logind[879]: Session 51 logged out. Waiting for processes to exit.
+Jan  1 10:44:03 lab-linux-04 systemd-logind[879]: Removed session 51.
+Jan  1 10:44:04 lab-linux-04 sshd[4058]: Accepted publickey for test from 192.168.99.1 port 34328 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:04 lab-linux-04 sshd[4058]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:04 lab-linux-04 systemd-logind[879]: New session 52 of user test.
+Jan  1 10:44:04 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:44:04 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:08 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:08 lab-linux-04 sshd[4108]: Received disconnect from 192.168.99.1 port 34328:11: disconnected by user
+Jan  1 10:44:08 lab-linux-04 sshd[4108]: Disconnected from user test 192.168.99.1 port 34328
+Jan  1 10:44:08 lab-linux-04 sshd[4058]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:08 lab-linux-04 systemd-logind[879]: Session 52 logged out. Waiting for processes to exit.
+Jan  1 10:44:13 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:44:13 lab-linux-04 sshd[4128]: Accepted publickey for test from 192.168.99.1 port 41060 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:13 lab-linux-04 sshd[4128]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:13 lab-linux-04 systemd-logind[879]: New session 53 of user test.
+Jan  1 10:44:14 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:44:14 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:14 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:14 lab-linux-04 sshd[4188]: Received disconnect from 192.168.99.1 port 41060:11: disconnected by user
+Jan  1 10:44:14 lab-linux-04 sshd[4188]: Disconnected from user test 192.168.99.1 port 41060
+Jan  1 10:44:14 lab-linux-04 sshd[4128]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:14 lab-linux-04 systemd-logind[879]: Session 53 logged out. Waiting for processes to exit.
+Jan  1 10:44:14 lab-linux-04 systemd-logind[879]: Removed session 53.
+Jan  1 10:44:14 lab-linux-04 sshd[4193]: Accepted publickey for test from 192.168.99.1 port 41068 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:14 lab-linux-04 sshd[4193]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:14 lab-linux-04 systemd-logind[879]: New session 54 of user test.
+Jan  1 10:44:14 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=4115; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:14 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:15 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:15 lab-linux-04 sshd[4243]: Received disconnect from 192.168.99.1 port 41068:11: disconnected by user
+Jan  1 10:44:15 lab-linux-04 sshd[4243]: Disconnected from user test 192.168.99.1 port 41068
+Jan  1 10:44:15 lab-linux-04 sshd[4193]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:15 lab-linux-04 systemd-logind[879]: Session 54 logged out. Waiting for processes to exit.
+Jan  1 10:44:15 lab-linux-04 systemd-logind[879]: Removed session 54.
+Jan  1 10:44:30 lab-linux-04 sshd[4252]: Accepted publickey for test from 192.168.99.1 port 55906 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:30 lab-linux-04 sshd[4252]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:30 lab-linux-04 systemd-logind[879]: New session 55 of user test.
+Jan  1 10:44:31 lab-linux-04 sshd[4302]: Received disconnect from 192.168.99.1 port 55906:11: disconnected by user
+Jan  1 10:44:31 lab-linux-04 sshd[4302]: Disconnected from user test 192.168.99.1 port 55906
+Jan  1 10:44:31 lab-linux-04 sshd[4252]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: Session 55 logged out. Waiting for processes to exit.
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: Removed session 55.
+Jan  1 10:44:31 lab-linux-04 sshd[4304]: Accepted publickey for test from 192.168.99.1 port 55908 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:31 lab-linux-04 sshd[4304]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: New session 56 of user test.
+Jan  1 10:44:31 lab-linux-04 sshd[4354]: Received disconnect from 192.168.99.1 port 55908:11: disconnected by user
+Jan  1 10:44:31 lab-linux-04 sshd[4354]: Disconnected from user test 192.168.99.1 port 55908
+Jan  1 10:44:31 lab-linux-04 sshd[4304]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: Session 56 logged out. Waiting for processes to exit.
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: Removed session 56.
+Jan  1 10:44:31 lab-linux-04 sshd[4356]: Accepted publickey for test from 192.168.99.1 port 55910 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:31 lab-linux-04 sshd[4356]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:31 lab-linux-04 systemd-logind[879]: New session 57 of user test.
+Jan  1 10:44:31 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:31 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:32 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:32 lab-linux-04 sshd[4406]: Received disconnect from 192.168.99.1 port 55910:11: disconnected by user
+Jan  1 10:44:32 lab-linux-04 sshd[4406]: Disconnected from user test 192.168.99.1 port 55910
+Jan  1 10:44:32 lab-linux-04 sshd[4356]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:32 lab-linux-04 systemd-logind[879]: Session 57 logged out. Waiting for processes to exit.
+Jan  1 10:44:32 lab-linux-04 systemd-logind[879]: Removed session 57.
+Jan  1 10:44:32 lab-linux-04 sshd[4415]: Accepted publickey for test from 192.168.99.1 port 44700 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:32 lab-linux-04 sshd[4415]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:32 lab-linux-04 systemd-logind[879]: New session 58 of user test.
+Jan  1 10:44:32 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:44:32 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:36 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:36 lab-linux-04 sshd[4465]: Received disconnect from 192.168.99.1 port 44700:11: disconnected by user
+Jan  1 10:44:36 lab-linux-04 sshd[4465]: Disconnected from user test 192.168.99.1 port 44700
+Jan  1 10:44:36 lab-linux-04 sshd[4415]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:36 lab-linux-04 systemd-logind[879]: Session 58 logged out. Waiting for processes to exit.
+Jan  1 10:44:42 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:44:42 lab-linux-04 sshd[4493]: Accepted publickey for test from 192.168.99.1 port 44716 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:42 lab-linux-04 sshd[4493]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:42 lab-linux-04 systemd-logind[879]: New session 59 of user test.
+Jan  1 10:44:42 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:44:42 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:42 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:42 lab-linux-04 sshd[4543]: Received disconnect from 192.168.99.1 port 44716:11: disconnected by user
+Jan  1 10:44:42 lab-linux-04 sshd[4543]: Disconnected from user test 192.168.99.1 port 44716
+Jan  1 10:44:42 lab-linux-04 sshd[4493]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:42 lab-linux-04 systemd-logind[879]: Session 59 logged out. Waiting for processes to exit.
+Jan  1 10:44:42 lab-linux-04 systemd-logind[879]: Removed session 59.
+Jan  1 10:44:42 lab-linux-04 sshd[4548]: Accepted publickey for test from 192.168.99.1 port 40344 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:42 lab-linux-04 sshd[4548]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:42 lab-linux-04 systemd-logind[879]: New session 60 of user test.
+Jan  1 10:44:42 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=4472; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:42 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:43 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:43 lab-linux-04 sshd[4598]: Received disconnect from 192.168.99.1 port 40344:11: disconnected by user
+Jan  1 10:44:43 lab-linux-04 sshd[4598]: Disconnected from user test 192.168.99.1 port 40344
+Jan  1 10:44:43 lab-linux-04 sshd[4548]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:43 lab-linux-04 systemd-logind[879]: Session 60 logged out. Waiting for processes to exit.
+Jan  1 10:44:43 lab-linux-04 systemd-logind[879]: Removed session 60.
+Jan  1 10:44:44 lab-linux-04 sshd[4607]: Accepted publickey for test from 192.168.99.1 port 40350 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:44 lab-linux-04 sshd[4607]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:44 lab-linux-04 systemd-logind[879]: New session 61 of user test.
+Jan  1 10:44:44 lab-linux-04 sshd[4657]: Received disconnect from 192.168.99.1 port 40350:11: disconnected by user
+Jan  1 10:44:44 lab-linux-04 sshd[4657]: Disconnected from user test 192.168.99.1 port 40350
+Jan  1 10:44:44 lab-linux-04 sshd[4607]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:44 lab-linux-04 systemd-logind[879]: Session 61 logged out. Waiting for processes to exit.
+Jan  1 10:44:44 lab-linux-04 systemd-logind[879]: Removed session 61.
+Jan  1 10:44:44 lab-linux-04 sshd[4659]: Accepted publickey for test from 192.168.99.1 port 40366 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:44 lab-linux-04 sshd[4659]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:44 lab-linux-04 systemd-logind[879]: New session 62 of user test.
+Jan  1 10:44:44 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:44 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:45 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:45 lab-linux-04 sshd[4709]: Received disconnect from 192.168.99.1 port 40366:11: disconnected by user
+Jan  1 10:44:45 lab-linux-04 sshd[4709]: Disconnected from user test 192.168.99.1 port 40366
+Jan  1 10:44:45 lab-linux-04 sshd[4659]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:45 lab-linux-04 systemd-logind[879]: Session 62 logged out. Waiting for processes to exit.
+Jan  1 10:44:45 lab-linux-04 systemd-logind[879]: Removed session 62.
+Jan  1 10:44:45 lab-linux-04 sshd[4718]: Accepted publickey for test from 192.168.99.1 port 40376 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:45 lab-linux-04 sshd[4718]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:45 lab-linux-04 systemd-logind[879]: New session 63 of user test.
+Jan  1 10:44:45 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:44:45 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:49 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:49 lab-linux-04 sshd[4768]: Received disconnect from 192.168.99.1 port 40376:11: disconnected by user
+Jan  1 10:44:49 lab-linux-04 sshd[4768]: Disconnected from user test 192.168.99.1 port 40376
+Jan  1 10:44:49 lab-linux-04 sshd[4718]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:49 lab-linux-04 systemd-logind[879]: Session 63 logged out. Waiting for processes to exit.
+Jan  1 10:44:55 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:44:55 lab-linux-04 sshd[4795]: Accepted publickey for test from 192.168.99.1 port 54292 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:55 lab-linux-04 sshd[4795]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:55 lab-linux-04 systemd-logind[879]: New session 64 of user test.
+Jan  1 10:44:55 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:44:55 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:55 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:55 lab-linux-04 sshd[4845]: Received disconnect from 192.168.99.1 port 54292:11: disconnected by user
+Jan  1 10:44:55 lab-linux-04 sshd[4845]: Disconnected from user test 192.168.99.1 port 54292
+Jan  1 10:44:55 lab-linux-04 sshd[4795]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:55 lab-linux-04 systemd-logind[879]: Session 64 logged out. Waiting for processes to exit.
+Jan  1 10:44:55 lab-linux-04 systemd-logind[879]: Removed session 64.
+Jan  1 10:44:55 lab-linux-04 sshd[4850]: Accepted publickey for test from 192.168.99.1 port 54306 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:55 lab-linux-04 sshd[4850]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:55 lab-linux-04 systemd-logind[879]: New session 65 of user test.
+Jan  1 10:44:55 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=4775; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:55 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:56 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:56 lab-linux-04 sshd[4900]: Received disconnect from 192.168.99.1 port 54306:11: disconnected by user
+Jan  1 10:44:56 lab-linux-04 sshd[4900]: Disconnected from user test 192.168.99.1 port 54306
+Jan  1 10:44:56 lab-linux-04 sshd[4850]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:56 lab-linux-04 systemd-logind[879]: Session 65 logged out. Waiting for processes to exit.
+Jan  1 10:44:56 lab-linux-04 systemd-logind[879]: Removed session 65.
+Jan  1 10:44:56 lab-linux-04 sshd[4909]: Accepted publickey for test from 192.168.99.1 port 54320 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:56 lab-linux-04 sshd[4909]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:56 lab-linux-04 systemd-logind[879]: New session 66 of user test.
+Jan  1 10:44:57 lab-linux-04 sshd[4959]: Received disconnect from 192.168.99.1 port 54320:11: disconnected by user
+Jan  1 10:44:57 lab-linux-04 sshd[4959]: Disconnected from user test 192.168.99.1 port 54320
+Jan  1 10:44:57 lab-linux-04 sshd[4909]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:57 lab-linux-04 systemd-logind[879]: Session 66 logged out. Waiting for processes to exit.
+Jan  1 10:44:57 lab-linux-04 systemd-logind[879]: Removed session 66.
+Jan  1 10:44:57 lab-linux-04 sshd[4962]: Accepted publickey for test from 192.168.99.1 port 54332 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:57 lab-linux-04 sshd[4962]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:57 lab-linux-04 systemd-logind[879]: New session 67 of user test.
+Jan  1 10:44:57 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:44:57 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:44:58 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:44:58 lab-linux-04 sshd[5012]: Received disconnect from 192.168.99.1 port 54332:11: disconnected by user
+Jan  1 10:44:58 lab-linux-04 sshd[5012]: Disconnected from user test 192.168.99.1 port 54332
+Jan  1 10:44:58 lab-linux-04 sshd[4962]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:44:58 lab-linux-04 systemd-logind[879]: Session 67 logged out. Waiting for processes to exit.
+Jan  1 10:44:58 lab-linux-04 systemd-logind[879]: Removed session 67.
+Jan  1 10:44:58 lab-linux-04 sshd[5021]: Accepted publickey for test from 192.168.99.1 port 54344 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:44:58 lab-linux-04 sshd[5021]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:44:58 lab-linux-04 systemd-logind[879]: New session 68 of user test.
+Jan  1 10:44:58 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:44:58 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:02 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:02 lab-linux-04 sshd[5071]: Received disconnect from 192.168.99.1 port 54344:11: disconnected by user
+Jan  1 10:45:02 lab-linux-04 sshd[5071]: Disconnected from user test 192.168.99.1 port 54344
+Jan  1 10:45:02 lab-linux-04 sshd[5021]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:02 lab-linux-04 systemd-logind[879]: Session 68 logged out. Waiting for processes to exit.
+Jan  1 10:45:08 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:45:08 lab-linux-04 sshd[5085]: Accepted publickey for test from 192.168.99.1 port 58534 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:08 lab-linux-04 sshd[5085]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:08 lab-linux-04 systemd-logind[879]: New session 69 of user test.
+Jan  1 10:45:08 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:45:08 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:08 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:08 lab-linux-04 sshd[5135]: Received disconnect from 192.168.99.1 port 58534:11: disconnected by user
+Jan  1 10:45:08 lab-linux-04 sshd[5135]: Disconnected from user test 192.168.99.1 port 58534
+Jan  1 10:45:08 lab-linux-04 sshd[5085]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:08 lab-linux-04 systemd-logind[879]: Session 69 logged out. Waiting for processes to exit.
+Jan  1 10:45:08 lab-linux-04 systemd-logind[879]: Removed session 69.
+Jan  1 10:45:08 lab-linux-04 sshd[5140]: Accepted publickey for test from 192.168.99.1 port 58538 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:08 lab-linux-04 sshd[5140]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:08 lab-linux-04 systemd-logind[879]: New session 70 of user test.
+Jan  1 10:45:08 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=5078; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:08 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:09 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:09 lab-linux-04 sshd[5190]: Received disconnect from 192.168.99.1 port 58538:11: disconnected by user
+Jan  1 10:45:09 lab-linux-04 sshd[5190]: Disconnected from user test 192.168.99.1 port 58538
+Jan  1 10:45:09 lab-linux-04 sshd[5140]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:09 lab-linux-04 systemd-logind[879]: Session 70 logged out. Waiting for processes to exit.
+Jan  1 10:45:09 lab-linux-04 systemd-logind[879]: Removed session 70.
+Jan  1 10:45:09 lab-linux-04 sshd[5199]: Accepted publickey for test from 192.168.99.1 port 58552 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:09 lab-linux-04 sshd[5199]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:09 lab-linux-04 systemd-logind[879]: New session 71 of user test.
+Jan  1 10:45:09 lab-linux-04 sshd[5249]: Received disconnect from 192.168.99.1 port 58552:11: disconnected by user
+Jan  1 10:45:09 lab-linux-04 sshd[5249]: Disconnected from user test 192.168.99.1 port 58552
+Jan  1 10:45:09 lab-linux-04 sshd[5199]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:09 lab-linux-04 systemd-logind[879]: Session 71 logged out. Waiting for processes to exit.
+Jan  1 10:45:09 lab-linux-04 systemd-logind[879]: Removed session 71.
+Jan  1 10:45:10 lab-linux-04 sshd[5251]: Accepted publickey for test from 192.168.99.1 port 58564 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:10 lab-linux-04 sshd[5251]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:10 lab-linux-04 systemd-logind[879]: New session 72 of user test.
+Jan  1 10:45:10 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:10 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:11 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:11 lab-linux-04 sshd[5301]: Received disconnect from 192.168.99.1 port 58564:11: disconnected by user
+Jan  1 10:45:11 lab-linux-04 sshd[5301]: Disconnected from user test 192.168.99.1 port 58564
+Jan  1 10:45:11 lab-linux-04 sshd[5251]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:11 lab-linux-04 systemd-logind[879]: Session 72 logged out. Waiting for processes to exit.
+Jan  1 10:45:11 lab-linux-04 systemd-logind[879]: Removed session 72.
+Jan  1 10:45:11 lab-linux-04 sshd[5310]: Accepted publickey for test from 192.168.99.1 port 58578 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:11 lab-linux-04 sshd[5310]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:11 lab-linux-04 systemd-logind[879]: New session 73 of user test.
+Jan  1 10:45:11 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:45:11 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:15 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:15 lab-linux-04 sshd[5360]: Received disconnect from 192.168.99.1 port 58578:11: disconnected by user
+Jan  1 10:45:15 lab-linux-04 sshd[5360]: Disconnected from user test 192.168.99.1 port 58578
+Jan  1 10:45:15 lab-linux-04 sshd[5310]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:15 lab-linux-04 systemd-logind[879]: Session 73 logged out. Waiting for processes to exit.
+Jan  1 10:45:20 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:45:21 lab-linux-04 sshd[5380]: Accepted publickey for test from 192.168.99.1 port 38224 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:21 lab-linux-04 sshd[5380]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:21 lab-linux-04 systemd-logind[879]: New session 74 of user test.
+Jan  1 10:45:21 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:45:21 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:21 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:21 lab-linux-04 sshd[5440]: Received disconnect from 192.168.99.1 port 38224:11: disconnected by user
+Jan  1 10:45:21 lab-linux-04 sshd[5440]: Disconnected from user test 192.168.99.1 port 38224
+Jan  1 10:45:21 lab-linux-04 sshd[5380]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:21 lab-linux-04 systemd-logind[879]: Session 74 logged out. Waiting for processes to exit.
+Jan  1 10:45:21 lab-linux-04 systemd-logind[879]: Removed session 74.
+Jan  1 10:45:21 lab-linux-04 sshd[5445]: Accepted publickey for test from 192.168.99.1 port 38226 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:21 lab-linux-04 sshd[5445]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:21 lab-linux-04 systemd-logind[879]: New session 75 of user test.
+Jan  1 10:45:21 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=5367; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:21 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:22 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:22 lab-linux-04 sshd[5495]: Received disconnect from 192.168.99.1 port 38226:11: disconnected by user
+Jan  1 10:45:22 lab-linux-04 sshd[5495]: Disconnected from user test 192.168.99.1 port 38226
+Jan  1 10:45:22 lab-linux-04 sshd[5445]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:22 lab-linux-04 systemd-logind[879]: Session 75 logged out. Waiting for processes to exit.
+Jan  1 10:45:22 lab-linux-04 systemd-logind[879]: Removed session 75.
+Jan  1 10:45:36 lab-linux-04 sshd[5504]: Accepted publickey for test from 192.168.99.1 port 49536 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:36 lab-linux-04 sshd[5504]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: New session 76 of user test.
+Jan  1 10:45:36 lab-linux-04 sshd[5554]: Received disconnect from 192.168.99.1 port 49536:11: disconnected by user
+Jan  1 10:45:36 lab-linux-04 sshd[5554]: Disconnected from user test 192.168.99.1 port 49536
+Jan  1 10:45:36 lab-linux-04 sshd[5504]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: Session 76 logged out. Waiting for processes to exit.
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: Removed session 76.
+Jan  1 10:45:36 lab-linux-04 sshd[5556]: Accepted publickey for test from 192.168.99.1 port 49538 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:36 lab-linux-04 sshd[5556]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: New session 77 of user test.
+Jan  1 10:45:36 lab-linux-04 sshd[5606]: Received disconnect from 192.168.99.1 port 49538:11: disconnected by user
+Jan  1 10:45:36 lab-linux-04 sshd[5606]: Disconnected from user test 192.168.99.1 port 49538
+Jan  1 10:45:36 lab-linux-04 sshd[5556]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: Session 77 logged out. Waiting for processes to exit.
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: Removed session 77.
+Jan  1 10:45:36 lab-linux-04 sshd[5608]: Accepted publickey for test from 192.168.99.1 port 49544 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:36 lab-linux-04 sshd[5608]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:36 lab-linux-04 systemd-logind[879]: New session 78 of user test.
+Jan  1 10:45:36 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:36 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:38 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:38 lab-linux-04 sshd[5658]: Received disconnect from 192.168.99.1 port 49544:11: disconnected by user
+Jan  1 10:45:38 lab-linux-04 sshd[5658]: Disconnected from user test 192.168.99.1 port 49544
+Jan  1 10:45:38 lab-linux-04 sshd[5608]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:38 lab-linux-04 systemd-logind[879]: Session 78 logged out. Waiting for processes to exit.
+Jan  1 10:45:38 lab-linux-04 systemd-logind[879]: Removed session 78.
+Jan  1 10:45:38 lab-linux-04 sshd[5667]: Accepted publickey for test from 192.168.99.1 port 49546 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:38 lab-linux-04 sshd[5667]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:38 lab-linux-04 systemd-logind[879]: New session 79 of user test.
+Jan  1 10:45:38 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:45:38 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:42 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:42 lab-linux-04 sshd[5717]: Received disconnect from 192.168.99.1 port 49546:11: disconnected by user
+Jan  1 10:45:42 lab-linux-04 sshd[5717]: Disconnected from user test 192.168.99.1 port 49546
+Jan  1 10:45:42 lab-linux-04 sshd[5667]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:42 lab-linux-04 systemd-logind[879]: Session 79 logged out. Waiting for processes to exit.
+Jan  1 10:45:47 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:45:47 lab-linux-04 sshd[5745]: Accepted publickey for test from 192.168.99.1 port 50152 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:47 lab-linux-04 sshd[5745]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:47 lab-linux-04 systemd-logind[879]: New session 80 of user test.
+Jan  1 10:45:47 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:45:47 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:47 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:47 lab-linux-04 sshd[5795]: Received disconnect from 192.168.99.1 port 50152:11: disconnected by user
+Jan  1 10:45:47 lab-linux-04 sshd[5795]: Disconnected from user test 192.168.99.1 port 50152
+Jan  1 10:45:47 lab-linux-04 sshd[5745]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:47 lab-linux-04 systemd-logind[879]: Session 80 logged out. Waiting for processes to exit.
+Jan  1 10:45:47 lab-linux-04 systemd-logind[879]: Removed session 80.
+Jan  1 10:45:48 lab-linux-04 sshd[5800]: Accepted publickey for test from 192.168.99.1 port 50168 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:48 lab-linux-04 sshd[5800]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:48 lab-linux-04 systemd-logind[879]: New session 81 of user test.
+Jan  1 10:45:48 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=5724; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:48 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:49 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:49 lab-linux-04 sshd[5850]: Received disconnect from 192.168.99.1 port 50168:11: disconnected by user
+Jan  1 10:45:49 lab-linux-04 sshd[5850]: Disconnected from user test 192.168.99.1 port 50168
+Jan  1 10:45:49 lab-linux-04 sshd[5800]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: Session 81 logged out. Waiting for processes to exit.
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: Removed session 81.
+Jan  1 10:45:49 lab-linux-04 sshd[5859]: Accepted publickey for test from 192.168.99.1 port 50178 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:49 lab-linux-04 sshd[5859]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: New session 82 of user test.
+Jan  1 10:45:49 lab-linux-04 sshd[5909]: Received disconnect from 192.168.99.1 port 50178:11: disconnected by user
+Jan  1 10:45:49 lab-linux-04 sshd[5909]: Disconnected from user test 192.168.99.1 port 50178
+Jan  1 10:45:49 lab-linux-04 sshd[5859]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: Session 82 logged out. Waiting for processes to exit.
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: Removed session 82.
+Jan  1 10:45:49 lab-linux-04 sshd[5911]: Accepted publickey for test from 192.168.99.1 port 50190 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:49 lab-linux-04 sshd[5911]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:49 lab-linux-04 systemd-logind[879]: New session 83 of user test.
+Jan  1 10:45:49 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:45:49 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:50 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:50 lab-linux-04 sshd[5961]: Received disconnect from 192.168.99.1 port 50190:11: disconnected by user
+Jan  1 10:45:50 lab-linux-04 sshd[5961]: Disconnected from user test 192.168.99.1 port 50190
+Jan  1 10:45:50 lab-linux-04 sshd[5911]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:50 lab-linux-04 systemd-logind[879]: Session 83 logged out. Waiting for processes to exit.
+Jan  1 10:45:50 lab-linux-04 systemd-logind[879]: Removed session 83.
+Jan  1 10:45:51 lab-linux-04 sshd[5970]: Accepted publickey for test from 192.168.99.1 port 50206 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:45:51 lab-linux-04 sshd[5970]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:45:51 lab-linux-04 systemd-logind[879]: New session 84 of user test.
+Jan  1 10:45:51 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:45:51 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:45:55 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:45:55 lab-linux-04 sshd[6020]: Received disconnect from 192.168.99.1 port 50206:11: disconnected by user
+Jan  1 10:45:55 lab-linux-04 sshd[6020]: Disconnected from user test 192.168.99.1 port 50206
+Jan  1 10:45:55 lab-linux-04 sshd[5970]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:45:55 lab-linux-04 systemd-logind[879]: Session 84 logged out. Waiting for processes to exit.
+Jan  1 10:46:00 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:46:00 lab-linux-04 sshd[6047]: Accepted publickey for test from 192.168.99.1 port 60988 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:00 lab-linux-04 sshd[6047]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:00 lab-linux-04 systemd-logind[879]: New session 85 of user test.
+Jan  1 10:46:00 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:46:00 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:00 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:00 lab-linux-04 sshd[6097]: Received disconnect from 192.168.99.1 port 60988:11: disconnected by user
+Jan  1 10:46:00 lab-linux-04 sshd[6097]: Disconnected from user test 192.168.99.1 port 60988
+Jan  1 10:46:00 lab-linux-04 sshd[6047]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:00 lab-linux-04 systemd-logind[879]: Session 85 logged out. Waiting for processes to exit.
+Jan  1 10:46:00 lab-linux-04 systemd-logind[879]: Removed session 85.
+Jan  1 10:46:01 lab-linux-04 sshd[6102]: Accepted publickey for test from 192.168.99.1 port 32768 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:01 lab-linux-04 sshd[6102]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:01 lab-linux-04 systemd-logind[879]: New session 86 of user test.
+Jan  1 10:46:01 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=6027; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:46:01 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:02 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:02 lab-linux-04 sshd[6152]: Received disconnect from 192.168.99.1 port 32768:11: disconnected by user
+Jan  1 10:46:02 lab-linux-04 sshd[6152]: Disconnected from user test 192.168.99.1 port 32768
+Jan  1 10:46:02 lab-linux-04 sshd[6102]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: Session 86 logged out. Waiting for processes to exit.
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: Removed session 86.
+Jan  1 10:46:02 lab-linux-04 sshd[6161]: Accepted publickey for test from 192.168.99.1 port 32774 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:02 lab-linux-04 sshd[6161]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: New session 87 of user test.
+Jan  1 10:46:02 lab-linux-04 sshd[6211]: Received disconnect from 192.168.99.1 port 32774:11: disconnected by user
+Jan  1 10:46:02 lab-linux-04 sshd[6211]: Disconnected from user test 192.168.99.1 port 32774
+Jan  1 10:46:02 lab-linux-04 sshd[6161]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: Session 87 logged out. Waiting for processes to exit.
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: Removed session 87.
+Jan  1 10:46:02 lab-linux-04 sshd[6213]: Accepted publickey for test from 192.168.99.1 port 34902 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:02 lab-linux-04 sshd[6213]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:02 lab-linux-04 systemd-logind[879]: New session 88 of user test.
+Jan  1 10:46:02 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:46:02 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:03 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:03 lab-linux-04 sshd[6263]: Received disconnect from 192.168.99.1 port 34902:11: disconnected by user
+Jan  1 10:46:03 lab-linux-04 sshd[6263]: Disconnected from user test 192.168.99.1 port 34902
+Jan  1 10:46:03 lab-linux-04 sshd[6213]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:03 lab-linux-04 systemd-logind[879]: Session 88 logged out. Waiting for processes to exit.
+Jan  1 10:46:03 lab-linux-04 systemd-logind[879]: Removed session 88.
+Jan  1 10:46:03 lab-linux-04 sshd[6272]: Accepted publickey for test from 192.168.99.1 port 34914 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:03 lab-linux-04 sshd[6272]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:03 lab-linux-04 systemd-logind[879]: New session 89 of user test.
+Jan  1 10:46:04 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'nohup setsid openvt -c 2 -f -s -w -- bash /tmp/vmshot-2.sh >/tmp/vmshot-2.log 2>&1 & sleep 4; chvt 2'
+Jan  1 10:46:04 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:08 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:08 lab-linux-04 sshd[6322]: Received disconnect from 192.168.99.1 port 34914:11: disconnected by user
+Jan  1 10:46:08 lab-linux-04 sshd[6322]: Disconnected from user test 192.168.99.1 port 34914
+Jan  1 10:46:08 lab-linux-04 sshd[6272]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:08 lab-linux-04 systemd-logind[879]: Session 89 logged out. Waiting for processes to exit.
+Jan  1 10:46:13 lab-linux-04 VGAuth[745]: vmtoolsd: Username and password successfully validated for 'test'.
+Jan  1 10:46:13 lab-linux-04 sshd[6342]: Accepted publickey for test from 192.168.99.1 port 55778 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:13 lab-linux-04 sshd[6342]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:13 lab-linux-04 systemd-logind[879]: New session 90 of user test.
+Jan  1 10:46:13 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /dev/vcs2
+Jan  1 10:46:13 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:13 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:13 lab-linux-04 sshd[6392]: Received disconnect from 192.168.99.1 port 55778:11: disconnected by user
+Jan  1 10:46:13 lab-linux-04 sshd[6392]: Disconnected from user test 192.168.99.1 port 55778
+Jan  1 10:46:13 lab-linux-04 sshd[6342]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:13 lab-linux-04 systemd-logind[879]: Session 90 logged out. Waiting for processes to exit.
+Jan  1 10:46:13 lab-linux-04 systemd-logind[879]: Removed session 90.
+Jan  1 10:46:13 lab-linux-04 sshd[6397]: Accepted publickey for test from 192.168.99.1 port 55792 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:13 lab-linux-04 sshd[6397]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:13 lab-linux-04 systemd-logind[879]: New session 91 of user test.
+Jan  1 10:46:13 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash -c 'pkill -f \'/tmp/vmshot-2[.]sh\' 2>/dev/null; pid=6329; if [ -n  ] && [  -gt 1000 ] 2>/dev/null; then kill  2>/dev/null; fi; rm -f /tmp/vmshot-2.pid; sleep 1'
+Jan  1 10:46:13 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:15 lab-linux-04 sudo: pam_unix(sudo:session): session closed for user root
+Jan  1 10:46:15 lab-linux-04 sshd[6447]: Received disconnect from 192.168.99.1 port 55792:11: disconnected by user
+Jan  1 10:46:15 lab-linux-04 sshd[6447]: Disconnected from user test 192.168.99.1 port 55792
+Jan  1 10:46:15 lab-linux-04 sshd[6397]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:15 lab-linux-04 systemd-logind[879]: Session 91 logged out. Waiting for processes to exit.
+Jan  1 10:46:15 lab-linux-04 systemd-logind[879]: Removed session 91.
+Jan  1 10:46:23 lab-linux-04 sshd[6456]: Accepted publickey for test from 192.168.99.1 port 35422 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:23 lab-linux-04 sshd[6456]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:23 lab-linux-04 systemd-logind[879]: New session 92 of user test.
+Jan  1 10:46:24 lab-linux-04 sshd[6516]: Received disconnect from 192.168.99.1 port 35422:11: disconnected by user
+Jan  1 10:46:24 lab-linux-04 sshd[6516]: Disconnected from user test 192.168.99.1 port 35422
+Jan  1 10:46:24 lab-linux-04 sshd[6456]: pam_unix(sshd:session): session closed for user test
+Jan  1 10:46:24 lab-linux-04 systemd-logind[879]: Session 92 logged out. Waiting for processes to exit.
+Jan  1 10:46:24 lab-linux-04 systemd-logind[879]: Removed session 92.
+Jan  1 10:46:24 lab-linux-04 sshd[6518]: Accepted publickey for test from 192.168.99.1 port 35428 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+Jan  1 10:46:24 lab-linux-04 sshd[6518]: pam_unix(sshd:session): session opened for user test(uid=1000) by (uid=0)
+Jan  1 10:46:24 lab-linux-04 systemd-logind[879]: New session 93 of user test.
+Jan  1 10:46:24 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/vmexec-lab-linux-04.sh
+Jan  1 10:46:24 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Jan  1 10:46:24 lab-linux-04 userdel[6588]: delete user 'victime'
+Jan  1 10:46:24 lab-linux-04 userdel[6588]: removed group 'victime' owned by 'victime'
+Jan  1 10:46:24 lab-linux-04 userdel[6588]: removed shadow group 'victime' owned by 'victime'

@@ -1,0 +1,7 @@
+Warning: Permanently added '192.168.99.11' (ED25519) to the list of known hosts.
+== Sonde depuis l'attaquant pendant le blocage · 2027-01-01T11:42:13+01:00 ==
+  hôte : lab-linux-01 (192.168.99.11) → 192.168.99.14:22
+  sonde TCP #1 : code=124 duree=5s (bloquee-par-timeout)
+  sonde TCP #2 : code=124 duree=4s (bloquee-par-timeout)
+  sonde TCP #3 : code=124 duree=4s (bloquee-par-timeout)
+== Fin de la sonde · 2027-01-01T11:42:26+01:00 ==
