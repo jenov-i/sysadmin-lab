@@ -1,0 +1,39 @@
+==== lab-linux-04 (192.168.99.14) · 02-preparer-cible.sh · 2027-01-01 04:33:33 WAT · code 0 ====
+== Préparation de la cible · 2027-01-01T03:33:33+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+== État initial ==
+  stagiaire   : id: ‘stagiaire’: no such user
+  /opt/soc-tools : ls: cannot access '/opt/soc-tools': No such file or directory
+  clé SSH test : présente
+  espace /    : 6,0G libres
+
+== Création du compte stagiaire (uid 1001 attendu) ==
+  compte créé : uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+  clé publique autorisée : ssh-ed25519…
+
+== Binaire SUID de démonstration (porte dérobée préexistante) ==
+  binaire : -rwsr-xr-x root:root /opt/soc-tools/suid-backdoor
+  sha256  : 59474588a312b6b6e73e5a42a59bf71e62b55416b6c9d5e4a6e1c630c2a9ecd4
+
+== Vérifications depuis stagiaire (avant règles auditd) ==
+-- identité --
+uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+-- sudo doit être refusé --
+sudo: a password is required
+  code retour sudo = 1
+-- exécution du binaire SUID --
+uid=1001(stagiaire) gid=1001(stagiaire) euid=0(root) groups=1001(stagiaire)
+euid=0
+-- outils de détection et de test --
+  runuser   /usr/sbin/runuser            runuser from util-linux 2.37.2
+  python3   /usr/bin/python3             Python 3.10.12
+  setpriv   /usr/bin/setpriv             util-linux util-linux
+  insmod    /usr/sbin/insmod             kmod version 29
+  visudo    /usr/sbin/visudo             sudo 1.9.9
+  cron      active                       enabled
+
+== État final ==
+uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+-rwsr-xr-x root:root /opt/soc-tools/suid-backdoor
+  SSH stagiaire : prêt
