@@ -1,0 +1,98 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/02-configurer-sshd.sh
+[2027-01-01 17:58:20 · 1.4s · code 0]
+=== Fichiers déployés ===
+
+-- /etc/issue.net --
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+
+-- directives actives du drop-in --
+  Port 22
+  SyslogFacility AUTH
+  LogLevel VERBOSE
+  Banner /etc/issue.net
+  PrintMotd no
+  PubkeyAuthentication yes
+  PasswordAuthentication no
+  KbdInteractiveAuthentication no
+  PermitEmptyPasswords no
+  PermitRootLogin no
+  AllowUsers ops root
+  MaxAuthTries 3
+  LoginGraceTime 20
+  MaxSessions 4
+  ClientAliveInterval 300
+  ClientAliveCountMax 2
+  X11Forwarding no
+  AllowAgentForwarding no
+  AllowTcpForwarding no
+  Subsystem sftp internal-sftp
+
+-- fin de /etc/ssh/sshd_config (bloc Match) --
+  #	PermitTTY no
+  #	ForceCommand cvs server
+  
+  # MATCH-LAB-ADMIN-01-08 — root par clé uniquement depuis la passerelle d'administration
+  Match Address 10.0.2.2
+      PermitRootLogin prohibit-password
+
+=== Validation ===
+sshd -t  : OK
+rsyslogd -N1 : OK
+
+=== Rechargement des services ===
+ssh     : enabled=enabled active=active
+rsyslog : enabled=enabled active=active
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1906,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=1906,fd=7))
+
+=== Réglages effectifs (sshd -T) ===
+  port 22
+  logingracetime 20
+  maxauthtries 3
+  clientaliveinterval 300
+  clientalivecountmax 2
+  permitrootlogin no
+  pubkeyauthentication yes
+  passwordauthentication no
+  kbdinteractiveauthentication no
+  printmotd no
+  x11forwarding no
+  permitemptypasswords no
+  allowtcpforwarding no
+  allowagentforwarding no
+  banner /etc/issue.net
+  loglevel VERBOSE
+  syslogfacility AUTH
+  allowusers ops
+  allowusers root
+
+=== Contexte ops depuis 127.0.0.1 ===
+  maxauthtries 3
+  permitrootlogin no
+  pubkeyauthentication yes
+  passwordauthentication no
+  banner /etc/issue.net
+  loglevel VERBOSE
+
+=== Contexte root depuis 127.0.0.1 ===
+  permitrootlogin no
+  pubkeyauthentication yes
+  passwordauthentication no
+  banner /etc/issue.net
+  loglevel VERBOSE
+
+=== Contexte root depuis 10.0.2.2 (passerelle d'administration) ===
+  permitrootlogin without-password
+  pubkeyauthentication yes
+  passwordauthentication no
+  banner /etc/issue.net
+  loglevel VERBOSE
+
+terminé : 2027-01-01T17:58:21+01:00
+

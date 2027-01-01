@@ -1,0 +1,47 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/06-persistance.sh
+[2027-01-01 18:00:15 · 0.6s · code 0]
+=== Après redémarrage ===
+démarrage : 2027-01-01 18:00:00   maintenant : 2027-01-01T18:00:15+01:00
+système   : Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64
+hôte      : srv-ssh — IP 10.0.2.15
+
+services : ssh enabled/active · rsyslog enabled/active
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=730,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=730,fd=7))
+
+-- configuration toujours prise en compte --
+sshd -t : OK
+  logingracetime 20
+  maxauthtries 3
+  clientaliveinterval 300
+  clientalivecountmax 2
+  permitrootlogin no
+  pubkeyauthentication yes
+  passwordauthentication no
+  kbdinteractiveauthentication no
+  banner /etc/issue.net
+  loglevel VERBOSE
+  syslogfacility AUTH
+  allowusers ops
+  allowusers root
+
+-- fichiers et clés --
+-rw-r--r-- 1 root root 397 Jan  1 17:58 /etc/issue.net
+-rw-r--r-- 1 root root 700 Jan  1 17:58 /etc/rsyslog.d/10-ssh.conf
+-rw-r--r-- 1 root root 685 Jan  1 17:58 /etc/ssh/sshd_config.d/10-lab-ssh.conf
+clé ops : 1 ligne(s) — SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio
+
+-- journal dédié persistant --
+-rw-r----- 1 root adm 25873 Jan  1 18:00 /var/log/ssh/sshd.log
+lignes : 189 — extrait de fin :
+  2027-01-01T18:00:15.342570+01:00 srv-ssh sshd-session[809]:  User child is on pid 816
+  2027-01-01T18:00:15.345231+01:00 srv-ssh sshd-session[816]:  Starting session: command for root from 10.0.2.2 port 4
+
+-- nouvelle connexion ops après redémarrage --
+connecte=ops hote=srv-ssh heure=18:00:15
+code=0
+
+terminé : 2027-01-01T18:00:15+01:00
+
