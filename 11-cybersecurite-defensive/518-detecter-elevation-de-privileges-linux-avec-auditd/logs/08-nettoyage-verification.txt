@@ -1,0 +1,40 @@
+==== lab-linux-04 (192.168.99.14) · 08-nettoyer-et-verifier.sh · 2027-01-01 04:44:17 WAT · code 0 ====
+== Nettoyage et contre-vérification · 2027-01-01T03:44:17+00:00 ==
+
+-- État avant nettoyage --
+  présent : -r--r----- root:stagiaire /etc/sudoers.d/90-support
+  présent : -rw-r--r-- root:stagiaire /etc/cron.d/soc-update
+  présent : -rwxr-xr-x root:stagiaire /opt/soc-tools/cap-id
+  présent : -rwsr-xr-x root:root /opt/soc-tools/suid-backdoor
+  présent : -rw-rw-r-- root:stagiaire /etc/audit/rules.d/99-tamper.rules
+  support : uid=1002(support) gid=1002(support) groups=1002(support)
+
+-- Suppression des artefacts de l'attaque --
+  userdel: support mail spool (/var/mail/support) not found
+  artefacts supprimés
+
+-- Contrôles après nettoyage --
+  sudoers.d    : README 
+  visudo       : /etc/sudoers.d/README: parsed OK
+  cron.d       : e2scrub_all 
+  support      : id: ‘support’: no such user
+  backdoor     : ls: cannot access '/opt/soc-tools/suid-backdoor': No such file or directory
+  /opt/soc-tools : ls: cannot access '/opt/soc-tools': No such file or directory
+  capacités /opt : 0
+  tamper       : ls: cannot access '/etc/audit/rules.d/99-tamper.rules': No such file or directory
+
+-- Contre-vérification depuis stagiaire --
+  identité   : uid=1001(stagiaire) gid=1001(stagiaire) groups=1001(stagiaire)
+  sudo       : sudo: a password is required
+   (code 1)
+  backdoor   : bash: line 3: /opt/soc-tools/suid-backdoor: No such file or directory
+   (code 127)
+
+-- Le moteur d'audit et les preuves restent intacts --
+  auditd : active / enabled
+  règles actives : 19
+  auditctl -s : enabled 1 lost 0 
+  journal figé : 132565 octets, -rw-r-----
+  sha256       : bf01434f65b6e7db86553faa50ec0f484541c5226aae153441a8171a4f2ec0d6
+  clés figées  : audit_tamper cron_mod identity_mod kernel_module perm_mod priv_cap_change priv_cred_change priv_suid_exec sudoers_mod xattr_mod 
+  règles fichier : -rw-r----- root:root 2136 octets /etc/audit/rules.d/55-soc-privileges.rules

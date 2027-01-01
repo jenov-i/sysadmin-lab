@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="rouge" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+    <marker id="vert" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="gris" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5c677d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" fill="#f7f8fa"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1b2a41">Détecter une élévation de privilèges Linux avec auditd et des règles (11-518)</text>
+  <text x="40" y="74" font-size="15" fill="#5c677d">lab-linux-04 (192.168.99.14) · Ubuntu 22.04.5, noyau 5.15.0-203 · auditd 3.0.7 · scénario réel du 1er janvier 2027</text>
+
+  <!-- Attaquant -->
+  <rect x="40" y="110" width="238" height="370" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="58" y="140" font-size="17" font-weight="bold" fill="#1b2a41">Chaîne simulée</text>
+  <text x="58" y="163" font-size="13" fill="#5c677d">Compte stagiaire · uid 1001</text>
+  <text x="58" y="181" font-size="13" fill="#5c677d">auid / loginuid = 1001</text>
+  <text x="58" y="199" font-size="13" fill="#5c677d">SSH par clé publique</text>
+
+  <rect x="56" y="218" width="206" height="44" rx="7" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="68" y="237" font-size="12" font-weight="bold" fill="#a4161a">1 · sudo -n id</text>
+  <text x="68" y="253" font-size="11.5" fill="#33415c">refusé : mot de passe requis</text>
+
+  <rect x="56" y="270" width="206" height="48" rx="7" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="68" y="289" font-size="12" font-weight="bold" fill="#a4161a">2 · /opt/soc-tools/suid-backdoor</text>
+  <text x="68" y="305" font-size="11.5" fill="#33415c">SUID root exécuté par stagiaire</text>
+  <text x="68" y="319" font-size="11.5" fill="#33415c">→ shell euid=0 (ruid=1001)</text>
+
+  <rect x="56" y="326" width="206" height="132" rx="7" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="68" y="345" font-size="12" font-weight="bold" fill="#1b2a41">3 · persistance &amp; actions root</text>
+  <text x="68" y="363" font-size="11.5" fill="#33415c">/etc/sudoers.d/90-support</text>
+  <text x="68" y="379" font-size="11.5" fill="#33415c">compte support (uid 1002)</text>
+  <text x="68" y="395" font-size="11.5" fill="#33415c">/etc/cron.d/soc-update</text>
+  <text x="68" y="411" font-size="11.5" fill="#33415c">setcap cap_setuid+ep (cap-id)</text>
+  <text x="68" y="427" font-size="11.5" fill="#33415c">insmod /tmp/evil.ko (échec)</text>
+  <text x="68" y="443" font-size="11.5" fill="#33415c">/etc/audit/rules.d/99-tamper.rules</text>
+
+  <text x="58" y="476" font-size="11.5" fill="#5c677d">4 · support obtient root via sudo</text>
+  <text x="58" y="491" font-size="11.5" fill="#5c677d">NOPASSWD : preuve de persistance</text>
+
+  <!-- Flèche attaque vers noyau -->
+  <line x1="278" y1="228" x2="338" y2="228" stroke="#a4161a" stroke-width="2" marker-end="url(#rouge)"/>
+
+  <!-- Noyau / audit -->
+  <rect x="340" y="110" width="475" height="148" rx="10" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="358" y="139" font-size="16" font-weight="bold" fill="#1b2a41">Noyau Linux · sous-système audit</text>
+  <text x="358" y="160" font-size="12.5" fill="#33415c">Règles syscall (exit) :</text>
+  <text x="370" y="178" font-size="11.5" fill="#33415c">execve (uid!=euid, euid=0) · setuid/setresuid · capset</text>
+  <text x="370" y="194" font-size="11.5" fill="#33415c">chmod/chown · setxattr · init_module/finit_module</text>
+  <text x="358" y="214" font-size="12.5" fill="#33415c">Montres de fichiers (-p wa) :</text>
+  <text x="370" y="232" font-size="11.5" fill="#33415c">/etc/sudoers(.d) · passwd/shadow/group/gshadow · pam.d</text>
+  <text x="370" y="248" font-size="11.5" fill="#33415c">cron(.d/daily) · /etc/audit et rules.d</text>
+
+  <line x1="577" y1="258" x2="577" y2="286" stroke="#5c677d" stroke-width="2" marker-end="url(#gris)"/>
+
+  <!-- Règles et journal -->
+  <rect x="340" y="290" width="475" height="104" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="358" y="317" font-size="15" font-weight="bold" fill="#1b2a41">55-soc-privileges.rules · auditd</text>
+  <text x="358" y="338" font-size="12.5" fill="#33415c">19 règles actives · 11 clés · augenrules --load</text>
+  <text x="358" y="356" font-size="12.5" fill="#33415c">Journal : /var/log/audit/audit.log → gel scenario-518.log</text>
+  <text x="358" y="375" font-size="12.5" fill="#33415c">126 événements clés · 543 lignes · SHA-256 bf01434f…</text>
+
+  <line x1="577" y1="394" x2="577" y2="422" stroke="#5c677d" stroke-width="2" marker-end="url(#gris)"/>
+
+  <!-- Détection -->
+  <rect x="340" y="426" width="475" height="118" rx="10" fill="#eef7f1" stroke="#b7d7c2"/>
+  <text x="358" y="453" font-size="15" font-weight="bold" fill="#2d6a4f">Requêtes et journal de détection</text>
+  <text x="358" y="474" font-size="12.5" fill="#33415c">ausearch --input scenario-518.log -k &lt;clé&gt; --format text</text>
+  <text x="358" y="491" font-size="12.5" fill="#33415c">aureport --key --summary · 07-journal-detection.sh</text>
+  <text x="358" y="510" font-size="12.5" fill="#33415c">103 événements attribués à auid=1001 · 23 administration</text>
+  <text x="358" y="529" font-size="13" font-weight="bold" fill="#2d6a4f">Verdict : 10/10 scénarios détectés</text>
+
+  <!-- Flèche détection vers réponse -->
+  <line x1="815" y1="470" x2="878" y2="470" stroke="#2d6a4f" stroke-width="2" marker-end="url(#vert)"/>
+
+  <!-- Réponse -->
+  <rect x="880" y="110" width="280" height="434" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="898" y="140" font-size="17" font-weight="bold" fill="#1b2a41">Réponse &amp; preuves</text>
+
+  <rect x="898" y="156" width="244" height="112" rx="8" fill="#eef7f1" stroke="#b7d7c2"/>
+  <text x="910" y="176" font-size="12.5" font-weight="bold" fill="#2d6a4f">Journal de détection</text>
+  <text x="910" y="194" font-size="11.5" fill="#33415c">10 clés déclenchées sur auid 1001 :</text>
+  <text x="910" y="210" font-size="11" fill="#33415c">priv_suid_exec (22) · priv_cred_change (25)</text>
+  <text x="910" y="225" font-size="11" fill="#33415c">sudoers_mod · identity_mod · cron_mod</text>
+  <text x="910" y="240" font-size="11" fill="#33415c">kernel_module · audit_tamper · xattr_mod</text>
+  <text x="910" y="255" font-size="11" fill="#33415c">priv_cap_change · perm_mod</text>
+
+  <rect x="898" y="282" width="244" height="104" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="910" y="302" font-size="12.5" font-weight="bold" fill="#1b2a41">Nettoyage et contre-vérification</text>
+  <text x="910" y="320" font-size="11.5" fill="#33415c">backdoor, support, sudoers, cron,</text>
+  <text x="910" y="335" font-size="11.5" fill="#33415c">cap-id et règle factice supprimés</text>
+  <text x="910" y="353" font-size="11.5" fill="#33415c">sudo -n → refusé · backdoor → absente</text>
+  <text x="910" y="370" font-size="11.5" fill="#33415c">visudo OK · auditd active · lost=0</text>
+
+  <rect x="898" y="400" width="244" height="124" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="910" y="420" font-size="12.5" font-weight="bold" fill="#1b2a41">Livrables reproductibles</text>
+  <text x="910" y="438" font-size="11.5" fill="#33415c">8 journaux horodatés · 6 captures</text>
+  <text x="910" y="454" font-size="11.5" fill="#33415c">1 fichier de règles · 10 scripts</text>
+  <text x="910" y="470" font-size="11.5" fill="#33415c">moteur auditd non altéré (19 règles)</text>
+  <text x="910" y="486" font-size="11.5" fill="#33415c">journal figé conservé et vérifié</text>
+  <text x="910" y="504" font-size="11.5" fill="#33415c">VM restaurée sur l'instantané de base</text>
+
+  <!-- Bandeau bas -->
+  <rect x="40" y="566" width="1120" height="62" rx="10" fill="#1b2a41"/>
+  <text x="60" y="592" font-size="13" font-weight="bold" fill="#ffffff">Chaîne prouvée : stagiaire (auid 1001) → binaire SUID → persistance root → traces auditd → 10/10 alertes → nettoyage</text>
+  <text x="60" y="614" font-size="12" fill="#c9d1e0">Arrêt : les tentatives échouées (insmod refusé, sudo refusé) sont tracées ; la règle générique SUID suit aussi toute la descendance du shell euid=0.</text>
+</svg>

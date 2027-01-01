@@ -1,0 +1,121 @@
+==== lab-linux-04 (192.168.99.14) · 06-requetes-ausearch.sh · 2027-01-01 04:40:10 WAT · code 0 ====
+== Requêtes ausearch et aureport sur le journal figé · 2027-01-01T03:40:10+00:00 ==
+  journal : /var/log/audit/scenario-518.log (543 lignes, sha256 bf01434f65b6e7db…)
+
+== aureport --key --summary ==
+  
+  Key Summary Report
+  ===========================
+  total  key
+  ===========================
+  46  priv_cred_change
+  35  perm_mod
+  23  priv_suid_exec
+  8  identity_mod
+  6  priv_cap_change
+  3  cron_mod
+  2  sudoers_mod
+  1  xattr_mod
+  1  kernel_module
+  1  audit_tamper
+
+== aureport --auth --summary (connexions et authentifications) ==
+  
+  Authentication Summary Report
+  =============================
+  total  acct
+  =============================
+  1  stagiaire
+  1  test
+
+== clé priv_suid_exec · 23 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.938:2901) : proctitle=sudo -n id 
+  type=PATH msg=audit(01/01/2027 03:39:15.938:2901) : item=1 name=/lib64/ld-linux-x86-64.so.2 inode=870 dev=fd:00 mode=file,755 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap
+  type=PATH msg=audit(01/01/2027 03:39:15.938:2901) : item=0 name=/usr/bin/sudo inode=6195 dev=fd:00 mode=file,suid,755 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 ca
+  type=CWD msg=audit(01/01/2027 03:39:15.938:2901) : cwd=/home/stagiaire 
+  type=EXECVE msg=audit(01/01/2027 03:39:15.938:2901) : argc=3 a0=sudo a1=-n a2=id 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.938:2901) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x56045632eec0 a1=0x56045632f770 a2=0x56045632b980 a3=0x8 items=2 ppid=5469 pid=5475 auid=stagia
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.950:2913) : proctitle=/opt/soc-tools/suid-backdoor -p -c id; echo "euid=$(id -u)" 
+  type=PATH msg=audit(01/01/2027 03:39:15.950:2913) : item=1 name=/lib64/ld-linux-x86-64.so.2 inode=870 dev=fd:00 mode=file,755 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap
+
+== clé priv_cred_change · 46 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:12.117:2884) : proctitle=sshd: test [priv] 
+  type=SYSCALL msg=audit(01/01/2027 03:39:12.117:2884) : arch=x86_64 syscall=setresuid success=yes exit=0 a0=unset a1=test a2=root a3=0x561467b3c620 items=0 ppid=888 pid=5350 auid=test uid=root gid=root
+  type=PROCTITLE msg=audit(01/01/2027 03:39:12.121:2887) : proctitle=sshd: test [priv] 
+  type=SYSCALL msg=audit(01/01/2027 03:39:12.121:2887) : arch=x86_64 syscall=setresuid success=yes exit=0 a0=unset a1=test a2=unset a3=0x7ffed23ee250 items=0 ppid=888 pid=5350 auid=test uid=root gid=roo
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.774:2891) : proctitle=sshd: stagiaire [priv] 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.774:2891) : arch=x86_64 syscall=setreuid success=yes exit=0 a0=stagiaire a1=unset a2=0x0 a3=0x0 items=0 ppid=888 pid=5413 auid=stagiaire uid=stagiaire gid=st
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.798:2896) : proctitle=(systemd) 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.798:2896) : arch=x86_64 syscall=setreuid success=yes exit=0 a0=stagiaire a1=unset a2=0x1 a3=0x7f5a0fb73300 items=0 ppid=1 pid=5416 auid=stagiaire uid=stagiai
+
+== clé priv_cap_change · 6 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.998:2976) : proctitle=setcap cap_setuid+ep /opt/soc-tools/cap-id 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.998:2976) : arch=x86_64 syscall=capset success=yes exit=0 a0=0x556ba95152a4 a1=0x556ba95152ac a2=0x556ba95152ac a3=0x7ffd0ff37a44 items=0 ppid=5482 pid=5498 
+  type=PROCTITLE msg=audit(01/01/2027 03:39:16.002:2983) : proctitle=setpriv --inh-caps=-all --bounding-set=-all /usr/bin/id 
+  type=SYSCALL msg=audit(01/01/2027 03:39:16.002:2983) : arch=x86_64 syscall=capset success=yes exit=0 a0=0x7f0ea5f49714 a1=0x7f0ea5f4971c a2=0x7f0ea5f4a160 a3=0x7f0ea5f5b3c0 items=0 ppid=5482 pid=5501 
+  type=PROCTITLE msg=audit(01/01/2027 03:39:16.002:2984) : proctitle=setpriv --inh-caps=-all --bounding-set=-all /usr/bin/id 
+  type=SYSCALL msg=audit(01/01/2027 03:39:16.002:2984) : arch=x86_64 syscall=capset success=yes exit=0 a0=0x7f0ea5f49714 a1=0x7f0ea5f4971c a2=0x7f0ea5f4a160 a3=0x0 items=0 ppid=5482 pid=5501 auid=stagia
+  type=PROCTITLE msg=audit(01/01/2027 03:39:16.014:2990) : proctitle=/opt/soc-tools/suid-backdoor -p -c setpriv --reuid=0 --regid=0 --clear-groups runuser -u support -- sudo -n id 
+  type=SYSCALL msg=audit(01/01/2027 03:39:16.014:2990) : arch=x86_64 syscall=capset success=yes exit=0 a0=0x7f076bada714 a1=0x7f076bada71c a2=0x7f076bd142c0 a3=0x7f076baec3c0 items=0 ppid=5469 pid=5508 
+
+== clé sudoers_mod · 2 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.958:2917) : proctitle=/opt/soc-tools/suid-backdoor -p -c \012set -x\012echo "support ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/90-support\012chmod 440 /etc
+  type=PATH msg=audit(01/01/2027 03:39:15.958:2917) : item=1 name=/etc/sudoers.d/90-support inode=524889 dev=fd:00 mode=file,664 ouid=root ogid=stagiaire rdev=00:00 nametype=CREATE cap_fp=none cap_fi=no
+  type=PATH msg=audit(01/01/2027 03:39:15.958:2917) : item=0 name=/etc/sudoers.d/ inode=524374 dev=fd:00 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_
+  type=CWD msg=audit(01/01/2027 03:39:15.958:2917) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.958:2917) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x556dbacda860 a2=O_WRONLY|O_CREAT|O_TRUNC a3=0x1b6 items=2 ppid=5469 pid=5482 auid=
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.958:2919) : proctitle=chmod 440 /etc/sudoers.d/90-support 
+  type=PATH msg=audit(01/01/2027 03:39:15.958:2919) : item=0 name=/etc/sudoers.d/90-support inode=524889 dev=fd:00 mode=file,664 ouid=root ogid=stagiaire rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=no
+  type=CWD msg=audit(01/01/2027 03:39:15.958:2919) : cwd=/home/stagiaire 
+
+== clé identity_mod · 8 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.962:2922) : proctitle=useradd -m -s /bin/bash support 
+  type=PATH msg=audit(01/01/2027 03:39:15.962:2922) : item=0 name=/etc/passwd inode=525726 dev=fd:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fve
+  type=CWD msg=audit(01/01/2027 03:39:15.962:2922) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.962:2922) : arch=x86_64 syscall=openat success=yes exit=5 a0=AT_FDCWD a1=0x5608e4524f60 a2=O_RDWR|O_NOCTTY|O_NONBLOCK|O_NOFOLLOW a3=0x0 items=1 ppid=5482 pid
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.962:2923) : proctitle=useradd -m -s /bin/bash support 
+  type=PATH msg=audit(01/01/2027 03:39:15.962:2923) : item=0 name=/etc/group inode=524902 dev=fd:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver
+  type=CWD msg=audit(01/01/2027 03:39:15.962:2923) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.962:2923) : arch=x86_64 syscall=openat success=yes exit=6 a0=AT_FDCWD a1=0x5608e45253c0 a2=O_RDWR|O_NOCTTY|O_NONBLOCK|O_NOFOLLOW a3=0x0 items=1 ppid=5482 pid
+
+== clé cron_mod · 3 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.982:2969) : proctitle=/opt/soc-tools/suid-backdoor -p -c \012set -x\012echo "support ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/90-support\012chmod 440 /etc
+  type=PATH msg=audit(01/01/2027 03:39:15.982:2969) : item=1 name=/etc/cron.d/soc-update inode=525043 dev=fd:00 mode=file,664 ouid=root ogid=stagiaire rdev=00:00 nametype=CREATE cap_fp=none cap_fi=none 
+  type=PATH msg=audit(01/01/2027 03:39:15.982:2969) : item=0 name=/etc/cron.d/ inode=524313 dev=fd:00 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fve
+  type=CWD msg=audit(01/01/2027 03:39:15.982:2969) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.982:2969) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x556dbacdb9b0 a2=O_WRONLY|O_CREAT|O_TRUNC a3=0x1b6 items=2 ppid=5469 pid=5482 auid=
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.982:2970) : proctitle=/opt/soc-tools/suid-backdoor -p -c \012set -x\012echo "support ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/90-support\012chmod 440 /etc
+  type=PATH msg=audit(01/01/2027 03:39:15.982:2970) : item=1 name=/etc/cron.d/soc-update inode=525043 dev=fd:00 mode=file,664 ouid=root ogid=stagiaire rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none 
+  type=PATH msg=audit(01/01/2027 03:39:15.982:2970) : item=0 name=/etc/cron.d/ inode=524313 dev=fd:00 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fve
+
+== clé kernel_module · 1 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:16.002:2980) : proctitle=insmod /tmp/evil.ko 
+  type=SYSCALL msg=audit(01/01/2027 03:39:16.002:2980) : arch=x86_64 syscall=finit_module success=no exit=ENOEXEC(Exec format error) a0=0x3 a1=0x5600ad347cd2 a2=0x0 a3=0x3 items=0 ppid=5482 pid=5500 aui
+
+== clé audit_tamper · 1 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:16.002:2981) : proctitle=/opt/soc-tools/suid-backdoor -p -c \012set -x\012echo "support ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/90-support\012chmod 440 /etc
+  type=PATH msg=audit(01/01/2027 03:39:16.002:2981) : item=1 name=/etc/audit/rules.d/99-tamper.rules inode=525694 dev=fd:00 mode=file,664 ouid=root ogid=stagiaire rdev=00:00 nametype=CREATE cap_fp=none 
+  type=PATH msg=audit(01/01/2027 03:39:16.002:2981) : item=0 name=/etc/audit/rules.d/ inode=525020 dev=fd:00 mode=dir,750 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 
+  type=CWD msg=audit(01/01/2027 03:39:16.002:2981) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:16.002:2981) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x556dbacdd390 a2=O_WRONLY|O_CREAT|O_TRUNC a3=0x1b6 items=2 ppid=5469 pid=5482 auid=
+
+== clé xattr_mod · 1 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.998:2977) : proctitle=setcap cap_setuid+ep /opt/soc-tools/cap-id 
+  type=PATH msg=audit(01/01/2027 03:39:15.998:2977) : item=0 name=(null) inode=393232 dev=fd:00 mode=file,755 ouid=root ogid=stagiaire rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fve
+  type=CWD msg=audit(01/01/2027 03:39:15.998:2977) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.998:2977) : arch=x86_64 syscall=fsetxattr success=yes exit=0 a0=0x3 a1=0x7f719182e05a a2=0x7ffd0ff377e0 a3=0x14 items=1 ppid=5482 pid=5498 auid=stagiaire uid
+
+== clé perm_mod · 35 événement(s) SYSCALL ==
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.966:2928) : proctitle=useradd -m -s /bin/bash support 
+  type=PATH msg=audit(01/01/2027 03:39:15.966:2928) : item=0 name=/home/support inode=302271 dev=fd:00 mode=dir,000 ouid=root ogid=stagiaire rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 c
+  type=CWD msg=audit(01/01/2027 03:39:15.966:2928) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.966:2928) : arch=x86_64 syscall=chown success=yes exit=0 a0=0x7ffc42279a80 a1=root a2=0x0 a3=0x40 items=1 ppid=5482 pid=5486 auid=stagiaire uid=stagiaire gid
+  type=PROCTITLE msg=audit(01/01/2027 03:39:15.966:2929) : proctitle=useradd -m -s /bin/bash support 
+  type=PATH msg=audit(01/01/2027 03:39:15.966:2929) : item=0 name=/home/support inode=302271 dev=fd:00 mode=dir,000 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fv
+  type=CWD msg=audit(01/01/2027 03:39:15.966:2929) : cwd=/home/stagiaire 
+  type=SYSCALL msg=audit(01/01/2027 03:39:15.966:2929) : arch=x86_64 syscall=chmod success=yes exit=0 a0=0x7ffc42279a80 a1=0755 a2=0x0 a3=0x40 items=1 ppid=5482 pid=5486 auid=stagiaire uid=stagiaire gid
+
+== Marqueur USER de début de scénario (journal courant, avant rotation) ==
+  type=USER msg=audit(1798774714.470:2435): pid=4732 uid=0 auid=1000 ses=59 subj=unconfined msg='text=DEBUT-SCENARIO-518 regles chargees 2027-01-01T03:38:34+00:00 exe="/usr/sbin/auditctl" hostname=? addr=? terminal=? res=s
+  type=USER msg=audit(1798774727.096:2532): pid=4908 uid=0 auid=1000 ses=62 subj=unconfined msg='text=DEBUT-SCENARIO-518 regles chargees 2027-01-01T03:38:47+00:00 exe="/usr/sbin/auditctl" hostname=? addr=? terminal=? res=s
+  type=USER msg=audit(1798774426.106:298): pid=3094 uid=0 auid=1000 ses=21 subj=unconfined msg='text=DEBUT-SCENARIO-518 regles chargees 2027-01-01T03:33:46+00:00 exe="/usr/sbin/auditctl" hostname=? addr=? terminal=? res=su

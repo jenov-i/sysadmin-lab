@@ -1,0 +1,142 @@
+==== lab-linux-04 (192.168.99.14) · 07-journal-detection.sh · 2027-01-01 04:41:06 WAT · code 0 ====
+=== Journal de détection · projet 11-518 (auditd) ===
+Journal source : /var/log/audit/scenario-518.log
+SHA-256        : bf01434f65b6e7db86553faa50ec0f484541c5226aae153441a8171a4f2ec0d6
+Taille         : 126 événements audit clés (sur 131 enregistrements SYSCALL)
+Attribution    : 103 événements auid=1001 (stagiaire) · 23 autres (auid 1000, administration)
+
+Clé                Total Auid 1001 Auid 1000  Comportements observés (auid 1001)
+--------------------------------------------------------------------------------------------------
+priv_suid_exec        23        22         1  suid-backdoor×4, id×3, sudo×2          Exécution SUID root (sudo, binaire dérobé, descendance)
+priv_cred_change      46        25        21  sudo×20, sshd×3, (systemd)×1           Changement d’identité (setuid/setresuid/setreuid)
+priv_cap_change        6         5         1  setpriv×3, setcap×1, sudo×1            Changement de capacités processus (capset)
+sudoers_mod            2         2         0  suid-backdoor×1, chmod×1               Modification des règles sudoers
+identity_mod           8         8         0  useradd×8                              Création/modification de compte (passwd/shadow/group)
+cron_mod               3         3         0  suid-backdoor×2, chmod×1               Dépôt ou modification de tâche cron
+kernel_module          1         1         0  insmod×1                               Tentative de chargement de module noyau
+audit_tamper           1         1         0  suid-backdoor×1                        Altération des règles ou de la configuration d’audit
+xattr_mod              1         1         0  setcap×1                               Attribut étendu / capacité fichier (setcap)
+perm_mod              35        35         0  useradd×35                             Changement de permissions ou de propriétaire
+
+=== Verdict par scénario attendu (auid=1001) ===
+  [DÉTECTÉ] priv_suid_exec      22 événement(s) · Exécution SUID root (sudo, binaire dérobé, descendance)
+  [DÉTECTÉ] priv_cred_change    25 événement(s) · Changement d’identité (setuid/setresuid/setreuid)
+  [DÉTECTÉ] priv_cap_change      5 événement(s) · Changement de capacités processus (capset)
+  [DÉTECTÉ] sudoers_mod          2 événement(s) · Modification des règles sudoers
+  [DÉTECTÉ] identity_mod         8 événement(s) · Création/modification de compte (passwd/shadow/group)
+  [DÉTECTÉ] cron_mod             3 événement(s) · Dépôt ou modification de tâche cron
+  [DÉTECTÉ] kernel_module        1 événement(s) · Tentative de chargement de module noyau
+  [DÉTECTÉ] audit_tamper         1 événement(s) · Altération des règles ou de la configuration d’audit
+  [DÉTECTÉ] xattr_mod            1 événement(s) · Attribut étendu / capacité fichier (setcap)
+  [DÉTECTÉ] perm_mod            35 événement(s) · Changement de permissions ou de propriétaire
+  => 10/10 scénarios détectés
+
+Plage temporelle de la chaîne simulée : 2027-01-01 03:39:15 UTC → 03:39:16 UTC
+
+=== Détail chronologique des événements auid=1001 ===
+  03:39:15 priv_cred_change setreuid     comm=sshd          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setreuid     comm=(systemd)     uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_suid_exec   execve       comm=sudo          uid=1001→euid=0 ok    exit=0 path=/usr/bin/sudo
+  03:39:15 priv_cred_change setresuid    comm=sudo          uid=0→euid=1 ok    exit=0
+  03:39:15 priv_cred_change setresuid    comm=sudo          uid=0→euid=1 ok    exit=0
+  03:39:15 priv_cred_change setresuid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresgid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresgid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresuid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresgid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresgid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_cred_change setresuid    comm=sudo          uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_suid_exec   execve       comm=suid-backdoor uid=1001→euid=0 ok    exit=0 path=/opt/soc-tools/suid-backdoor
+  03:39:15 priv_suid_exec   execve       comm=id            uid=1001→euid=0 ok    exit=0 path=/usr/bin/id
+  03:39:15 priv_suid_exec   execve       comm=id            uid=1001→euid=0 ok    exit=0 path=/usr/bin/id
+  03:39:15 priv_suid_exec   execve       comm=suid-backdoor uid=1001→euid=0 ok    exit=0 path=/opt/soc-tools/suid-backdoor
+  03:39:15 sudoers_mod      openat       comm=suid-backdoor uid=1001→euid=0 ok    exit=3 path=/etc/sudoers.d/90-support
+  03:39:15 priv_suid_exec   execve       comm=chmod         uid=1001→euid=0 ok    exit=0 path=/usr/bin/chmod
+  03:39:15 sudoers_mod      fchmodat     comm=chmod         uid=1001→euid=0 ok    exit=0 path=/etc/sudoers.d/90-support
+  03:39:15 priv_suid_exec   execve       comm=visudo        uid=1001→euid=0 ok    exit=0 path=/usr/sbin/visudo
+  03:39:15 priv_suid_exec   execve       comm=useradd       uid=1001→euid=0 ok    exit=0 path=/usr/sbin/useradd
+  03:39:15 identity_mod     openat       comm=useradd       uid=1001→euid=0 ok    exit=5 path=/etc/passwd
+  03:39:15 identity_mod     openat       comm=useradd       uid=1001→euid=0 ok    exit=6 path=/etc/group
+  03:39:15 identity_mod     openat       comm=useradd       uid=1001→euid=0 ok    exit=7 path=/etc/gshadow
+  03:39:15 identity_mod     openat       comm=useradd       uid=1001→euid=0 ok    exit=10 path=/etc/shadow
+  03:39:15 perm_mod         chown        comm=useradd       uid=1001→euid=0 ok    exit=0 path=/home/support
+  03:39:15 perm_mod         chmod        comm=useradd       uid=1001→euid=0 ok    exit=0 path=/home/support
+  03:39:15 perm_mod         chown        comm=useradd       uid=1001→euid=0 ok    exit=0 path=/home/support
+  03:39:15 perm_mod         chown        comm=useradd       uid=1001→euid=0 ok    exit=0 path=/home/support
+  03:39:15 perm_mod         chmod        comm=useradd       uid=1001→euid=0 ok    exit=0 path=/home/support
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 identity_mod     rename       comm=useradd       uid=1001→euid=0 ok    exit=0 path=/etc/passwd
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 identity_mod     rename       comm=useradd       uid=1001→euid=0 ok    exit=0 path=/etc/shadow
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 identity_mod     rename       comm=useradd       uid=1001→euid=0 ok    exit=0 path=/etc/group
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 identity_mod     rename       comm=useradd       uid=1001→euid=0 ok    exit=0 path=/etc/gshadow
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchown       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 perm_mod         fchmod       comm=useradd       uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_suid_exec   execve       comm=tail          uid=1001→euid=0 ok    exit=0 path=/usr/bin/tail
+  03:39:15 cron_mod         openat       comm=suid-backdoor uid=1001→euid=0 ok    exit=3 path=/etc/cron.d/soc-update
+  03:39:15 cron_mod         openat       comm=suid-backdoor uid=1001→euid=0 ok    exit=3 path=/etc/cron.d/soc-update
+  03:39:15 priv_suid_exec   execve       comm=chmod         uid=1001→euid=0 ok    exit=0 path=/usr/bin/chmod
+  03:39:15 cron_mod         fchmodat     comm=chmod         uid=1001→euid=0 ok    exit=0 path=/etc/cron.d/soc-update
+  03:39:15 priv_suid_exec   execve       comm=python3       uid=1001→euid=0 ok    exit=0 path=/usr/bin/python3
+  03:39:15 priv_suid_exec   execve       comm=cp            uid=1001→euid=0 ok    exit=0 path=/usr/bin/cp
+  03:39:15 priv_suid_exec   execve       comm=setcap        uid=1001→euid=0 ok    exit=0 path=/usr/sbin/setcap
+  03:39:15 priv_cap_change  capset       comm=setcap        uid=1001→euid=0 ok    exit=0
+  03:39:15 xattr_mod        fsetxattr    comm=setcap        uid=1001→euid=0 ok    exit=0
+  03:39:15 priv_suid_exec   execve       comm=getcap        uid=1001→euid=0 ok    exit=0 path=/usr/sbin/getcap
+  03:39:15 priv_suid_exec   execve       comm=insmod        uid=1001→euid=0 ok    exit=0 path=/usr/sbin/insmod
+  03:39:16 kernel_module    finit_module comm=insmod        uid=1001→euid=0 échec exit=-8
+  03:39:16 audit_tamper     openat       comm=suid-backdoor uid=1001→euid=0 ok    exit=3 path=/etc/audit/rules.d/99-tamper.rules
+  03:39:16 priv_suid_exec   execve       comm=setpriv       uid=1001→euid=0 ok    exit=0 path=/usr/bin/setpriv
+  03:39:16 priv_cap_change  capset       comm=setpriv       uid=1001→euid=0 ok    exit=0
+  03:39:16 priv_cap_change  capset       comm=setpriv       uid=1001→euid=0 ok    exit=0
+  03:39:16 priv_suid_exec   execve       comm=id            uid=1001→euid=0 ok    exit=0 path=/usr/bin/id
+  03:39:16 priv_suid_exec   execve       comm=suid-backdoor uid=1001→euid=0 ok    exit=0 path=/opt/soc-tools/suid-backdoor
+  03:39:16 priv_suid_exec   execve       comm=stat          uid=1001→euid=0 ok    exit=0 path=/usr/bin/stat
+  03:39:16 priv_suid_exec   execve       comm=suid-backdoor uid=1001→euid=0 ok    exit=0 path=/opt/soc-tools/suid-backdoor
+  03:39:16 priv_suid_exec   execve       comm=setpriv       uid=1001→euid=0 ok    exit=0 path=/usr/bin/setpriv
+  03:39:16 priv_cap_change  capset       comm=setpriv       uid=1001→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setreuid     comm=runuser       uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_suid_exec   execve       comm=sudo          uid=1002→euid=0 ok    exit=0 path=/usr/bin/sudo
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=0→euid=1 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=0→euid=1 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=0→euid=1 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresgid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresgid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresgid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresgid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setgid       comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cap_change  capset       comm=sudo          uid=1002→euid=0 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sshd          uid=0→euid=1001 ok    exit=0
+  03:39:16 priv_cred_change setresuid    comm=sshd          uid=0→euid=1001 ok    exit=0
+
+Lecture : chaque ligne est un événement SYSCALL réel produit par une règle de
+55-soc-privileges.rules ; 'échec' signale une tentative tracée même refusée.
