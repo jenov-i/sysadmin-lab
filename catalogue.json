@@ -6168,9 +6168,9 @@
       "level": "Intermédiaire",
       "title": "Écrire des règles de détection Sigma et les convertir pour un SIEM",
       "deliverable": "Dix règles testées sur des logs",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "11-cybersecurite-defensive/512-ecrire-des-regles-de-detection-sigma-et-les-convertir-pour-u",
+      "published_at": "2027-01-01"
     },
     {
       "id": "11-513",

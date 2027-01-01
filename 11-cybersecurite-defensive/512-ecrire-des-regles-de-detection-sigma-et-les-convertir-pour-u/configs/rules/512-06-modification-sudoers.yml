@@ -1,0 +1,21 @@
+title: Modification des fichiers sudoers
+id: 34c3c206-3ade-4d74-af90-36bcecd1128c
+status: test
+description: Détecte la création ou la modification de /etc/sudoers ou d'un fichier sous /etc/sudoers.d/, permettant à un attaquant d'obtenir des droits d'administration.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.privilege-escalation
+    - attack.persistence
+    - attack.t1548.003
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        - TargetFilename: '/etc/sudoers'
+        - TargetFilename|startswith: '/etc/sudoers.d/'
+    condition: selection
+falsepositives:
+    - Modification légitime par un administrateur ou un outil de configuration
+level: high
