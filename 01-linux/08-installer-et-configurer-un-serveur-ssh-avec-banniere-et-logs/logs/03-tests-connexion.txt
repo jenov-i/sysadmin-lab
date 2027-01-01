@@ -1,0 +1,83 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/03-tester-connexions.sh
+[2027-01-01 17:58:21 · 1.0s · code 0]
+offset journal avant tests : 11 lignes
+compte ops : uid=1000(ops) gid=1000(ops) groups=1000(ops)
+mot de passe : L 2027-01-01
+clé publique ops : SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio
+
+=== 1. Connexion ops par clé : bannière + commande ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+id=ops uid=1000
+hote=srv-ssh
+session=127.0.0.1 55362 127.0.0.1 22
+code=0
+
+=== 2. Clé non autorisée pour ops ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+ops@127.0.0.1: Permission denied (publickey).
+code=255
+
+=== 3. Compte inconnu avec la clé autorisée ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+inconnu@127.0.0.1: Permission denied (publickey).
+code=255
+
+=== 4. Méthode mot de passe pour ops ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+ops@127.0.0.1: Permission denied (publickey).
+code=255
+
+=== 5. root depuis 127.0.0.1 avec une clé pourtant autorisée ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+root@127.0.0.1: Permission denied (publickey).
+code=255
+clés de test retirées de /root/.ssh/authorized_keys : 0
+
+=== 6. Quatre mauvaises clés successives (MaxAuthTries 3) ===
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************
+Received disconnect from 127.0.0.1 port 22:2: Too many authentication failures
+Disconnected from 127.0.0.1 port 22
+code=255
+
+=== Bilan des tests ===
+1. ops clé autorisée + bannière           code=0 | hote=srv-ssh session=127.0.0.1 55362 127.0.0.1 22 
+2. ops clé non autorisée                   code=255 | ops@127.0.0.1: Permission denied (publickey).
+ 
+3. compte inconnu                            code=255 | inconnu@127.0.0.1: Permission denied (publickey).
+ 
+4. mot de passe désactivé (ops)            code=255 | ops@127.0.0.1: Permission denied (publickey).
+ 
+5. root depuis 127.0.0.1 (clé valide)       code=255 | root@127.0.0.1: Permission denied (publickey).
+ 
+6. quatre mauvaises clés (max 3)            code=255 | Received disconnect from 127.0.0.1 port 22:2: Too many authentication failures
+ Disconnected from 127.0.0.1 port 22
+ 
+
+terminé : 2027-01-01T17:58:22+01:00
+

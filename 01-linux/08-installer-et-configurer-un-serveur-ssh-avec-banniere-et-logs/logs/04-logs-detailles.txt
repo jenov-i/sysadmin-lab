@@ -1,0 +1,66 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/04-extraire-journal.sh
+[2027-01-01 17:58:22 · 0.2s · code 0]
+=== Journal dédié ===
+-rw-r----- 1 root adm 8311 Jan  1 17:58 /var/log/ssh/sshd.log
+lignes : 59
+octets : 8311
+offset avant tests : 11
+
+=== Empreinte SHA-256 du journal complet ===
+a965cb8967f61dcc02ee00c5a955897e129f9938b530677a048c3944ae65d85a  /var/log/ssh/sshd.log
+
+=== Extrait réel depuis le début des tests ===
+2027-01-01T17:58:22.071595+01:00 srv-ssh sshd-session[1969]:  Connection from 127.0.0.1 port 55350 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.080804+01:00 srv-ssh sshd-session[1969]:  Connection closed by 127.0.0.1 port 55350 [preauth]
+2027-01-01T17:58:22.081720+01:00 srv-ssh sshd[1906]:  srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+2027-01-01T17:58:22.100107+01:00 srv-ssh sshd-session[1978]:  Connection from 127.0.0.1 port 55362 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.159236+01:00 srv-ssh sshd-session[1978]:  Accepted key ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio found at /home/ops/.ssh/authorized_keys:1
+2027-01-01T17:58:22.166501+01:00 srv-ssh sshd-session[1978]:  Postponed publickey for ops from 127.0.0.1 port 55362 ssh2 [preauth]
+2027-01-01T17:58:22.166674+01:00 srv-ssh sshd-session[1978]:  Accepted key ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio found at /home/ops/.ssh/authorized_keys:1
+2027-01-01T17:58:22.177957+01:00 srv-ssh sshd-session[1978]:  Accepted publickey for ops from 127.0.0.1 port 55362 ssh2: ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio
+2027-01-01T17:58:22.179475+01:00 srv-ssh sshd-session[1978]:  pam_unix(sshd:session): session opened for user ops(uid=1000) by ops(uid=0)
+2027-01-01T17:58:22.324810+01:00 srv-ssh sshd-session[1978]:  User child is on pid 1998
+2027-01-01T17:58:22.325911+01:00 srv-ssh sshd-session[1998]:  Starting session: command for ops from 127.0.0.1 port 55362 id 0
+2027-01-01T17:58:22.329669+01:00 srv-ssh sshd-session[1998]:  Received disconnect from 127.0.0.1 port 55362:11: disconnected by user
+2027-01-01T17:58:22.329772+01:00 srv-ssh sshd-session[1998]:  Disconnected from user ops 127.0.0.1 port 55362
+2027-01-01T17:58:22.330018+01:00 srv-ssh sshd-session[1978]:  pam_unix(sshd:session): session closed for user ops
+2027-01-01T17:58:22.343724+01:00 srv-ssh sshd-session[2013]:  Connection from 127.0.0.1 port 50396 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.404414+01:00 srv-ssh sshd-session[2013]:  Failed publickey for ops from 127.0.0.1 port 50396 ssh2: ED25519 SHA256:GeIE/KozC1I7bSjTmKKR393zN4NpXe3OVFEAahEy20s
+2027-01-01T17:58:22.412406+01:00 srv-ssh sshd-session[2013]:  Connection closed by authenticating user ops 127.0.0.1 port 50396 [preauth]
+2027-01-01T17:58:22.432707+01:00 srv-ssh sshd-session[2024]:  Connection from 127.0.0.1 port 50402 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.487425+01:00 srv-ssh sshd-session[2024]:  Invalid user inconnu from 127.0.0.1 port 50402
+2027-01-01T17:58:22.500883+01:00 srv-ssh sshd-session[2024]:  Connection closed by invalid user inconnu 127.0.0.1 port 50402 [preauth]
+2027-01-01T17:58:22.523163+01:00 srv-ssh sshd-session[2035]:  Connection from 127.0.0.1 port 50406 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.591702+01:00 srv-ssh sshd-session[2035]:  Connection closed by authenticating user ops 127.0.0.1 port 50406 [preauth]
+2027-01-01T17:58:22.612311+01:00 srv-ssh sshd-session[2048]:  Connection from 127.0.0.1 port 50410 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.674604+01:00 srv-ssh sshd-session[2048]:  Accepted key ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio found at /root/.ssh/authorized_keys:2
+2027-01-01T17:58:22.682322+01:00 srv-ssh sshd-session[2048]:  Postponed publickey for root from 127.0.0.1 port 50410 ssh2 [preauth]
+2027-01-01T17:58:22.682586+01:00 srv-ssh sshd-session[2048]:  Accepted key ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio found at /root/.ssh/authorized_keys:2
+2027-01-01T17:58:22.686510+01:00 srv-ssh sshd-session[2048]:  ROOT LOGIN REFUSED FROM 127.0.0.1 port 50410
+2027-01-01T17:58:22.686678+01:00 srv-ssh sshd-session[2048]:  Failed publickey for root from 127.0.0.1 port 50410 ssh2: ED25519 SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio
+2027-01-01T17:58:22.690627+01:00 srv-ssh sshd-session[2048]:  ROOT LOGIN REFUSED FROM 127.0.0.1 port 50410 [preauth]
+2027-01-01T17:58:22.691881+01:00 srv-ssh sshd-session[2048]:  Connection closed by authenticating user root 127.0.0.1 port 50410 [preauth]
+2027-01-01T17:58:22.721341+01:00 srv-ssh sshd-session[2062]:  Connection from 127.0.0.1 port 50412 on 127.0.0.1 port 22 rdomain ""
+2027-01-01T17:58:22.786428+01:00 srv-ssh sshd-session[2062]:  Failed publickey for ops from 127.0.0.1 port 50412 ssh2: ED25519 SHA256:GeIE/KozC1I7bSjTmKKR393zN4NpXe3OVFEAahEy20s
+2027-01-01T17:58:22.794047+01:00 srv-ssh sshd-session[2062]:  Failed publickey for ops from 127.0.0.1 port 50412 ssh2: ED25519 SHA256:MvncoOcvn2XEZfr5VHPXnRDUlk8Gp/6IpnWk4pDPEtk
+2027-01-01T17:58:22.802847+01:00 srv-ssh sshd-session[2062]:  Failed publickey for ops from 127.0.0.1 port 50412 ssh2: ED25519 SHA256:IZCby4Kpb4zkclG5iezTNqer/+OXAyKyVs9zd/b0hcI
+2027-01-01T17:58:22.810711+01:00 srv-ssh sshd-session[2062]:  error: maximum authentication attempts exceeded for ops from 127.0.0.1 port 50412 ssh2 [preauth]
+2027-01-01T17:58:22.810937+01:00 srv-ssh sshd-session[2062]:  Disconnecting authenticating user ops 127.0.0.1 port 50412: Too many authentication failures [preauth]
+2027-01-01T17:58:22.816260+01:00 srv-ssh sshd[1906]:  srclimit_penalise: 127.0.0.1/32: activating ipv4 penalty of 17 seconds for penalty: failed authentication
+2027-01-01T17:58:22.823681+01:00 srv-ssh sshd-session[1946]:  Received disconnect from 10.0.2.2 port 38408:11: disconnected by user
+2027-01-01T17:58:22.823815+01:00 srv-ssh sshd-session[1946]:  Disconnected from user root 10.0.2.2 port 38408
+2027-01-01T17:58:22.824656+01:00 srv-ssh sshd-session[1939]:  pam_unix(sshd:session): session closed for user root
+2027-01-01T17:58:22.874488+01:00 srv-ssh sshd-session[2074]:  Connection from 10.0.2.2 port 38420 on 10.0.2.15 port 22 rdomain ""
+2027-01-01T17:58:22.957051+01:00 srv-ssh sshd-session[2074]:  Accepted key ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw found at /root/.ssh/authorized_keys:1
+2027-01-01T17:58:22.964807+01:00 srv-ssh sshd-session[2074]:  Postponed publickey for root from 10.0.2.2 port 38420 ssh2 [preauth]
+2027-01-01T17:58:22.964970+01:00 srv-ssh sshd-session[2074]:  Accepted key ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw found at /root/.ssh/authorized_keys:1
+2027-01-01T17:58:22.977343+01:00 srv-ssh sshd-session[2074]:  Accepted publickey for root from 10.0.2.2 port 38420 ssh2: ED25519 SHA256:9Ew88Lvc+Y/izsPOOv7ivOfadgiokpRuOkV79yOo7Zw
+2027-01-01T17:58:22.979263+01:00 srv-ssh sshd-session[2074]:  pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2027-01-01T17:58:23.020904+01:00 srv-ssh sshd-session[2074]:  User child is on pid 2081
+2027-01-01T17:58:23.024025+01:00 srv-ssh sshd-session[2081]:  Starting session: command for root from 10.0.2.2 port 38420 id 0
+
+lignes dans l'extrait : 48
+terminé : 2027-01-01T17:58:23+01:00
+

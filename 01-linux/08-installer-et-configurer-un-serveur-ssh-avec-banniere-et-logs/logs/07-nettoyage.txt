@@ -1,0 +1,36 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/07-nettoyer-et-verifier.sh
+[2027-01-01 18:00:19 · 0.2s · code 0]
+=== Nettoyage ===
+clé privée de test supprimée : oui
+
+-- aucune clé privée dans /root/projet ni dans /home/ops --
+fichiers clés privées trouvés : 0
+
+-- état final du service --
+ssh     : enabled=enabled active=active
+rsyslog : enabled=enabled active=active
+sshd -t : OK
+  maxauthtries 3
+  permitrootlogin no
+  pubkeyauthentication yes
+  passwordauthentication no
+  banner /etc/issue.net
+  loglevel VERBOSE
+  syslogfacility AUTH
+  allowusers ops
+  allowusers root
+
+-- configuration et preuves conservées --
+3cceb695b2388ddd91efb6fad1ef7a08010fad773673177604ea98780571100a  /etc/ssh/sshd_config.d/10-lab-ssh.conf
+2550aa9304980d34cde4af99779c8188629a4e41e3c7534becfb6cdb2b86a1b6  /etc/ssh/sshd_config
+c595b423e01ec2e7c39b4a3d6caae4b1883942096179c81838a6047eb344a646  /etc/issue.net
+78bc9629ce74535a6ee8bea37b8ed403e68d11a3a87a770694b9d625cf5ffd4d  /etc/rsyslog.d/10-ssh.conf
+-rw-r----- 1 root adm 28963 Jan  1 18:00 /var/log/ssh/sshd.log
+lignes journal : 212 — octets : 28963
+compte ops : uid=1000(ops) gid=1000(ops) groups=1000(ops) — mot de passe : L
+clé publique ops autorisée : SHA256:zvfzkTNqW8Z9W4IDowFy29BiuNMeYa3hgWnmb89Zpio — 1 ligne(s)
+
+terminé : 2027-01-01T18:00:19+01:00
+
