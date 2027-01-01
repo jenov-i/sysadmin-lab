@@ -1,0 +1,5 @@
+*******************************************************************************
+*  Laboratoire sysadmin-lab - acces SSH reserve                              *
+*  Toute connexion est journalisee : compte, cle, adresse et horodatage.     *
+*  Toute tentative non autorisee est enregistree et pourra etre signalee.    *
+*******************************************************************************

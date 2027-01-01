@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="700" fill="#f7f9fc"/>
+  <text x="40" y="52" font-size="28" font-weight="bold" fill="#1b2a41">Serveur SSH avec bannière et logs détaillés</text>
+  <text x="40" y="82" font-size="16" fill="#51637a">Debian 13 · sshd 10.0 · clé publique seule · bannière /etc/issue.net · journal dédié /var/log/ssh/sshd.log</text>
+
+  <!-- clients -->
+  <rect x="45" y="150" width="250" height="330" rx="10" fill="#e3edf9" stroke="#4a7dbd" stroke-width="2"/>
+  <text x="170" y="182" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b2a41">Clients SSH</text>
+  <line x1="65" y1="196" x2="275" y2="196" stroke="#b9cde6"/>
+  <text x="65" y="224" font-size="13" font-weight="bold" fill="#1b2a41">Poste hôte (administration)</text>
+  <text x="65" y="246" font-size="12" fill="#1b2a41">redirection QEMU 2222 → 22</text>
+  <text x="65" y="266" font-size="12" fill="#51637a">source vue par sshd : 10.0.2.2</text>
+  <text x="65" y="286" font-size="12" fill="#51637a">clé ed25519, root par clé</text>
+  <line x1="65" y1="306" x2="275" y2="306" stroke="#d5dde8"/>
+  <text x="65" y="334" font-size="13" font-weight="bold" fill="#1b2a41">Client ops (depuis la VM)</text>
+  <text x="65" y="356" font-size="12" fill="#1b2a41">ops@127.0.0.1</text>
+  <text x="65" y="376" font-size="12" fill="#51637a">clé ed25519 autorisée</text>
+  <text x="65" y="396" font-size="12" fill="#51637a">mot de passe verrouillé</text>
+  <text x="65" y="424" font-size="12" fill="#2f6b3a">bannière affichée à chaque</text>
+  <text x="65" y="442" font-size="12" fill="#2f6b3a">connexion, avant authentification</text>
+
+  <!-- flèche clients -> sshd -->
+  <line x1="295" y1="315" x2="365" y2="315" stroke="#4a7dbd" stroke-width="2"/>
+  <polygon points="365,309 377,315 365,321" fill="#4a7dbd"/>
+  <text x="330" y="300" text-anchor="middle" font-size="11" fill="#51637a">TCP 22</text>
+
+  <!-- srv-ssh -->
+  <rect x="377" y="125" width="400" height="410" rx="10" fill="#ffffff" stroke="#1b2a41" stroke-width="2"/>
+  <text x="577" y="157" text-anchor="middle" font-size="18" font-weight="bold" fill="#1b2a41">srv-ssh</text>
+  <text x="577" y="179" text-anchor="middle" font-size="12" fill="#51637a">Debian 13.2 · 2 vCPU · 2 Go · 10.0.2.15</text>
+  <line x1="397" y1="193" x2="757" y2="193" stroke="#d5dde8"/>
+
+  <rect x="397" y="207" width="360" height="86" rx="8" fill="#eef3fa" stroke="#c3d4e8"/>
+  <text x="411" y="230" font-size="13" font-weight="bold" fill="#1b2a41">bannière — /etc/issue.net</text>
+  <text x="411" y="252" font-size="12" fill="#1b2a41">Banner /etc/issue.net</text>
+  <text x="411" y="272" font-size="12" fill="#51637a">texte ASCII affiché avant toute authentification</text>
+
+  <rect x="397" y="303" width="360" height="106" rx="8" fill="#eef3fa" stroke="#c3d4e8"/>
+  <text x="411" y="326" font-size="13" font-weight="bold" fill="#1b2a41">authentification et accès</text>
+  <text x="411" y="346" font-size="12" fill="#1b2a41">PublicKey yes · Password no</text>
+  <text x="411" y="365" font-size="12" fill="#1b2a41">KbdInteractive no · PermitEmptyPasswords no</text>
+  <text x="411" y="384" font-size="12" fill="#1b2a41">AllowUsers ops root · MaxAuthTries 3</text>
+  <text x="411" y="403" font-size="11" fill="#51637a">Match 10.0.2.2 → PermitRootLogin prohibit-password · LoginGraceTime 20</text>
+
+  <rect x="397" y="419" width="360" height="100" rx="8" fill="#eef3fa" stroke="#c3d4e8"/>
+  <text x="411" y="442" font-size="13" font-weight="bold" fill="#1b2a41">durcissement</text>
+  <text x="411" y="464" font-size="12" fill="#1b2a41">PermitRootLogin no (global) · PrintMotd no</text>
+  <text x="411" y="484" font-size="12" fill="#1b2a41">X11Forwarding no · AllowTcpForwarding no</text>
+  <text x="411" y="504" font-size="12" fill="#1b2a41">ClientAliveInterval 300 · ClientAliveCountMax 2</text>
+
+  <!-- flèche sshd -> logs -->
+  <line x1="777" y1="315" x2="847" y2="315" stroke="#1b2a41" stroke-width="2"/>
+  <polygon points="847,309 859,315 847,321" fill="#1b2a41"/>
+  <text x="817" y="300" text-anchor="middle" font-size="11" fill="#51637a">syslog</text>
+
+  <!-- journalisation -->
+  <rect x="859" y="145" width="298" height="360" rx="10" fill="#eaf4ec" stroke="#2f6b3a" stroke-width="2"/>
+  <text x="1008" y="175" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b2a41">Journalisation détaillée</text>
+  <line x1="879" y1="189" x2="1137" y2="189" stroke="#bcd8c3"/>
+  <text x="879" y="214" font-size="12" font-weight="bold" fill="#1b2a41">sshd — LogLevel VERBOSE</text>
+  <text x="879" y="234" font-size="12" fill="#1b2a41">SyslogFacility AUTH</text>
+  <text x="879" y="254" font-size="12" fill="#51637a">clé, empreinte, compte, IP, port</text>
+  <line x1="879" y1="272" x2="1137" y2="272" stroke="#d5e5da"/>
+  <text x="879" y="296" font-size="12" font-weight="bold" fill="#1b2a41">rsyslog — 10-ssh.conf</text>
+  <text x="879" y="316" font-size="12" fill="#1b2a41">programname sshd → fichier dédié</text>
+  <text x="879" y="336" font-size="12" fill="#1b2a41">template RFC 3339, hôte, tag/PID</text>
+  <text x="879" y="360" font-size="12" font-weight="bold" fill="#1b2a41">/var/log/ssh/sshd.log</text>
+  <text x="879" y="380" font-size="12" fill="#51637a">0640 root:adm · 750 root:adm</text>
+  <line x1="879" y1="396" x2="1137" y2="396" stroke="#d5e5da"/>
+  <text x="879" y="420" font-size="11" fill="#1b2a41">Accepted publickey for ops …</text>
+  <text x="879" y="438" font-size="11" fill="#1b2a41">Found matching ED25519 key SHA256:…</text>
+  <text x="879" y="456" font-size="11" fill="#1b2a41">Invalid user inconnu from 127.0.0.1 …</text>
+  <text x="879" y="474" font-size="11" fill="#1b2a41">maximum authentication attempts exceeded</text>
+  <text x="879" y="492" font-size="12" fill="#2f6b3a">journald conservé en parallèle</text>
+
+  <!-- bandeau bas -->
+  <rect x="45" y="572" width="1112" height="100" rx="10" fill="#ffffff" stroke="#d5dde8"/>
+  <text x="65" y="600" font-size="14" font-weight="bold" fill="#1b2a41">Preuves exécutées</text>
+  <text x="65" y="624" font-size="13" fill="#51637a">• connexion ops par clé avec bannière, commande distante exécutée · sshd -t OK et sshd -T relu avant/après redémarrage</text>
+  <text x="65" y="644" font-size="13" fill="#51637a">• refus : clé non autorisée, compte inconnu, mot de passe désactivé, root hors 10.0.2.2, 4 clés → MaxAuthTries 3</text>
+  <text x="65" y="664" font-size="13" fill="#51637a">• journal dédié réel avec empreintes de clés et comptes refusés · clé privée de test supprimée au nettoyage</text>
+</svg>

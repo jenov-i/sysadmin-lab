@@ -116,9 +116,9 @@
       "level": "Débutant",
       "title": "Installer et configurer un serveur SSH avec bannière et logs détaillés",
       "deliverable": "Config sshd et tests de connexion",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "01-linux/08-installer-et-configurer-un-serveur-ssh-avec-banniere-et-logs",
+      "published_at": "2027-01-01"
     },
     {
       "id": "01-09",

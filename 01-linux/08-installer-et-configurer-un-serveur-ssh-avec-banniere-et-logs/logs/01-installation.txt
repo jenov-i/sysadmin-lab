@@ -1,0 +1,81 @@
+# Transcript — VM srv-ssh
+
+$ bash /root/projet/scripts/01-preparer-serveur.sh
+[2027-01-01 17:53:43 · 5.5s · code 0]
+=== État initial ===
+date    : 2027-01-01T17:53:43+01:00
+système : Debian GNU/Linux 13 (trixie) — noyau 6.12.57+deb13-amd64
+hôte    : debian — IP 10.0.2.15
+
+-- paquets avant travaux --
+openssh-server   installé  1:10.0p1-7+deb13u4
+openssh-client   installé  1:10.0p1-7+deb13u4
+rsyslog          absent
+
+-- service ssh avant configuration --
+enabled=enabled active=active
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=735,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=735,fd=7))
+
+-- réglages sshd effectifs avant --
+  maxauthtries 6
+  permitrootlogin without-password
+  pubkeyauthentication yes
+  passwordauthentication yes
+  kbdinteractiveauthentication no
+  printmotd no
+  banner none
+  loglevel INFO
+  syslogfacility AUTH
+
+-- journal dédié avant --
+ls: cannot access '/var/log/ssh/sshd.log': No such file or directory
+
+-- installation de rsyslog si nécessaire --
+Selecting previously unselected package libestr0:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 32233 files and directories currently installed.)
+Preparing to unpack .../libestr0_0.1.11-2_amd64.deb ...
+Unpacking libestr0:amd64 (0.1.11-2) ...
+Selecting previously unselected package libfastjson4:amd64.
+Preparing to unpack .../libfastjson4_1.2304.0-2_amd64.deb ...
+Unpacking libfastjson4:amd64 (1.2304.0-2) ...
+Selecting previously unselected package liblognorm5:amd64.
+Preparing to unpack .../liblognorm5_2.0.6-5_amd64.deb ...
+Unpacking liblognorm5:amd64 (2.0.6-5) ...
+Selecting previously unselected package rsyslog.
+Preparing to unpack .../rsyslog_8.2504.0-1+deb13u2_amd64.deb ...
+Unpacking rsyslog (8.2504.0-1+deb13u2) ...
+Setting up libestr0:amd64 (0.1.11-2) ...
+Setting up libfastjson4:amd64 (1.2304.0-2) ...
+Setting up liblognorm5:amd64 (2.0.6-5) ...
+Setting up rsyslog (8.2504.0-1+deb13u2) ...
+Created symlink '/etc/systemd/system/syslog.service' → '/usr/lib/systemd/system/rsyslog.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/rsyslog.service' → '/usr/lib/systemd/system/rsyslog.service'.
+Processing triggers for libc-bin (2.41-12) ...
+Processing triggers for man-db (2.13.1-1) ...
+rsyslog version : 8.2504.0-1+deb13u2
+rsyslog         : enabled=enabled active=active
+
+terminé : 2027-01-01T17:53:48+01:00
+
