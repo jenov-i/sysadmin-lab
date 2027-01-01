@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**53 projets publiés** dans **13 catégories**, du 2026-11-15 au 2027-01-01.
+**53 projets publiés** dans **13 catégories**, du 2026-03-08 au 2027-01-01.
 
 ## Comment c'est construit
 

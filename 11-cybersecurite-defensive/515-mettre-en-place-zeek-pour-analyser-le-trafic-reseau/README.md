@@ -136,7 +136,7 @@ Journaux détaillés :
 
 - Durée : environ 55 minutes (relance des VM, installation Zeek 9.0.2, mise au
   point des règles sur les journaux réels, campagne, captures et schéma).
-- Date de publication : 18 décembre 2026.
+- Date de publication : 22 août 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : ajouter `zeekctl` en cluster manager/workers, brancher
   `notice.log`/`eve.json` vers un SIEM, charger des détections communautaires

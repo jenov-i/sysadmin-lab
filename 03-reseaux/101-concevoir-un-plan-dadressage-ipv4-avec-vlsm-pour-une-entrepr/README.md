@@ -164,7 +164,7 @@ Journaux bruts (horodatés, publiés tels quels) :
 - Déroulé : expression du besoin, outil VLSM, préparation et inventaire des VM,
   reproduction et refus, déploiement, vérifications croisées, panne et retour,
   nettoyage, schéma, README et audit.
-- Date de publication : 20 décembre 2026.
+- Date de publication : 2 septembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : appliquer le plan dans un lab routé réel (pfSense/OPNsense ou
   routeurs virtuels), automatiser l’adressage par Ansible, ajouter DHCP/DNS par

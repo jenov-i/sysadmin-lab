@@ -124,7 +124,7 @@ forme des preuves, pas le fonctionnement du service.
 
 - Durée : environ 45 minutes (installation, configuration, test d'alerte,
   captures et schéma).
-- Date de publication : 12 décembre 2026.
+- Date de publication : 10 août 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : ajouter `blackbox_exporter` pour les sondes HTTP/TCP,
   brancher Alertmanager sur un vrai canal (e-mail ou Slack), et superviser les

@@ -177,7 +177,7 @@ Journaux bruts (horodatés, publiés tels quels) :
   interfaces WAN/LAN/DMZ, assistant WebGUI, renommage OPT1 en DMZ, durcissement
   du compte admin, vérifications SSH/pfctl/ping/WebGUI, captures, schéma,
   configuration anonymisée, README et audit.
-- Date de publication : 21 décembre 2026.
+- Date de publication : 14 septembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : créer une machine de test en DMZ et une règle de
   publication de service (NAT + règle WAN), ajouter des règles de filtrage

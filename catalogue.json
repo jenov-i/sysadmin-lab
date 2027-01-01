@@ -34,7 +34,7 @@
       "deliverable": "Fiche d’installation et schéma des partitions",
       "status": "done",
       "slug": "01-linux/01-installation-de-debian-13-avec-partitionnement-lvm",
-      "published_at": "2026-11-15"
+      "published_at": "2026-03-08"
     },
     {
       "id": "01-02",
@@ -46,7 +46,7 @@
       "deliverable": "Procédure et dépôt interne fonctionnel",
       "status": "done",
       "slug": "01-linux/02-depot-apt-local-avec-apt-ftparchive-et-nginx",
-      "published_at": "2026-11-15"
+      "published_at": "2026-03-14"
     },
     {
       "id": "01-03",
@@ -58,7 +58,7 @@
       "deliverable": "Fichiers de configuration commentés",
       "status": "done",
       "slug": "01-linux/03-configuration-reseau-avec-netplan-ip-fixe-passerelle-et-dns",
-      "published_at": "2026-11-15"
+      "published_at": "2026-03-20"
     },
     {
       "id": "01-04",
@@ -70,7 +70,7 @@
       "deliverable": "Trois tâches planifiées et logs de preuve",
       "status": "done",
       "slug": "01-linux/04-planifier-des-taches-avec-cron-et-les-timers-systemd",
-      "published_at": "2026-11-15"
+      "published_at": "2026-04-17"
     },
     {
       "id": "01-05",
@@ -82,7 +82,7 @@
       "deliverable": "Aide-mémoire de 15 commandes testées",
       "status": "done",
       "slug": "01-linux/05-maitriser-journalctl-filtres-priorites-persistance-des-logs",
-      "published_at": "2026-11-15"
+      "published_at": "2026-04-23"
     },
     {
       "id": "01-06",
@@ -94,7 +94,7 @@
       "deliverable": "Vérification de la dérive horaire",
       "status": "done",
       "slug": "01-linux/06-fuseau-horaire-et-synchronisation-ntp-avec-chrony",
-      "published_at": "2026-11-19"
+      "published_at": "2026-05-27"
     },
     {
       "id": "01-07",
@@ -106,7 +106,7 @@
       "deliverable": "Fichier de profil documenté",
       "status": "done",
       "slug": "01-linux/07-personnaliser-le-shell-alias-prompt-bashrc-et-profils-par-ut",
-      "published_at": "2026-11-30"
+      "published_at": "2026-06-25"
     },
     {
       "id": "01-08",
@@ -478,7 +478,7 @@
       "deliverable": "Politique personnalisée et journal des refus",
       "status": "done",
       "slug": "01-linux/38-mettre-en-place-selinux-ou-apparmor-sur-un-service-web-et-co",
-      "published_at": "2026-11-30"
+      "published_at": "2026-06-20"
     },
     {
       "id": "01-39",
@@ -598,7 +598,7 @@
       "deliverable": "Page de statut avec CPU, RAM, disques",
       "status": "done",
       "slug": "01-linux/48-creer-un-tableau-de-bord-d-etat-systeme-en-temps-reel-avec-u",
-      "published_at": "2026-11-30"
+      "published_at": "2026-07-01"
     },
     {
       "id": "01-49",
@@ -622,8 +622,8 @@
       "deliverable": "Serveur de logs et clients configurés",
       "status": "done",
       "slug": "01-linux/50-configurer-rsyslog-pour-centraliser-les-logs-de-plusieurs-serveurs-linux",
-      "published_at": "2026-12-12",
-      "updated_at": "2026-12-12"
+      "published_at": "2026-08-05",
+      "updated_at": "2026-08-05"
     },
     {
       "id": "02-51",
@@ -635,8 +635,8 @@
       "deliverable": "Fiche d’installation et checklist post-installation",
       "status": "done",
       "slug": "02-windows/51-installer-windows-server-2022-et-configurer-les-roles-de-base",
-      "published_at": "2026-12-02",
-      "updated_at": "2026-12-02"
+      "published_at": "2026-07-30",
+      "updated_at": "2026-07-30"
     },
     {
       "id": "02-52",
@@ -744,8 +744,8 @@
       "deliverable": "Domaine fonctionnel avec DNS intégré",
       "status": "done",
       "slug": "02-windows/60-installer-active-directory-avec-un-controleur-de-domaine-principal",
-      "published_at": "2026-12-20",
-      "updated_at": "2026-12-20"
+      "published_at": "2026-08-27",
+      "updated_at": "2026-08-27"
     },
     {
       "id": "02-61",
@@ -1237,7 +1237,7 @@
       "deliverable": "Tableau d’adressage et schéma",
       "status": "done",
       "slug": "03-reseaux/101-concevoir-un-plan-dadressage-ipv4-avec-vlsm-pour-une-entrepr",
-      "published_at": "2026-12-20"
+      "published_at": "2026-09-02"
     },
     {
       "id": "03-102",
@@ -1261,7 +1261,7 @@
       "deliverable": "Tables de routage et captures de ping",
       "status": "done",
       "slug": "03-reseaux/03-configurer-le-routage-statique-entre-trois-routeurs",
-      "published_at": "2026-11-15"
+      "published_at": "2026-04-11"
     },
     {
       "id": "03-104",
@@ -1837,7 +1837,7 @@
       "deliverable": "Maquette de base et captures de l’interface",
       "status": "done",
       "slug": "04-pare-feu-vpn/151-installer-pfsense-en-vm-avec-interfaces-wan-lan-et-dmz",
-      "published_at": "2026-12-21"
+      "published_at": "2026-09-14"
     },
     {
       "id": "04-152",
@@ -1981,7 +1981,7 @@
       "deliverable": "Deux réseaux locaux interconnectés",
       "status": "done",
       "slug": "04-pare-feu-vpn/163-deployer-un-vpn-wireguard-multi-sites-avec-routage",
-      "published_at": "2026-12-01"
+      "published_at": "2026-07-12"
     },
     {
       "id": "04-164",
@@ -2437,7 +2437,7 @@
       "deliverable": "Hôte visible avec 5 métriques",
       "status": "done",
       "slug": "05-supervision/201-installer-zabbix-server-et-superviser-un-premier-hote-linux",
-      "published_at": "2026-12-20"
+      "published_at": "2026-09-08"
     },
     {
       "id": "05-202",
@@ -2605,8 +2605,8 @@
       "deliverable": "Métriques collectées et règles d’alerte",
       "status": "done",
       "slug": "05-supervision/215-mettre-en-place-prometheus-et-node-exporter-sur-plusieurs-serveurs",
-      "published_at": "2026-12-12",
-      "updated_at": "2026-12-12"
+      "published_at": "2026-08-10",
+      "updated_at": "2026-08-10"
     },
     {
       "id": "05-216",
@@ -3794,7 +3794,7 @@
       "deliverable": "Gain d’espace mesuré",
       "status": "done",
       "slug": "07-sauvegarde/314-mettre-en-place-restic-ou-borgbackup-avec-deduplication",
-      "published_at": "2026-12-01"
+      "published_at": "2026-07-07"
     },
     {
       "id": "07-315",
@@ -3842,7 +3842,7 @@
       "deliverable": "NAS avec comptes et quotas",
       "status": "done",
       "slug": "07-sauvegarde/18-serveur-nas-openmediavault-avec-comptes-et-quotas",
-      "published_at": "2026-11-17"
+      "published_at": "2026-05-16"
     },
     {
       "id": "07-319",
@@ -4082,7 +4082,7 @@
       "deliverable": "Service continu pendant une panne",
       "status": "done",
       "slug": "07-sauvegarde/338-cluster-web-haute-disponibilite-keepalived-haproxy",
-      "published_at": "2026-12-01"
+      "published_at": "2026-07-18"
     },
     {
       "id": "07-339",
@@ -4238,7 +4238,7 @@
       "deliverable": "Zones testées avec dig",
       "status": "done",
       "slug": "08-services-reseau/01-serveur-dns-local-avec-bind9-zones-directe-et-inverse",
-      "published_at": "2026-11-15"
+      "published_at": "2026-03-25"
     },
     {
       "id": "08-352",
@@ -4274,7 +4274,7 @@
       "deliverable": "Site sécurisé avec certificat auto-signé",
       "status": "done",
       "slug": "08-services-reseau/354-installer-nginx-et-configurer-un-site-statique-avec-https",
-      "published_at": "2026-11-18"
+      "published_at": "2026-05-22"
     },
     {
       "id": "08-355",
@@ -4322,7 +4322,7 @@
       "deliverable": "Clients synchronisés et vérifiés",
       "status": "done",
       "slug": "08-services-reseau/08-mettre-en-place-un-serveur-ntp-pour-tout-le-reseau",
-      "published_at": "2026-11-15"
+      "published_at": "2026-04-29"
     },
     {
       "id": "08-359",
@@ -4526,7 +4526,7 @@
       "deliverable": "Réplique synchronisée",
       "status": "done",
       "slug": "08-services-reseau/75-serveur-de-base-de-donnees-mariadb-avec-replication",
-      "published_at": "2026-11-15"
+      "published_at": "2026-05-10"
     },
     {
       "id": "08-376",
@@ -5474,7 +5474,7 @@
       "deliverable": "CA racine et certificat serveur émis",
       "status": "done",
       "slug": "10-identite-pki/04-creer-sa-propre-autorite-de-certification-avec-openssl",
-      "published_at": "2026-11-15"
+      "published_at": "2026-04-06"
     },
     {
       "id": "10-455",
@@ -5606,7 +5606,7 @@
       "deliverable": "Port ouvert après authentification",
       "status": "done",
       "slug": "10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap",
-      "published_at": "2026-11-27"
+      "published_at": "2026-06-08"
     },
     {
       "id": "10-466",
@@ -5678,7 +5678,7 @@
       "deliverable": "Chaîne de certification complète",
       "status": "done",
       "slug": "10-identite-pki/471-mettre-en-place-un-pki-a-deux-niveaux-racine-hors-ligne-intermediaire-en-ligne",
-      "published_at": "2026-12-01"
+      "published_at": "2026-07-24"
     },
     {
       "id": "10-472",
@@ -6062,7 +6062,7 @@
       "deliverable": "Script de détection et rapport",
       "status": "done",
       "slug": "11-cybersecurite-defensive/503-analyser-des-logs-dauthentification-ssh-pour-reperer-la-forc",
-      "published_at": "2027-01-01"
+      "published_at": "2026-12-15"
     },
     {
       "id": "11-504",
@@ -6170,7 +6170,7 @@
       "deliverable": "Dix règles testées sur des logs",
       "status": "done",
       "slug": "11-cybersecurite-defensive/512-ecrire-des-regles-de-detection-sigma-et-les-convertir-pour-u",
-      "published_at": "2027-01-01"
+      "published_at": "2026-12-26"
     },
     {
       "id": "11-513",
@@ -6194,7 +6194,7 @@
       "deliverable": "Règle écrite et déclenchée en test",
       "status": "done",
       "slug": "11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees",
-      "published_at": "2026-12-17"
+      "published_at": "2026-08-16"
     },
     {
       "id": "11-515",
@@ -6206,7 +6206,7 @@
       "deliverable": "Journaux conn, dns, http exploités",
       "status": "done",
       "slug": "11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau",
-      "published_at": "2026-12-18"
+      "published_at": "2026-08-22"
     },
     {
       "id": "11-516",
@@ -6218,7 +6218,7 @@
       "deliverable": "Modification détectée en temps réel",
       "status": "done",
       "slug": "11-cybersecurite-defensive/516-configurer-lintegrite-des-fichiers-avec-aide-ou-wazuh-fim",
-      "published_at": "2027-01-01"
+      "published_at": "2026-12-21"
     },
     {
       "id": "11-517",
@@ -6242,7 +6242,7 @@
       "deliverable": "Journal de détection sur test",
       "status": "done",
       "slug": "11-cybersecurite-defensive/518-detecter-elevation-de-privileges-linux-avec-auditd",
-      "published_at": "2027-01-01"
+      "published_at": "2026-12-09"
     },
     {
       "id": "11-519",
@@ -6482,7 +6482,7 @@
       "deliverable": "Architecture et incident de démonstration",
       "status": "done",
       "slug": "11-cybersecurite-defensive/538-construire-un-soc-complet-de-laboratoire-siem-soar-gestion-de-cas",
-      "published_at": "2026-12-31"
+      "published_at": "2026-11-27"
     },
     {
       "id": "11-539",
@@ -6674,7 +6674,7 @@
       "deliverable": "Jeton anti-CSRF ajouté",
       "status": "done",
       "slug": "12-tests-intrusion/554-attaque-csrf-sur-application-de-test-et-correction",
-      "published_at": "2026-11-22"
+      "published_at": "2026-06-02"
     },
     {
       "id": "12-555",
@@ -6758,7 +6758,7 @@
       "deliverable": "Rapport avec 10 vulnérabilités",
       "status": "done",
       "slug": "12-tests-intrusion/561-test-dintrusion-sur-juice-shop",
-      "published_at": "2026-11-30"
+      "published_at": "2026-06-14"
     },
     {
       "id": "12-562",
@@ -6770,7 +6770,7 @@
       "deliverable": "Chemin d’exploitation documenté",
       "status": "done",
       "slug": "12-tests-intrusion/562-elevation-de-privileges-vm-linux-vulnerable",
-      "published_at": "2026-12-31"
+      "published_at": "2026-12-03"
     },
     {
       "id": "12-563",
@@ -7838,7 +7838,7 @@
       "deliverable": "Trois images lancées et inspectées",
       "status": "done",
       "slug": "14-conteneurs-kubernetes/01-installer-docker-et-executer-ses-premiers-conteneurs",
-      "published_at": "2026-12-21"
+      "published_at": "2026-09-20"
     },
     {
       "id": "14-652",
@@ -9038,7 +9038,7 @@
       "deliverable": "Base avec données de test",
       "status": "done",
       "slug": "16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees",
-      "published_at": "2026-11-15"
+      "published_at": "2026-03-31"
     },
     {
       "id": "16-752",
@@ -9314,7 +9314,7 @@
       "deliverable": "Migration testée",
       "status": "done",
       "slug": "16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base",
-      "published_at": "2026-11-15"
+      "published_at": "2026-05-05"
     },
     {
       "id": "16-775",
@@ -12038,7 +12038,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee",
-      "published_at": "2026-12-22"
+      "published_at": "2026-09-25"
     },
     {
       "id": "21-06",
@@ -12050,7 +12050,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/06-sauvegarde-restauration-bacula-nas",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-01"
     },
     {
       "id": "21-07",
@@ -12062,7 +12062,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/07-supervision-nagios-core-telegram",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-07"
     },
     {
       "id": "21-08",
@@ -12074,7 +12074,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/08-serveur-messagerie-postfix-dovecot",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-12"
     },
     {
       "id": "21-09",
@@ -12086,7 +12086,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/09-telephonie-ip-kamailio-asterisk-linphone",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-18"
     },
     {
       "id": "21-10",
@@ -12098,7 +12098,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-24"
     },
     {
       "id": "21-11",
@@ -12110,7 +12110,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/11-securite-web-dvwa-attaques-et-remediation",
-      "published_at": "2026-12-22"
+      "published_at": "2026-10-30"
     },
     {
       "id": "21-12",
@@ -12122,7 +12122,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/12-api-rest-nodejs-mongodb-documentee",
-      "published_at": "2026-12-22"
+      "published_at": "2026-11-05"
     },
     {
       "id": "21-15",
@@ -12134,7 +12134,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog",
-      "published_at": "2026-12-24"
+      "published_at": "2026-11-10"
     },
     {
       "id": "21-16",
@@ -12146,7 +12146,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard",
-      "published_at": "2026-12-24"
+      "published_at": "2026-11-16"
     },
     {
       "id": "21-17",
@@ -12158,7 +12158,7 @@
       "deliverable": "Fiche projet documentée (README, audit, traçabilité)",
       "status": "done",
       "slug": "21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius",
-      "published_at": "2026-12-25"
+      "published_at": "2026-11-22"
     }
   ]
 }

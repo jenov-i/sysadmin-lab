@@ -170,7 +170,7 @@ Journaux bruts (horodatés, publiés tels quels) :
   Zabbix et de sa base, durcissement du compte API, enregistrement de l’hôte
   par API, vérifications serveur et hôte, captures du frontend, schéma,
   README et audit.
-- Date de publication : 20 décembre 2026.
+- Date de publication : 8 septembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : ajouter des déclencheurs et actions de notification
   (courriel/Telegram), superviser d’autres hôtes et équipements réseau par
