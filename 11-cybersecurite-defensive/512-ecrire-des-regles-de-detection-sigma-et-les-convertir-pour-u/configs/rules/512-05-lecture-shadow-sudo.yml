@@ -1,0 +1,23 @@
+title: Lecture du fichier shadow via sudo
+id: 20fe3e1b-48ac-4b07-b99d-dce498cbd589
+status: test
+description: Détecte une commande sudo exécutée pour lire /etc/shadow, cible classique de vol d'empreintes de mots de passe sur Linux.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.credential-access
+    - attack.t1003.008
+logsource:
+    product: linux
+    definition: '/var/log/auth.log, ligne sudo avec COMMAND=... /etc/shadow'
+detection:
+    selection_sudo:
+        message|contains:
+            - 'COMMAND='
+    selection_shadow:
+        message|contains:
+            - '/etc/shadow'
+    condition: all of selection_*
+falsepositives:
+    - Outil de sauvegarde ou d'audit légitime lisant /etc/shadow
+level: high

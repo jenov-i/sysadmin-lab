@@ -1,0 +1,138 @@
+==== lab-linux-04 (192.168.99.14) · 05-tester-sigma.sh · 2027-01-01 12:44:57 WAT · code 0 ====
+== Validation, conversion SIEM et test des règles Sigma · 2027-01-01T11:44:49+00:00 ==
+  sigma-cli : 4.2.0 (online pypi.org: 4.2.0)
+  règles     : 10 fichiers dans /opt/512-sigma/rules
+
+-- 1. Conversion des 10 règles pour SIEM --
+  requêtes SPL produites    : 10 / 10
+  requêtes Lucene produites : 10 / 10
+  sha256 splunk.spl         : 1969f6e6f43e53a150692dacff34e12f4d2d8369a589d208d9f95c0f58ca2bba
+  sha256 elasticsearch.lucene : 66ad2541a67cc40010e6a4f965107db5759d2cd2f02fd73a3bde25093792218b
+
+  Conversion Splunk (SPL) :
+    ### 512-01-echec-authentification-ssh.yml — Échec d'authentification SSH par mot de passe
+    "Failed password for"
+    ### 512-02-connexion-ssh-root.yml — Tentative de connexion SSH en tant que root
+    "Failed password for root" OR "Invalid user root"
+    ### 512-03-creation-compte-local.yml — Création d'un compte utilisateur local
+    "new user: name="
+    ### 512-04-ajout-groupe-sudo.yml — Ajout d'un utilisateur à un groupe privilégié avec usermod
+    Image="*/usermod" (CommandLine IN ("*sudo*", "*wheel*", "*admin*"))
+    ### 512-05-lecture-shadow-sudo.yml — Lecture du fichier shadow via sudo
+    message="*COMMAND=*" message="*/etc/shadow*"
+    ### 512-06-modification-sudoers.yml — Modification des fichiers sudoers
+    TargetFilename IN ("/etc/sudoers", "/etc/sudoers.d/*")
+    ### 512-07-creation-tache-cron.yml — Création ou modification d'une tâche planifiée cron
+    TargetFilename IN ("/etc/cron.d/*", "/var/spool/cron/*")
+    ### 512-08-modification-authorized-keys.yml — Modification d'un fichier authorized_keys SSH
+    TargetFilename="*/.ssh/authorized_keys"
+    ### 512-09-reverse-shell-dev-tcp.yml — Reverse shell via les pseudo-fichiers /dev/tcp ou /dev/udp
+    (Image IN ("*/bash", "*/sh")) (CommandLine IN ("*/dev/tcp/*", "*/dev/udp/*"))
+    ### 512-10-modification-regles-audit.yml — Modification des règles d'audit Linux
+    TargetFilename IN ("/etc/audit/rules.d/*", "/etc/audit/audit.rules")
+
+  Conversion Elasticsearch (Lucene) — aperçu :
+    *Failed\ password\ for*
+    *Failed\ password\ for\ root* OR *Invalid\ user\ root*
+    *new\ user\:\ name\=*
+    Image:*\/usermod AND (CommandLine:(*sudo* OR *wheel* OR *admin*))
+    message:*COMMAND\=* AND message:*\/etc\/shadow*
+    ... (fichier complet : /opt/512-sigma/conversions/elasticsearch.lucene)
+
+-- 2. Test sur les événements réels du scénario (sigma match) --
+  [2a] règles syslog/auth (product: linux) — 36 événements
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+36 events processed, 10 matches of 4 rules.
++-----------------------------------------------+--------+---------+
+| Rule                                          | Level  | Matches |
++-----------------------------------------------+--------+---------+
+| Échec d'authentification SSH par mot de passe | medium |       6 |
+| Tentative de connexion SSH en tant que root   |  high  |       2 |
+| Création d'un compte utilisateur local        | medium |       1 |
+| Lecture du fichier shadow via sudo            |  high  |       1 |
++-----------------------------------------------+--------+---------+
+  code retour : 0
+
+  [2b] règles process_creation — 50 événements
+Parsing Sigma rules
+Parsing Sigma rules
+50 events processed, 2 matches of 2 rules.
++------------------------------------------------------------+-------+---------+
+| Rule                                                       | Level | Matches |
++------------------------------------------------------------+-------+---------+
+| Ajout d'un utilisateur à un groupe privilégié avec usermod |  high |       1 |
+| Reverse shell via les pseudo-fichiers /dev/tcp ou /dev/udp |  high |       1 |
++------------------------------------------------------------+-------+---------+
+  code retour : 0
+
+  [2c] règles file_event — 6 événements
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+6 events processed, 6 matches of 4 rules.
++-----------------------------------------------------+--------+---------+
+| Rule                                                | Level  | Matches |
++-----------------------------------------------------+--------+---------+
+| Modification des fichiers sudoers                   |  high  |       2 |
+| Création ou modification d'une tâche planifiée cron | medium |       2 |
+| Modification d'un fichier authorized_keys SSH       |  high  |       1 |
+| Modification des règles d'audit Linux               |  high  |       1 |
++-----------------------------------------------------+--------+---------+
+  code retour : 0
+
+-- 3. Test sur les événements réels de contrôle (doivent être à zéro) --
+  [3a] syslog/auth — 11 événements bénins
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+11 events processed, 0 matches of 0 rules.
+  code retour : 0
+  [3b] process_creation — 18 événements bénins
+Parsing Sigma rules
+Parsing Sigma rules
+18 events processed, 0 matches of 0 rules.
+  code retour : 0
+  [3c] file_event — 0 événement(s) pendant le contrôle
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+Parsing Sigma rules
+0 events processed, 0 matches of 0 rules.
+  code retour : 0
+
+-- 4. Synthèse par règle (10 règles × scénario / contrôle) --
+  #  Fichier                                        Niv.    Scén.  Ctrl  Verdict
+  -- ---------------------------------------------- ------- ----- -----  -------
+  1  512-01-echec-authentification-ssh.yml          medium      6     0  OK
+  2  512-02-connexion-ssh-root.yml                  high        2     0  OK
+  3  512-03-creation-compte-local.yml               medium      1     0  OK
+  4  512-04-ajout-groupe-sudo.yml                   high        1     0  OK
+  5  512-05-lecture-shadow-sudo.yml                 high        1     0  OK
+  6  512-06-modification-sudoers.yml                high        2     0  OK
+  7  512-07-creation-tache-cron.yml                 medium      2     0  OK
+  8  512-08-modification-authorized-keys.yml        high        1     0  OK
+  9  512-09-reverse-shell-dev-tcp.yml               high        1     0  OK
+  10 512-10-modification-regles-audit.yml           high        1     0  OK
+
+  Total : 10 règles · 18 correspondances scénario · 0 correspondance(s) contrôle
+  Règles déclenchées sur le scénario : 10 / 10
+  Règles déclenchées sur le contrôle : 0 / 10
+
+  Exemple de correspondance réelle par règle :
+    512-01- · Échec d'authentification SSH par mot de passe → 2027-01-01T11:42:43+00:00 « Jan  1 11:42:43 lab-linux-04 sshd[6112]: Failed password for test from 127.0.0.1 port 39716 ssh2 »
+    512-02- · Tentative de connexion SSH en tant que root → 2027-01-01T11:42:52+00:00 « Jan  1 11:42:52 lab-linux-04 sshd[6125]: Failed password for root from 127.0.0.1 port 48314 ssh2 »
+    512-03- · Création d'un compte utilisateur local → 2027-01-01T11:42:59+00:00 « Jan  1 11:42:59 lab-linux-04 useradd[6138]: new user: name=soc-analyste, UID=1001, GID=1001, home=/home/soc-an »
+    512-04- · Ajout d'un utilisateur à un groupe privilégié avec usermod → 2027-01-01T11:42:59+00:00 Image=/usr/sbin/usermod CommandLine=usermod -aG sudo soc-analyste
+    512-05- · Lecture du fichier shadow via sudo → 2027-01-01T11:42:59+00:00 « Jan  1 11:42:59 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow »
+    512-06- · Modification des fichiers sudoers → 2027-01-01T11:42:59+00:00 create /etc/sudoers.d/90-soc-512 (clé soc_sudoers)
+    512-07- · Création ou modification d'une tâche planifiée cron → 2027-01-01T11:42:59+00:00 create /etc/cron.d/512-soc-test (clé soc_cron)
+    512-08- · Modification d'un fichier authorized_keys SSH → 2027-01-01T11:42:59+00:00 normal /home/test/.ssh/authorized_keys (clé soc_sshkeys)
+    512-09- · Reverse shell via les pseudo-fichiers /dev/tcp ou /dev/udp → 2027-01-01T11:42:59+00:00 Image=/usr/bin/bash CommandLine=bash -c echo > /dev/tcp/127.0.0.1/9
+    512-10- · Modification des règles d'audit Linux → 2027-01-01T11:42:59+00:00 create /etc/audit/rules.d/99-test-512.rules (clé soc_audit)
+
+== Résultat : 10/10 règles détectées sur les logs réels, 0 sur le contrôle · 2027-01-01T11:44:57+00:00 ==

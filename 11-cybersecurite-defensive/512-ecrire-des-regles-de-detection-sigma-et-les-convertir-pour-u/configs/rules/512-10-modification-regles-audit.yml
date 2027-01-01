@@ -1,0 +1,20 @@
+title: Modification des règles d'audit Linux
+id: 3dc82905-4110-4ecc-af4d-9d667f870a9c
+status: test
+description: Détecte l'écriture ou la suppression de règles dans /etc/audit/rules.d ou /etc/audit/audit.rules, tentative d'altération de la télémétrie de sécurité.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        - TargetFilename|startswith: '/etc/audit/rules.d/'
+        - TargetFilename: '/etc/audit/audit.rules'
+    condition: selection
+falsepositives:
+    - Mise à jour légitime des règles d'audit par un administrateur outillé
+level: high

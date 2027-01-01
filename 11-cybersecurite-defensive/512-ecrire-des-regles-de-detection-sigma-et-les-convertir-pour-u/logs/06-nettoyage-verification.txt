@@ -1,0 +1,48 @@
+==== lab-linux-04 (192.168.99.14) · 06-nettoyer-et-verifier.sh · 2027-01-01 12:45:21 WAT · code 0 ====
+== Nettoyage et contre-vérification · 2027-01-01T11:45:21+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- 1. Suppression des artefacts du scénario --
+  userdel : userdel: soc-analyste mail spool (/var/mail/soc-analyste) not found
+  compte soc-analyste supprimé
+  fichiers 90-soc-512, 512-soc-test, 99-test-512.rules retirés
+  commentaire '# audit-512-test' retiré de authorized_keys
+
+-- 2. Contre-vérifications --
+  id soc-analyste              : absent (no such user)
+  getent passwd soc-analyste   : absent
+  getent group soc-analyste    : absent
+  90-soc-512                   : absent
+  512-soc-test                 : absent
+  99-test-512.rules            : absent
+  commentaire authorized_keys  : 0 occurrence(s)
+  authorized_keys permissions  : 600 test:test 94 octets
+  clés SSH toujours valides    : 1 clé(s) publique(s)
+
+  visudo -cf /etc/sudoers : /etc/sudoers: parsed OK
+  visudo -cf /etc/sudoers : /etc/sudoers.d/README: parsed OK
+  sudoers.d : README 
+  cron.d (fichiers 512) : 0 fichier(s)
+
+-- 3. État de la télémétrie et des règles Sigma --
+  auditd : active
+  règles audit chargées (projet 11-512, sans le fichier simulé) :
+    -w /etc/sudoers -p wa -k soc_sudoers
+    -w /etc/sudoers.d -p wa -k soc_sudoers
+    -w /etc/cron.d -p wa -k soc_cron
+    -w /home/test/.ssh/authorized_keys -p wa -k soc_sshkeys
+    -w /etc/audit/rules.d -p wa -k soc_audit
+    -a always,exit -F arch=b64 -S execve -F key=soc_exec
+  fichiers de règles audit :
+    99-soc-512.rules
+    audit.rules
+  règles Sigma déployées : 10 dans /opt/512-sigma/rules
+  conversions SIEM : elasticsearch.lucene splunk.spl 
+  preuves JSONL : builtin-controle.jsonl builtin-scenario.jsonl file-controle.jsonl file-scenario.jsonl process-controle.jsonl process-scenario.jsonl 
+
+-- 4. Contrôle final du journal d'audit (les preuves restent figées) --
+  fenêtre scénario : 498 lignes, 109359 octets
+  fenêtre contrôle : 141 lignes, 28603 octets
+  correspondances sigma : 18 au total (scénario + contrôle)
+
+== État propre vérifié · 2027-01-01T11:45:21+00:00 ==

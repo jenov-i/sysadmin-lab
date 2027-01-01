@@ -1,0 +1,9 @@
+# Projet 11-512 — télémétrie réelle auditd pour alimenter les règles Sigma
+# Surveille les fichiers sensibles (création/modification d'attributs) et
+# journalise les exécutions de processus (execve) pour le mapping process_creation.
+-w /etc/sudoers -p wa -k soc_sudoers
+-w /etc/sudoers.d -p wa -k soc_sudoers
+-w /etc/cron.d -p wa -k soc_cron
+-w /home/test/.ssh/authorized_keys -p wa -k soc_sshkeys
+-w /etc/audit/rules.d -p wa -k soc_audit
+-a always,exit -F arch=b64 -S execve -k soc_exec

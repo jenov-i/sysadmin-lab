@@ -1,0 +1,19 @@
+title: Création d'un compte utilisateur local
+id: 2e50ab18-e50e-4caf-846a-c97a44db850d
+status: test
+description: Détecte la création d'un compte local via useradd ou adduser à partir du journal d'authentification, technique de persistance fréquente.
+author: Dandou Jenovi
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: linux
+    definition: '/var/log/auth.log, message useradd/adduser contenant new user: name='
+detection:
+    keywords:
+        - 'new user: name='
+    condition: keywords
+falsepositives:
+    - Création de compte planifiée par un administrateur ou un outil de gestion
+level: medium
