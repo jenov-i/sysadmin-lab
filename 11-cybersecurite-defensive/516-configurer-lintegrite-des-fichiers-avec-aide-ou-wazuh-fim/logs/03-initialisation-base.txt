@@ -1,0 +1,47 @@
+==== lab-linux-04 (192.168.99.14) · 03-initialiser-base.sh · 2027-01-01 12:06:52 WAT · code 0 ====
+== Initialisation de la base d'intégrité AIDE · 2027-01-01T11:06:52+00:00 ==
+  hôte : lab-linux-04 · Linux 5.15.0-203-generic
+
+-- Base avant initialisation --
+  ls: cannot access '/var/lib/aide/aide-soc.db*': No such file or directory
+
+-- Initialisation (aide --init) --
+               FRWmMkz0Xy0=
+   SHA512    : /0q4854/MywUgYbPHUziZdvlYXBEI1rl
+               4NEouiq49p4ib64qsYe+yue5ggtqqMXN
+               M4FpxAFSjw5MubXrZOi2aA==
+   RMD160    : vFzFXXG6qAQa86yLvE+c+qg6lFk=
+   TIGER     : OwT4eo0jhrwwUrNX0C/dhl1K8LTjP/Ij
+   CRC32     : SXD2oA==
+   CRC32B    : HGcFDQ==
+   HAVAL     : a+DHeOQOcIPkbnwNLvpFDvvj/UzwZuBf
+               qr3W8EAU5lA=
+   WHIRLPOOL : Y97/ondrNhWvJ6+td3QcvEegLNgP5Hdb
+               enCIEgvuQ9Fzl34XY6Q4O9mUhGVmqeSR
+               M6t+bgc6dbtSw8JMMooxZg==
+   GOST      : 8OkhOUtuVCp7iD4HkwEj175ReJoDwbY4
+               ZMzpsrn/2Aw=
+  
+  
+  End timestamp: 2027-01-01 11:06:52 +0000 (run time: 0m 0s)
+  code retour : 0 · durée : 0 s
+  base active : 18734 octets, -rw------- root:root
+  sha256 base : e85894fef69e3eeb656b43fc61324bf7e5d09e73cff5f6201515a6324cf45f2d
+
+-- Contrôle immédiat (aide --check) --
+  code retour : 0
+  End timestamp: 2027-01-01 11:06:52 +0000 (run time: 0m 0s)
+
+-- État du timer de surveillance --
+  timer : active / enabled
+  NEXT                        LEFT     LAST                        PASSED  UNIT           ACTIVATES
+  Fri 2027-01-01 11:07:48 UTC 56s left Fri 2027-01-01 11:06:39 UTC 12s ago aide-fim.timer aide-fim.service
+  
+  1 timers listed.
+  Pass --all to see loaded but inactive timers, too.
+  dernier cycle journalisé :
+    2027-01-01T11:06:41+00:00 BASE ABSENTE (/var/lib/aide/aide-soc.db)
+    2027-01-01T11:06:48+00:00 BASE ABSENTE (/var/lib/aide/aide-soc.db)
+
+-- Entrées suivies dans la base --
+  chemins distincts : 180

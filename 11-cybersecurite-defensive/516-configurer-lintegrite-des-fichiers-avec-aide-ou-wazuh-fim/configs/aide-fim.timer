@@ -1,0 +1,12 @@
+[Unit]
+Description=Verification AIDE chaque minute (FIM SOC 11-516)
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Persistent=true
+Unit=aide-fim.service
+
+[Install]
+WantedBy=timers.target

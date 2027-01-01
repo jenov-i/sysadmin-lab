@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**50 projets publiés** dans **13 catégories**, du 2026-11-15 au 2027-01-01.
+**51 projets publiés** dans **13 catégories**, du 2026-11-15 au 2027-01-01.
 
 ## Comment c'est construit
 
@@ -82,11 +82,12 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Mettre en place du 802.1X filaire avec FreeRADIUS et LDAP](10-identite-pki/465-802-1x-filaire-avec-freeradius-et-ldap)
 - [Mettre en place un PKI à deux niveaux (racine hors ligne, intermédiaire en ligne)](10-identite-pki/471-mettre-en-place-un-pki-a-deux-niveaux-racine-hors-ligne-intermediaire-en-ligne)
 
-### 11-cybersecurite-defensive · 5
+### 11-cybersecurite-defensive · 6
 
 - [Analyser des logs d’authentification SSH pour repérer la force brute](11-cybersecurite-defensive/503-analyser-des-logs-dauthentification-ssh-pour-reperer-la-forc)
 - [Mettre en place Suricata avec règles personnalisées](11-cybersecurite-defensive/514-mettre-en-place-suricata-avec-regles-personnalisees)
 - [Mettre en place Zeek pour analyser le trafic réseau](11-cybersecurite-defensive/515-mettre-en-place-zeek-pour-analyser-le-trafic-reseau)
+- [Configurer l’intégrité des fichiers avec AIDE ou Wazuh FIM](11-cybersecurite-defensive/516-configurer-lintegrite-des-fichiers-avec-aide-ou-wazuh-fim)
 - [Détecter une élévation de privilèges Linux avec auditd et des règles](11-cybersecurite-defensive/518-detecter-elevation-de-privileges-linux-avec-auditd)
 - [Construire un SOC complet de laboratoire (SIEM, SOAR, gestion de cas)](11-cybersecurite-defensive/538-construire-un-soc-complet-de-laboratoire-siem-soar-gestion-de-cas)
 
