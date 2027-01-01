@@ -146,7 +146,7 @@ Journaux bruts (horodatés, publiés tels quels) :
   téléchargement des trois images, lancement des conteneurs, inspection
   complète, redémarrage de la VM et vérification de la persistance, captures
   console, schéma, README et audit.
-- Date de publication : 21 décembre 2026.
+- Date de publication : 20 septembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : écrire un `compose.yaml` pour remplacer les `docker run`,
   construire une image personnalisée avec `docker build`, ajouter un réseau

@@ -91,7 +91,7 @@ Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 ## Durée et publication
 
 - **Durée d'installation** : ~15 minutes
-- **Date de publication** : 2 décembre 2026
+- **Date de publication** : 30 juillet 2026
 - **Statut CI** : ✅ GitHub Actions verte
 
 ## Fichiers du livrable

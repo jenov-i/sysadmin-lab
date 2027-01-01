@@ -127,7 +127,7 @@ dans les journaux « échec » ci-dessus.
 ## Durée et publication
 
 - Durée : environ 1 heure (préparation, PKI, configuration, tests et captures).
-- Date de publication : 12 décembre 2026.
+- Date de publication : 5 août 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : envoyer ces journaux vers Graylog ou Wazuh, ajouter une alerte
   sur l'absence de logs d'un hôte, et automatiser le renouvellement des

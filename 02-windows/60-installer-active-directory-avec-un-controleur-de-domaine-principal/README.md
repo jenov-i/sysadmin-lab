@@ -216,7 +216,7 @@ Preuves détaillées :
 
 - Déroulé : promotion, structure AD/DNS, PKI, GPO, jonction Windows et Linux,
   vérifications, captures et schéma.
-- Date de publication : 20 décembre 2026.
+- Date de publication : 27 août 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Statut CI : workflow GitHub Actions vert (contrôle `tools/check_projects.py`
   passé avant publication).

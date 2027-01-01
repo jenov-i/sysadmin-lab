@@ -124,7 +124,7 @@ Journaux détaillés :
 
 - Durée : environ 45 minutes (démarrage des VM, attente du verrou dpkg,
   configuration, test, captures et schéma).
-- Date de publication : 17 décembre 2026.
+- Date de publication : 16 août 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : compléter avec le jeu de règles ET Open via
   `suricata-update`, activer EVE JSON vers Wazuh/Graylog (SIEM déjà en place ou à

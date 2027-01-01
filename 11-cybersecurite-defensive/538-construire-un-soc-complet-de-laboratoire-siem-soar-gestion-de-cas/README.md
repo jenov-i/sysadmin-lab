@@ -171,7 +171,7 @@ Journaux détaillés :
   (09:00–16:15 pour l'installation, les configurations et la campagne, puis
   19:40–19:55 pour les captures web, les relevés de preuve et la rédaction),
   avec un redémarrage de l'hôte en cours de route.
-- Date de publication : 31 décembre 2026.
+- Date de publication : 27 novembre 2026.
 - Auteur : [Jenovi Dandou](https://www.linkedin.com/in/jenovi-dandou).
 - Suite possible : ajouter d'autres règles de corrélation et playbooks n8n
   (enrichissement threat intel, notification), activer TLS interne avec une
