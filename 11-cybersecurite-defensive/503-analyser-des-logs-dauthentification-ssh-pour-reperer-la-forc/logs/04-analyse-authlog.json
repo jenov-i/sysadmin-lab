@@ -1,0 +1,135 @@
+{
+  "projet": "11-503",
+  "journal": "/var/log/auth.log",
+  "sha256": "1c83eae52a868892878a4222f08be718739b9537a2bbc0e0d3449551ad9b414f",
+  "lignes": 445,
+  "periode": {
+    "debut": "2027-01-01T10:40:40+00:00",
+    "fin": "2027-01-01T10:41:45+00:00"
+  },
+  "seuils": {
+    "seuil_echecs": 10,
+    "fenetre_s": 60
+  },
+  "totaux": {
+    "echecs": 89,
+    "succes": 5,
+    "comptes_cibles": 10,
+    "ips_sources": 2,
+    "marqueurs": 1
+  },
+  "ips": [
+    {
+      "ip": "192.168.99.11",
+      "nb_echecs": 89,
+      "nb_succes": 2,
+      "nb_invalides": 63,
+      "comptes": {
+        "root": 9,
+        "postgres": 9,
+        "ubuntu": 9,
+        "admin": 9,
+        "stagiaire": 9,
+        "test": 9,
+        "oracle": 9,
+        "deploy": 9,
+        "support": 9,
+        "victime": 8
+      },
+      "pic": 89,
+      "pic_debut": "2027-01-01T10:41:08+00:00",
+      "pic_fin": "2027-01-01T10:41:34+00:00",
+      "premier_echec": "2027-01-01T10:41:08+00:00",
+      "dernier_echec": "2027-01-01T10:41:34+00:00",
+      "bruteforce": true,
+      "compromission": true,
+      "succes_apres_echecs": [
+        {
+          "user": "victime",
+          "methode": "password",
+          "ts": "2027-01-01T10:41:28+00:00"
+        },
+        {
+          "user": "victime",
+          "methode": "password",
+          "ts": "2027-01-01T10:41:36+00:00"
+        }
+      ],
+      "verdict": "COMPROMISSION PROBABLE"
+    },
+    {
+      "ip": "192.168.99.1",
+      "nb_echecs": 0,
+      "nb_succes": 3,
+      "nb_invalides": 0,
+      "comptes": {},
+      "pic": 0,
+      "pic_debut": null,
+      "pic_fin": null,
+      "premier_echec": null,
+      "dernier_echec": null,
+      "bruteforce": false,
+      "compromission": false,
+      "succes_apres_echecs": [],
+      "verdict": "ACTIVITE NORMALE"
+    }
+  ],
+  "comptes": [
+    {
+      "user": "root",
+      "echecs": 9,
+      "invalide": false
+    },
+    {
+      "user": "postgres",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "ubuntu",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "admin",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "stagiaire",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "test",
+      "echecs": 9,
+      "invalide": false
+    },
+    {
+      "user": "oracle",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "deploy",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "support",
+      "echecs": 9,
+      "invalide": true
+    },
+    {
+      "user": "victime",
+      "echecs": 8,
+      "invalide": false
+    }
+  ],
+  "alertes": [
+    "192.168.99.11 : force brute — 89 échec(s), pic de 89 en 60 s (seuil 10)",
+    "192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)",
+    "192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)"
+  ],
+  "verdict": "COMPROMISSION PROBABLE"
+}

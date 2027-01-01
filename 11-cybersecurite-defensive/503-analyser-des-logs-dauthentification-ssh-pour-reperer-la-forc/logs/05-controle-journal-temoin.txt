@@ -1,0 +1,71 @@
+==== lab-linux-04 (192.168.99.14) · 03-analyser-authlog.sh /var/log/auth.log.avant-503 (journal témoin) · 2027-01-01 11:41:55 WAT · code 0 ====
+=== 11-503 · Analyse des journaux d'authentification SSH ===
+Journal    : /var/log/auth.log.avant-503
+SHA-256    : 6e9c52279bbe75a58f932ff445d7bf060e7d1e86ac557a4ad46eef8464d4c6cc
+Lignes     : 222
+Période    : 2026-11-15 15:41:14 → 2027-01-01 10:40:38 (horodatage du journal)
+Événements : 3 échec(s) de mot de passe, 18 succès, 2 compte(s) ciblé(s), 2 IP source
+Seuils     : force brute si ≥ 10 échec(s) en 60 s (marqueur de début : 0)
+
+== Synthèse par IP source ==
+IP source        Échecs Comptes  Pic Fenêtre du pic      Succès  Verdict
+----------------------------------------------------------------------------------------
+192.168.99.1          2       1    2 15:45:01→15:45:01       18  COMPROMISSION PROBABLE
+192.168.99.11         1       1    1 10:39:04→10:39:04        0  A SURVEILLER
+
+== Comptes les plus ciblés ==
+  test                2 échec(s)  (existant)
+  mauvaisuser         1 échec(s)  (inexistant)
+
+== Détail des IP suspectes ==
+- 192.168.99.1 · COMPROMISSION PROBABLE
+    échecs          : 2 entre 15:45:01 et 15:45:01
+    pic             : 2 échec(s) en 60 s (15:45:01 → 15:45:01)
+    comptes ciblés  : test×2
+    succès après échecs : test par password à 15:45:41
+    succès après échecs : test par publickey à 15:45:42
+    succès après échecs : test par publickey à 15:45:57
+    succès après échecs : test par publickey à 15:46:26
+    succès après échecs : test par publickey à 15:48:00
+    succès après échecs : test par publickey à 15:48:00
+    succès après échecs : test par publickey à 15:48:08
+    succès après échecs : test par publickey à 15:48:20
+    succès après échecs : test par publickey à 15:57:05
+    succès après échecs : test par publickey à 15:59:42
+    succès après échecs : test par publickey à 15:59:52
+    succès après échecs : test par publickey à 10:38:48
+    succès après échecs : test par publickey à 10:38:54
+    succès après échecs : test par publickey à 10:38:54
+    succès après échecs : test par publickey à 10:39:06
+    succès après échecs : test par publickey à 10:39:11
+    succès après échecs : test par publickey à 10:40:38
+    succès après échecs : test par publickey à 10:40:38
+
+== Alertes ==
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (password) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+  [ALERTE] 192.168.99.1 : compromission probable — succès 'test' (publickey) après 2 échec(s)
+
+VERDICT GLOBAL : COMPROMISSION PROBABLE
+
+== Recommandations de réponse ==
+  1. Bloquer l'IP source au pare-feu (iptables/nftables ou fail2ban) pendant la crise.
+  2. Désactiver l'authentification par mot de passe SSH (clés uniquement),
+     réduire MaxAuthTries et restreindre AllowUsers (voir configs/).
+  3. Si un succès suit des échecs : révoquer le mot de passe, vérifier les
+     commandes exécutées et durcir le compte compromis.

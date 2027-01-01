@@ -1,0 +1,48 @@
+==== lab-linux-04 (192.168.99.14) · 03-analyser-authlog.sh /var/log/auth.log.scenario-503 · 2027-01-01 11:49:09 WAT · code 0 ====
+=== 11-503 · Analyse des journaux d'authentification SSH ===
+Journal    : /var/log/auth.log.scenario-503
+SHA-256    : 35c23368784b5c4b823bcee7eb7069d85ac514aec81d4959a1eadb24068ad029
+Lignes     : 1210
+Période    : 2027-01-01 10:40:40 → 2027-01-01 10:46:24 (horodatage du journal)
+Événements : 89 échec(s) de mot de passe, 79 succès, 10 compte(s) ciblé(s), 2 IP source
+Seuils     : force brute si ≥ 10 échec(s) en 60 s (marqueur de début : 1)
+
+== Synthèse par IP source ==
+IP source        Échecs Comptes  Pic Fenêtre du pic      Succès  Verdict
+----------------------------------------------------------------------------------------
+192.168.99.11        89      10   89 10:41:08→10:41:34        2  COMPROMISSION PROBABLE
+192.168.99.1          0       0    0 -                       77  ACTIVITE NORMALE
+
+== Comptes les plus ciblés ==
+  root                9 échec(s)  (existant)
+  postgres            9 échec(s)  (inexistant)
+  ubuntu              9 échec(s)  (inexistant)
+  admin               9 échec(s)  (inexistant)
+  stagiaire           9 échec(s)  (inexistant)
+  test                9 échec(s)  (existant)
+  oracle              9 échec(s)  (inexistant)
+  deploy              9 échec(s)  (inexistant)
+  support             9 échec(s)  (inexistant)
+  victime             8 échec(s)  (existant)
+
+== Détail des IP suspectes ==
+- 192.168.99.11 · COMPROMISSION PROBABLE
+    échecs          : 89 entre 10:41:08 et 10:41:34
+    pic             : 89 échec(s) en 60 s (10:41:08 → 10:41:34)
+    comptes ciblés  : root×9, postgres×9, ubuntu×9, admin×9, stagiaire×9, test×9, oracle×9, deploy×9
+    succès après échecs : victime par password à 10:41:28
+    succès après échecs : victime par password à 10:41:36
+
+== Alertes ==
+  [ALERTE] 192.168.99.11 : force brute — 89 échec(s), pic de 89 en 60 s (seuil 10)
+  [ALERTE] 192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)
+  [ALERTE] 192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)
+
+VERDICT GLOBAL : COMPROMISSION PROBABLE
+
+== Recommandations de réponse ==
+  1. Bloquer l'IP source au pare-feu (iptables/nftables ou fail2ban) pendant la crise.
+  2. Désactiver l'authentification par mot de passe SSH (clés uniquement),
+     réduire MaxAuthTries et restreindre AllowUsers (voir configs/).
+  3. Si un succès suit des échecs : révoquer le mot de passe, vérifier les
+     commandes exécutées et durcir le compte compromis.

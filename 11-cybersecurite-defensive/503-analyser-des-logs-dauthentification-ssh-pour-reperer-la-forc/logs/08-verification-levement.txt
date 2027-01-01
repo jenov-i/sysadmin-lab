@@ -1,0 +1,16 @@
+==== lab-linux-04 (192.168.99.14) · 05-debloquer-et-verifier.sh · 2027-01-01 11:42:26 WAT · code 0 ====
+== Vérification du blocage et levée · 2027-01-01T10:42:26+00:00 ==
+  blocage en place depuis : 2027-01-01T10:42:09+00:00
+  règle active : -A INPUT -s 192.168.99.11/32 -j DROP
+  lignes auth.log : 538 avant blocage → 558 maintenant
+  constat : 20 nouvelle(s) ligne(s) auth.log pendant le blocage
+  dernières lignes auth.log :
+    Jan  1 10:42:26 lab-linux-04 systemd-logind[879]: New session 29 of user test.
+    Jan  1 10:42:26 lab-linux-04 sudo:     test : PWD=/home/test ; USER=root ; COMMAND=/usr/bin/bash /tmp/vmexec-lab-linux-04.sh
+    Jan  1 10:42:26 lab-linux-04 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+
+DROP  all opt -- in * out *  192.168.99.11  -> 0.0.0.0/0  
+  règle retirée pour 192.168.99.11
+== Règles INPUT après levée ==
+  -P INPUT ACCEPT
+  ligne de contrôle : ABSENTE

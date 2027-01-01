@@ -1,0 +1,33 @@
+==== lab-linux-04 (192.168.99.14) · 06-nettoyer-et-verifier.sh · 2027-01-01 11:46:25 WAT · code 0 ====
+== Nettoyage et contre-vérification · 2027-01-01T10:46:24+00:00 ==
+
+-- État avant nettoyage --
+  victime : uid=1001(victime) gid=1001(victime) groups=1001(victime)
+  secret  : -rw------- 1 root root 16 janv.  1 10:40 /root/.503-mot-de-passe
+  journal : 135671 octets (1207 lignes)
+  sauvegarde d'origine : -rw-r----- 1 syslog adm 22418 janv.  1 10:40 /var/log/auth.log.avant-503
+  règle iptables : aucune
+
+-- Nettoyage --
+  aucune règle iptables résiduelle
+  userdel: victime mail spool (/var/mail/victime) not found
+  journal scénario archivé : /var/log/auth.log.scenario-503
+  journal d'origine restauré : /var/log/auth.log
+  artefacts de test retirés
+
+-- Contrôles après nettoyage --
+  victime      : id: ‘victime’: no such user
+  secret       : ls: cannot access '/root/.503-mot-de-passe': No such file or directory
+  journal      : 22418 octets, 222 ligne(s)
+  scénario     : 135918 octets, 1210 ligne(s)
+  iptables     : aucune règle DROP
+  ssh          : active / enabled
+  rsyslog      : active / enabled
+  sshd -t      : OK
+
+-- Le script de détection reste exploitable sur la copie archivée --
+  Evenements : 89 echec(s) | 79 succes | 2 IP source
+  Verdict global : COMPROMISSION PROBABLE
+    [ALERTE] 192.168.99.11 : force brute — 89 échec(s), pic de 89 en 60 s (seuil 10)
+    [ALERTE] 192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)
+    [ALERTE] 192.168.99.11 : compromission probable — succès 'victime' (password) après 89 échec(s)
