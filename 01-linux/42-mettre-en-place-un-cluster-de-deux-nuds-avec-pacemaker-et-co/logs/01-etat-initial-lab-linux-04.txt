@@ -1,0 +1,50 @@
+==== lab-linux-04 (192.168.99.14) · 01-etat-initial.sh · 2027-01-02 08:49:19 WAT · code 0 ====
+=== État initial du nœud ===
+date      : 2027-01-02T07:49:19+00:00
+système   : Ubuntu 22.04.5 LTS — noyau 5.15.0-203-generic
+hôte      : lab-linux-04 — 192.168.99.14
+adresses  :
+  lo               UNKNOWN        127.0.0.1/8 
+  ens33            UP             192.168.99.14/24 
+passerelle: 192.168.99.2
+
+-- paquets cluster avant travaux --
+pacemaker        absent
+corosync         absent
+pcs              absent
+resource-agents  absent
+nginx            absent
+
+-- services avant travaux --
+corosync   enabled=Failed to get unit file state for corosync.service: No such file or directory active=inactive
+pacemaker  enabled=Failed to get unit file state for pacemaker.service: No such file or directory active=inactive
+pcsd       enabled=Failed to get unit file state for pcsd.service: No such file or directory active=inactive
+nginx      enabled=Failed to get unit file state for nginx.service: No such file or directory active=inactive
+
+-- réseau et résolution --
+127.0.1.1       lab-linux-04
+192.168.99.14   lab-linux-04
+  192.168.99.13   lab-linux-03
+  127.0.1.1       lab-linux-04
+  192.168.99.14   lab-linux-04
+ufw : Status: inactive
+ports 5404/5405/2224/443 :
+  aucun
+
+-- ressources --
+                 total        used        free      shared  buff/cache   available
+  Mem:            3875         313        3219           1         342        3329
+  Swap:              0           0           0
+  Filesystem                         Size  Used Avail Use% Mounted on
+  /dev/mapper/ubuntu--vg-ubuntu--lv  9,8G  3,3G  6,1G  35% /
+  /dev/mapper/ubuntu--vg-ubuntu--lv  9,8G  3,3G  6,1G  35% /
+
+-- synchronisation horaire --
+  Timezone=Etc/UTC
+  NTP=yes
+
+-- comptes et sudo --
+uid=0(root) gid=0(root) groups=0(root)
+test dans sudo : test adm cdrom sudo dip plugdev lxd
+
+terminé : 2027-01-02T07:49:19+00:00

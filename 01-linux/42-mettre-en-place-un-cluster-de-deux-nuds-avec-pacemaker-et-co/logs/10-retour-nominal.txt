@@ -1,0 +1,112 @@
+==== lab-linux-03 (192.168.99.13) · 10-retour-nominal.sh · 2027-01-02 08:59:24 WAT · code 0 ====
+=== Retour au nominal après redémarrage de lab-linux-03 ===
+date : 2027-01-02T07:59:16+00:00 — hôte : lab-linux-03
+
+-- attente du retour du nœud dans le cluster --
+  les deux nœuds sont en ligne après ~3 s
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-04 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:59:16 2027
+  * Last change:  Sat Jan  2 07:58:07 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-04
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-04
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+-- la ressource est restée sur lab-linux-04 (pas de retour automatique) --
+cluster-lab42 - noeud actif: lab-linux-04 - VIP 192.168.99.100
+
+-- bascule contrôlée vers lab-linux-03 (standby temporaire de lab-linux-04) --
+  ressource de retour sur lab-linux-03 après ~4 s
+
+-- état final --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-04 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:59:23 2027
+  * Last change:  Sat Jan  2 07:59:20 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+réponse HTTP : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+VIP locale  : ens33
+
+-- configuration sauvegardée (CIB) --
+Cluster Name: cluster-lab42
+Corosync Nodes:
+ lab-linux-03 lab-linux-04
+Pacemaker Nodes:
+ lab-linux-03 lab-linux-04
+
+Resources:
+ Group: WebCluster
+  Resource: VIP (class=ocf provider=heartbeat type=IPaddr2)
+   Attributes: cidr_netmask=24 ip=192.168.99.100
+   Operations: monitor interval=10s timeout=20s (VIP-monitor-interval-10s)
+               start interval=0s timeout=20s (VIP-start-interval-0s)
+               stop interval=0s timeout=20s (VIP-stop-interval-0s)
+  Resource: Web (class=ocf provider=heartbeat type=nginx)
+   Attributes: configfile=/etc/nginx/nginx.conf httpd=/usr/sbin/nginx
+   Operations: monitor interval=15s timeout=20s (Web-monitor-interval-15s)
+               reload interval=0s timeout=40s (Web-reload-interval-0s)
+               start interval=0s timeout=40s (Web-start-interval-0s)
+               stop interval=0s timeout=60s (Web-stop-interval-0s)
+
+Stonith Devices:
+Fencing Levels:
+
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+Alerts:
+ No alerts defined
+
+Resources Defaults:
+  No defaults set
+Operations Defaults:
+  No defaults set
+
+Cluster Properties:
+ cluster-infrastructure: corosync
+ cluster-name: cluster-lab42
+ dc-version: 2.1.2-ada5c3b36e2
+ have-watchdog: false
+ no-quorum-policy: ignore
+ start-failure-is-fatal: false
+ stonith-enabled: false
+
+Tags:
+ No tags defined
+
+Quorum:
+  Options:
+
+terminé : 2027-01-02T07:59:24+00:00

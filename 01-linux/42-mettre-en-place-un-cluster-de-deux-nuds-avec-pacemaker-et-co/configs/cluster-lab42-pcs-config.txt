@@ -1,0 +1,50 @@
+Cluster Name: cluster-lab42
+Corosync Nodes:
+ lab-linux-03 lab-linux-04
+Pacemaker Nodes:
+ lab-linux-03 lab-linux-04
+
+Resources:
+ Group: WebCluster
+  Resource: VIP (class=ocf provider=heartbeat type=IPaddr2)
+   Attributes: cidr_netmask=24 ip=192.168.99.100
+   Operations: monitor interval=10s timeout=20s (VIP-monitor-interval-10s)
+               start interval=0s timeout=20s (VIP-start-interval-0s)
+               stop interval=0s timeout=20s (VIP-stop-interval-0s)
+  Resource: Web (class=ocf provider=heartbeat type=nginx)
+   Attributes: configfile=/etc/nginx/nginx.conf httpd=/usr/sbin/nginx
+   Operations: monitor interval=15s timeout=20s (Web-monitor-interval-15s)
+               reload interval=0s timeout=40s (Web-reload-interval-0s)
+               start interval=0s timeout=40s (Web-start-interval-0s)
+               stop interval=0s timeout=60s (Web-stop-interval-0s)
+
+Stonith Devices:
+Fencing Levels:
+
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+Alerts:
+ No alerts defined
+
+Resources Defaults:
+  No defaults set
+Operations Defaults:
+  No defaults set
+
+Cluster Properties:
+ cluster-infrastructure: corosync
+ cluster-name: cluster-lab42
+ dc-version: 2.1.2-ada5c3b36e2
+ have-watchdog: false
+ no-quorum-policy: ignore
+ start-failure-is-fatal: false
+ stonith-enabled: false
+
+Tags:
+ No tags defined
+
+Quorum:
+  Options:

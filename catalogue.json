@@ -524,9 +524,9 @@
       "level": "Avancé",
       "title": "Mettre en place un cluster de deux nœuds avec Pacemaker et Corosync",
       "deliverable": "Basculement automatique d’une IP virtuelle",
-      "status": "todo",
-      "slug": null,
-      "published_at": null
+      "status": "done",
+      "slug": "01-linux/42-mettre-en-place-un-cluster-de-deux-nuds-avec-pacemaker-et-co",
+      "published_at": "2027-01-02"
     },
     {
       "id": "01-43",

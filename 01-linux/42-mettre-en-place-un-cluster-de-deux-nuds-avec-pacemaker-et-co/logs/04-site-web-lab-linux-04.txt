@@ -1,0 +1,13 @@
+==== lab-linux-04 (192.168.99.14) · 04-deployer-site-web.sh · 2027-01-02 08:53:56 WAT · code 0 ====
+=== Déploiement du site nginx ===
+date : 2027-01-02T07:53:56+00:00 — hôte : lab-linux-04
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+-- site déployé --
+total 0
+lrwxrwxrwx 1 root root 36 janv.  2 07:53 cluster42 -> /etc/nginx/sites-available/cluster42
+
+-- service nginx (doit rester arrêté avant le cluster) --
+enabled=disabled active=inactive
+terminé : 2027-01-02T07:53:56+00:00

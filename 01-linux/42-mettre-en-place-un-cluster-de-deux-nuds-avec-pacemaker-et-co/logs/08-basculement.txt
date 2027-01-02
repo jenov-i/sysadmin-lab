@@ -1,0 +1,144 @@
+==== lab-linux-03 (192.168.99.13) · 08-tester-basculement.sh · 2027-01-02 08:58:12 WAT · code 0 ====
+=== Test de basculement du cluster cluster-lab42 ===
+date : 2027-01-02T07:57:54+00:00 — hôte : lab-linux-03
+
+### 1. Situation initiale
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:57:54 2027
+  * Last change:  Sat Jan  2 07:57:08 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+  VIP locale : ens33
+  curl VIP   : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+
+### 2. Mise en standby de lab-linux-03 (émulation d'une indisponibilité planifiée)
+  -> atteint après ~4 s : Started lab-linux-04
+-- état après basculement --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:57:58 2027
+  * Last change:  Sat Jan  2 07:57:54 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Node lab-linux-03: standby
+  * Online: [ lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-04
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-04
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+-- nœud lab-linux-03 (ancien actif) --
+  VIP locale : 
+  curl VIP   : cluster-lab42 - noeud actif: lab-linux-04 - VIP 192.168.99.100
+
+### 3. Sortie du standby : la ressource reste sur lab-linux-04 (pas de retour automatique)
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:58:03 2027
+  * Last change:  Sat Jan  2 07:57:58 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-04
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-04
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+  VIP locale : 
+  curl VIP   : cluster-lab42 - noeud actif: lab-linux-04 - VIP 192.168.99.100
+
+### 4. Standby de lab-linux-04 : la ressource revient sur lab-linux-03
+  -> atteint après ~4 s : Started lab-linux-03
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:58:07 2027
+  * Last change:  Sat Jan  2 07:58:04 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Node lab-linux-04: standby
+  * Online: [ lab-linux-03 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+  VIP locale : ens33
+  curl VIP   : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+
+### 5. Situation finale
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:58:12 2027
+  * Last change:  Sat Jan  2 07:58:07 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+  VIP locale : ens33
+  curl VIP   : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+
+-- historique des transitions (CIB) --
+  dernières actions Pacemaker :
+Jan  2 07:57:58 lab-linux-03 pacemaker-controld[10445]:  notice: Transition 8 (Complete=0, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-14.bz2): Complete
+Jan  2 07:58:04 lab-linux-03 pacemaker-schedulerd[10444]:  notice: Calculated transition 9, saving inputs in /var/lib/pacemaker/pengine/pe-input-15.bz2
+Jan  2 07:58:05 lab-linux-03 pacemaker-controld[10445]:  notice: Transition 9 (Complete=10, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-15.bz2): Complete
+Jan  2 07:58:07 lab-linux-03 pacemaker-schedulerd[10444]:  notice: Calculated transition 10, saving inputs in /var/lib/pacemaker/pengine/pe-input-16.bz2
+Jan  2 07:58:07 lab-linux-03 pacemaker-controld[10445]:  notice: Transition 10 (Complete=0, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-16.bz2): Complete
+
+terminé : 2027-01-02T07:58:12+00:00

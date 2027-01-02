@@ -1,0 +1,30 @@
+==== lab-linux-04 (192.168.99.14) · 02-installer-paquets.sh · 2027-01-02 08:52:53 WAT · code 0 ====
+=== Installation des paquets cluster ===
+date : 2027-01-02T07:52:49+00:00 — hôte : lab-linux-04 (192.168.99.14)
+
+-- versions installées --
+pacemaker        2.1.2-1ubuntu3.1
+corosync         3.1.6-1ubuntu1.2
+pcs              0.10.11-2ubuntu3
+resource-agents  1:4.7.0-1ubuntu7.4
+nginx            1.18.0-6ubuntu14.25
+
+-- agents de ressources clés --
+  IPaddr2  /usr/lib/ocf/resource.d/heartbeat/IPaddr2
+  systemd  absent
+  nginx    /usr/lib/ocf/resource.d/heartbeat/nginx
+
+-- état des services --
+corosync   enabled=enabled    active=active
+pacemaker  enabled=enabled    active=active
+pcsd       enabled=enabled    active=active
+nginx      enabled=enabled    active=active
+
+-- nginx est arrêté et désactivé : il sera piloté par le cluster --
+nginx      enabled=disabled   active=inactive
+
+-- comptes créés par les paquets --
+hacluster:x:114:119::/var/lib/pacemaker:/usr/sbin/nologin
+haclient:x:119:
+
+terminé : 2027-01-02T07:52:53+00:00

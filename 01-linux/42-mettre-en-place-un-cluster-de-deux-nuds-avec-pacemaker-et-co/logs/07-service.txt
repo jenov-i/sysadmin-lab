@@ -1,0 +1,29 @@
+==== lab-linux-03 (192.168.99.13) · 07-tester-service.sh · 2027-01-02 08:57:53 WAT · code 0 ====
+=== Test du service web derrière la VIP ===
+date : 2027-01-02T07:57:53+00:00 — hôte : lab-linux-03
+
+-- réponse HTTP de la VIP 192.168.99.100 --
+essai 1 : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+essai 2 : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+essai 3 : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+
+-- page /health --
+OK lab-linux-03
+
+-- où est la VIP ? --
+sur lab-linux-03 :
+ens33            UP             192.168.99.13/24 192.168.99.100/24 
+
+-- processus nginx et emplacement du groupe --
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+11111 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+11112 nginx: worker process                   
+11113 nginx: worker process                   
+
+-- sockets en écoute sur le port 80 --
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=11113,fd=6),("nginx",pid=11112,fd=6),("nginx",pid=11111,fd=6))
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=11113,fd=7),("nginx",pid=11112,fd=7),("nginx",pid=11111,fd=7))
+
+terminé : 2027-01-02T07:57:53+00:00
