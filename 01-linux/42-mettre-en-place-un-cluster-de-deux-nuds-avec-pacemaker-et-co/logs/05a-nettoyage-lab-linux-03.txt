@@ -1,0 +1,13 @@
+==== lab-linux-03 (192.168.99.13) · 05a-nettoyer-cluster-par-defaut.sh · 2027-01-02 08:56:23 WAT · code 0 ====
+=== Nettoyage du cluster local par défaut ===
+date : 2027-01-02T07:56:18+00:00 — hôte : lab-linux-03
+avant : corosync=active pacemaker=active
+-rw-r--r-- 1 root root 510 janv.  2 07:55 /etc/corosync/corosync.conf
+Error: Specified option '--force' is not supported in this command
+Shutting down pacemaker/corosync services...
+Killing any remaining services...
+Removing all cluster configuration files...
+
+après : corosync=inactive pacemaker=inactive
+corosync.conf : ls: cannot access '/etc/corosync/corosync.conf': No such file or directory
+terminé : 2027-01-02T07:56:23+00:00

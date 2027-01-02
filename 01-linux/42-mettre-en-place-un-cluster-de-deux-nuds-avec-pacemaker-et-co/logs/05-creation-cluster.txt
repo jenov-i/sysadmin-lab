@@ -1,0 +1,119 @@
+==== lab-linux-03 (192.168.99.13) · 05-creer-cluster.sh · 2027-01-02 08:57:01 WAT · code 0 ====
+=== Création du cluster cluster-lab42 ===
+date : 2027-01-02T07:56:28+00:00 — hôte : lab-linux-03
+nœuds : lab-linux-03 (192.168.99.13), lab-linux-04 (192.168.99.14)
+
+-- authentification des nœuds auprès de pcsd --
+lab-linux-03: Authorized
+lab-linux-04: Authorized
+
+-- création et démarrage du cluster --
+Destroying cluster on hosts: 'lab-linux-03', 'lab-linux-04'...
+lab-linux-03: Successfully destroyed cluster
+lab-linux-04: Successfully destroyed cluster
+Requesting remove 'pcsd settings' from 'lab-linux-03', 'lab-linux-04'
+lab-linux-03: successful removal of the file 'pcsd settings'
+lab-linux-04: successful removal of the file 'pcsd settings'
+Sending 'corosync authkey', 'pacemaker authkey' to 'lab-linux-03', 'lab-linux-04'
+lab-linux-03: successful distribution of the file 'corosync authkey'
+lab-linux-03: successful distribution of the file 'pacemaker authkey'
+lab-linux-04: successful distribution of the file 'corosync authkey'
+lab-linux-04: successful distribution of the file 'pacemaker authkey'
+Sending 'corosync.conf' to 'lab-linux-03', 'lab-linux-04'
+lab-linux-03: successful distribution of the file 'corosync.conf'
+lab-linux-04: successful distribution of the file 'corosync.conf'
+Cluster has been successfully set up.
+Enabling cluster on hosts: 'lab-linux-03', 'lab-linux-04'...
+lab-linux-03: Cluster enabled
+lab-linux-04: Cluster enabled
+Starting cluster on hosts: 'lab-linux-03', 'lab-linux-04'...
+-- attente de l'élection du DC (jusqu'à 90 s) --
+  les deux nœuds sont en ligne après ~24 s
+
+-- propriétés du cluster (lab 2 nœuds sans fence matériel) --
+
+-- état corosync --
+Cluster Status:
+ Cluster Summary:
+   * Stack: corosync
+   * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+   * Last updated: Sat Jan  2 07:57:01 2027
+   * Last change:  Sat Jan  2 07:57:00 2027 by root via cibadmin on lab-linux-03
+   * 2 nodes configured
+   * 0 resource instances configured
+ Node List:
+   * Online: [ lab-linux-03 lab-linux-04 ]
+
+PCSD Status:
+  lab-linux-03: Online
+  lab-linux-04: Online
+
+-- anneaux corosync configurés --
+          ring0_addr: 192.168.99.13
+          nodeid: 1
+          ring0_addr: 192.168.99.14
+          nodeid: 2
+      two_node: 1
+
+-- état du cluster --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:57:01 2027
+  * Last change:  Sat Jan  2 07:57:00 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 0 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * No resources
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+-- configuration CIB (extrait) --
+Cluster Name: cluster-lab42
+Corosync Nodes:
+ lab-linux-03 lab-linux-04
+Pacemaker Nodes:
+ lab-linux-03 lab-linux-04
+
+Resources:
+
+Stonith Devices:
+Fencing Levels:
+
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+Alerts:
+ No alerts defined
+
+Resources Defaults:
+  No defaults set
+Operations Defaults:
+  No defaults set
+
+Cluster Properties:
+ cluster-infrastructure: corosync
+ cluster-name: cluster-lab42
+ dc-version: 2.1.2-ada5c3b36e2
+ have-watchdog: false
+ no-quorum-policy: ignore
+ start-failure-is-fatal: false
+ stonith-enabled: false
+
+Tags:
+ No tags defined
+
+Quorum:
+  Options:
+
+terminé : 2027-01-02T07:57:01+00:00

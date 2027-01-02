@@ -1,0 +1,87 @@
+==== lab-linux-04 (192.168.99.14) · 09-apres-crash.sh · 2027-01-02 08:58:46 WAT · code 0 ====
+=== Constat après crash de lab-linux-03 ===
+date : 2027-01-02T07:58:46+00:00 — hôte : lab-linux-04
+
+-- état du cluster vu depuis lab-linux-04 --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-04 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:58:46 2027
+  * Last change:  Sat Jan  2 07:58:07 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-04 ]
+  * OFFLINE: [ lab-linux-03 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-04
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-04
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+-- VIP et nginx sur ce nœud --
+ens33            UP             192.168.99.14/24 192.168.99.100/24 
+10276 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+10277 nginx: worker process                   
+10278 nginx: worker process                   
+réponse HTTP : cluster-lab42 - noeud actif: lab-linux-04 - VIP 192.168.99.100
+
+-- quorum : nœud seul avec no-quorum-policy=ignore --
+Quorum information
+------------------
+Date:             Sat Jan  2 07:58:46 2027
+Quorum provider:  corosync_votequorum
+Nodes:            1
+Node ID:          2
+Ring ID:          2.24
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           1  
+Flags:            2Node Quorate WaitForAll 
+
+Membership information
+----------------------
+    Nodeid      Votes    Qdevice Name
+
+-- journal Corosync (perte du membre 1) --
+janv. 02 07:56:37 lab-linux-04 corosync[9208]:   [QUORUM] Sync members[2]: 1 2
+janv. 02 07:56:37 lab-linux-04 corosync[9208]:   [QUORUM] Sync joined[1]: 1
+janv. 02 07:56:37 lab-linux-04 corosync[9208]:   [TOTEM ] A new membership (1.20) was formed. Members joined: 1
+janv. 02 07:56:37 lab-linux-04 corosync[9208]:   [QUORUM] This node is within the primary component and will provide service.
+janv. 02 07:56:37 lab-linux-04 corosync[9208]:   [QUORUM] Members[2]: 1 2
+janv. 02 07:58:24 lab-linux-04 corosync[9208]:   [KNET  ] link: host: 1 link: 0 is down
+janv. 02 07:58:24 lab-linux-04 corosync[9208]:   [KNET  ] host: host: 1 (passive) best link: 0 (pri: 1)
+janv. 02 07:58:24 lab-linux-04 corosync[9208]:   [KNET  ] host: host: 1 has no active links
+janv. 02 07:58:25 lab-linux-04 corosync[9208]:   [TOTEM ] Token has not been received in 2250 ms
+janv. 02 07:58:25 lab-linux-04 corosync[9208]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+janv. 02 07:58:29 lab-linux-04 corosync[9208]:   [QUORUM] Sync members[1]: 2
+janv. 02 07:58:29 lab-linux-04 corosync[9208]:   [QUORUM] Sync left[1]: 1
+janv. 02 07:58:29 lab-linux-04 corosync[9208]:   [TOTEM ] A new membership (2.24) was formed. Members left: 1
+janv. 02 07:58:29 lab-linux-04 corosync[9208]:   [TOTEM ] Failed to receive the leave message. failed: 1
+janv. 02 07:58:29 lab-linux-04 corosync[9208]:   [QUORUM] Members[1]: 2
+
+-- journal Pacemaker (transitions) --
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: Result of start operation for Web on lab-linux-04: ok
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: Initiating monitor operation Web_monitor_15000 locally on lab-linux-04
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: Requesting local execution of monitor operation for Web on lab-linux-04
+janv. 02 07:58:30 lab-linux-04 pacemaker-execd[9230]:  notice: Web_monitor_15000[10297] error output [ ls: cannot access '/etc/nginx/conf.d/*.conf': No such file or directory ]
+janv. 02 07:58:30 lab-linux-04 pacemaker-execd[9230]:  notice: Web_monitor_15000[10297] error output [ ls: cannot access '/etc/nginx/conf.d/*.conf': No such file or directory ]
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: Result of monitor operation for Web on lab-linux-04: ok
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: Transition 0 (Complete=6, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-4.bz2): Complete
+janv. 02 07:58:30 lab-linux-04 pacemaker-controld[9233]:  notice: State transition S_TRANSITION_ENGINE -> S_IDLE
+janv. 02 07:58:45 lab-linux-04 pacemaker-execd[9230]:  notice: Web_monitor_15000[10431] error output [ ls: cannot access '/etc/nginx/conf.d/*.conf': No such file or directory ]
+janv. 02 07:58:45 lab-linux-04 pacemaker-execd[9230]:  notice: Web_monitor_15000[10431] error output [ ls: cannot access '/etc/nginx/conf.d/*.conf': No such file or directory ]
+
+terminé : 2027-01-02T07:58:46+00:00

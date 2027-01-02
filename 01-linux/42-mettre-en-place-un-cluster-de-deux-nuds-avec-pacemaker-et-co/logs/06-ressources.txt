@@ -1,0 +1,51 @@
+==== lab-linux-03 (192.168.99.13) · 06-configurer-ressources.sh · 2027-01-02 08:57:17 WAT · code 0 ====
+=== Configuration des ressources du cluster ===
+date : 2027-01-02T07:57:07+00:00 — hôte : lab-linux-03
+
+-- agents disponibles --
+
+-- création de la ressource VIP (IPaddr2) --
+
+-- création de la ressource Web (ocf:heartbeat:nginx) --
+
+-- groupe ordonné WebCluster : VIP puis Web --
+
+-- état des ressources --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-03 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 07:57:16 2027
+  * Last change:  Sat Jan  2 07:57:08 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+-- contraintes et ordre --
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+-- emplacement effectif --
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+-- IP virtuelle sur les nœuds --
+  lo               UNKNOWN        127.0.0.1/8 
+  ens33            UP             192.168.99.13/24 192.168.99.100/24 
+
+terminé : 2027-01-02T07:57:17+00:00

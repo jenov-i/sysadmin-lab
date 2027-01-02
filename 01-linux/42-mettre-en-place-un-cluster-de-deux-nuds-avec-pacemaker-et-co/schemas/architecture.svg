@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="780" viewBox="0 0 1300 780" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1300" height="780" fill="#f4f6fb"/>
+  <text x="40" y="52" font-size="30" font-weight="bold" fill="#16233b">Cluster haute disponibilité à deux nœuds — Pacemaker + Corosync</text>
+  <text x="40" y="82" font-size="15" fill="#53627a">Ubuntu 22.04.5 LTS · Pacemaker 2.1.2 · Corosync 3.1.6 (knet, AES-256/SHA-256) · pcs 0.10.11 · VIP 192.168.99.100</text>
+
+  <!-- Client / admin -->
+  <rect x="40" y="122" width="235" height="196" rx="12" fill="#e8f1fb" stroke="#3f78b8" stroke-width="2"/>
+  <text x="157" y="153" text-anchor="middle" font-size="16" font-weight="bold" fill="#16233b">Client HTTP &amp; admin</text>
+  <line x1="60" y1="168" x2="255" y2="168" stroke="#b9cfe6"/>
+  <text x="60" y="196" font-size="13" font-weight="bold" fill="#16233b">curl http://192.168.99.100/</text>
+  <text x="60" y="218" font-size="12" fill="#3f5570">→ nœud actif lab-linux-03</text>
+  <text x="60" y="238" font-size="12" fill="#3f5570">→ nœud actif lab-linux-04</text>
+  <line x1="60" y1="256" x2="255" y2="256" stroke="#c9d8ea"/>
+  <text x="60" y="280" font-size="13" font-weight="bold" fill="#16233b">pcs (2224/TCP)</text>
+  <text x="60" y="300" font-size="12" fill="#3f5570">cluster setup · status · standby</text>
+
+  <!-- arrows client to VIP/node -->
+  <line x1="275" y1="205" x2="330" y2="205" stroke="#3f78b8" stroke-width="2"/>
+  <polygon points="330,199 342,205 330,211" fill="#3f78b8"/>
+  <text x="304" y="194" text-anchor="middle" font-size="10" fill="#3f5570">HTTP 80</text>
+  <line x1="275" y1="276" x2="330" y2="276" stroke="#3f78b8" stroke-width="2"/>
+  <polygon points="330,270 342,276 330,282" fill="#3f78b8"/>
+  <text x="304" y="265" text-anchor="middle" font-size="10" fill="#3f5570">pcsd</text>
+
+  <!-- Node 03 -->
+  <rect x="342" y="122" width="382" height="290" rx="12" fill="#ffffff" stroke="#16233b" stroke-width="2"/>
+  <rect x="342" y="122" width="382" height="44" rx="12" fill="#16233b"/>
+  <rect x="342" y="144" width="382" height="22" fill="#16233b"/>
+  <text x="362" y="150" font-size="16" font-weight="bold" fill="#ffffff">lab-linux-03 — nœud actif</text>
+  <text x="704" y="150" text-anchor="end" font-size="11" fill="#9fd7c2">192.168.99.13</text>
+
+  <rect x="362" y="182" width="342" height="62" rx="8" fill="#eef4fb" stroke="#c4d5e8"/>
+  <text x="376" y="204" font-size="13" font-weight="bold" fill="#16233b">Groupe WebCluster (ordonné)</text>
+  <text x="376" y="223" font-size="12" fill="#2b5f9e">1 · VIP — ocf:heartbeat:IPaddr2 · 192.168.99.100/24</text>
+  <text x="376" y="238" font-size="12" fill="#2b5f9e">2 · Web — ocf:heartbeat:nginx · /usr/sbin/nginx</text>
+
+  <rect x="362" y="256" width="165" height="64" rx="8" fill="#e9f7f1" stroke="#77bba2"/>
+  <text x="376" y="278" font-size="12" font-weight="bold" fill="#1d5c47">Corosync 3.1.6</text>
+  <text x="376" y="296" font-size="11" fill="#2f5b4d">ring0 knet · 5404/5405</text>
+  <text x="376" y="311" font-size="11" fill="#2f5b4d">two_node: 1</text>
+
+  <rect x="539" y="256" width="165" height="64" rx="8" fill="#fdf3e3" stroke="#d9ad63"/>
+  <text x="553" y="278" font-size="12" font-weight="bold" fill="#7a4e12">Pacemaker 2.1.2</text>
+  <text x="553" y="296" font-size="11" fill="#6d532e">DC · CIB partagé</text>
+  <text x="553" y="311" font-size="11" fill="#6d532e">pcsd 2224 · authkey</text>
+
+  <rect x="362" y="334" width="342" height="60" rx="8" fill="#f6f8fc" stroke="#d3ddea"/>
+  <text x="376" y="356" font-size="12" fill="#16233b">ens33 : 192.168.99.13/24 + VIP 192.168.99.100/24</text>
+  <text x="376" y="375" font-size="12" fill="#53627a">nginx 1.18.0 (1 master + 2 workers) · :80</text>
+
+  <!-- Node 04 -->
+  <rect x="342" y="458" width="382" height="270" rx="12" fill="#ffffff" stroke="#16233b" stroke-width="2"/>
+  <rect x="342" y="458" width="382" height="44" rx="12" fill="#3d4f6b"/>
+  <rect x="342" y="480" width="382" height="22" fill="#3d4f6b"/>
+  <text x="362" y="486" font-size="16" font-weight="bold" fill="#ffffff">lab-linux-04 — secours</text>
+  <text x="704" y="486" text-anchor="end" font-size="11" fill="#f3d49b">192.168.99.14</text>
+
+  <rect x="362" y="518" width="342" height="56" rx="8" fill="#eef4fb" stroke="#c4d5e8"/>
+  <text x="376" y="540" font-size="13" font-weight="bold" fill="#16233b">Membres du cluster</text>
+  <text x="376" y="559" font-size="12" fill="#2b5f9e">corosync · pacemaker · pcsd — enabled/active</text>
+
+  <rect x="362" y="586" width="342" height="58" rx="8" fill="#f6f8fc" stroke="#d3ddea"/>
+  <text x="376" y="608" font-size="12" fill="#16233b">ens33 : 192.168.99.14/24</text>
+  <text x="376" y="628" font-size="12" fill="#53627a">nginx installé, sites/nginx.conf identiques · prêt</text>
+
+  <rect x="362" y="656" width="342" height="54" rx="8" fill="#fff4e5" stroke="#e0b060"/>
+  <text x="376" y="677" font-size="12" font-weight="bold" fill="#7a4e12">Basculement mesuré</text>
+  <text x="376" y="696" font-size="11" fill="#6d532e">standby ≈ 4 s · crash brutal ≈ 6 s · VIP+Web suivent</text>
+
+  <!-- Ring between nodes -->
+  <line x1="670" y1="412" x2="670" y2="458" stroke="#1d8a68" stroke-width="3"/>
+  <polygon points="663,412 677,412 670,400" fill="#1d8a68"/>
+  <polygon points="663,458 677,458 670,470" fill="#1d8a68"/>
+  <line x1="724" y1="432" x2="836" y2="432" stroke="#1d8a68" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="786" y="423" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d6b52">ring0 Corosync</text>
+  <text x="786" y="446" text-anchor="middle" font-size="10" fill="#2f5b4d">knet · AES-256</text>
+
+  <!-- Right panel: config and failover flow -->
+  <rect x="862" y="122" width="398" height="282" rx="12" fill="#ffffff" stroke="#16233b" stroke-width="2"/>
+  <text x="882" y="152" font-size="16" font-weight="bold" fill="#16233b">Configuration CIB clé</text>
+  <line x1="882" y1="166" x2="1240" y2="166" stroke="#d3ddea"/>
+  <text x="882" y="192" font-size="13" fill="#16233b">cluster-lab42 · 2 nœuds · knet/AES-256/SHA-256</text>
+  <text x="882" y="216" font-size="13" fill="#16233b">stonith-enabled = false</text>
+  <text x="882" y="240" font-size="13" fill="#16233b">no-quorum-policy = ignore</text>
+  <text x="882" y="264" font-size="13" fill="#16233b">start-failure-is-fatal = false</text>
+  <line x1="882" y1="282" x2="1240" y2="282" stroke="#d3ddea"/>
+  <text x="882" y="306" font-size="13" fill="#16233b">VIP monitor 10s / 20s</text>
+  <text x="882" y="330" font-size="13" fill="#16233b">Web monitor 15s / 20s</text>
+  <text x="882" y="354" font-size="13" fill="#16233b">corosync.conf : ring0_addr = .13 et .14</text>
+  <text x="882" y="378" font-size="13" fill="#16233b">authkey 0400 root:root (hors dépôt)</text>
+
+  <rect x="862" y="424" width="398" height="304" rx="12" fill="#ffffff" stroke="#16233b" stroke-width="2"/>
+  <text x="882" y="454" font-size="16" font-weight="bold" fill="#16233b">Scénarios prouvés</text>
+  <line x1="882" y1="468" x2="1240" y2="468" stroke="#d3ddea"/>
+
+  <circle cx="896" cy="495" r="5" fill="#2b8a6a"/>
+  <text x="910" y="499" font-size="12" fill="#16233b"><tspan font-weight="bold">Nominal</tspan> — VIP + Web sur .13</text>
+  <text x="910" y="517" font-size="11" fill="#53627a">HTTP 200 × 3 · /health → OK lab-linux-03</text>
+
+  <circle cx="896" cy="547" r="5" fill="#c98a2b"/>
+  <text x="910" y="551" font-size="12" fill="#16233b"><tspan font-weight="bold">Standby .13</tspan> — bascule vers .14 en ~4 s</text>
+  <text x="910" y="569" font-size="11" fill="#53627a">unstandby : pas de retour auto · standby .14 → .13</text>
+
+  <circle cx="896" cy="599" r="5" fill="#c0453b"/>
+  <text x="910" y="603" font-size="12" fill="#16233b"><tspan font-weight="bold">Crash brutal .13</tspan> — bascule vers .14 en ~6 s</text>
+  <text x="910" y="621" font-size="11" fill="#53627a">KNET down → TOTEM → membre 1 perdu → Start VIP/Web</text>
+
+  <circle cx="896" cy="651" r="5" fill="#3f6fb5"/>
+  <text x="910" y="655" font-size="12" fill="#16233b"><tspan font-weight="bold">Reprise .13</tspan> — reste sur .14 puis retour contrôlé</text>
+  <text x="910" y="673" font-size="11" fill="#53627a">journal persistant · services enabled</text>
+
+  <text x="910" y="708" font-size="11" fill="#7b8798">Journal : logs/01 à logs/10 · captures : screenshots/01 à 05</text>
+</svg>

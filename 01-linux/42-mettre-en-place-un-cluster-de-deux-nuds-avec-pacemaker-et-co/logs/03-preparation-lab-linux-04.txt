@@ -1,0 +1,24 @@
+==== lab-linux-04 (192.168.99.14) · 03-configurer-hacluster.sh · 2027-01-02 08:53:49 WAT · code 0 ====
+=== Préparation de hacluster et pcsd ===
+date : 2027-01-02T07:53:47+00:00 — hôte : lab-linux-04
+compte hacluster avant : hacluster:114:/var/lib/pacemaker:/usr/sbin/nologin
+pcsd : enabled=enabled active=active
+compte hacluster après : hacluster:114:/var/lib/pacemaker:/usr/sbin/nologin
+LISTEN 0      128          0.0.0.0:2224      0.0.0.0:*    users:(("pcsd",pid=5595,fd=9))           
+LISTEN 0      128             [::]:2224         [::]:*    users:(("pcsd",pid=5595,fd=10))          
+
+-- version pcs --
+0.10.11
+
+-- corosync / pacemaker --
+Corosync Cluster Engine, version '3.1.6'
+Copyright (c) 2006-2021 Red Hat, Inc.
+Pacemaker 2.1.2
+Written by Andrew Beekhof
+
+-- /etc/hosts --
+127.0.1.1 lab-linux-04
+192.168.99.13 lab-linux-03
+192.168.99.14 lab-linux-04
+
+terminé : 2027-01-02T07:53:49+00:00

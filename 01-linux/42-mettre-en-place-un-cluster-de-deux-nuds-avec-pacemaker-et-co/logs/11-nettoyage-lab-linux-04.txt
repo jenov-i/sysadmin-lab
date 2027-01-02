@@ -1,0 +1,54 @@
+==== lab-linux-04 (192.168.99.14) · 16-nettoyage-et-persistance.sh · 2027-01-02 09:03:52 WAT · code 0 ====
+=== Nettoyage et verification finale ===
+date : 2027-01-02T08:03:52+00:00 — hôte : lab-linux-04
+
+-- suppression des fichiers temporaires --
+  /root/.42-hacluster-pass : supprime
+  fichiers /tmp/vmshot* : 0
+
+-- services au demarrage --
+  corosync   enabled=enabled active=active
+  pacemaker  enabled=enabled active=active
+  pcsd       enabled=enabled active=active
+
+-- validation de la configuration --
+  corosync-cfgtool -s :
+    Local node ID 2, transport knet
+    LINK ID 0 udp
+    	addr	= 192.168.99.14
+    	status:
+    		nodeid:          1:	connected
+    		nodeid:          2:	localhost
+
+-- permissions des clés de cluster --
+  400 root:root /etc/corosync/authkey
+  644 root:root /etc/corosync/corosync.conf
+
+-- état final du cluster --
+Cluster name: cluster-lab42
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: lab-linux-04 (version 2.1.2-ada5c3b36e2) - partition with quorum
+  * Last updated: Sat Jan  2 08:03:52 2027
+  * Last change:  Sat Jan  2 07:59:20 2027 by root via cibadmin on lab-linux-03
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ lab-linux-03 lab-linux-04 ]
+
+Full List of Resources:
+  * Resource Group: WebCluster:
+    * VIP	(ocf:heartbeat:IPaddr2):	 Started lab-linux-03
+    * Web	(ocf:heartbeat:nginx):	 Started lab-linux-03
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+-- service web via la VIP --
+  curl / : cluster-lab42 - noeud actif: lab-linux-03 - VIP 192.168.99.100
+  curl /health : OK lab-linux-03
+
+terminé : 2027-01-02T08:03:52+00:00
