@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a4161a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f7f8fa"/>
+  <text x="40" y="44" font-size="24" font-weight="bold" fill="#1b2a41">Test d'intrusion sur lab-linux-02 : de la reconnaissance à la compromission root et Wazuh</text>
+  <text x="40" y="70" font-size="14" fill="#5c677d">Réseau VMware NAT 192.168.99.0/24 · Ubuntu 22.04.5 · Nagios Core 4.5.14 · Wazuh 4.14.12 · 2 janvier 2027</text>
+
+  <!-- Poste attaquant -->
+  <rect x="35" y="105" width="210" height="215" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="52" y="135" font-size="16" font-weight="bold" fill="#1b2a41">Poste d'attaque</text>
+  <text x="52" y="158" font-size="13" fill="#33415c">Kali GNU/Linux 2026.4</text>
+  <text x="52" y="178" font-size="13" fill="#33415c">192.168.99.134/24</text>
+  <text x="52" y="202" font-size="12" fill="#5c677d">nmap · gobuster · hydra</text>
+  <text x="52" y="220" font-size="12" fill="#5c677d">curl · ssh · wordlist</text>
+  <text x="52" y="240" font-size="12" fill="#5c677d">Top12Thousand-probable-v2</text>
+  <rect x="50" y="256" width="180" height="48" rx="8" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="62" y="276" font-size="12" font-weight="bold" fill="#a4161a">Aucun compte initial</text>
+  <text x="62" y="294" font-size="11.5" fill="#33415c">Seule l'IP de la cible est connue</text>
+
+  <!-- Chaîne d'attaque -->
+  <rect x="285" y="105" width="560" height="58" rx="8" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="300" y="128" font-size="13.5" font-weight="bold" fill="#1b2a41">1 · Reconnaissance (nmap, curl)</text>
+  <text x="300" y="148" font-size="11.5" fill="#33415c">22 OpenSSH 8.9p1 · 80 Apache 2.4.52 + /nagios · 8443 Dashboard Wazuh</text>
+  <text x="300" y="162" font-size="11" fill="#5c677d" dy="0">55000 API Wazuh · 1514/1515 remoted/authd · versions à jour</text>
+
+  <rect x="285" y="171" width="560" height="58" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="300" y="194" font-size="13.5" font-weight="bold" fill="#1b2a41">2 · Basic Auth /nagios → Hydra (http-get)</text>
+  <text x="300" y="214" font-size="11.5" fill="#33415c">Mot de passe d'un seul caractère trouvé en 12 645 essais (48 s)</text>
+  <text x="300" y="228" font-size="11" fill="#5c677d">nagiosadmin · CGIs 200 : status, tac, config, cmd, extinfo…</text>
+
+  <rect x="285" y="237" width="560" height="58" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="300" y="260" font-size="13.5" font-weight="bold" fill="#1b2a41">3 · Réutilisation du mot de passe → SSH</text>
+  <text x="300" y="280" font-size="11.5" fill="#33415c">PasswordAuthentication yes · hydra sur 10 comptes : test trouvé en 6 s</text>
+  <text x="300" y="294" font-size="11" fill="#5c677d">uid=1000(test) · groupes adm, sudo, lxd, plugdev…</text>
+
+  <rect x="285" y="303" width="560" height="58" rx="8" fill="#fff4e6" stroke="#e0a96d"/>
+  <text x="300" y="326" font-size="13.5" font-weight="bold" fill="#1b2a41">4 · Élévation root par sudo</text>
+  <text x="300" y="346" font-size="11.5" fill="#33415c">%sudo ALL=(ALL:ALL) ALL · mot de passe connu → sudo -S sh → uid=0(root)</text>
+  <text x="300" y="360" font-size="11" fill="#5c677d">Aucune faille logicielle exploitée : configuration et mot de passe faibles</text>
+
+  <rect x="285" y="369" width="560" height="58" rx="8" fill="#fdf0f0" stroke="#e5b8b8"/>
+  <text x="300" y="392" font-size="13.5" font-weight="bold" fill="#a4161a">5 · Secrets root → contrôle de la pile Wazuh</text>
+  <text x="300" y="412" font-size="11.5" fill="#33415c">/root/wazuh-passwords.txt + wazuh.yml + wazuh-install-files/ + telegram.conf</text>
+  <text x="300" y="426" font-size="11" fill="#5c677d">API Wazuh : JWT 398 car., /manager/info v4.14.12 · Dashboard admin all_access</text>
+
+  <!-- Impact -->
+  <rect x="880" y="130" width="285" height="270" rx="10" fill="#eef2f8" stroke="#b8c4d9"/>
+  <text x="898" y="160" font-size="16" font-weight="bold" fill="#1b2a41">Impact prouvé</text>
+  <text x="898" y="186" font-size="12.5" fill="#33415c">• Shell root sur lab-linux-02</text>
+  <text x="898" y="208" font-size="12.5" fill="#33415c">• 9 comptes Wazuh en clair</text>
+  <text x="898" y="230" font-size="12.5" fill="#33415c">• Clés privées CA/indexer/dashboard</text>
+  <text x="898" y="252" font-size="12.5" fill="#33415c">• API Wazuh + Dashboard admin</text>
+  <text x="898" y="274" font-size="12.5" fill="#33415c">• Jeton Telegram du bot Nagios</text>
+  <text x="898" y="296" font-size="12.5" fill="#33415c">• CGIs Nagios dont cmd.cgi</text>
+  <text x="898" y="318" font-size="12.5" fill="#33415c">• Inventaire du parc dans /etc/hosts</text>
+  <rect x="898" y="334" width="248" height="48" rx="8" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="910" y="354" font-size="11.5" fill="#5c677d">Versions à jour (Wazuh 4.14.12)</text>
+  <text x="910" y="371" font-size="11.5" font-weight="bold" fill="#a4161a">Faille organisationnelle, pas CVE</text>
+
+  <!-- Flèches -->
+  <line x1="245" y1="170" x2="280" y2="134" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="245" y1="210" x2="280" y2="200" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="245" y1="250" x2="280" y2="266" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="245" y1="285" x2="280" y2="332" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="850" y1="398" x2="875" y2="310" stroke="#a4161a" stroke-width="2" marker-end="url(#fleche)"/>
+
+  <!-- Bandeau bas : méthode et correctifs -->
+  <rect x="35" y="465" width="1130" height="260" rx="10" fill="#ffffff" stroke="#c9d1e0"/>
+  <text x="55" y="494" font-size="15" font-weight="bold" fill="#1b2a41">Méthode suivie (journaux horodatés, 2 janvier 2027)</text>
+  <text x="55" y="519" font-size="12.5" fill="#33415c">1. nmap -sV -sC (22, 80, 1514, 1515, 8443, 55000) → 2. gobuster → /nagios en 401 Basic Auth</text>
+  <text x="55" y="540" font-size="12.5" fill="#33415c">3. Hydra http-get sur /nagios/ → nagiosadmin · 4. Hydra SSH sur 10 comptes → test (même mot de passe)</text>
+  <text x="55" y="561" font-size="12.5" fill="#33415c">5. id, groupes, sudo -l → sudo -S → root · 6. Lecture des secrets → API /manager/info et Dashboard all_access</text>
+  <line x1="55" y1="578" x2="1145" y2="578" stroke="#e2e8f0"/>
+  <text x="55" y="603" font-size="14" font-weight="bold" fill="#2d6a4f">Remédiation prioritaire</text>
+  <text x="55" y="626" font-size="12.5" fill="#33415c">• Mots de passe forts et uniques : nagiosadmin, test, comptes Wazuh · rotation du jeton Telegram</text>
+  <text x="55" y="647" font-size="12.5" fill="#33415c">• Retirer test du groupe sudo (ou restreindre les commandes) · SSH par clés uniquement</text>
+  <text x="55" y="668" font-size="12.5" fill="#33415c">• /nagios en HTTPS derrière VPN/IP, cgi.cfg lecture seule, htpasswd en 640</text>
+  <text x="55" y="689" font-size="12.5" fill="#33415c">• Supprimer /root/wazuh-passwords.txt et les clés privées après déploiement · coffre de secrets</text>
+  <text x="55" y="710" font-size="12.5" fill="#33415c">• API Wazuh et Dashboard restreints au réseau d'administration, MFA, veille CVE et sauvegardes testées</text>
+</svg>

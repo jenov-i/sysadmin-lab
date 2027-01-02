@@ -1,0 +1,13 @@
+# Extrait de /etc/sudoers (lab-linux-02, 2 janvier 2027)
+# L'utilisateur test appartient au groupe sudo :
+#   getent group sudo -> sudo:x:27:test
+# Le groupe sudo reçoit tous les droits, avec authentification par mot de passe.
+
+44:root	ALL=(ALL:ALL) ALL
+50:%sudo	ALL=(ALL:ALL) ALL
+
+# Conséquence : le mot de passe du compte test (faible et réutilisé depuis
+# l'interface Nagios) suffit pour exécuter n'importe quelle commande en root.
+# Correctif recommandé : retirer test du groupe sudo ou remplacer la règle
+# par une liste blanche de commandes précises (NOPASSWD ciblé uniquement si
+# nécessaire), et imposer un mot de passe fort + clés SSH.

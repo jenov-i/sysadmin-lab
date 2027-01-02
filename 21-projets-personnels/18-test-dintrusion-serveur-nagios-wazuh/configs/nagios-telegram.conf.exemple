@@ -1,0 +1,12 @@
+# Modèle publié de /usr/local/nagios/etc/telegram.conf (lab-linux-02)
+# Original : -rw------- nagios:nagios, 80 octets, secret en clair.
+# Les valeurs réelles ont été remplacées par des marqueurs.
+
+BOT_TOKEN="***"
+CHAT_ID="***"
+
+# Le bot Telegram est utilisé par /usr/local/nagios/libexec/notify_telegram.sh
+# (mode -rwxr-x--- nagios:nagios), appelé par les commandes
+# notify-host-by-telegram et notify-service-by-telegram.
+# Avec un accès root (ou le compte nagios), le jeton permet d'envoyer des
+# messages arbitraires via l'API Bot : à révoquer via BotFather s'il est exposé.

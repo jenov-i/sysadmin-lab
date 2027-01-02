@@ -1,0 +1,20 @@
+# Extrait de /usr/local/nagios/etc/servers/commands-m1.cfg (lab-linux-02)
+# Commandes de notification appelant le script Telegram maison.
+
+define command {
+    command_name    notify-host-by-telegram
+    command_line    /usr/local/nagios/libexec/notify_telegram.sh "HOST" "$NOTIFICATIONTYPE$" "$HOSTNAME$" "$HOSTSTATE$" "$HOSTADDRESS$" "$HOSTOUTPUT$" "$LONGDATETIME$"
+}
+
+define command {
+    command_name    notify-service-by-telegram
+    command_line    /usr/local/nagios/libexec/notify_telegram.sh "SERVICE" "$NOTIFICATIONTYPE$" "$HOSTNAME$" "$SERVICESTATE$" "$HOSTADDRESS$" "$SERVICEOUTPUT$" "$LONGDATETIME$" "$SERVICEDESC$"
+}
+
+define command {
+    command_name    m1_check_dns
+    command_line    $USER1$/check_dns -H "$ARG1$" -s "$HOSTADDRESS$" -a "$ARG2$" -w "$ARG3$" -c "$ARG4$"
+}
+
+# Le script notify_telegram.sh lit /usr/local/nagios/etc/telegram.conf
+# (jeton Telegram et chat_id en clair) ; il est exécutable par nagios.

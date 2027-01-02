@@ -1,0 +1,18 @@
+# Modèle publié de /usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+# Original : -rw------- wazuh-dashboard:wazuh-dashboard, mot de passe en clair.
+# La valeur réelle du compte wazuh-wui est remplacée par des marqueurs.
+
+---
+hosts:
+  - default:
+      url: https://127.0.0.1
+      port: 55000
+      username: wazuh-wui
+      password: "***"
+      run_as: true
+
+# Conséquence : une fois root obtenu sur lab-linux-02, ce fichier donne accès
+# à l'API Wazuh au nom de wazuh-wui. Le fichier /root/wazuh-passwords.txt
+# contient en plus tous les comptes de la pile (indexer, dashboard, API).
+# Correctif recommandé : coffre de secrets ou variables protégées, rotation
+# des mots de passe, suppression de wazuh-passwords.txt après déploiement.

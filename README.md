@@ -16,7 +16,7 @@ Des projets d'administration systèmes, réseaux et cybersécurité, exécutés 
 
 Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet part d'un besoin, se déroule sur une VM ou un conteneur, et laisse un résultat vérifiable.
 
-**54 projets publiés** dans **13 catégories**, du 2026-03-08 au 2027-01-02.
+**55 projets publiés** dans **13 catégories**, du 2026-03-08 au 2027-01-02.
 
 ## Comment c'est construit
 
@@ -109,7 +109,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [PostgreSQL : première base avec des tables liées](16-bases-de-donnees/01-postgresql-premiere-base-avec-des-tables-liees)
 - [Mettre en place une procédure de migration de schéma de base de données sans interruption](16-bases-de-donnees/74-mettre-en-place-une-procedure-de-migration-de-schema-de-base)
 
-### Projets personnels & académiques · 11
+### Projets personnels & académiques · 12
 
 - [LOBA — messagerie instantanée et appels audio/vidéo auto-hébergés](21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee)
 - [Sauvegarde et restauration centralisées avec Bacula et NAS OpenMediaVault](21-projets-personnels/06-sauvegarde-restauration-bacula-nas)
@@ -122,6 +122,7 @@ Rien n'est publié sans avoir tourné sur une machine réelle. Chaque projet par
 - [Supervision centralisée des logs avec Graylog, OpenSearch et rsyslog](21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog)
 - [Déploiement multi-sites de logs centralisés avec Graylog, Beats et WireGuard](21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard)
 - [Projet de Licence — Implémentation d'une solution d'authentification via pfSense, OpenLDAP et FreeRADIUS](21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius)
+- [Test d'intrusion sur un serveur Nagios / Wazuh — de la reconnaissance à la compromission root](21-projets-personnels/18-test-dintrusion-serveur-nagios-wazuh)
 
 <!-- PROJETS:END -->
 

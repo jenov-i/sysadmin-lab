@@ -1,0 +1,100 @@
+# 2027-01-02T13:34:56+01:00 — reconnaissance des services exposés
+$ nmap -Pn -sT -sV -sC -p 22,80,1514,1515,8443,55000 192.168.99.12
+Starting Nmap 7.991 ( https://nmap.org ) at 2027-01-02 13:34 +0100
+Nmap scan report for 192.168.99.12
+Host is up (0.00087s latency).
+PORT      STATE SERVICE            VERSION
+22/tcp    open  ssh                OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 3c:14:f4:ee:7c:3b:a9:6f:a6:41:d1:d9:d6:97:b4:93 (ECDSA)
+|_  256 9e:71:79:5c:16:f7:e2:15:0b:69:f3:92:35:a2:18:53 (ED25519)
+80/tcp    open  http               Apache httpd 2.4.52 ((Ubuntu))
+|_http-title: Apache2 Ubuntu Default Page: It works
+1514/tcp  open  fujitsu-dtcns?
+1515/tcp  open  ssl/ifor-protocol?
+|_ssl-date: TLS randomness does not represent time
+| ssl-cert: Subject: commonName=Wazuh/stateOrProvinceName=California/countryName=US
+| Not valid before: 2027-01-02T09:52:03
+|_Not valid after:  2028-01-02T09:52:03
+| fingerprint-strings: 
+|   GenericLines, GetRequest, SSLSessionReq, TLSSessionReq: 
+|_    ERROR: Invalid request for new agent. Unable to add agent
+8443/tcp  open  ssl/https-alt?
+| tls-alpn: 
+|_  http/1.1
+| ssl-cert: Subject: commonName=wazuh-dashboard/organizationName=Wazuh/countryName=US
+| Subject Alternative Name: IP Address:127.0.0.1
+| Not valid before: 2027-01-02T09:51:12
+|_Not valid after:  2036-12-30T09:51:12
+| fingerprint-strings: 
+|   FourOhFourRequest: 
+|     HTTP/1.1 401 Unauthorized
+|     osd-name: lab-linux-02
+|     x-frame-options: sameorigin
+|     content-type: application/json; charset=utf-8
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+|     content-length: 77
+|     Date: Sat, 02 Jan 2027 12:35:09 GMT
+|     Connection: close
+|     {"statusCode":401,"error":"Unauthorized","message":"Authentication required"}
+|   GetRequest: 
+|     HTTP/1.1 302 Found
+|     location: /app/login?
+|     osd-name: lab-linux-02
+|     x-frame-options: sameorigin
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+|     content-length: 0
+|     Date: Sat, 02 Jan 2027 12:35:09 GMT
+|     Connection: close
+|   HTTPOptions: 
+|     HTTP/1.1 404 Not Found
+|     osd-name: lab-linux-02
+|     x-frame-options: sameorigin
+|     content-type: application/json; charset=utf-8
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     content-length: 60
+|     Date: Sat, 02 Jan 2027 12:35:09 GMT
+|     Connection: close
+|_    {"statusCode":404,"error":"Not Found","message":"Not Found"}
+|_http-title: Did not follow redirect to /app/login?
+|_ssl-date: TLS randomness does not represent time
+55000/tcp open  unknown
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port1515-TCP:V=7.991%T=SSL%I=2%D=1/2%Time=6B38EF02%P=x86_64-pc-linux-gn
+SF:u%r(GenericLines,39,"ERROR:\x20Invalid\x20request\x20for\x20new\x20agen
+SF:t\.\x20Unable\x20to\x20add\x20agent")%r(GetRequest,39,"ERROR:\x20Invali
+SF:d\x20request\x20for\x20new\x20agent\.\x20Unable\x20to\x20add\x20agent")
+SF:%r(SSLSessionReq,39,"ERROR:\x20Invalid\x20request\x20for\x20new\x20agen
+SF:t\.\x20Unable\x20to\x20add\x20agent")%r(TLSSessionReq,39,"ERROR:\x20Inv
+SF:alid\x20request\x20for\x20new\x20agent\.\x20Unable\x20to\x20add\x20agen
+SF:t");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port8443-TCP:V=7.991%T=SSL%I=2%D=1/2%Time=6B38EEFD%P=x86_64-pc-linux-gn
+SF:u%r(GetRequest,15C,"HTTP/1\.1\x20302\x20Found\r\nlocation:\x20/app/logi
+SF:n\?\r\nosd-name:\x20lab-linux-02\r\nx-frame-options:\x20sameorigin\r\nc
+SF:ache-control:\x20private,\x20no-cache,\x20no-store,\x20must-revalidate\
+SF:r\nset-cookie:\x20security_authentication=;\x20Max-Age=0;\x20Expires=Th
+SF:u,\x2001\x20Jan\x201970\x2000:00:00\x20GMT;\x20Secure;\x20HttpOnly;\x20
+SF:Path=/\r\ncontent-length:\x200\r\nDate:\x20Sat,\x2002\x20Jan\x202027\x2
+SF:012:35:09\x20GMT\r\nConnection:\x20close\r\n\r\n")%r(HTTPOptions,143,"H
+SF:TTP/1\.1\x20404\x20Not\x20Found\r\nosd-name:\x20lab-linux-02\r\nx-frame
+SF:-options:\x20sameorigin\r\ncontent-type:\x20application/json;\x20charse
+SF:t=utf-8\r\ncache-control:\x20private,\x20no-cache,\x20no-store,\x20must
+SF:-revalidate\r\ncontent-length:\x2060\r\nDate:\x20Sat,\x2002\x20Jan\x202
+SF:027\x2012:35:09\x20GMT\r\nConnection:\x20close\r\n\r\n{\"statusCode\":4
+SF:04,\"error\":\"Not\x20Found\",\"message\":\"Not\x20Found\"}")%r(FourOhF
+SF:ourRequest,1C9,"HTTP/1\.1\x20401\x20Unauthorized\r\nosd-name:\x20lab-li
+SF:nux-02\r\nx-frame-options:\x20sameorigin\r\ncontent-type:\x20applicatio
+SF:n/json;\x20charset=utf-8\r\ncache-control:\x20private,\x20no-cache,\x20
+SF:no-store,\x20must-revalidate\r\nset-cookie:\x20security_authentication=
+SF:;\x20Max-Age=0;\x20Expires=Thu,\x2001\x20Jan\x201970\x2000:00:00\x20GMT
+SF:;\x20Secure;\x20HttpOnly;\x20Path=/\r\ncontent-length:\x2077\r\nDate:\x
+SF:20Sat,\x2002\x20Jan\x202027\x2012:35:09\x20GMT\r\nConnection:\x20close\
+SF:r\n\r\n{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Aut
+SF:hentication\x20required\"}");
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 33.88 seconds

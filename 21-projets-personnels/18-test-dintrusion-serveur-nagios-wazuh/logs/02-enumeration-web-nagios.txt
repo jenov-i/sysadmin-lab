@@ -1,0 +1,46 @@
+# 2027-01-02T13:35:58+01:00 — énumération web : Apache, /nagios et CGIs
+$ gobuster dir -u http://192.168.99.12/ -w /usr/share/wordlists/dirb/common.txt -t 20
+.htaccess            (Status: 403) [Size: 278]
+.hta                 (Status: 403) [Size: 278]
+.htpasswd            (Status: 403) [Size: 278]
+cgi-bin/             (Status: 403) [Size: 278]
+index.html           (Status: 200) [Size: 10671]
+nagios               (Status: 401) [Size: 460]
+server-status        (Status: 403) [Size: 278]
+
+$ curl -s -D - -o /dev/null http://192.168.99.12/
+HTTP/1.1 200 OK
+Date: Sat, 02 Jan 2027 12:37:57 GMT
+Server: Apache/2.4.52 (Ubuntu)
+Last-Modified: Wed, 14 Oct 2026 13:56:31 GMT
+
+$ curl -s -o /dev/null -D - http://192.168.99.12/nagios/
+HTTP/1.1 401 Unauthorized
+Date: Sat, 02 Jan 2027 12:37:57 GMT
+Server: Apache/2.4.52 (Ubuntu)
+WWW-Authenticate: Basic realm="Nagios Access"
+Content-Length: 460
+Content-Type: text/html; charset=iso-8859-1
+
+
+$ curl -s -u "$NAGIOS_USER:$NAGIOS_PASS" -w 'HTTP %{http_code} — %{size_download} octets' http://192.168.99.12/nagios/
+HTTP 200 — 765 octets
+<title>Nagios: 192.168.99.12
+
+$ curl -s -u "$NAGIOS_USER:$NAGIOS_PASS" http://192.168.99.12/nagios/main.php | grep 4.5.14
+		<div class="version">Version <b>4.5.14</b></div>
+
+$ curl -s -u "$NAGIOS_USER:$NAGIOS_PASS" http://192.168.99.12/nagios/cgi-bin/status.cgi?host=all
+Nagios&reg; Core&trade; 4.5.14 - www.nagios.org
+Host Status Totals: Up 1 | Down 1 | Unreachable 0 | Pending 0
+Service Status Totals: Ok 4 | Warning 0 | Unknown 0 | Critical 5 | Pending 0
+
+## CGIs accessibles avec le compte nagiosadmin
+status.cgi -> HTTP 200 (15857 octets)
+tac.cgi -> HTTP 200 (13370 octets)
+config.cgi -> HTTP 200 (2088 octets)
+extinfo.cgi -> HTTP 200 (6195 octets)
+cmd.cgi -> HTTP 200 (1161 octets)
+avail.cgi -> HTTP 200 (1848 octets)
+trends.cgi -> HTTP 200 (1852 octets)
+histogram.cgi -> HTTP 200 (1870 octets)

@@ -1,0 +1,20 @@
+# Extrait de /usr/local/nagios/etc/cgi.cfg (lab-linux-02)
+# Tous les droits CGI sont concentrés sur le compte unique nagiosadmin.
+
+use_authentication=1
+authorized_for_system_information=nagiosadmin
+authorized_for_configuration_information=nagiosadmin
+authorized_for_system_commands=nagiosadmin
+authorized_for_all_services=nagiosadmin
+authorized_for_all_hosts=nagiosadmin
+authorized_for_all_service_commands=nagiosadmin
+authorized_for_all_host_commands=nagiosadmin
+
+# Conséquence : avec le compte nagiosadmin (mot de passe d'un caractère),
+# les CGIs status.cgi, tac.cgi, config.cgi, extinfo.cgi, cmd.cgi, avail.cgi,
+# trends.cgi et histogram.cgi répondent HTTP 200. cmd.cgi permet en outre
+# d'envoyer des commandes externes à Nagios (désactivation de contrôles ou
+# de notifications, réinitialisation d'états).
+# Correctif recommandé : compte au mot de passe fort, accès restreint par
+# IP/VPN, suppression de cmd.cgi si inutile (authorized_for_system_commands
+# retiré), journalisation des accès.

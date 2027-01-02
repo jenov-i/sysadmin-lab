@@ -1,0 +1,25 @@
+# Extrait de /usr/local/nagios/etc/servers/hosts-m1.cfg (lab-linux-02)
+# Uniformisation du parc : 2026-11-15
+#   nagios-srv (192.168.99.10) -> lab-linux-02 (192.168.99.12)
+#   srv-linux  (192.168.99.20) -> lab-linux-01 (192.168.99.11)
+#   pc-w10     (192.168.99.30) -> lab-win-02  (192.168.99.22) [désactivé]
+
+define host {
+    use         m1-host
+    host_name   lab-linux-02
+    alias       Serveur de supervision Nagios Core
+    address     192.168.99.12
+}
+
+define host {
+    use         m1-host
+    host_name   lab-linux-01
+    alias       Serveur Linux - Apache, Bind9 et SSH
+    address     192.168.99.11
+}
+
+define hostgroup {
+    hostgroup_name  m1-lab
+    alias           Infrastructure de test - Groupe 2
+    members         lab-linux-02,lab-linux-01
+}

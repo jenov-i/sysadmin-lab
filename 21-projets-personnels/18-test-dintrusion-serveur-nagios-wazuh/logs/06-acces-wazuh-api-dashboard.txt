@@ -1,0 +1,36 @@
+# 2027-01-02T13:36:21+01:00 — vérification des accès Wazuh après lecture des secrets root
+## API Wazuh — POST /security/user/authenticate (compte wazuh)
+HTTP 200 — jeton JWT reçu (398 caractères, non publié)
+
+## API Wazuh — GET /manager/info
+{
+    "data": {
+        "affected_items": [
+            {
+                "path": "/var/ossec",
+                "version": "v4.14.12",
+                "type": "server",
+                "max_agents": "unlimited",
+                "openssl_support": "yes",
+                "tz_offset": "+0100",
+                "tz_name": "WAT",
+                "uuid": "ed632f0c-27a4-4d7b-878a-9a5c7ab1d2cc"
+            }
+        ],
+        "total_affected_items": 1,
+        "total_failed_items": 0,
+        "failed_items": []
+    },
+    "message": "Basic information was successfully read",
+    "error": 0
+}
+
+## Dashboard Wazuh — POST /auth/login (compte admin)
+HTTP 200
+Cookie de session émis : 1 (valeur non publiée)
+{"username":"admin","tenants":{"global_tenant":true,"admin_tenant":true,"admin":true},"roles":["own_index","all_access"],"backendroles":["admin"]}
+## Dashboard Wazuh — GET /api/security/authinfo (session authentifiée)
+# Note : endpoint Osd renvoie 404 ; les rôles utiles figurent déjà dans la réponse du login
+{"statusCode":404,"error":"Not Found","message":"Not Found"}
+HTTP 404
+
